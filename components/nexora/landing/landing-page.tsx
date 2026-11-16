@@ -2,18 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  Archive,
-  BellRing,
-  Building2,
-  Check,
-  CircleHelp,
-  Library,
-  ListChecks,
-  Menu,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight, Building2, CircleHelp, ListChecks, Menu, ShieldCheck } from "lucide-react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -22,7 +11,6 @@ import { LandingShot } from "@/components/nexora/landing/landing-shot";
 import { HeroMinhHoa } from "@/components/nexora/landing/hero-minh-hoa";
 import { LogoLockup } from "@/components/nexora/landing/logo-lockup";
 import { LANDING, LIEN_HE_DOI_TAC } from "@/lib/copy-landing";
-import { useCountUp } from "@/lib/use-count-up";
 import { cn } from "@/lib/utils";
 
 /*
@@ -75,39 +63,6 @@ function useReveal(root: React.RefObject<HTMLElement | null>) {
 // Độ trễ hiện dần lần lượt (ms)
 const tre = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-// Mục Chạy thử: khi vào khung nhìn (1 lần) số đếm từ 0 lên và thanh bên dưới mọc theo số / số lớn nhất —
-// để thấy ngay chứng khoán nhiều hơn công nghệ. Giảm chuyển động: số và thanh hiện sẵn (useCountUp + animate-grow-x tự tắt).
-function SoChayThu({ so, max, className, thanh, ray }: { so: number; max: number; className: string; thanh: string; ray: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const [thay, setThay] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (!e.isIntersecting) return;
-        setThay(true);
-        io.disconnect();
-      },
-      { threshold: 0.5 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  const n = useCountUp(so, { start: thay, duration: 1100 });
-  return (
-    <>
-      <span ref={ref} className={cn("block leading-none tabular-nums", className)} aria-hidden>
-        {n}
-      </span>
-      <span className="sr-only">{so}</span>
-      <span className={cn("mt-3 block h-1.5", ray)} aria-hidden>
-        <span className={cn("block h-full", thanh, thay ? "animate-grow-x" : "scale-x-0")} style={{ width: `${(so / max) * 100}%` }} />
-      </span>
-    </>
-  );
-}
-
 export function LandingPage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [logoEl, setLogoEl] = useState<HTMLAnchorElement | null>(null);
@@ -124,8 +79,6 @@ export function LandingPage() {
   }, []);
 
   const xongIntro = useCallback(() => setIntro("entering"), []);
-  const soMax = Math.max(...L.bangChung.the.map((t) => t.so));
-  const lienHe = LIEN_HE_DOI_TAC ? `mailto:${LIEN_HE_DOI_TAC}` : "/dang-ky"; // TODO(team): email đối tác
 
   return (
     <div ref={rootRef} className="landing flex min-h-svh flex-1 flex-col bg-background text-foreground" data-intro={intro}>
@@ -143,7 +96,7 @@ export function LandingPage() {
           >
             <LogoLockup />
           </Link>
-          {/* Menu ngang cần ~950px (logo + 5 mục + 2 nút) → chỉ hiện từ 1280px; nhỏ hơn dùng ngăn kéo */}
+          {/* Menu ngang chỉ hiện từ 1280px; nhỏ hơn dùng ngăn kéo */}
           <nav aria-label="Các phần của trang" className="hidden items-center gap-6 xl:flex">
             {L.nav.items.map((i) => (
               <a key={i.href} href={i.href} className="text-sm whitespace-nowrap text-group-sub transition-colors hover:text-group-title">
@@ -261,114 +214,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 6. Chạy thử — tiêu đề + câu dẫn → MỘT hàng chia đôi: khối số (trái) | ảnh Cập nhật khách hàng (phải), căn trên.
-            Dưới 1280px: khối số trên (thẻ 25 trên cùng, hai thẻ 18 cạnh nhau), ảnh dưới. */}
-        <section id="chay-thu" className={cn("scroll-mt-20 border-y bg-card", MUC)} aria-labelledby="chay-thu-title">
-          <div className={cn(KHUNG, "space-y-8 lg:space-y-10")}>
-            <div className="max-w-2xl space-y-3" data-reveal>
-              <p className="eyebrow">{L.bangChung.nhan}</p>
-              <h2 id="chay-thu-title" className="text-2xl font-bold text-balance sm:text-3xl">
-                {L.bangChung.tieuDe}
-              </h2>
-              <p className="text-base text-muted-foreground">{L.bangChung.than}</p>
-              <p className="text-xs text-muted-foreground">{L.bangChung.ghiChu}</p>
-            </div>
-            {/* Chia đôi từ 1280px (dưới đó ảnh quá hẹp, khối số và ảnh lệch chiều cao) — nhỏ hơn thì xếp dọc */}
-            <div className="grid items-stretch gap-6 xl:grid-cols-2">
-              {/* Khối số: thẻ 25 (~55% bề ngang, bg-gold-metal, số 72px/800) bên trái; hai thẻ 18 (số 44px/700) xếp dọc bên phải,
-                  tổng cao bằng thẻ 25. Cả khối cao bằng ảnh bên cạnh (hàng lưới kéo giãn), số căn đáy thẻ. */}
-              <ul className="grid grid-cols-2 gap-3 xl:grid-cols-[11fr_9fr] xl:grid-rows-2" aria-label={L.bangChung.tieuDe}>
-                {L.bangChung.the.map((t, i) =>
-                  i === 0 ? (
-                    <li key={t.mo} data-reveal className="col-span-2 flex flex-col justify-end bg-gold-metal p-5 text-[#2A2112] sm:p-6 xl:col-span-1 xl:row-span-2">
-                      <SoChayThu so={t.so} max={soMax} className="text-[64px] font-extrabold sm:text-[72px]" thanh="bg-[#2A2112]/80" ray="bg-[#2A2112]/15" />
-                      <span className="mt-2 block text-base font-medium">{t.mo}</span>
-                    </li>
-                  ) : (
-                    <li key={t.mo} data-reveal style={tre(i * 80)} className="flex flex-col justify-end border bg-card px-4 py-3">
-                      <SoChayThu so={t.so} max={soMax} className="text-[40px] font-bold sm:text-[44px]" thanh="bg-primary" ray="bg-muted" />
-                      <span className="mt-1.5 block text-base text-muted-foreground">{t.mo}</span>
-                    </li>
-                  ),
-                )}
-              </ul>
-              <div className="self-start" data-reveal style={tre(120)}>
-                <LandingShot name="cap-nhat-khach-hang" alt={L.bangChung.anh} sizes="(min-width: 1280px) 568px, 100vw" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 7. Gói dịch vụ */}
-        <section id="goi-dich-vu" className={cn("scroll-mt-20", MUC)} aria-labelledby="goi-title">
-          <div className={cn(KHUNG, "space-y-10")}>
-            <div className="max-w-2xl space-y-4" data-reveal>
-              <h2 id="goi-title" className="text-2xl font-bold text-balance sm:text-3xl">
-                {L.goi.tieuDe}
-              </h2>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              {[L.goi.mienPhi, L.goi.traPhi].map((g, i) => (
-                <div key={g.ten} data-reveal style={tre(i * 80)} className="relative flex flex-col border bg-card p-6">
-                  {i === 0 && <div className="absolute inset-x-0 top-0 h-0.5 bg-gold-metal-flat" aria-hidden />}
-                  <h3 className="text-lg font-semibold">{g.ten}</h3>
-                  <ul className="mt-5 flex-1 space-y-3">
-                    {g.y.map((y) => (
-                      <li key={y} className="flex gap-2.5 text-sm">
-                        <Check className="mt-0.5 size-4 shrink-0 text-gold-text" aria-hidden />
-                        {y}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href="/dang-ky" className={cn(buttonVariants({ variant: i === 0 ? "default" : "outline", size: "lg" }), "mt-6 h-11 w-full text-[15px]")}>
-                    {g.nut}
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 8. Vì sao khách ở lại — ảnh trái, 3 lý do phải */}
-        <section className={cn("border-y bg-card", MUC)} aria-labelledby="o-lai-title">
-          <div className={cn(KHUNG, "grid items-center gap-10 lg:grid-cols-12")}>
-            <div className="order-2 lg:order-1 lg:col-span-7" data-reveal>
-              <LandingShot name="thong-bao" alt={L.oLai.anh} />
-            </div>
-            <div className="order-1 space-y-5 lg:order-2 lg:col-span-5" data-reveal style={tre(80)}>
-              <h2 id="o-lai-title" className="text-2xl font-bold text-balance sm:text-3xl">
-                {L.oLai.tieuDe}
-              </h2>
-              <ul className="space-y-3">
-                {L.oLai.nhan.map((ten, i) => (
-                  <Y key={ten} icon={[Library, Archive, BellRing][i]} ten={ten} />
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {/* 9. Chương trình đối tác — khối nổi bật */}
-        <section id="doi-tac" className={cn("scroll-mt-20", MUC)} aria-labelledby="doi-tac-title">
-          <div className={KHUNG}>
-            <div className="relative border border-group-border bg-group-solid p-6 sm:p-10" data-reveal>
-              <div className="absolute inset-x-0 top-0 h-0.5 bg-gold-metal-flat" aria-hidden />
-              <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-                <div className="max-w-2xl space-y-3">
-                  <p className="text-sm font-semibold text-group-edge">{L.doiTac.nhan}</p>
-                  <h2 id="doi-tac-title" className="text-2xl font-bold text-balance text-group-title sm:text-3xl">
-                    {L.doiTac.tieuDe}
-                  </h2>
-                </div>
-                <a href={lienHe} className={cn(buttonVariants({ size: "lg" }), "h-11 shrink-0 px-5 text-[15px]")}>
-                  {L.doiTac.nut}
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 10. Kêu gọi cuối trang */}
+        {/* 6. Kêu gọi cuối trang */}
         <section className={cn("border-t bg-card", MUC)} aria-labelledby="cuoi-title">
           <div className={cn(KHUNG, "flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between")} data-reveal>
             <h2 id="cuoi-title" className="max-w-2xl text-2xl font-bold text-balance sm:text-3xl">
@@ -381,7 +227,7 @@ export function LandingPage() {
         </section>
       </main>
 
-      {/* 11. Chân trang — tối giản; email liên hệ chỉ hiện khi team đã có (TODO trong lib/copy-landing.ts) */}
+      {/* 7. Chân trang — tối giản; email liên hệ chỉ hiện khi team đã có (TODO trong lib/copy-landing.ts) */}
       <footer className="border-t bg-background">
         <div className={cn(KHUNG, "flex flex-col gap-4 py-8 text-sm sm:flex-row sm:items-center sm:justify-between")}>
           <p className="text-muted-foreground">
