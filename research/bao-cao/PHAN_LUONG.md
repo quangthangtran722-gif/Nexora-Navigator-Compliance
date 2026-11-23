@@ -53,6 +53,9 @@ Danh sách cơ quan nhà nước ở `NHA_NUOC` trong code.
   Kết quả sẽ đẹp hơn thực tế.
 - **"Đúng" nghĩa là khớp với quyết định của MỘT người**, quyết định đó có 5 sai sót (4 sai / thiếu mã, 1 nhầm entity) và κ =
   0,40 với lượt duyệt trước (`KHUNG_TRUOC_SAU.md` §9.1). Không phải "đúng luật".
+- **Cập nhật 23/11 (nhật ký #24): `phan-luong-v1` đóng băng vĩnh viễn, không có v2.** Phép đo ngoài mẫu là **lát TNDN ~30
+  entity** (`docs/mis/LAT_TNDN.md`). Lát chọn theo khả năng phân biệt hồ sơ, không ngẫu nhiên: tỉ lệ điều kiện / ngưỡng trong lát
+  cao hơn một luật đầy đủ, nên tỉ lệ luồng A ở lát dự báo thấp hơn Luật 108 và **không** đại diện cho một luật đầy đủ.
 - **Phép đo thật là TNDN:** đóng băng `phan-luong-v1` trước khi chạy X1 cho TNDN; sau khi duyệt xong, đếm số lần van chuyển
   A → B và số mục đưa nhầm sang A (mục ở A mà người có chuyên môn, xem lại, thấy lẽ ra phải ở B). Không chỉnh bộ lọc giữa
   chừng; muốn chỉnh thì ra `phan-luong-v2` và chỉ dùng cho văn bản sau.

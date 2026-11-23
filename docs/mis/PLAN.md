@@ -1,4 +1,6 @@
-# PLAN.md — Kế hoạch thi công đến 19/12/2026 (hệ thống chạy end-to-end với 2 luật mới và form chốt)
+# PLAN.md — Kế hoạch thi công đến 27/12/2026 (báo cáo + MVP + pitch)
+
+> **Cập nhật 23/11/2026 (nhật ký thiết kế #24):** lịch hiện hành là **§0.5**. §0.4 (21/11) giữ làm lịch sử.
 
 > **Cập nhật 21/11/2026 (nhật ký thiết kế #18–#21):** bỏ mốc code freeze 19/11 và quyết định dừng code 16/11. Lịch hiện hành
 > là **§0.4**. Mục §0.1–§0.3 là kế hoạch lập 09/11, giữ làm lịch sử; giờ ước ở §0.1 được cập nhật trong §0.4.
@@ -75,7 +77,27 @@ Phương án dự phòng, theo thứ tự, nếu tối 14/11 còn chậm:
 
 Đường găng: H0 → H1 → M7/M8 → U1 → người duyệt (13–14/11) → D9. S9 chạy song song với U1 và việc duyệt (test dùng fixture).
 
-### 0.4 Lịch 21/11–19/12 (hiện hành, chốt 21/11)
+### 0.5 Lịch 23/11–27/12 (hiện hành, chốt 23/11, nhật ký #24)
+
+Một doanh nghiệp test; hai người duyệt (chủ repo, Huyền Anh); không nạp toàn bộ TNDN / LDN. Thứ tự việc do chủ repo chốt:
+lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ làm nếu mọi việc dưới xong trước 10/12.
+
+| Ngày | Claude Code làm | Chủ repo + Huyền Anh | Cổng / cần cung cấp |
+|---|---|---|---|
+| T2 23/11 | Ghi #24; **tiêu chí lát TNDN viết ra file và commit trước khi lọc** (`docs/mis/LAT_TNDN.md`) + script lọc; S9 lõi thuần (bắt đầu) | Tải VBHN 113 (TNDN) | File VBHN 113 |
+| T3 24/11 | S9 lõi + hồi quy A/B/C; migration 009, 010 test local → áp MIS, báo cùng ngày | — | — |
+| T4 25/11 | Lọc lát trên VBHN 113; nạp chunk + X1 lát (chỉ `cho_duyet`); phân luồng `phan-luong-v1` (đo ngoài mẫu); `filterDomain` đọc thư viện mới | — | — |
+| T5 26/11 | Script tạo cạnh ngoại lệ Đ18 (`cho_duyet`); `do:sau` cho lát | **Duyệt lát TNDN** (~30 entity, 1–2 giờ); Huyền Anh duyệt cạnh ngoại lệ Đ18 | — |
+| T6 27/11 | **Cổng chọn lát:** chạy 2 hồ sơ (2 tỷ / 80 tỷ), báo số nghĩa vụ khác kết luận. = 0 → chọn lại lát. Đủ ba điều kiện → báo "sẵn sàng bật" | Bật `active` (nếu đủ điều kiện) | — |
+| 28/11–2/12 | Form hồ sơ 9 trường (HS1 sinh từ thư viện, HS2 hỏi bổ sung); R1; L10 | — | Hồ sơ doanh nghiệp test (chỉ hình dạng, không định danh) |
+| 3–5/12 | G1; chạy end-to-end trên preview với hồ sơ doanh nghiệp test | Kiểm bằng mắt | — |
+| 6–9/12 | Sửa lỗi; chuẩn bị 20 mục cho phiên kế toán | **Phiên kế toán doanh nghiệp test soát 20 mục** (KHUNG §10) | Lịch hẹn kế toán |
+| T5 10/12 | **Điểm quyết LDN:** chỉ làm nếu mọi việc trên đã xong | Quyết | — |
+| 11–20/12 | Đệm; LDN nếu có; số liệu cho báo cáo | Viết báo cáo | — |
+| 21–26/12 | Đóng băng MVP; demo; hỗ trợ pitch | Báo cáo, slide | — |
+| T7 27/12 | **Pitch** | | |
+
+### 0.4 Lịch 21/11–19/12 (lịch sử — thay bằng §0.5 ngày 23/11)
 
 **Phạm vi (nhật ký #20).** TNDN 16 điều (VBHN 113/VBHN-VPQH) → LDN phần áp dụng mọi loại hình 51 điều (VBHN 67/VBHN-VPQH) →
 LDN chương III (42 điều, **chờ** danh sách loại hình SME thử nghiệm). Bỏ chương V. Không hợp nhất tay (S2 ra khỏi đường găng).

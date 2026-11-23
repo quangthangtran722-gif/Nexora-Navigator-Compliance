@@ -30,6 +30,8 @@ Không viết chữ nào trong giao diện, prompt hay nội dung việc mang t�
 
 - Văn bản nạp **phải là bản hợp nhất** (§2.3). LDN, TNDN dùng **văn bản hợp nhất chính thức** của Văn phòng Quốc hội, không
   hợp nhất tay (nhật ký #20). Cảnh báo trùng số: 67/VBHN-VPQH là LDN, **không phải** Luật 67/2025/QH15 (TNDN).
+- **Từ 23/11 (nhật ký #24): chỉ nạp lát TNDN ~30 entity** chọn theo tiêu chí ở `docs/mis/LAT_TNDN.md`; không nạp toàn bộ TNDN,
+  LDN chỉ làm nếu xong hết trước 10/12. Phần dưới (#20) là phạm vi cũ, giữ làm lịch sử.
 - Phạm vi theo khả năng phân biệt doanh nghiệp (nhật ký #20): TNDN 16 điều (bỏ Đ1, Đ6, Đ19, Đ20); LDN phần áp dụng mọi
   loại hình 51 điều; LDN chương III (TNHH, 42 điều) chờ danh sách loại hình SME thử nghiệm; **bỏ chương V (CTCP)**.
   Thứ tự: TNDN → LDN phần chung → chương III. Từ điển hồ sơ 9 trường, form sinh lúc chạy (nhật ký #19).
@@ -162,7 +164,12 @@ Trường "ứng viên" chỉ chốt sau khi nạp toàn văn Luật 108 và gá
 - **Phân quyền ở tầng DB bằng RLS** (+ GRANT theo cột, trigger). Không kiểm quyền ở tầng ứng dụng thay cho RLS.
 - Mọi lượt chạy (extract, filter, generate) ghi `pipeline_runs`.
 
-## 8. Lịch (nhật ký #21; lịch theo ngày ở PLAN.md §0.4)
+## 8. Lịch (nhật ký #24; lịch theo ngày ở PLAN.md §0.5)
+
+**Từ 23/11:** output cuối là báo cáo + MVP + pitch **27/12**, một doanh nghiệp test, hai người duyệt (chủ repo, Huyền Anh).
+Thứ tự: lát TNDN ~30 entity → S9 / S10 → form 9 trường → cổng 2 hồ sơ (2 tỷ / 80 tỷ: số nghĩa vụ khác nhau phải > 0).
+`phan-luong-v1` đóng băng vĩnh viễn. Bảng dưới là lịch 21/11, giữ làm lịch sử.
+
 
 | Mốc | Ngày |
 |---|---|
