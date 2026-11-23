@@ -102,12 +102,13 @@ select pg_temp.dung(not has_table_privilege('authenticated', 'public.kt_008_tam'
                     and not has_table_privilege('anon', 'public.kt_008_tam', 'MAINTAIN'),
                     '04 bảng tạo sau này không tự nhận 4 quyền đã gỡ (quyền mặc định)');
 drop table public.kt_008_tam;
-select pg_temp.dung((select count(*) = 7 from information_schema.columns
-                      where table_schema = 'public' and table_name = 'canh_dieu_kien_nghia_vu'), '05 view có 7 cột');
+select pg_temp.dung((select count(*) = 8 from information_schema.columns
+                      where table_schema = 'public' and table_name = 'canh_dieu_kien_nghia_vu'), '05 view có 8 cột (009 thêm entity_loai)');
 select pg_temp.mong_loi($q$insert into public.approvals (entity_id, relationship_id, nguoi_duyet_id, quyet_dinh)
                           values ('00000000-0000-4000-8000-00000000e801', '00000000-0000-4000-8000-00000000d801',
                                   '00000000-0000-4000-8000-0000000000a1', 'da_duyet')$q$, '23514', '06 approvals đúng một đối tượng');
-select pg_temp.dung((select bool_and(trang_thai_duyet = 'cho_duyet') from public.entity_relationships), '07 mọi cạnh hiện có ở cho_duyet');
+select pg_temp.dung((select bool_and(trang_thai_duyet = 'cho_duyet' or nguoi_duyet_id is not null) from public.entity_relationships),
+                    '07 mọi cạnh đã xử lý đều có người duyệt (bản cũ "mọi cạnh ở cho_duyet" chỉ đúng lúc áp 008 — sai từ phiên duyệt 17/11)');
 
 -- ------------------------------------------------------------------ 09b. lỗ hổng TRƯỚC khi vá là có thật
 -- Cấp lại tạm TRIGGER + TRUNCATE như trên prod, chứng minh vai đăng nhập lách được, rồi gỡ. Mỗi lệnh chạy trong
@@ -245,7 +246,7 @@ delete from public.entity_relationships where id = '00000000-0000-4000-8000-0000
 select pg_temp.dung(not exists (select 1 from public.entity_relationships where id = '00000000-0000-4000-8000-00000000d809'),
                     '36 người tạo rút được cạnh chờ duyệt của mình');
 
-select (public.approve_entity('00000000-0000-4000-8000-00000000e805', 'tu_choi')).id is not null;
+select (public.approve_entity('00000000-0000-4000-8000-00000000e805', 'tu_choi', null, 'NN-NV')).id is not null;
 select pg_temp.dung((select trang_thai_duyet from public.entity_relationships where id = '00000000-0000-4000-8000-00000000d805') = 'tu_choi',
                     '37 từ chối entity → cạnh LLM của nó tu_choi');
 insert into public.entity_relationships (id, chunk_id, source_entity_id, target_entity_id, loai_relationship, can_cu)

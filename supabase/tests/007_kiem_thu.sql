@@ -151,7 +151,7 @@ select pg_temp.dung((select trang_thai = 'da_trich_xuat' from public.van_ban_chu
                     '26 chunk còn entity chờ duyệt → chưa hoan_tat');
 
 -- Từ chối không cần đủ trường
-select pg_temp.dung((select (public.approve_entity('00000000-0000-4000-8000-0000000000e6', 'tu_choi')).trang_thai_duyet = 'tu_choi'),
+select pg_temp.dung((select (public.approve_entity('00000000-0000-4000-8000-0000000000e6', 'tu_choi', null, 'TX')).trang_thai_duyet = 'tu_choi'),
                     '27 từ chối không đòi đủ trường');
 select pg_temp.dung((select trang_thai = 'hoan_tat' from public.van_ban_chunks where id = '00000000-0000-4000-8000-00000000b002'),
                     '28 hết entity chờ duyệt → chunk hoan_tat');

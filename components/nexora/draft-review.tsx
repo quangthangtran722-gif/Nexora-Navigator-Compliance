@@ -16,7 +16,7 @@ import { ItemActions, ItemList, ItemMeta, ItemRow } from "@/components/nexora/it
 import { ProgressBar } from "@/components/nexora/progress";
 import { AnhHuongBadge, DuyetBadge, LoaiEntityBadge, VanBanBadge } from "@/components/nexora/status-badges";
 import { TabBar } from "@/components/nexora/tab-bar";
-import { deptLabel, domainLabel, formatDate } from "@/lib/labels";
+import { NHOM_TU_CHOI, deptLabel, domainLabel, formatDate, type MaNhomTuChoi } from "@/lib/labels";
 import { COPY } from "@/lib/copy";
 import { combine, useErrorHandler } from "@/lib/data/errors";
 import { updateEntity, type EntityPatch } from "@/lib/data/mutations";
@@ -253,6 +253,7 @@ function EntityRow({
   const [editingDk, setEditingDk] = useState(false);
   const [rejecting, setRejecting] = useState(false);
   const [ghiChu, setGhiChu] = useState("");
+  const [nhomTuChoi, setNhomTuChoi] = useState<MaNhomTuChoi | "">("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [forbidden, setForbidden] = useState(false);
@@ -265,14 +266,17 @@ function EntityRow({
 
   async function decide(quyet_dinh: "da_duyet" | "tu_choi") {
     setBusy(true);
-    const { error } = await rpc("approve_entity", {
+    const { data, error } = await rpc("approve_entity", {
       p_entity_id: e.id,
       p_quyet_dinh: quyet_dinh,
       p_ghi_chu: ghiChu.trim() || undefined,
+      p_nhom_tu_choi: quyet_dinh === "tu_choi" && nhomTuChoi ? nhomTuChoi : undefined,
     });
     setBusy(false);
     setError(handleError(error, { onReload: onChanged, onForbidden: () => setForbidden(true) }));
-    if (!error) setRejecting(false);
+    // DB trả null khi tài khoản cơ học thao tác ngoài luồng A (đã ghi vết, nhật ký #22)
+    if (!error && data === null) setError("Mục này không thuộc luồng của bạn. Thao tác đã được ghi lại.");
+    if (!error && data !== null) setRejecting(false);
     onChanged();
   }
 
@@ -400,11 +404,24 @@ function EntityRow({
         <ItemActions>
           {rejecting ? (
             <>
-              <Input value={ghiChu} onChange={(ev) => setGhiChu(ev.target.value)} placeholder="Lý do từ chối (không bắt buộc)" className="mr-auto w-full sm:w-auto sm:flex-1" aria-label="Lý do từ chối" />
+              <select
+                value={nhomTuChoi}
+                onChange={(ev) => setNhomTuChoi(ev.target.value as MaNhomTuChoi | "")}
+                className="h-8 w-full border border-input bg-background px-2 text-sm sm:w-auto"
+                aria-label="Nhóm từ chối"
+              >
+                <option value="">Chọn nhóm từ chối…</option>
+                {NHOM_TU_CHOI.map((n) => (
+                  <option key={n.ma} value={n.ma}>
+                    {n.nhan}
+                  </option>
+                ))}
+              </select>
+              <Input value={ghiChu} onChange={(ev) => setGhiChu(ev.target.value)} placeholder="Ghi chú (không bắt buộc)" className="mr-auto w-full sm:w-auto sm:flex-1" aria-label="Ghi chú từ chối" />
               <Button size="sm" variant="outline" disabled={busy} onClick={() => setRejecting(false)}>
                 Huỷ
               </Button>
-              <Button size="sm" variant="destructive" disabled={busy} onClick={() => decide("tu_choi")}>
+              <Button size="sm" variant="destructive" disabled={busy || !nhomTuChoi} onClick={() => decide("tu_choi")}>
                 Xác nhận từ chối
               </Button>
             </>

@@ -100,3 +100,13 @@ export function toSlug(text: string) {
     .replace(/_+/g, "_")
     .replace(/^_|_$/g, "");
 }
+
+// Nhóm từ chối entity (nhật ký #18, #23) — chọn từ danh sách; DB ép giá trị (migration 010). Câu chuẩn của #18.
+export const NHOM_TU_CHOI = [
+  { ma: "NN-CT", nhan: "Chủ thể là cơ quan nhà nước hoặc công chức" },
+  { ma: "NN-NV", nhan: "Nghĩa vụ do cơ quan nhà nước hoặc công chức mang" },
+  { ma: "GQ", nhan: "Điều khoản giao Chính phủ hoặc Bộ trưởng quy định" },
+  { ma: "DV", nhan: "Entity điều kiện không còn nghĩa vụ nguồn" },
+  { ma: "TX", nhan: "Lỗi trích xuất" },
+] as const;
+export type MaNhomTuChoi = (typeof NHOM_TU_CHOI)[number]["ma"];

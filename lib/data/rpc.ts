@@ -2,6 +2,7 @@
 
 import { fromPostgrest, ok, type Result } from "@/lib/data/errors";
 import { getSupabase } from "@/lib/supabase/client";
+import type { MaNhomTuChoi } from "@/lib/labels";
 import type { Diagnostic, Entity, EntityRelationship } from "@/lib/types";
 
 /*
@@ -13,8 +14,9 @@ export type RpcFunctions = {
   approve_entity: {
     // 007: bỏ p_ap_dung_moi_doanh_nghiep. Hàm KIỂM pham_vi / mã / cờ (entity_du_dieu_kien_duyet), không tự suy.
     // 008: cạnh LLM chưa bị sửa có nguồn là entity chuyển trạng thái theo.
-    args: { p_entity_id: string; p_quyet_dinh: "da_duyet" | "tu_choi"; p_ghi_chu?: string };
-    returns: Entity;
+    // 010: từ chối bắt buộc chọn nhóm (p_nhom_tu_choi). Tài khoản cơ học thao tác sai luồng → DB ghi vết, trả null.
+    args: { p_entity_id: string; p_quyet_dinh: "da_duyet" | "tu_choi"; p_ghi_chu?: string; p_nhom_tu_choi?: MaNhomTuChoi };
+    returns: Entity | null;
   };
   approve_relationship: {
     // 008: cạnh do người thêm / đã sửa. Người duyệt ≠ người tạo, ≠ người sửa cuối (DB trả PT403).
