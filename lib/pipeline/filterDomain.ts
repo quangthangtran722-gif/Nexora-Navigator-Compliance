@@ -1,37 +1,44 @@
-// Bước rule engine — đọc graph đã duyệt + hồ sơ khách hàng, gọi ruleEngine.ts (code thuần, KHÔNG AI),
-// rồi tạo/cập nhật diagnostics. Log vào pipeline_runs với model/prompt_version = null.
+// S9 + S10 phía DB — đọc thư viện đã duyệt + hồ sơ, gọi ruleEngine.ts (code thuần, KHÔNG LLM), ghi diagnostics.
+// Log vào pipeline_runs với model / prompt_version = null (CHECK pipeline_runs_rule_engine_khong_ai). Viết lại 23/11 cho S9 mới:
+// đọc cạnh từ view canh_dieu_kien_nghia_vu (mọi trạng thái duyệt), KHÔNG lọc điều kiện có dieu_kien_may_doc null, có ngoại lệ,
+// quét một phần kèm bao đóng, ngày đánh giá truyền được, ghi ly_do + ngay_danh_gia (migration 009).
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ApiError, fromDb } from "@/lib/api/http";
+import { MA_NGAY_THEO_TRUONG } from "@/lib/tuDienHoSo";
 import {
-  ghepDieuKien,
+  baoDongQuet,
+  dungThuVien,
   quetKhachHang,
   thuocTinhRuleEngine,
   todayInVietnam,
+  type BoMa,
   type DanhGia,
-  type DieuKien,
-  type EntityDieuKien,
+  type DongCanhView,
+  type EntityThuVien,
+  type LyDoCanBoSung,
   type ThuocTinhKhachHang,
   type TrangThaiApDung,
 } from "./ruleEngine";
-import { phanBoDiagnostic } from "./phanBoDiagnostic";
+import { phanBoDiagnostic, phongBanNhan } from "./phanBoDiagnostic";
 import { failRun, finishRun, startRun } from "./runs";
 
 export type FilterKetQua = {
   entity_id: string;
   trang_thai_ap_dung: TrangThaiApDung;
+  ly_do?: LyDoCanBoSung[]; // vắng ở lượt quét trước S9 mới (đọc lại từ pipeline_runs)
   thuoc_tinh_thieu: string[];
   diagnostic_ids: string[];
 };
 
-// ten_entity / dieu_khoan / van_ban: thêm cho /api/onboard hiển thị, frontend cũ bỏ qua được
+// ten_entity / dieu_khoan / van_ban: cho /api/onboard hiển thị
 export type FilterKetQuaDayDu = FilterKetQua & {
   ten_entity: string;
   dieu_khoan: string;
   van_ban: { so_hieu: string; ten_van_ban: string };
 };
 
-export type FilterResult = { run_id: string; ket_qua: FilterKetQuaDayDu[] };
+export type FilterResult = { run_id: string; ngay_danh_gia: string; ket_qua: FilterKetQuaDayDu[] };
 
 type HanhViRow = {
   id: string;
@@ -40,23 +47,34 @@ type HanhViRow = {
   domain: string;
   primary_departments: string[];
   ngay_co_hieu_luc: string | null;
+  ngay_het_hieu_luc: string | null;
+  pham_vi: "chung" | "co_dieu_kien" | null;
   chunk: { van_ban: { so_hieu: string; ten_van_ban: string; ngay_hieu_luc: string; trang_thai: string } };
 };
 
 type DiagnosticRow = {
   id: string;
   entity_id: string;
-  department_id: string;
+  department_id: string | null;
   trang_thai_ap_dung: TrangThaiApDung;
   thuoc_tinh_thieu: string[];
   trang_thai_duyet: string;
 };
 
+const COT_ENTITY = "id, ten_entity, loai_entity, trang_thai_duyet, pham_vi, ma_dieu_kien, dieu_kien_may_doc, khong_hinh_thuc_hoa, van_ban_dan_chieu";
+
 export async function filterDomain(
   supabase: SupabaseClient,
   customerId: string,
-  // kichHoat: điểm kích hoạt, chỉ để ghi log — logic không rẽ nhánh theo nó (BE-8: 2 chiều dùng chung 1 hàm)
-  options: { entityId?: string; parentRunId?: string | null; kichHoat?: "filter" | "rescan" | "onboard"; nguoiKichHoat?: string } = {},
+  // kichHoat: điểm kích hoạt, chỉ để ghi log — logic không rẽ nhánh theo nó (2 chiều dùng chung 1 hàm)
+  options: {
+    entityId?: string;
+    entityIds?: string[]; // hỏi bổ sung: mọi nghĩa vụ dùng một trường
+    ngayDanhGia?: string; // "YYYY-MM-DD"; mặc định hôm nay giờ Việt Nam
+    parentRunId?: string | null;
+    kichHoat?: "filter" | "rescan" | "onboard";
+    nguoiKichHoat?: string;
+  } = {},
 ): Promise<FilterResult> {
   const { data: customer, error } = await supabase
     .from("customers")
@@ -66,7 +84,9 @@ export async function filterDomain(
   if (error) throw fromDb(error);
   if (!customer) throw new ApiError(404, "Không tìm thấy khách hàng", "PT404");
 
-  const homNay = todayInVietnam();
+  const ngayDanhGia = options.ngayDanhGia ?? todayInVietnam();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ngayDanhGia)) throw new ApiError(400, "ngay_danh_gia phải có dạng YYYY-MM-DD", "PT400");
+  const canQuet = options.entityIds ?? (options.entityId ? [options.entityId] : null);
   const thuocTinh = thuocTinhRuleEngine(customer);
   const runId = await startRun(
     supabase,
@@ -74,9 +94,11 @@ export async function filterDomain(
     {
       customer_id: customerId,
       entity_id: options.entityId ?? null,
+      entity_ids: canQuet,
       kich_hoat: options.kichHoat ?? "filter",
       ...(options.nguoiKichHoat ? { nguoi_kich_hoat: options.nguoiKichHoat } : {}),
-      hom_nay: homNay,
+      hom_nay: ngayDanhGia, // giữ tên khóa cũ: migration 009 đọc khóa này cho ngay_danh_gia dòng cũ
+      ngay_danh_gia: ngayDanhGia,
       customer_domains: customer.domains,
       thuoc_tinh: thuocTinh,
     },
@@ -84,122 +106,135 @@ export async function filterDomain(
 
   const trace: Record<string, unknown>[] = [];
   try {
-    const hanhVi = await loadHanhVi(supabase, options.entityId);
-    const dieuKienTheoHanhVi = await loadDieuKien(supabase, hanhVi.map((h) => h.id));
-    const departments = await loadDepartments(supabase, customerId);
-    const existing = await loadDiagnostics(supabase, customerId, options.entityId ? [options.entityId] : null);
+    // Nạp toàn bộ nghĩa vụ đã duyệt của văn bản active (thư viện MVP nhỏ), tính trên bao đóng, ghi tập cần ghi
+    const tatCa = await loadHanhVi(supabase);
+    if (canQuet) {
+      const thieu = canQuet.filter((id) => !tatCa.some((h) => h.id === id));
+      if (thieu.length) throw new ApiError(404, "Không tìm thấy nghĩa vụ đã duyệt thuộc văn bản đang hiệu lực", "PT404");
+    }
+    const viewRows = await loadCanh(supabase, tatCa.map((h) => h.id));
+    const { ghi, tinh } = canQuet ? baoDongQuet(canQuet, viewRows as never) : { ghi: null, tinh: null };
+    const hanhVi = tinh ? tatCa.filter((h) => tinh.has(h.id)) : tatCa;
+    const rows = viewRows.filter((r) => hanhVi.some((h) => h.id === r.hanh_vi_id));
+    const [daDoc, boMa, thoiHan, departments] = await Promise.all([
+      loadEntities(supabase, [...new Set(rows.map((r) => r.entity_id))]),
+      loadBoMa(supabase),
+      loadThoiHan(supabase, hanhVi.map((h) => h.id), rows),
+      loadDepartments(supabase, customerId),
+    ]);
+    const { canh, entities } = dungThuVien(rows, daDoc);
 
     const danhGiaTheoHanhVi = quetKhachHang({
-      hanhVi: hanhVi.map((h) => ({ id: h.id, domain: h.domain, ngayHieuLuc: h.ngay_co_hieu_luc ?? h.chunk.van_ban.ngay_hieu_luc })),
-      dieuKienTheoHanhVi,
-      customerDomains: customer.domains,
-      thuocTinh,
-      homNay,
+      nghiaVu: hanhVi.map((h) => ({
+        id: h.id, domain: h.domain, ngayHieuLuc: h.ngay_co_hieu_luc ?? h.chunk.van_ban.ngay_hieu_luc,
+        ngayHetHieuLuc: h.ngay_het_hieu_luc, phamVi: h.pham_vi,
+      })),
+      canh, entities, thoiHan, maNgayTheoTruong: MA_NGAY_THEO_TRUONG,
+      customerDomains: customer.domains, thuocTinh, ngayDanhGia, boMa,
     });
 
+    const ghiHanhVi = ghi ? hanhVi.filter((h) => ghi.has(h.id)) : hanhVi;
+    const existing = await loadDiagnostics(supabase, customerId, ghi ? ghiHanhVi.map((h) => h.id) : null);
     const ketQua: FilterKetQuaDayDu[] = [];
-    for (const h of hanhVi) {
+    for (const h of ghiHanhVi) {
       const danhGia = danhGiaTheoHanhVi.get(h.id)!;
       const { ids, ghiChu } = await syncDiagnostics(supabase, {
-        customerId,
-        runId,
-        hanhVi: h,
-        danhGia,
-        departments,
+        customerId, runId, ngayDanhGia, hanhVi: h, danhGia, departments,
         existing: existing.filter((d) => d.entity_id === h.id),
       });
       ketQua.push({
         entity_id: h.id,
         trang_thai_ap_dung: danhGia.trang_thai_ap_dung,
+        ly_do: danhGia.ly_do,
         thuoc_tinh_thieu: danhGia.thuoc_tinh_thieu,
         diagnostic_ids: ids,
         ten_entity: h.ten_entity,
         dieu_khoan: h.dieu_khoan,
         van_ban: { so_hieu: h.chunk.van_ban.so_hieu, ten_van_ban: h.chunk.van_ban.ten_van_ban },
       });
+      // S10: căn cứ, trường + giá trị hồ sơ đã dùng (trong dieu_kien), lý do, ngày đánh giá
       trace.push({
-        entity_id: h.id,
-        ten_entity: h.ten_entity,
-        dieu_khoan: h.dieu_khoan,
-        so_hieu: h.chunk.van_ban.so_hieu,
-        ten_van_ban: h.chunk.van_ban.ten_van_ban,
-        ...danhGia,
-        diagnostic_ids: ids,
-        ghi_chu: ghiChu,
+        entity_id: h.id, ten_entity: h.ten_entity, dieu_khoan: h.dieu_khoan, so_hieu: h.chunk.van_ban.so_hieu,
+        ten_van_ban: h.chunk.van_ban.ten_van_ban, ...danhGia, diagnostic_ids: ids, ghi_chu: ghiChu,
       });
     }
 
-    // Quét toàn bộ: diagnostic của entity không còn là hanh_vi đã duyệt thuộc văn bản active (văn bản bị gỡ /
-    // hết hiệu lực) mà còn cho_duyet → khong_ap_dung, không để task mồ côi treo trên hộp thư.
-    const moCoi = options.entityId ? [] : await donMoCoi(supabase, runId, existing, new Set(hanhVi.map((h) => h.id)));
+    // Quét toàn bộ: diagnostic của entity không còn là nghĩa vụ đã duyệt thuộc văn bản active mà còn cho_duyet → khong_ap_dung
+    const moCoi = canQuet ? [] : await donMoCoi(supabase, runId, existing, new Set(hanhVi.map((h) => h.id)));
 
     await finishRun(supabase, runId, { ket_qua: trace, diagnostic_mo_coi: moCoi });
-    return { run_id: runId, ket_qua: ketQua };
+    return { run_id: runId, ngay_danh_gia: ngayDanhGia, ket_qua: ketQua };
   } catch (err) {
     await failRun(supabase, runId, err, { ket_qua: trace });
     throw err;
   }
 }
 
-// hanh_vi đã duyệt (RLS: khách hàng chỉ thấy da_duyet) thuộc văn bản đang hiệu lực
-async function loadHanhVi(supabase: SupabaseClient, entityId?: string): Promise<HanhViRow[]> {
-  let query = supabase
+// Nghĩa vụ đã duyệt (RLS: khách hàng chỉ thấy da_duyet) thuộc văn bản đang hiệu lực
+async function loadHanhVi(supabase: SupabaseClient): Promise<HanhViRow[]> {
+  const { data, error } = await supabase
     .from("entities")
     .select(
-      "id, ten_entity, dieu_khoan, domain, primary_departments, ngay_co_hieu_luc, " +
+      "id, ten_entity, dieu_khoan, domain, primary_departments, ngay_co_hieu_luc, ngay_het_hieu_luc, pham_vi, " +
         "chunk:chunk_id!inner (van_ban:van_ban_id!inner (so_hieu, ten_van_ban, ngay_hieu_luc, trang_thai))",
     )
     .eq("loai_entity", "hanh_vi")
     .eq("trang_thai_duyet", "da_duyet")
-    .eq("chunk.van_ban.trang_thai", "active");
-  if (entityId) query = query.eq("id", entityId);
-
-  const { data, error } = await query.returns<HanhViRow[]>();
+    .eq("chunk.van_ban.trang_thai", "active")
+    .returns<HanhViRow[]>();
   if (error) throw fromDb(error);
-  if (entityId && !data.length) {
-    throw new ApiError(404, "Không tìm thấy entity hanh_vi đã duyệt thuộc văn bản đang hiệu lực", "PT404");
-  }
   return data;
 }
 
-// Quy tắc 2 (ghép điều kiện ở ruleEngine.ghepDieuKien): đọc cạnh dieu_kien → hanh_vi và hanh_vi ap_dung_cho → chu_the,
-// rồi entity điều kiện đã duyệt.
-async function loadDieuKien(supabase: SupabaseClient, hanhViIds: string[]): Promise<Map<string, DieuKien[]>> {
-  if (!hanhViIds.length) return new Map();
-
-  const [incoming, outgoing] = await Promise.all([
-    supabase
-      .from("entity_relationships")
-      .select("source_entity_id, target_entity_id")
-      .eq("loai_relationship", "dieu_kien")
-      .in("target_entity_id", hanhViIds),
-    supabase
-      .from("entity_relationships")
-      .select("source_entity_id, target_entity_id")
-      .eq("loai_relationship", "ap_dung_cho")
-      .in("source_entity_id", hanhViIds)
-      .not("target_entity_id", "is", null),
-  ]);
-  if (incoming.error) throw fromDb(incoming.error);
-  if (outgoing.error) throw fromDb(outgoing.error);
-
-  const canh = [
-    ...incoming.data.map((r) => ({ hanhViId: r.target_entity_id as string, entityId: r.source_entity_id as string })),
-    ...outgoing.data.map((r) => ({ hanhViId: r.source_entity_id as string, entityId: r.target_entity_id as string })),
-  ];
-  const condIds = [...new Set(canh.map((c) => c.entityId))];
-  if (!condIds.length) return new Map();
-
-  const { data: conds, error } = await supabase
-    .from("entities")
-    .select("id, ten_entity, dieu_kien_may_doc")
-    .in("id", condIds)
-    .eq("trang_thai_duyet", "da_duyet")
-    .in("loai_entity", ["dieu_kien", "nguong", "chu_the"])
-    .not("dieu_kien_may_doc", "is", null)
-    .returns<EntityDieuKien[]>();
+// Mọi cạnh nối với nghĩa vụ, MỌI trạng thái duyệt (view SECURITY DEFINER — cùng tập cho mọi người gọi)
+async function loadCanh(supabase: SupabaseClient, hanhViIds: string[]): Promise<DongCanhView[]> {
+  if (!hanhViIds.length) return [];
+  const { data, error } = await supabase
+    .from("canh_dieu_kien_nghia_vu")
+    .select("hanh_vi_id, entity_id, loai_canh, entity_trang_thai_duyet, canh_trang_thai_duyet, chi_mot_phan, entity_loai")
+    .in("hanh_vi_id", hanhViIds)
+    .returns<DongCanhView[]>();
   if (error) throw fromDb(error);
-  return ghepDieuKien(canh, conds);
+  return data;
+}
+
+// Nội dung entity đầu kia — KHÔNG lọc dieu_kien_may_doc null (lỗi cũ: null bị bỏ → coi như áp dụng mọi DN)
+async function loadEntities(supabase: SupabaseClient, ids: string[]): Promise<EntityThuVien[]> {
+  if (!ids.length) return [];
+  const { data, error } = await supabase.from("entities").select(COT_ENTITY).in("id", ids).returns<EntityThuVien[]>();
+  if (error) throw fromDb(error);
+  return data;
+}
+
+async function loadBoMa(supabase: SupabaseClient): Promise<BoMa> {
+  const { data, error } = await supabase.from("bo_ma_dieu_kien").select("ma, nhom, ly_do_mac_dinh");
+  if (error) throw fromDb(error);
+  return Object.fromEntries((data as { ma: string; nhom: BoMa[string]["nhom"]; ly_do_mac_dinh: LyDoCanBoSung | null }[])
+    .map((r) => [r.ma, { nhom: r.nhom, ly_do_mac_dinh: r.ly_do_mac_dinh }]));
+}
+
+// Thời hạn: entity thoi_han đã duyệt nối với nghĩa vụ (thoi_han → nghĩa vụ, hoặc nghĩa vụ → thoi_han qua view). Nguyên văn
+// lấy từ ten_entity (cụm trích từ câu luật); không tính ngày hạn.
+async function loadThoiHan(supabase: SupabaseClient, hanhViIds: string[], rows: DongCanhView[]): Promise<Map<string, string[]>> {
+  const out = new Map<string, string[]>();
+  if (!hanhViIds.length) return out;
+  const them = (hv: string, s: string) => out.set(hv, [...new Set([...(out.get(hv) ?? []), s])]);
+  const { data, error } = await supabase
+    .from("entity_relationships")
+    .select("target_entity_id, trang_thai_duyet, nguon:source_entity_id!inner (ten_entity, loai_entity, trang_thai_duyet)")
+    .in("target_entity_id", hanhViIds)
+    .eq("trang_thai_duyet", "da_duyet")
+    .eq("nguon.loai_entity", "thoi_han")
+    .eq("nguon.trang_thai_duyet", "da_duyet")
+    .returns<{ target_entity_id: string; nguon: { ten_entity: string } }[]>();
+  if (error) throw fromDb(error);
+  for (const r of data) them(r.target_entity_id, r.nguon.ten_entity);
+  const thView = rows.filter((r) => r.entity_loai === "thoi_han" && r.entity_trang_thai_duyet === "da_duyet" && r.canh_trang_thai_duyet === "da_duyet");
+  if (thView.length) {
+    const ten = new Map((await loadEntities(supabase, thView.map((r) => r.entity_id))).map((e) => [e.id, e.ten_entity]));
+    for (const r of thView) if (ten.get(r.entity_id)) them(r.hanh_vi_id, ten.get(r.entity_id)!);
+  }
+  return out;
 }
 
 async function loadDepartments(supabase: SupabaseClient, customerId: string) {
@@ -228,7 +263,7 @@ async function datKhongApDung(supabase: SupabaseClient, runId: string, ids: stri
   if (!ids.length) return;
   const { error } = await supabase
     .from("diagnostics")
-    .update({ trang_thai_ap_dung: "khong_ap_dung", thuoc_tinh_thieu: [], filter_run_id: runId })
+    .update({ trang_thai_ap_dung: "khong_ap_dung", thuoc_tinh_thieu: [], ly_do: [], filter_run_id: runId })
     .in("id", ids)
     .eq("trang_thai_duyet", "cho_duyet");
   if (error) throw fromDb(error);
@@ -242,16 +277,16 @@ async function donMoCoi(supabase: SupabaseClient, runId: string, existing: Diagn
   return moCoi.map((d) => ({ diagnostic_id: d.id, entity_id: d.entity_id, ly_do: "entity_khong_con_hieu_luc" }));
 }
 
-// Quy tắc 5 + vòng đời diagnostic (CONTRACT.md §3.6):
-//   - khong_ap_dung: không tạo mới; row cũ còn cho_duyet → đổi sang khong_ap_dung (giữ lịch sử).
-//   - còn lại: 1 row / phòng có slug ∈ primary_departments (không có → ban_giam_doc; không có nốt → không tạo).
-//     Row cũ của phòng không còn khớp: chuyển sang phòng đích còn thiếu, thừa → khong_ap_dung (phanBoDiagnostic.ts).
-//   - row đã duyệt/từ chối bị DB khóa → giữ nguyên, chỉ báo lại id.
+// Vòng đời diagnostic:
+//   - khong_ap_dung: không tạo mới; dòng cũ còn cho_duyet → đổi sang khong_ap_dung (giữ lịch sử).
+//   - còn lại: 1 dòng / phòng nhận (phongBanNhan). R1 (chưa làm): không có phòng nào → dòng chưa gắn phòng.
+//   - dòng đã duyệt / từ chối bị DB khóa → giữ nguyên, chỉ báo lại id.
 async function syncDiagnostics(
   supabase: SupabaseClient,
   ctx: {
     customerId: string;
     runId: string;
+    ngayDanhGia: string;
     hanhVi: HanhViRow;
     danhGia: DanhGia;
     departments: { id: string; slug_phong_ban: string }[];
@@ -260,19 +295,20 @@ async function syncDiagnostics(
 ): Promise<{ ids: string[]; ghiChu: string | null }> {
   const { danhGia, existing } = ctx;
   const ids = new Set<string>();
-  let ghiChu: string | null = null;
+  const giaTri = {
+    trang_thai_ap_dung: danhGia.trang_thai_ap_dung,
+    thuoc_tinh_thieu: danhGia.thuoc_tinh_thieu,
+    ly_do: danhGia.ly_do,
+    ngay_danh_gia: ctx.ngayDanhGia,
+    filter_run_id: ctx.runId,
+  };
 
   const capNhat = async (d: DiagnosticRow, departmentId = d.department_id) => {
     ids.add(d.id);
     if (d.trang_thai_duyet !== "cho_duyet") return;
     const { error } = await supabase
       .from("diagnostics")
-      .update({
-        trang_thai_ap_dung: danhGia.trang_thai_ap_dung,
-        thuoc_tinh_thieu: danhGia.thuoc_tinh_thieu,
-        filter_run_id: ctx.runId,
-        ...(departmentId !== d.department_id ? { department_id: departmentId } : {}),
-      })
+      .update({ ...giaTri, ...(departmentId !== d.department_id ? { department_id: departmentId } : {}) })
       .eq("id", d.id)
       .eq("trang_thai_duyet", "cho_duyet");
     if (error) throw fromDb(error);
@@ -280,30 +316,18 @@ async function syncDiagnostics(
 
   if (danhGia.trang_thai_ap_dung === "khong_ap_dung") {
     for (const d of existing) await capNhat(d);
-    return { ids: [...ids], ghiChu };
+    return { ids: [...ids], ghiChu: null };
   }
 
-  let targets = ctx.departments.filter((d) => ctx.hanhVi.primary_departments.includes(d.slug_phong_ban));
-  if (!targets.length) {
-    targets = ctx.departments.filter((d) => d.slug_phong_ban === "ban_giam_doc");
-    ghiChu = targets.length
-      ? "Không có phòng ban khớp primary_departments → giao Ban Giám đốc"
-      : "Không có phòng ban khớp và không có Ban Giám đốc → không tạo diagnostic";
-  }
-
-  const keHoach = phanBoDiagnostic(existing, targets.map((t) => t.id));
+  const { phong, ghiChu } = phongBanNhan(ctx.hanhVi.primary_departments, ctx.departments);
+  const coPhong = existing.filter((d): d is DiagnosticRow & { department_id: string } => d.department_id !== null);
+  const keHoach = phanBoDiagnostic(coPhong, phong.map((t) => t.id));
   for (const { id, department_id } of keHoach.capNhat) await capNhat(existing.find((d) => d.id === id)!, department_id);
-  // Dòng cũ thừa (phòng không còn nhận việc) → khong_ap_dung; dòng đã khóa giữ nguyên, chỉ báo id
   await datKhongApDung(supabase, ctx.runId, keHoach.thua);
   for (const d of existing) if (!keHoach.capNhat.some((c) => c.id === d.id) && !keHoach.thua.includes(d.id)) ids.add(d.id);
 
   const moi = keHoach.taoMoi.map((departmentId) => ({
-    customer_id: ctx.customerId,
-    entity_id: ctx.hanhVi.id,
-    department_id: departmentId,
-    trang_thai_ap_dung: danhGia.trang_thai_ap_dung,
-    thuoc_tinh_thieu: danhGia.thuoc_tinh_thieu,
-    filter_run_id: ctx.runId,
+    customer_id: ctx.customerId, entity_id: ctx.hanhVi.id, department_id: departmentId, ...giaTri,
   }));
   if (moi.length) {
     const { data, error } = await supabase.from("diagnostics").insert(moi).select("id");

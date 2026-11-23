@@ -6,7 +6,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { ApiError, fromDb } from "@/lib/api/http";
 import { tongHopKetQua, type KetQuaQuet, type OnboardResponse } from "@/lib/onboard";
 import { filterDomain } from "./filterDomain";
-import type { TrangThaiApDung } from "./ruleEngine";
+import type { LyDoCanBoSung, TrangThaiApDung } from "./ruleEngine";
 
 export type KetQuaOnboard = OnboardResponse & { run_id: string };
 
@@ -37,6 +37,7 @@ export async function docKetQuaQuet(
   const ketQua: KetQuaQuet[] = (run.output?.ket_qua ?? []).map((t) => ({
     entity_id: t.entity_id,
     trang_thai_ap_dung: t.trang_thai_ap_dung,
+    ly_do: t.ly_do ?? [],
     thuoc_tinh_thieu: t.thuoc_tinh_thieu ?? [],
     diagnostic_ids: t.diagnostic_ids ?? [],
     ten_entity: t.ten_entity,
@@ -53,6 +54,7 @@ type TraceMuc = {
   so_hieu: string;
   ten_van_ban?: string;
   trang_thai_ap_dung: TrangThaiApDung;
+  ly_do?: LyDoCanBoSung[];
   thuoc_tinh_thieu?: string[];
   diagnostic_ids?: string[];
 };

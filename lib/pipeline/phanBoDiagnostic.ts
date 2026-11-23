@@ -27,3 +27,17 @@ export function phanBoDiagnostic(existing: readonly DongDiagnostic[], phongDich:
   keHoach.thua = conTrong.map((d) => d.id);
   return keHoach;
 }
+
+// Quy tắc 5 — phòng nhận một nghĩa vụ (code thuần, filterDomain gọi): phòng của DN có mã ∈ primary_departments; không có →
+// Ban Giám đốc; không có nốt → rỗng (R1 sẽ đổi thành dòng "chưa gắn phòng", người đầu mối chọn khi duyệt).
+export function phongBanNhan<T extends { id: string; slug_phong_ban: string }>(
+  primary: readonly string[],
+  departments: readonly T[],
+): { phong: T[]; ghiChu: string | null } {
+  const khop = departments.filter((d) => primary.includes(d.slug_phong_ban));
+  if (khop.length) return { phong: khop, ghiChu: null };
+  const bgd = departments.filter((d) => d.slug_phong_ban === "ban_giam_doc");
+  return bgd.length
+    ? { phong: bgd, ghiChu: "Không có phòng ban khớp primary_departments → giao Ban Giám đốc" }
+    : { phong: [], ghiChu: "Không có phòng ban khớp và không có Ban Giám đốc → không tạo diagnostic" };
+}

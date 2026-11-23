@@ -1,124 +1,84 @@
-// Phép thử đối xứng (BE-8, mentor 19/10): "văn bản + profile ra 15 thì profile + văn bản cũng phải ra 15".
-// Chiều thuận = từng văn bản được duyệt → quét các doanh nghiệp đang có; chiều ngược = doanh nghiệp mới → quét
-// toàn bộ văn bản. Cả 2 đi qua cùng ghepDieuKien + quetKhachHang như filterDomain.ts; test này dựng đúng cách
-// filterDomain nạp dữ liệu cho từng chiều (cạnh chỉ lấy theo tập hanh_vi đang quét) rồi so TẬP entity, không chỉ số lượng.
+// Phép thử đối xứng (BE-8, mentor 19/10): "văn bản + profile ra 15 thì profile + văn bản cũng phải ra 15". Viết lại 23/11
+// cho S9 mới (có ngoại lệ). Chiều thuận = từng văn bản được duyệt → quét các doanh nghiệp đang có, tập quét = nghĩa vụ của văn
+// bản đó + bao đóng (baoDongQuet); chiều ngược = doanh nghiệp mới → quét toàn bộ. Một trong ba điều kiện "sẵn sàng bật".
+// Fixture: thư viện §10.2 chia thành 3 văn bản, có NGOẠI LỆ CẮT NGANG VĂN BẢN (N2, N3 thay thế N1 nằm ở văn bản khác).
 // Chạy: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import {
-  ghepDieuKien,
-  quetKhachHang,
-  thuocTinhRuleEngine,
-  type CanhDieuKien,
-  type DanhGia,
-  type EntityDieuKien,
-  type HanhViQuet,
-  type ThuocTinhKhachHang,
-} from "../lib/pipeline/ruleEngine.ts";
+import { baoDongQuet, quetKhachHang, type DanhGia } from "../lib/pipeline/ruleEngine.ts";
+import { MA_NGAY_THEO_TRUONG } from "../lib/tuDienHoSo.ts";
+import { CANH, ENTITIES, HO_SO, NGAY_DANH_GIA, NGHIA_VU, THOI_HAN } from "./fixtures/baDoanhNghiep.ts";
 
-const HOM_NAY = "2026-10-21";
-
-// 2 văn bản; điều kiện có cạnh cắt ngang văn bản (d_vb1 dùng cho hanh_vi của VB2) và chủ thể dùng chung
-const VAN_BAN: Record<string, HanhViQuet[]> = {
-  "108/2025/QH15": [
-    { id: "dang_ky_thue", domain: "thue", ngayHieuLuc: "2026-07-01" }, // không điều kiện → mọi DN thuế
-    { id: "khai_thue_tmdt", domain: "thue", ngayHieuLuc: "2026-07-01" }, // dieu_kien co_san_tmdt
-    { id: "khai_thue_lon", domain: "thue", ngayHieuLuc: "2026-07-01" }, // nguong doanh_thu_nam
-    { id: "lap_bctc", domain: "ke_toan", ngayHieuLuc: "2026-07-01" }, // lĩnh vực khác
-  ],
-  "77/2025/TT-BTC": [
-    { id: "bao_cao_ck", domain: "thue", ngayHieuLuc: "2026-01-01" }, // kế thừa từ chủ thể "Công ty chứng khoán"
-    { id: "khai_bo_sung", domain: "thue", ngayHieuLuc: "2026-01-01" }, // dùng ngưỡng nằm ở VB 108
-    { id: "quy_dinh_moi", domain: "thue", ngayHieuLuc: "2027-01-01" }, // sắp áp dụng
-    { id: "nguoi_nop_thue", domain: "thue", ngayHieuLuc: "2026-01-01" }, // chủ thể chung, không điều kiện
-  ],
+const VAN_BAN: Record<string, string[]> = {
+  LDN: ["L1", "L2", "L3"],
+  "TNDN-a": ["T1", "N1"],
+  "TNDN-b": ["N2", "N3", "X3"],
 };
 
-const CANH: CanhDieuKien[] = [
-  { hanhViId: "khai_thue_tmdt", entityId: "dk_tmdt" },
-  { hanhViId: "khai_thue_lon", entityId: "ng_doanh_thu" },
-  { hanhViId: "bao_cao_ck", entityId: "ct_cong_ty_ck" },
-  { hanhViId: "khai_bo_sung", entityId: "ng_doanh_thu" },
-  { hanhViId: "nguoi_nop_thue", entityId: "ct_nguoi_nop_thue" },
-];
+const tom = (d: DanhGia) => `${d.trang_thai_ap_dung}|${d.ly_do.join(",")}|${d.ly_do_khong_ap_dung ?? ""}|${d.phu_thuoc.join(",")}`;
 
-const ENTITY_DIEU_KIEN: EntityDieuKien[] = [
-  { id: "dk_tmdt", ten_entity: "Có sàn TMĐT", dieu_kien_may_doc: { thuoc_tinh: "co_san_tmdt", toan_tu: "eq", gia_tri: true } },
-  { id: "ng_doanh_thu", ten_entity: "Doanh thu trên 3 tỷ", dieu_kien_may_doc: { thuoc_tinh: "doanh_thu_nam", toan_tu: "gt", gia_tri: 3_000_000_000 } },
-  { id: "ct_cong_ty_ck", ten_entity: "Công ty chứng khoán", dieu_kien_may_doc: { thuoc_tinh: "nganh", toan_tu: "eq", gia_tri: "chung_khoan" } },
-  { id: "ct_nguoi_nop_thue", ten_entity: "Người nộp thuế", dieu_kien_may_doc: null },
-];
-
-type KhachHang = { id: string; nganh: string | null; quy_mo: string | null; domains: string[]; thuoc_tinh: ThuocTinhKhachHang };
-
-const KHACH_HANG: KhachHang[] = [
-  { id: "nexora", nganh: "cong_nghe_thong_tin", quy_mo: "nho", domains: ["thue", "ke_toan"], thuoc_tinh: { co_san_tmdt: false, doanh_thu_nam: 8_000_000_000 } },
-  { id: "thien_phu", nganh: "chung_khoan", quy_mo: "vua", domains: ["thue"], thuoc_tinh: { co_san_tmdt: false, doanh_thu_nam: 120_000_000_000 } },
-  { id: "smile", nganh: "y_te", quy_mo: "nho", domains: ["thue"], thuoc_tinh: { doanh_thu_nam: 2_000_000_000 } }, // thiếu co_san_tmdt
-];
-
-// Giống filterDomain.loadDieuKien: chỉ nạp cạnh có đầu hanh_vi nằm trong tập đang quét
-function quet(kh: KhachHang, hanhVi: HanhViQuet[]): Map<string, DanhGia> {
-  const ids = new Set(hanhVi.map((h) => h.id));
-  return quetKhachHang({
-    hanhVi,
-    dieuKienTheoHanhVi: ghepDieuKien(CANH.filter((c) => ids.has(c.hanhViId)), ENTITY_DIEU_KIEN),
-    customerDomains: kh.domains,
-    thuocTinh: thuocTinhRuleEngine(kh),
-    homNay: HOM_NAY,
+// Giống filterDomain: nạp nghĩa vụ ĐÃ CÓ trong kho (văn bản đã duyệt) thuộc tập `tinh`, cạnh có đầu nghĩa vụ trong tập đó
+function quet(hs: (typeof HO_SO)[number], daCo: Set<string>, can: Iterable<string>): Map<string, string> {
+  const canhKho = CANH.filter((c) => daCo.has(c.hanh_vi_id));
+  const { ghi, tinh } = baoDongQuet(can, canhKho);
+  const nap = NGHIA_VU.filter((n) => tinh.has(n.id) && daCo.has(n.id));
+  const kq = quetKhachHang({
+    nghiaVu: nap, canh: canhKho.filter((c) => tinh.has(c.hanh_vi_id)), entities: ENTITIES, thoiHan: THOI_HAN,
+    maNgayTheoTruong: MA_NGAY_THEO_TRUONG, customerDomains: ["thue", "doanh_nghiep"], thuocTinh: hs.thuocTinh, ngayDanhGia: NGAY_DANH_GIA,
   });
+  return new Map([...kq].filter(([id]) => ghi.has(id) && daCo.has(id)).map(([id, d]) => [id, tom(d)]));
 }
 
-// Chiều thuận: văn bản lần lượt được duyệt, mỗi lần quét MỌI doanh nghiệp đang có
-function chieuThuan(): Map<string, Map<string, string>> {
-  const ketQua = new Map(KHACH_HANG.map((kh) => [kh.id, new Map<string, string>()]));
-  for (const hanhVi of Object.values(VAN_BAN)) {
-    for (const kh of KHACH_HANG) {
-      for (const [id, dg] of quet(kh, hanhVi)) ketQua.get(kh.id)!.set(id, dg.trang_thai_ap_dung);
-    }
+function chieuThuan(thuTu: string[]) {
+  const daCo = new Set<string>();
+  const ket = new Map(HO_SO.map((h) => [h.id, new Map<string, string>()]));
+  for (const vb of thuTu) {
+    for (const id of VAN_BAN[vb]) daCo.add(id);
+    for (const hs of HO_SO) for (const [id, v] of quet(hs, daCo, VAN_BAN[vb])) ket.get(hs.id)!.set(id, v);
   }
-  return ketQua;
+  return ket;
 }
 
-// Chiều ngược: kho đã đủ văn bản, từng doanh nghiệp onboard → quét toàn bộ 1 lần
-function chieuNguoc(): Map<string, Map<string, string>> {
-  const tatCa = Object.values(VAN_BAN).flat();
-  return new Map(KHACH_HANG.map((kh) => [kh.id, new Map([...quet(kh, tatCa)].map(([id, dg]) => [id, dg.trang_thai_ap_dung]))]));
+function chieuNguoc() {
+  const tatCa = new Set(Object.values(VAN_BAN).flat());
+  return new Map(HO_SO.map((hs) => [hs.id, quet(hs, tatCa, tatCa)]));
 }
 
-const tapTheoTrangThai = (m: Map<string, string>, tt: string) => [...m].filter(([, v]) => v === tt).map(([k]) => k).sort();
+const sx = (m: Map<string, string>) => Object.fromEntries([...m].sort());
 
-test("đối xứng: tập entity ap_dung của 2 chiều giống hệt nhau cho từng doanh nghiệp", () => {
-  const thuan = chieuThuan();
+test("đối xứng: mọi kết luận (trạng thái, lý do, phụ thuộc) của hai chiều giống hệt nhau, với mọi thứ tự duyệt văn bản", () => {
   const nguoc = chieuNguoc();
-  for (const kh of KHACH_HANG) {
-    assert.deepEqual(tapTheoTrangThai(nguoc.get(kh.id)!, "ap_dung"), tapTheoTrangThai(thuan.get(kh.id)!, "ap_dung"), kh.id);
+  for (const thuTu of [["LDN", "TNDN-a", "TNDN-b"], ["TNDN-b", "TNDN-a", "LDN"], ["TNDN-a", "LDN", "TNDN-b"]]) {
+    const thuan = chieuThuan(thuTu);
+    for (const hs of HO_SO) assert.deepEqual(sx(thuan.get(hs.id)!), sx(nguoc.get(hs.id)!), `${hs.id} — ${thuTu.join(" → ")}`);
   }
 });
 
-test("đối xứng: cả 4 trạng thái của từng entity đều khớp, không chỉ ap_dung", () => {
-  const thuan = chieuThuan();
-  const nguoc = chieuNguoc();
-  for (const kh of KHACH_HANG) {
-    assert.deepEqual(Object.fromEntries([...nguoc.get(kh.id)!].sort()), Object.fromEntries([...thuan.get(kh.id)!].sort()), kh.id);
+test("đối xứng: quét một nghĩa vụ (hỏi bổ sung) ra cùng kết luận như quét toàn bộ", () => {
+  const tatCa = new Set(Object.values(VAN_BAN).flat());
+  for (const hs of HO_SO) {
+    const full = chieuNguoc().get(hs.id)!;
+    for (const id of tatCa) assert.equal(quet(hs, tatCa, [id]).get(id), full.get(id), `${hs.id} × ${id}`);
   }
 });
 
-test("fixture không tầm thường: mỗi doanh nghiệp ra tập khác nhau, đủ các nhánh", () => {
-  const nguoc = chieuNguoc();
-  assert.deepEqual(tapTheoTrangThai(nguoc.get("nexora")!, "ap_dung"), ["dang_ky_thue", "khai_bo_sung", "khai_thue_lon", "lap_bctc", "nguoi_nop_thue"]);
-  assert.deepEqual(tapTheoTrangThai(nguoc.get("thien_phu")!, "ap_dung"), ["bao_cao_ck", "dang_ky_thue", "khai_bo_sung", "khai_thue_lon", "nguoi_nop_thue"]);
-  assert.deepEqual(tapTheoTrangThai(nguoc.get("smile")!, "ap_dung"), ["dang_ky_thue", "nguoi_nop_thue"]);
-  assert.deepEqual(tapTheoTrangThai(nguoc.get("smile")!, "chua_du_thong_tin"), ["khai_thue_tmdt"]);
-  assert.deepEqual(tapTheoTrangThai(nguoc.get("nexora")!, "sap_ap_dung"), ["quy_dinh_moi"]);
+test("bao đóng: duyệt văn bản chứa N2, N3 phải quét lại N1 (văn bản khác) — thiếu bước này chiều thuận lệch", () => {
+  const { ghi, tinh } = baoDongQuet(VAN_BAN["TNDN-b"], CANH);
+  assert.ok(ghi.has("N1"));
+  assert.ok(tinh.has("X3") && tinh.has("N2"));
+  // Không có bao đóng: N1 giữ kết luận cũ lúc chưa có N2 / N3 → khác chiều ngược
+  const daCo = new Set(["T1", "N1"]);
+  const hsC = HO_SO.find((h) => h.id === "A")!;
+  const truoc = quet(hsC, daCo, ["N1"]).get("N1");
+  const sau = chieuNguoc().get("A")!.get("N1");
+  assert.notEqual(truoc, sau);
 });
 
-test("thứ tự duyệt văn bản không đổi kết quả chiều thuận", () => {
-  const daoNguoc = new Map(KHACH_HANG.map((kh) => [kh.id, new Map<string, string>()]));
-  for (const hanhVi of Object.values(VAN_BAN).reverse()) {
-    for (const kh of KHACH_HANG) for (const [id, dg] of quet(kh, hanhVi)) daoNguoc.get(kh.id)!.set(id, dg.trang_thai_ap_dung);
-  }
-  const thuan = chieuThuan();
-  for (const kh of KHACH_HANG) assert.deepEqual(Object.fromEntries([...daoNguoc.get(kh.id)!].sort()), Object.fromEntries([...thuan.get(kh.id)!].sort()));
+test("fixture không tầm thường: ba doanh nghiệp ra ba tập kết luận khác nhau", () => {
+  const nguoc = chieuNguoc();
+  const a = sx(nguoc.get("A")!), b = sx(nguoc.get("B")!), c = sx(nguoc.get("C")!);
+  assert.notDeepEqual(a, b);
+  assert.notDeepEqual(b, c);
+  assert.notDeepEqual(a, c);
 });

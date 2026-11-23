@@ -70,7 +70,7 @@ const laPB = (dieuSo, khoanSo) => pb.some((u) => u.dieu === dieuSo && u.khoan ==
 for (const u of pb) {
   const m = normalizeForMatch(u.text).match(/trừ trường hợp quy định tại (?:các )?khoản ([\d, và]+)(?: điều này)?/u);
   if (!m) continue;
-  for (const so of m[1].match(/\d+/g)) for (const v of donVi) if (v.dieu === u.dieu && v.khoan === so && !v.loai) v.loai = "KT", v.keo_boi = `Đ${u.dieu} k${u.khoan}`;
+  for (const so of m[1].match(/\d+/g)) for (const v of donVi) if (v.dieu === u.dieu && v.khoan === so && !v.loai) { v.loai = "KT"; v.keo_boi = `Đ${u.dieu} k${u.khoan}`; }
 }
 for (const v of donVi) {
   if (v.loai) continue;
