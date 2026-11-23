@@ -59,9 +59,27 @@ repo trước khi làm form.
 
 ## 6. Kết quả lọc
 
-(Điền sau khi chạy `node scripts/mis/loc-lat-tndn.mjs <file văn bản>`; lát chính thức chạy trên VBHN 113/VBHN-VPQH.)
+Lát chính thức chạy trên VBHN 113/VBHN-VPQH (**chưa có file**, 23/11).
+
+**Chạy thử 23/11 trên bản gốc Luật 67/2025/QH15** (`research/lat-tndn/thu-ban-goc-67-2025.md`) — không phải lát chính thức;
+bản gốc không có Đ4 k14a. 171 đơn vị xét → **PB 23, KT 3, loại C5 0** = 26 đơn vị. Ba điểm thấy được, chưa sửa gì:
+
+1. **Bỏ sót mức gốc:** Đ10 k1 (thuế suất 20%, "trừ trường hợp quy định tại các khoản 2, 3 và 4") và Đ11 k1 (cách tính
+   thông thường, "trừ trường hợp quy định tại khoản 2") **không** vào lát. Kết luận của chúng đổi theo doanh thu, nhưng qua
+   dẫn chiếu tới khoản PB chứ không qua cụm từ; quy tắc KT §4 chỉ kéo chiều PB → ngoại lệ, không kéo chiều ngược. Thiếu Đ10 k1
+   thì hồ sơ 80 tỷ không nhận kết luận nào về thuế suất. Đề xuất sửa ở §7 (chờ chủ repo).
+2. **Khớp nhầm theo cụm (giữ nguyên, quyết ở bước duyệt):** Đ4 k11 c ("Công ty trách nhiệm hữu hạn một thành viên quản lý tài
+   sản của các tổ chức tín dụng" — một đơn vị cụ thể, không phải loại hình); Đ13 k6 a ("tỷ đồng" là quy mô dự án, không phải
+   doanh thu kỳ trước). Các đơn vị khớp "dầu khí", "khoáng sản" (Đ9 k2 i, k; Đ10 k4; Đ16 k2) phân biệt được qua
+   `nhom_thu_nhap_tndn_d18k3` điểm b chỉ khi người duyệt chấp nhận cách hiểu đó.
+3. **Cỡ lát:** 26 đơn vị × 2–3 đề xuất / đơn vị ≈ 50–80 đề xuất LLM; với tỉ lệ từ chối ~51% của Luật 108 còn ≈ 25–40 entity
+   đã duyệt. "~30 entity" khớp nếu tính entity **đã duyệt**, không khớp nếu tính đề xuất.
+
+**Đ4 k14a theo chính tiêu chí này:** HE_THONG §9.1 ghi ngưỡng của k14a là "mức Chính phủ quy định" → khớp luật loại C5 → mọi
+hồ sơ nhận `thu_vien_chua_du` → **không vào lát**. Kiểm lại nguyên văn khi có VBHN 113.
 
 ## 7. Sửa sau khi khóa
 
 | Ngày | Sửa gì | Lý do |
 |---|---|---|
+| 23/11 (**đề xuất, CHỜ chủ repo**) | §4 thêm chiều ngược: đơn vị ghi "trừ trường hợp quy định tại khoản …" mà các khoản đó là PB → vào lát, đánh dấu KT | Điểm 1 ở §6. Thấy **sau** khi chạy thử trên bản gốc (cùng luật với VBHN) — nên đây là sửa sau khi xem dữ liệu, ghi rõ trong báo cáo nếu áp |
