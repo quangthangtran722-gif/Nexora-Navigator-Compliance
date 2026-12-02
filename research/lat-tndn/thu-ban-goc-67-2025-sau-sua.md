@@ -1,6 +1,6 @@
 # Lọc lát TNDN — thu-ban-goc-67-2025-sau-sua
 
-Chạy 2026-12-02T09:43:43.481Z trên `../luật-thuế-thu-nhập-doanh-nghiệp.md`. Tiêu chí: `docs/mis/LAT_TNDN.md`.
+Chạy 2026-12-02T10:03:04.121Z trên `../luật-thuế-thu-nhập-doanh-nghiệp.md`. Tiêu chí: `docs/mis/LAT_TNDN.md`.
 
 Số Điều đọc được: 20. Đơn vị xét (sau khi bỏ Đ1, Đ6, Đ19, Đ20): 171. **PB 23**, KT 5, loại C5 0.
 
@@ -11,7 +11,7 @@ Số Điều đọc được: 20. Đơn vị xét (sau khi bỏ Đ1, Đ6, Đ19, 
 | Đ3 k2 c | PB | chuyen_nhuong_von | chuyển nhượng dự án đầu tư | Thu nhập khác bao gồm: … c) Thu nhập từ chuyển nhượng dự án đầu tư, chuyển nhượng quyền tham gia dự án đầu tư, chuyển nhượng quyền thăm dò, khai thác, chế biến  |
 | Đ4 k11 c | PB | loai_hinh_doanh_nghiep | công ty trách nhiệm hữu hạn | Thu nhập (bao gồm cả lãi tiền gửi ngân hàng, lãi trái phiếu Chính phủ, lãi tín phiếu kho bạc) từ thực hiện nhiệm vụ Nhà nước giao trong các trường hợp sau đây:  |
 | Đ5 k1 | PB | ky_tinh_thue_tndn | năm dương lịch; năm tài chính | Kỳ tính thuế thu nhập doanh nghiệp được xác định theo năm dương lịch hoặc năm tài chính do doanh nghiệp lựa chọn, trừ trường hợp quy định tại khoản 2 Điều này.  |
-| Đ5 k2 | KT |  | Đ5 k1 | Kỳ tính thuế đối với doanh nghiệp quy định tại điểm c, điểm d khoản 2 Điều 2 của Luật này thực hiện theo quy định của pháp luật về quản lý thuế. CĂN CỨ VÀ PHƯƠN |
+| Đ5 k2 | KT |  | Đ5 k1 | Kỳ tính thuế đối với doanh nghiệp quy định tại điểm c, điểm d khoản 2 Điều 2 của Luật này thực hiện theo quy định của pháp luật về quản lý thuế. |
 | Đ7 k3 | PB | nhom_thu_nhap_tndn_d18k3, chuyen_nhuong_von | chuyển nhượng bất động sản; chuyển nhượng dự án đầu tư | Doanh nghiệp có nhiều hoạt động sản xuất, kinh doanh trong kỳ tính thuế thì thu nhập chịu thuế từ hoạt động sản xuất, kinh doanh là tổng thu nhập của tất cả các |
 | Đ7 k4 | PB | chuyen_nhuong_von | chuyển nhượng dự án đầu tư | Thu nhập chịu thuế từ hoạt động chuyển nhượng dự án đầu tư thăm dò, khai thác, chế biến khoáng sản; chuyển nhượng quyền tham gia dự án đầu tư thăm dò, khai thác |
 | Đ9 k2 h | PB | loai_hinh_doanh_nghiep | công ty trách nhiệm hữu hạn; doanh nghiệp tư nhân | Các khoản chi không được trừ khi xác định thu nhập chịu thuế bao gồm: … h) Tiền lương, tiền công của chủ doanh nghiệp tư nhân, chủ công ty trách nhiệm hữu hạn m |

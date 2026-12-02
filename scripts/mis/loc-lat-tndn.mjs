@@ -1,7 +1,8 @@
 // Lọc lát TNDN theo tiêu chí DUY NHẤT ở docs/mis/LAT_TNDN.md (commit trước khi chạy). CHỈ ĐỌC file văn bản, không ghi DB.
 // Dùng: node scripts/mis/loc-lat-tndn.mjs <file .md|.txt> [tên-ra]  → research/lat-tndn/<tên-ra>.{json,md}
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { normalizeForMatch } from "../../lib/pipeline/grounding.ts";
+import { docLuat, maDonVi as ma } from "./doc-luat.mjs";
 
 const BO_DIEU = new Set([1, 6, 19, 20]);
 const BANG = {
@@ -23,27 +24,7 @@ const KEO_NGUOC = new Set(["10.1", "11.1"]);
 const [file, tenRa = "lat-tndn"] = process.argv.slice(2);
 if (!file) throw new Error("cần đường dẫn file văn bản");
 
-// ---- tách Điều / khoản / điểm (bỏ markdown, chú thích [n] của VBHN)
-const sach = (s) => s.replace(/\*\*|\*|\\(?=[.\-()])/g, "").replace(/\[\d+\]/g, "").trim();
-// Thân điều luật dừng ở trang xác thực / dòng phân cách chú thích của VBHN
-const dong = readFileSync(file, "utf8").split(/^(?:XÁC THỰC VĂN BẢN HỢP NHẤT|={20,})/mu)[0].split(/\r?\n/).map(sach).filter(Boolean);
-const dieu = [];
-for (const d of dong) {
-  const mDieu = d.match(/^Điều (\d+)\.\s*(.*)$/u);
-  if (mDieu) { dieu.push({ so: +mDieu[1], ten: mDieu[2], khoan: [] }); continue; }
-  const cur = dieu.at(-1);
-  if (!cur || /^(Chương|Mục) [IVXLC\d]+/u.test(d)) continue;
-  const mK = d.match(/^(\d+[a-z]?)\.\s+(.*)$/u);
-  if (mK) { cur.khoan.push({ so: mK[1], dan: mK[2], diem: [] }); continue; }
-  const k = cur.khoan.at(-1);
-  if (!k) { cur.khoan.push({ so: "0", dan: d, diem: [] }); continue; }
-  // "b1)" sau điểm có câu dẫn ("b) …, bao gồm:") là TIỂU điểm của điểm đó; "e1)" sau điểm đã kết thúc là điểm chèn thêm (VBHN)
-  const mD = d.match(/^([a-zđ]\d{0,2})\)\s+(.*)$/u);
-  const tieuDiem = mD && /\d/.test(mD[1]) && k.diem.at(-1)?.so === mD[1][0] && k.diem.at(-1).coDan;
-  if (mD && !tieuDiem) k.diem.push({ so: mD[1], text: mD[2], coDan: mD[2].endsWith(":") });
-  else if (k.diem.length) k.diem.at(-1).text += " " + d;
-  else k.dan += " " + d;
-}
+const dieu = docLuat(file);
 
 // ---- đơn vị
 const donVi = [];
@@ -94,7 +75,6 @@ for (const v of donVi) {
   }
 }
 
-const ma = (u) => `Đ${u.dieu} k${u.khoan}${u.diem ? ` ${u.diem}` : ""}`;
 const lat = donVi.filter((u) => u.loai === "PB" || u.loai === "KT");
 const out = {
   chay_luc: new Date().toISOString(), file, so_dieu: dieu.length, so_don_vi_xet: donVi.length,
