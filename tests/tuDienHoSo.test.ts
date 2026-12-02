@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { dungThuVien, LOAI_KET_LUAN, quetKhachHang, type DongCanhView, type EntityThuVien } from "../lib/pipeline/ruleEngine.ts";
-import { TRUONG_NGAY_V1, TU_DIEN_HO_SO_V1 } from "../lib/tuDienHoSo.ts";
+import { TRUONG_NGAY_V1, TRUONG_TAM_NGUNG_HOI, TU_DIEN_HO_SO_V1 } from "../lib/tuDienHoSo.ts";
 
 const SQL = readFileSync("supabase/migrations/010_tu_dien_luong_duyet.sql", "utf8");
 const SQL_011 = readFileSync("supabase/migrations/011_ket_luan_muc_thue.sql", "utf8");
@@ -32,6 +32,13 @@ test("nhãn câu nhóm thu nhập và doanh thu là nguyên văn VBHN 113 (nhậ
   const nhan = (ma: string) => TU_DIEN_HO_SO_V1.find((t) => t.ma === ma)!.lua_chon!;
   for (const l of nhan("nhom_thu_nhap_tndn_d18k3").filter((l) => l.gia_tri !== "khong_co")) assert.ok(luat.includes(l.nhan.toLowerCase()), l.gia_tri);
   for (const l of nhan("khoang_doanh_thu_ky_truoc").filter((l) => l.gia_tri !== "tren_50_ty")) assert.ok(luat.includes(l.nhan.toLowerCase()), l.gia_tri);
+});
+
+test("trường tạm ngừng hỏi: TS khớp migration 011, kéo theo đủ trường ngày; còn lại đúng 3 trường từ điển v1 trên form", () => {
+  const m = SQL_011.match(/set phan = null\s+where ma in \(([^)]*)\)/)!;
+  assert.deepEqual(m[1].split(",").map((x) => x.trim().replace(/'/g, "")).sort(), [...TRUONG_TAM_NGUNG_HOI, ...TRUONG_NGAY_V1].sort());
+  assert.deepEqual(TU_DIEN_HO_SO_V1.map((t) => t.ma).filter((ma) => !TRUONG_TAM_NGUNG_HOI.includes(ma)),
+    ["phuong_phap_tinh_thue_tndn", "ky_tinh_thue_tndn", "khoang_doanh_thu_ky_truoc"]);
 });
 
 test("LOAI_KET_LUAN (TS) = la_loai_ket_luan (SQL 011)", () => {

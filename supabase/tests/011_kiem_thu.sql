@@ -86,5 +86,7 @@ update public.van_ban set trang_thai = 'active' where id = '00000000-0000-4000-8
 select pg_temp.dung((select count(*) = 1 from public.cau_hoi_ho_so() where ma = 'khoang_doanh_thu_ky_truoc'),
   '12 ngưỡng của mức thuế đã duyệt → form hỏi doanh thu');
 select pg_temp.dung((select phan = 1 and tang = 'T0' from public.thuoc_tinh_ho_so where ma = 'loai_hinh_kinh_doanh'), '13 loai_hinh_kinh_doanh hỏi lại ở phần 1');
+select pg_temp.dung((select array_agg(ma order by ma) = '{khoang_doanh_thu_ky_truoc,ky_tinh_thue_tndn,loai_hinh_kinh_doanh,phuong_phap_tinh_thue_tndn}'
+                       from public.thuoc_tinh_ho_so where phan is not null), '14 form chỉ còn 4 trường hỏi được');
 
 rollback;

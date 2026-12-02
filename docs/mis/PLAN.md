@@ -93,8 +93,9 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 
 | Ngày | Claude Code làm | Chủ repo + Huyền Anh | Cổng / cần cung cấp |
 |---|---|---|---|
-| T5 3/12 | Ô tạo cạnh ngoại lệ trên màn duyệt, dùng phiên đăng nhập (chưa có chỗ nào tạo cạnh; ~2–3 giờ); theo dõi lần quét đầu Luật 108 | Duyệt **32 entity** (`HUONG_DAN_DUYET_3_12.md`); bật Luật 108 khi có mặt ở phiên này | **Áp migration 011 lên MIS** (mạng có IPv6, hoặc chủ repo dán vào SQL Editor); quyết Đ18 k3; định nghĩa cổng |
-| T6 4/12 | Sửa lỗi từ lần quét đầu | Duyệt Đ10 (12) và phần Đ18 đã quyết; chủ repo tạo cạnh ngoại lệ, **Huyền Anh duyệt cạnh** | 011 đã áp |
+| T5 3/12, trước và trong phiên | Theo dõi lần quét đầu Luật 108 khi chủ repo nhắn | Áp migration 011 (dán `docs/mis/011_dan_sql_editor.sql`, kiểm bằng `supabase/tests/011_kiem_sau_khi_ap.sql`); **duyệt 32 entity** (`HUONG_DAN_DUYET_3_12.md`); bật Luật 108 | 011 đã áp |
+| T5 3/12, sau phiên | Đếm hai nhóm (`dem-phien-3-12.mjs`); Next.js 16.4.2 → 16.4.5 (test hỏng thì báo trước khi sửa); X1 dùng phiên chuyên viên (~1 giờ); ô tạo cạnh và bỏ cạnh LLM sai (~2–3 giờ) | — | — |
+| T6 4/12 | Sửa lỗi từ lần quét đầu | Duyệt Đ10 (12) và Đ18 k1, k4; **bỏ cạnh sai của Đ18 k4 trước khi duyệt k4**; chủ repo tạo 4 cạnh, **Huyền Anh duyệt cạnh** | Ô tạo cạnh xong |
 | T7 5/12 | Chạy cổng 2 tỷ / 80 tỷ **thật**; xuất danh sách câu hỏi từ `cau_hoi_ho_so()`; xem form trên preview | Bật TNDN `active`; duyệt bộ câu hỏi | **Sớm nhất gửi được bộ câu hỏi cho doanh nghiệp test** |
 | CN 6/12 | Đệm | Đệm | — |
 | T2 7/12 | Sửa theo phản hồi; L10, G1 | **Mốc gửi thực tế** nếu 3–5/12 trượt một bước | — |

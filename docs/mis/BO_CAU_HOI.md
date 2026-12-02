@@ -9,6 +9,20 @@
 > `loai_hinh_kinh_doanh` (doanh nghiệp / hộ kinh doanh / cá nhân kinh doanh) cho 10 nghĩa vụ Luật 108. Vậy bộ câu hỏi **có tác dụng** hiện là: câu 0, câu 3, câu 5.
 > Đã bỏ "chưa có kỳ trước" và chép nhãn câu 5, 6 theo nguyên văn (`tests/tuDienHoSo.test.ts` so với file luật).
 
+> **Chốt form (chủ repo, 2/12, nhật ký #28).** Form chỉ còn **4 trường hỏi được**: `loai_hinh_kinh_doanh`, phương pháp nộp thuế, kỳ tính thuế, doanh thu kỳ trước. Bỏ: niêm yết, đổi thông tin đăng ký, đổi cổ
+> đông nước ngoài. Hoãn: loại hình doanh nghiệp, chuyển nhượng vốn. **Đ18 k3 để ngoài đợt này** (X1 không trả điều kiện nhóm thu nhập), gỡ khỏi form. Trường hỏi được vẫn chỉ hiện khi có điều kiện đã duyệt dùng tới;
+> kỳ tính thuế hiện chưa có.
+
+## 0. Quy tắc viết câu hỏi
+
+1. **Không diễn giải luật.** Phương án chọn chép nguyên văn, có test so với file luật.
+2. **Phương án dài (trên khoảng 25 chữ, hoặc có mệnh đề "trừ…")** không để nguyên một khối, vì người trả lời sẽ tick theo cảm tính. Chọn một trong hai cách:
+   - **Tách** khoản dài thành nhiều phương án ngắn, mỗi phương án vẫn **cắt từ nguyên văn**. Mệnh đề "trừ…" đi cùng phương án mà nó giới hạn, không tách rời.
+   - **Nhãn ngắn kèm nút mở xem đủ nguyên văn.** Nhãn ngắn là một đoạn **liên tục** cắt từ nguyên văn, không viết lại. Có mệnh đề "trừ…" bị ẩn thì nhãn phải báo "có ngoại lệ, mở để xem".
+3. **Câu hỏi không rộng hơn điều khoản ghi ở "Cần cho".** Ví dụ sai: hỏi "chuyển nhượng dự án đầu tư" với căn cứ Đ7 k4, trong khi khoản này chỉ nói dự án khoáng sản.
+4. **Căn cứ ghi tới điểm** khi khoản là một danh sách. Ví dụ: Đ9 k2 **điểm h** (chủ doanh nghiệp tư nhân, chủ công ty TNHH một thành viên do cá nhân làm chủ), không ghi "Đ9 k2".
+5. **Dữ liệu giả để xem giao diện phải ghi chữ "DỮ LIỆU GIẢ" trên chính trang đó.**
+
 ## 1. Trường nào làm đổi kết luận
 
 "Nguyên văn" = đơn vị trong lát có chữ của trường. "X1" = có entity điều kiện / ngưỡng / chủ thể nối tới một **nghĩa vụ** (`hanh_vi`), tức là thứ
@@ -66,6 +80,13 @@ Nhãn câu 5, 6 trong `lib/tuDienHoSo.ts` đã đổi theo mục này (2/12).
    được hỏi. Với lát hiện tại (không có Đ13–15 trừ Đ13 k6 a) ảnh hưởng nhỏ; ghi là giới hạn.
 3. **Điểm b gộp** dầu khí với tài nguyên quý hiếm. Đ10 k4 a (dầu khí, 25–50%) và k4 b (tài nguyên quý hiếm, 50%) cần tách hai thứ đó → điều kiện của Đ10 k4 là
    C6 + trường ngoài từ điển.
+
+### Giá trị của câu `loai_hinh_kinh_doanh`
+
+Cả 5 điều kiện Luật 108 đã khóa đều nhận **cả ba** lựa chọn (doanh nghiệp, hộ kinh doanh, cá nhân kinh doanh). Vì vậy trả lời gì cũng thỏa; câu này **không phân biệt hồ sơ nào**. Nó chỉ có tác dụng tránh "cần bổ sung" vì để
+trống. Hai chỗ lệch nguyên văn, đã khóa, không sửa được:
+- Đ11 k1 chỉ nói "cá nhân, hộ gia đình, hộ kinh doanh, cá nhân kinh doanh", nhưng điều kiện gồm cả "doanh nghiệp". Không nối nghĩa vụ nào nên không ảnh hưởng kết luận.
+- Đ10 k2 và Đ11 k2 có hợp tác xã, tổ hợp tác, đơn vị phụ thuộc; câu hỏi không có lựa chọn đó.
 
 ## 3. Cổng 2 tỷ / 80 tỷ — mô phỏng ra 0
 

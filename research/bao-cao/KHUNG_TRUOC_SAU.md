@@ -300,6 +300,7 @@ nhật ký kiểm toán, đây là lỗ hổng cùng loại, do chính nhóm t�
   MIS không có người chạy.
 - **Hệ quả:** từ CSDL chỉ biết lượt nào, lúc nào, model nào, prompt nào; không biết ai chạy. Bước duyệt thì vẫn truy được (`approvals` ghi `auth.uid()`).
 - **Không sửa lùi:** dòng đã hoàn tất bị khóa, và điền tên người vào sau là tạo ra một vết không có thật.
+- **Sửa tiến (sau phiên 3/12, trước khi nạp bất kỳ văn bản nào tiếp):** script đăng nhập bằng phiên chuyên viên qua HTTPS.
 
 **(b) Một người duyệt đã đọc "loại trừ phần thu nhập" thành "loại trừ doanh nghiệp".** Ngày 2/12, khi tóm tắt TNDN Đ18 k3 để soạn câu hỏi gửi doanh nghiệp, một trong hai người
 duyệt viết rằng các nhóm thu nhập đó "làm doanh nghiệp mất quyền hưởng thuế suất 15%/17%". Nguyên văn: thuế suất này "không áp dụng đối với: a) **Thu nhập từ**…", tức chỉ
@@ -312,7 +313,29 @@ vào bộ câu hỏi.
 - **Biện pháp từ 2/12:** mọi diễn giải luật phải đối chiếu nguyên văn trước khi vào `BO_CAU_HOI.md` hoặc báo cáo; nhãn câu hỏi chép nguyên văn, có test so với file luật.
 
 **(c) Một số quyết định duyệt ngày 3/12 theo hướng dẫn của trợ lý** (`docs/mis/HUONG_DAN_DUYET_3_12.md`). Báo riêng các mục đó khi tính tỉ lệ từ chối, E4, E5: chúng không đo
-phán đoán độc lập của người duyệt.
+phán đoán độc lập của người duyệt. Danh sách khóa trước phiên: `research/lat-tndn/huong-dan-3-12.json` (**7** theo hướng dẫn, **25** tự quyết, 25 giữ lại); đếm bằng
+`scripts/research/dem-phien-3-12.mjs`. Hai con số này **mô tả** phiên, không đo năng lực: hai nhóm khác nhau về loại mục, và nhóm tự quyết không có đáp án đúng để so.
+
+**(d) Nới một quy định hẹp thành câu rộng: thấy ở người và ở công cụ của nhóm, không thấy ở pipeline LLM.**
+
+- Người: tóm tắt Đ18 k3 (mục b).
+- Bảng cụm từ của bộ lọc lát: cụm "chuyển nhượng dự án đầu tư" khớp Đ7 k4, trong khi khoản này chỉ nói dự án **thăm dò, khai thác, chế biến khoáng sản**. Bảng câu hỏi vì vậy từng ghi Đ7 k4 là căn cứ
+  của câu "có chuyển nhượng vốn, dự án đầu tư không". Câu hỏi này đã gỡ.
+- **Không dùng làm bằng chứng:** nhãn "Cần cho: Điều 1", "Điều 7, khoản 4", "Điều 9, khoản 2" trên ảnh chụp form ngày 2/12. Đó là dữ liệu giả trợ lý gõ vào trang tạm để xem giao diện, không báo trước cho
+  người xem. Trên hệ thống thật, nhãn lấy từ `dieu_khoan` của điều kiện đã duyệt. Đã kiểm 5 nhãn thật (Luật 108 Đ8 k1, Đ10 k2, Đ11 k1, Đ11 k2, Đ48 k1): trích dẫn có trong nguyên văn.
+
+### 10.3 Cổng chọn lát 2 tỷ / 80 tỷ — giữ thước đo đã định trước
+
+Thước đo và ngưỡng chốt ngày 23/11, trước khi có dữ liệu (`LAT_TNDN.md` §5): số **nghĩa vụ** có kết luận khác nhau giữa hồ sơ 2 tỷ và 80 tỷ; bằng 0 thì "lát chọn sai, phải chọn lại".
+
+| | Thước đo | Kết quả | Nhãn |
+|---|---|---|---|
+| **Chính** | Nghĩa vụ khác nhau | **0** | Định trước. **Dự đoán sai** |
+| Phụ | Kết luận khác nhau, gồm mức thuế | 1–2 | **Hậu nghiệm**: thêm ngày 2/12, SAU khi đã thấy số 0 |
+
+- **Hai số trên là mô phỏng** trên 57 đề xuất chưa duyệt. Chạy thật sau khi duyệt, rồi thay số; giữ nguyên thứ bậc chính / phụ dù số ra sao.
+- **Lệch so với quy tắc đã định, phải khai:** quy tắc nói bằng 0 thì chọn lại lát. Nhóm **không** chọn lại. Lý do: Đ10 k2, k3 có trong lát và đúng là điều kiện doanh thu; số 0 đến từ chỗ luật viết chúng
+  thành mức thuế chứ không thành nghĩa vụ. Lý do này cũng là hậu nghiệm.
 
 ## 11. Phát hiện bổ sung — điều khoản nghe như phân biệt mạnh nhưng máy không dùng được (2/12)
 
@@ -332,3 +355,33 @@ ngưỡng nằm ở văn bản khác.
    thì điều kiện này có thể mã hóa được. Vì vậy không viết "phương pháp không xử lý được".
 2. Một trường hợp, không phải tỉ lệ.
 3. Nguyên văn đã đối chiếu với VBHN 113/VBHN-VPQH (20/5/2026), PDF Công báo số 303, ngày 2/12.
+
+## 12. Phát hiện — "Có điều kiện" bị đọc thành "mọi doanh nghiệp" (2/12)
+
+**Lỗi:** người duyệt xác nhận một nghĩa vụ là "có điều kiện", nhưng điều kiện đó không có entity riêng, và nghĩa vụ chỉ nối với chủ thể "Doanh nghiệp" (C0). S9 trả **"áp dụng" cho mọi doanh nghiệp**. Ca
+thật: TNDN Đ5 k1, nghĩa vụ thông báo chỉ dành cho doanh nghiệp "lựa chọn năm tài chính khác với năm dương lịch". Đây là dương tính giả, loại sai mà nhóm coi là nặng nhất với sản phẩm này.
+
+**Bắt được bằng cách nào:** không phải bằng test. Lỗi có từ bản viết lại S9 ngày 23/11 và qua 85 test lúc đó, rồi 97, rồi 106, kể cả bộ hồi quy ba doanh nghiệp. Nó lộ ra khi soạn một trang hướng dẫn cho người
+duyệt: muốn viết "bấm nút này thì hệ trả gì" thì phải đọc lại engine cho đúng ca đó.
+
+**Vì sao test không bắt được:** test viết theo đặc tả, và đặc tả §8 bước 3 ghi "C0 đã xác nhận → không thêm điều kiện" mà không nói gì về phạm vi của chính nghĩa vụ. Test và code cùng thiếu một chỗ.
+
+**Đã sửa:** S9 trả "cần bổ sung", `thu_vien_chua_du`; có test riêng; CLAUDE.md §5 và nhật ký #27 ghi quy tắc.
+
+**Giới hạn:** một lỗi, một lần. Người soạn hướng dẫn là trợ lý AI. Chưa doanh nghiệp nào nhận kết luận sai vì MIS chưa có văn bản `active` và chưa có dòng `diagnostics` nào. Được phép viết: "soạn hướng dẫn thao tác
+cho người dùng là một bước kiểm chứng đã bắt được lỗi mà test tự động bỏ qua". Không viết: "tốt hơn test".
+
+## 13. Ghi chú — "Thư viện đầy đủ hơn, câu trả lời kém dứt khoát hơn" (TNDN Đ18 k4, 2/12)
+
+Không phải lỗi. Mô phỏng trên lát TNDN, hồ sơ doanh thu 2 tỷ:
+
+| Thư viện | Thuế suất 15% (Đ10 k2) |
+|---|---|
+| Không có cạnh ngoại lệ Đ18 k4 | "Áp dụng" |
+| Có cạnh ngoại lệ Đ18 k4 | "Cần bổ sung thông tin" |
+
+Đ18 k4 loại công ty con, công ty có quan hệ liên kết không đáp ứng điều kiện; hệ chủ ý không hỏi dữ kiện này (T4). Câu thứ hai kém dứt khoát hơn và đúng với luật hơn. Ba trạng thái là lựa chọn thiết kế có giá: cái
+giá là demo ít câu trả lời "có / không" hơn.
+
+**Không viết:** "điều này giải thích vì sao các công cụ tuân thủ khác trả lời dứt khoát". Nhóm không khảo sát công cụ nào. Cũng không viết thành quy luật chung: đây là một ngoại lệ, và thêm một ngoại lệ máy đọc được
+thì câu trả lời có thể dứt khoát hơn.

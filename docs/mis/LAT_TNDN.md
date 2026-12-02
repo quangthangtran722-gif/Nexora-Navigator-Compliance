@@ -59,9 +59,8 @@ Sau khi lát được duyệt: chạy S9 với hai hồ sơ khác nhau rõ rệt
 giống nhau — đếm số nghĩa vụ có kết luận khác nhau giữa hai hồ sơ. **Bằng 0 → lát chọn sai, phải chọn lại.** Báo số cho chủ
 repo trước khi làm form.
 
-> **2/12 — cổng này đang chờ chủ repo định nghĩa lại.** Nguyên văn đếm "**nghĩa vụ** có kết luận khác nhau". Sau phương án (b), S9 kết luận cả trên `muc_thue` mà mức thuế không phải nghĩa vụ. Mô
-> phỏng trên 57 đề xuất X1 (chưa duyệt, không ghi DB): nghĩa vụ khác nhau **0**; mức thuế khác nhau **1** (duyệt nguyên trạng) hoặc **2** (Đ10 k1 và k2, khi có hai cạnh thay thế). Đổi định
-> nghĩa thành "kết luận" là **đổi sau khi đã thấy số**; nếu đổi thì báo cáo nêu cả hai con số.
+> **2/12 — chủ repo chốt: KHÔNG đổi thước đo.** Kết quả chính vẫn là số **nghĩa vụ** khác nhau; mô phỏng ra **0**, dự đoán sai, ghi là sai. "Kết luận khác nhau, gồm mức thuế" (1–2) là thước
+> **phụ, hậu nghiệm**, thêm sau khi đã thấy số 0. Không chọn lại lát dù quy tắc nói vậy; đó là một điểm lệch phải khai. Chi tiết: KHUNG_TRUOC_SAU §10.3.
 
 ## 6. Kết quả lọc
 

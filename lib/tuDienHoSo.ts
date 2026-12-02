@@ -85,6 +85,12 @@ export const TU_DIEN_HO_SO_V1: readonly TruongHoSo[] = [
   },
 ];
 
+// Gỡ khỏi form đợt này (nhật ký #28; migration 011 đặt phan = null, test so khớp). Bỏ: không điều nào trong lát đọc tới. Hoãn: chưa có
+// điều kiện đã duyệt, hoặc X1 không trả điều kiện (Đ18 k3). Định nghĩa trường vẫn giữ: S9 và hồ sơ cũ đọc được.
+export const TRUONG_TAM_NGUNG_HOI: readonly string[] = [
+  "niem_yet", "doi_thong_tin_dang_ky", "doi_co_dong_ndt_nuoc_ngoai", "loai_hinh_doanh_nghiep", "chuyen_nhuong_von", "nhom_thu_nhap_tndn_d18k3",
+];
+
 export const TRUONG_NGAY_V1: readonly string[] = TU_DIEN_HO_SO_V1.flatMap((t) => (t.ma_ngay ? [t.ma_ngay] : []));
 
 // Trường sự kiện → trường ngày đi kèm (S9 dùng cho thời hạn: nguyên văn + ngày sự kiện, không tự tính ngày hạn)

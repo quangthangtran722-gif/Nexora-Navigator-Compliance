@@ -11,6 +11,8 @@
 --      `hanh_vi_id` của view giữ nguyên (đổi tên là đổi mọi nơi đọc mà không thêm gì); nghĩa là "mục được kết luận".
 --   4. Từ điển: bỏ lựa chọn `chua_co_ky_truoc` (không có trong nguyên văn VBHN 113); `loai_hinh_kinh_doanh` hỏi lại ở phần 1
 --      (5 điều kiện C2 đã khóa của Luật 108, nối với 10 nghĩa vụ, dùng nó).
+--      Gỡ khỏi form 6 trường + 3 trường ngày (chủ repo 2/12, nhật ký #28): `phan` = null, giữ dòng và giá trị đã khai.
+--      Trường không hỏi thì màn soạn điều kiện cũng không cho chọn → không sinh điều kiện không ai trả lời được.
 --
 -- Không đổi: mức thuế KHÔNG có phòng ban (CHECK entities_phong_ban), không soạn việc, không giao việc: dòng diagnostics của
 -- mức thuế luôn ở trạng thái "chưa gắn phòng" và `approve_diagnostic` không duyệt được (noi_dung_diagnostic null).
@@ -150,5 +152,9 @@ update public.thuoc_tinh_ho_so
 update public.thuoc_tinh_ho_so
    set phan = 1, tang = 'T0'
  where ma = 'loai_hinh_kinh_doanh';
+update public.thuoc_tinh_ho_so
+   set phan = null
+ where ma in ('niem_yet', 'doi_thong_tin_dang_ky', 'doi_co_dong_ndt_nuoc_ngoai', 'loai_hinh_doanh_nghiep', 'chuyen_nhuong_von',
+              'nhom_thu_nhap_tndn_d18k3', 'ngay_doi_thong_tin_dang_ky', 'ngay_doi_co_dong_ndt_nuoc_ngoai', 'ngay_chuyen_nhuong_von');
 
 commit;

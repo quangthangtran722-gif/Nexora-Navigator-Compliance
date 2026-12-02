@@ -90,6 +90,10 @@ select pg_temp.mong_loi($q$select public.approve_diagnostic('00000000-0000-4000-
 reset role;
 
 -- ------------------------------------------------------------------ 010: từ điển
+-- 011 gỡ 6 trường khỏi form (nhật ký #28). Các ca dưới kiểm CƠ CHẾ của 010 → bật lại trong transaction này, ROLLBACK ở cuối
+update public.thuoc_tinh_ho_so set phan = 1 where ma in ('niem_yet', 'loai_hinh_doanh_nghiep');
+update public.thuoc_tinh_ho_so set phan = 2 where ma in ('doi_thong_tin_dang_ky', 'doi_co_dong_ndt_nuoc_ngoai', 'chuyen_nhuong_von',
+  'nhom_thu_nhap_tndn_d18k3', 'ngay_doi_thong_tin_dang_ky', 'ngay_doi_co_dong_ndt_nuoc_ngoai', 'ngay_chuyen_nhuong_von');
 -- 011 đưa loai_hinh_kinh_doanh hỏi lại (nhật ký #27): 9 trường v1 + 3 trường ngày + 1
 select pg_temp.dung((select count(*) = 12 from public.thuoc_tinh_ho_so where phan is not null and ma <> 'loai_hinh_kinh_doanh'), '07 từ điển: 9 trường + 3 trường ngày có phan');
 select pg_temp.dung((select count(*) = 0 from public.thuoc_tinh_ho_so where phan is not null and ma in ('co_giao_dich_lien_ket', 'nganh', 'quy_mo')),

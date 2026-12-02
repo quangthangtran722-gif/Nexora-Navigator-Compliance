@@ -1,0 +1,98 @@
+{
+ "khoa_luc": "2026-12-02T10:59:40.487Z",
+ "giu_lai": 25,
+ "huong_dan": [
+  {
+   "id": "6660fe73-f339-46e5-afea-da8f53634356",
+   "dieu_khoan": "Điều 7, khoản 3",
+   "ten_entity": "Không được bù trừ lỗ, lãi với hoạt động sản xuất, kinh doanh trong kỳ tính thuế",
+   "mong_doi": {
+    "trang_thai_duyet": "tu_choi",
+    "nhom_tu_choi": "TX"
+   }
+  },
+  {
+   "id": "a45f5de0-a2b9-456f-94e2-c7f7291cf976",
+   "dieu_khoan": "Điều 11, khoản 1",
+   "ten_entity": "Tính số thuế thu nhập doanh nghiệp",
+   "mong_doi": {
+    "trang_thai_duyet": "da_duyet",
+    "pham_vi": "co_dieu_kien"
+   }
+  },
+  {
+   "id": "a800b111-d7ca-4065-9131-f2533a223114",
+   "dieu_khoan": "Điều 5, khoản 1",
+   "ten_entity": "Xác định kỳ tính thuế theo năm dương lịch hoặc năm tài chính",
+   "mong_doi": {
+    "trang_thai_duyet": "da_duyet",
+    "pham_vi": "co_dieu_kien"
+   }
+  },
+  {
+   "id": "47f76e01-6571-4c72-8a21-b08a5a20a621",
+   "dieu_khoan": "Điều 5, khoản 1",
+   "ten_entity": "Thông báo với cơ quan thuế quản lý trực tiếp trước khi thực hiện",
+   "mong_doi": {
+    "trang_thai_duyet": "da_duyet",
+    "pham_vi": "co_dieu_kien"
+   }
+  },
+  {
+   "id": "3122e008-741d-43df-ad2f-cd4d460932bf",
+   "dieu_khoan": "Điều 7, khoản 4",
+   "ten_entity": "Xác định thu nhập chịu thuế từ hoạt động chuyển nhượng dự án đầu tư khoáng sản",
+   "mong_doi": {
+    "trang_thai_duyet": "da_duyet",
+    "pham_vi": "co_dieu_kien"
+   }
+  },
+  {
+   "id": "a20cd1d3-5861-49f9-ae28-7977527e2a06",
+   "dieu_khoan": "Điều 5, khoản 1",
+   "ten_entity": "Doanh nghiệp",
+   "mong_doi": {
+    "trang_thai_duyet": "da_duyet",
+    "pham_vi": "chung",
+    "ma_dieu_kien": "C0"
+   }
+  },
+  {
+   "id": "905d179b-1822-41bb-baeb-b2417c842c2c",
+   "dieu_khoan": "Điều 7, khoản 3",
+   "ten_entity": "Doanh nghiệp",
+   "mong_doi": {
+    "trang_thai_duyet": "da_duyet",
+    "pham_vi": "chung",
+    "ma_dieu_kien": "C0"
+   }
+  }
+ ],
+ "tu_quyet": [
+  "7bdc1c7d-bc00-49c2-a9ff-0715923a7b71",
+  "5a9e56d3-8574-4c3d-a441-722aac5bbfdb",
+  "cd09ee98-a7eb-4728-9803-18fc3dc0bb38",
+  "775a7640-9328-4b5b-b3f4-381f10e17d6b",
+  "55737a2a-a31a-4d57-b523-dad40db7dbed",
+  "dc78f714-f616-456d-88cc-f69cdc899d8b",
+  "c82e3110-8725-468f-9b01-32480cfee802",
+  "2fa574bb-1553-4e79-b380-1f01dd69b9df",
+  "7bdcf267-794a-4507-895c-9f0ac503d8d4",
+  "00be6343-45ee-4f48-8d60-503be04c3f6b",
+  "56b1e9af-f2ff-4bf8-a620-6bea99d82327",
+  "2264489d-1c77-4608-9204-05faaf94b44f",
+  "97654d05-0edc-40c9-bd4d-cf43af5ec447",
+  "ef892c55-e0a4-40eb-a207-955d78941a2f",
+  "d5de5855-8138-4f8a-a8df-722909753a75",
+  "23cc7f92-4657-40f6-a2ae-1344d9d87bc7",
+  "ef3c781a-1adf-4d3b-817e-3b91ffa219d6",
+  "2fc12816-b3e1-43aa-a988-1416226793be",
+  "d3b72f6c-73ca-42e5-b0c6-e8116618a6bd",
+  "24b48ed9-c716-4cd5-9aed-1743e29ff30e",
+  "91aedf5d-3bdb-4aac-bec5-b4faea0266e8",
+  "b42ab236-1837-4869-9695-49edb96ed599",
+  "d50fc94a-1306-44c4-a57d-c3922df56086",
+  "4b7f4739-d96d-4a86-b125-c1a359581d31",
+  "9248bd28-7c95-401f-9114-80a6b556d92a"
+ ]
+}
