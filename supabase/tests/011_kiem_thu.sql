@@ -89,4 +89,8 @@ select pg_temp.dung((select phan = 1 and tang = 'T0' from public.thuoc_tinh_ho_s
 select pg_temp.dung((select array_agg(ma order by ma) = '{khoang_doanh_thu_ky_truoc,ky_tinh_thue_tndn,loai_hinh_kinh_doanh,phuong_phap_tinh_thue_tndn}'
                        from public.thuoc_tinh_ho_so where phan is not null), '14 form chỉ còn 4 trường hỏi được');
 
+select pg_temp.dung(has_function_privilege('authenticated', 'public.entity_du_dieu_kien_duyet(public.entities)', 'execute')
+                    and not has_function_privilege('anon', 'public.entity_du_dieu_kien_duyet(public.entities)', 'execute')
+                    and not has_function_privilege('anon', 'public.kiem_tra_diagnostic()', 'execute'), '15 quyền gọi hai hàm thay ở 011');
+
 rollback;

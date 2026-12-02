@@ -1,5 +1,5 @@
 -- Dán vào SQL Editor SAU khi áp 011. CHỈ ĐỌC, một câu lệnh, một bảng kết quả. Mọi dòng phải có khop = true.
--- Hai dòng cuối phụ thuộc thời điểm: số mong đợi đúng khi áp TRƯỚC phiên duyệt 3/12.
+-- Dòng 9, 10, 11 phụ thuộc thời điểm: số mong đợi đúng khi áp TRƯỚC phiên duyệt 3/12 và trước khi bật văn bản.
 select muc, mong_doi, thuc_te, mong_doi = thuc_te as khop from (values
   (1, 'hàm la_loai_ket_luan: hanh_vi, muc_thue được; mien_giam không', 't,t,f',
       concat_ws(',', public.la_loai_ket_luan('hanh_vi'), public.la_loai_ket_luan('muc_thue'), public.la_loai_ket_luan('mien_giam'))),
@@ -20,6 +20,19 @@ select muc, mong_doi, thuc_te, mong_doi = thuc_te as khop from (values
       (select concat_ws(',', count(*) filter (where trang_thai_duyet = 'cho_duyet'), count(*) filter (where trang_thai_duyet = 'da_duyet'))
          from public.entities where loai_entity = 'muc_thue')),
   (10, 'cả hai văn bản vẫn draft (áp trước khi bật)', 'draft,draft', (select string_agg(trang_thai::text, ',') from public.van_ban)),
-  (11, 'số cạnh S9 đọc được (áp trước phiên duyệt)', '18', (select count(*)::text from public.canh_dieu_kien_nghia_vu))
+  (11, 'số cạnh S9 đọc được (áp trước phiên duyệt)', '18', (select count(*)::text from public.canh_dieu_kien_nghia_vu)),
+  (12, 'authenticated, service_role gọi được entity_du_dieu_kien_duyet; anon không', 't,t,f',
+      concat_ws(',', has_function_privilege('authenticated', 'public.entity_du_dieu_kien_duyet(public.entities)', 'execute'),
+                     has_function_privilege('service_role', 'public.entity_du_dieu_kien_duyet(public.entities)', 'execute'),
+                     has_function_privilege('anon', 'public.entity_du_dieu_kien_duyet(public.entities)', 'execute'))),
+  (13, 'anon không gọi được kiem_tra_diagnostic', 'f', concat_ws(',', has_function_privilege('anon', 'public.kiem_tra_diagnostic()', 'execute'))),
+  (14, 'anon không gọi được hàm nào trong schema public', '0',
+      (select count(*)::text from pg_proc f where f.pronamespace = 'public'::regnamespace and has_function_privilege('anon', f.oid, 'execute'))),
+  (15, 'authenticated vẫn gọi được approve_entity (màn duyệt)', 't',
+      concat_ws(',', (select bool_and(has_function_privilege('authenticated', f.oid, 'execute')) from pg_proc f
+                       where f.pronamespace = 'public'::regnamespace and f.proname = 'approve_entity'))),
+  (16, 'không hồ sơ, điều kiện nào dùng chua_co_ky_truoc', '0',
+      ((select count(*) from public.customers where thuoc_tinh::text like '%chua_co_ky_truoc%')
+       + (select count(*) from public.entities where dieu_kien_may_doc::text like '%chua_co_ky_truoc%'))::text)
 ) v(stt, muc, mong_doi, thuc_te)
 order by stt;

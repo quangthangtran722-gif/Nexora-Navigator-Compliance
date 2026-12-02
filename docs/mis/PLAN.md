@@ -89,11 +89,21 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 | 24/11–1/12 | **Không có việc nào xong.** Lô câu hỏi 23/11 chờ trả lời 9 ngày; file VBHN 113 chưa có | — | Trễ |
 | T4 2/12 (thực tế) | Nhật ký #25–#27; VBHN 113 kiểm + chuẩn hóa; lát 28 đơn vị; **X1: 57 entity `cho_duyet`**; HS1, HS2, R1; phương án (b) + migration 011 (test local, **chưa áp MIS**); xem form bằng mắt | Trả lời lô câu hỏi; tải VBHN 113 | Trễ so với lịch 23/11: X1 7 ngày (25/11), duyệt lát 7 ngày (26/11 → 3/12) |
 
+> **CỔNG CỨNG VỀ Đ18 k4 (chủ repo, 2/12).** Không doanh nghiệp thật nào nhận kết quả trước khi **cả hai** điều sau đúng:
+>
+> 1. Hai cạnh **bác bỏ** Đ18 k4 → Đ10 k2 và Đ18 k4 → Đ10 k3 đã tồn tại **và đã duyệt** (S9 chỉ dùng cạnh đã duyệt).
+> 2. Cạnh X1 nối nhầm Đ18 k4 vào chủ thể "nộp thuế theo phương pháp kê khai" đã bị bỏ, trước khi duyệt Đ18 k4.
+>
+> Lý do: thiếu chúng thì hồ sơ 2 tỷ nhận "áp dụng 15%" dù có thể là công ty con. Đó là lời khuyên thuế sai cho doanh nghiệp thật, không phải thiếu sót về độ đầy đủ. **Đến 7/12 chưa đủ thì LÙI ngày gửi. Không gửi kèm cảnh báo.**
+> Hai cạnh thay thế (Đ10 k2, k3 → Đ10 k1) hoãn được: 80 tỷ ra "cần bổ sung" là câu trả lời dở nhưng không sai. **Chỉ đúng nếu** Đ10 k1 **không** gán phạm vi "Chung": thiếu cạnh mà gán "Chung" thì mọi hồ sơ nhận "áp dụng 20%".
+>
+> **Đề xuất thêm vào cổng, CHỜ chủ repo:** Đ18 k1 không gán C2 (`BO_CAU_HOI.md` §2).
+
 **Lịch từ 3/12 (cập nhật 2/12):**
 
 | Ngày | Claude Code làm | Chủ repo + Huyền Anh | Cổng / cần cung cấp |
 |---|---|---|---|
-| T5 3/12, trước và trong phiên | Theo dõi lần quét đầu Luật 108 khi chủ repo nhắn | Áp migration 011 (dán `docs/mis/011_dan_sql_editor.sql`, kiểm bằng `supabase/tests/011_kiem_sau_khi_ap.sql`); **duyệt 32 entity** (`HUONG_DAN_DUYET_3_12.md`); bật Luật 108 | 011 đã áp |
+| T5 3/12, trước và trong phiên | Theo dõi lần quét đầu Luật 108 khi chủ repo nhắn | Áp migration 011 (dán `docs/mis/011_dan_sql_editor.sql`, kiểm bằng `docs/mis/011_kiem_sau_khi_ap.sql`); **duyệt 32 entity** (`HUONG_DAN_DUYET_3_12.md`); bật Luật 108 | 011 đã áp |
 | T5 3/12, sau phiên | Đếm hai nhóm (`dem-phien-3-12.mjs`); Next.js 16.4.2 → 16.4.5 (test hỏng thì báo trước khi sửa); X1 dùng phiên chuyên viên (~1 giờ); ô tạo cạnh và bỏ cạnh LLM sai (~2–3 giờ) | — | — |
 | T6 4/12 | Sửa lỗi từ lần quét đầu | Duyệt Đ10 (12) và Đ18 k1, k4; **bỏ cạnh sai của Đ18 k4 trước khi duyệt k4**; chủ repo tạo 4 cạnh, **Huyền Anh duyệt cạnh** | Ô tạo cạnh xong |
 | T7 5/12 | Chạy cổng 2 tỷ / 80 tỷ **thật**; xuất danh sách câu hỏi từ `cau_hoi_ho_so()`; xem form trên preview | Bật TNDN `active`; duyệt bộ câu hỏi | **Sớm nhất gửi được bộ câu hỏi cho doanh nghiệp test** |

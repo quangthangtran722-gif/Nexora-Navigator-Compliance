@@ -21,6 +21,8 @@
 begin;
 
 -- ---------------------------------------------------------------- 0. kiểm dữ liệu cũ
+-- Câu trả lời hồ sơ chỉ sống ở customers.thuoc_tinh. pipeline_runs.input và approvals.chi_tiet có bản chụp nhưng là nhật ký đã khóa,
+-- không ai đọc lại làm câu trả lời → không chặn. Điều kiện (entities, hien_khi) dùng giá trị sắp bỏ thì chặn.
 
 do $$ begin
   if exists (select 1 from public.entities where loai_entity = 'muc_thue' and trang_thai_duyet = 'da_duyet' and pham_vi is null) then
@@ -28,6 +30,10 @@ do $$ begin
   end if;
   if exists (select 1 from public.customers where thuoc_tinh ->> 'khoang_doanh_thu_ky_truoc' = 'chua_co_ky_truoc') then
     raise exception 'Có hồ sơ đang khai chua_co_ky_truoc — xử lý trước khi bỏ lựa chọn';
+  end if;
+  if exists (select 1 from public.entities where dieu_kien_may_doc::text like '%chua_co_ky_truoc%')
+     or exists (select 1 from public.thuoc_tinh_ho_so where hien_khi::text like '%chua_co_ky_truoc%') then
+    raise exception 'Có điều kiện dùng chua_co_ky_truoc — xử lý trước khi bỏ lựa chọn';
   end if;
 end $$;
 
@@ -96,6 +102,7 @@ begin
 end;
 $$;
 revoke all on function public.entity_du_dieu_kien_duyet(public.entities) from public, anon;
+grant execute on function public.entity_du_dieu_kien_duyet(public.entities) to authenticated, service_role;
 
 -- ---------------------------------------------------------------- 3. diagnostics + view cạnh
 
@@ -112,6 +119,8 @@ begin
   return new;
 end;
 $$;
+
+revoke all on function public.kiem_tra_diagnostic() from public, anon;
 
 -- SECURITY DEFINER CÓ CHỦ ĐÍCH — lý do xem 007. Chỉ id + loại + trạng thái + cờ, không nội dung.
 drop view if exists public.canh_dieu_kien_nghia_vu;

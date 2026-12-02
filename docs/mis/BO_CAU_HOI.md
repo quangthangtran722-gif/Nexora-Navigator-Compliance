@@ -81,6 +81,25 @@ Nhãn câu 5, 6 trong `lib/tuDienHoSo.ts` đã đổi theo mục này (2/12).
 3. **Điểm b gộp** dầu khí với tài nguyên quý hiếm. Đ10 k4 a (dầu khí, 25–50%) và k4 b (tài nguyên quý hiếm, 50%) cần tách hai thứ đó → điều kiện của Đ10 k4 là
    C6 + trường ngoài từ điển.
 
+### Trường nào thực sự đổi kết luận (mô phỏng 2/12)
+
+Thư viện giả định: Luật 108 đã duyệt (thật) + lát TNDN duyệt theo kế hoạch 4/12, đủ 4 cạnh ngoại lệ, đã bỏ cạnh sai của Đ18 k4, không có Đ18 k3. 35 mục được kết luận (29 nghĩa vụ, 6 mức thuế). Đổi từng trường, giữ nguyên các
+trường khác:
+
+| Trường | Đổi **giá trị** làm đổi | Để **trống** làm đổi | Có hiện trên form không |
+|---|---|---|---|
+| Doanh thu kỳ trước | **3 mức thuế, 0 nghĩa vụ** | 1 mục | Có, khi Đ10 k2, k3 đã duyệt |
+| `loai_hinh_kinh_doanh` | **0** | 10 nghĩa vụ | Có, khi Luật 108 được bật |
+| Phương pháp nộp thuế | **0** nếu Đ18 k1 gán C6 · 2 nghĩa vụ nếu gán C2 (**kết luận sai**, xem dưới) | 0 · 1 | Không · Có |
+| Kỳ tính thuế | **0** | 0 | **Không** (chưa có điều kiện nào dùng) |
+
+**Kết luận: một câu có tác dụng (doanh thu), và nó chỉ đổi mức thuế, không đổi nghĩa vụ nào.** Form chỉ hiện trường có điều kiện đã duyệt, nên bộ gửi doanh nghiệp thực tế là **hai câu**: doanh thu (đổi kết luận) và loại hình kinh doanh
+(chỉ để tránh bỏ trống).
+
+**Đ18 k1 không được gán C2.** Nguyên văn: "Ưu đãi thuế thu nhập doanh nghiệp quy định tại các điều 13, 14 và 15 của Luật này áp dụng đối với doanh nghiệp thực hiện chế độ kế toán, hóa đơn, chứng từ và nộp thuế theo phương pháp kê khai." Đây là điều
+kiện **cần** để hưởng ưu đãi của Đ13–15, không phải điều kiện đủ; nó còn đòi chế độ kế toán, hóa đơn, chứng từ. Gán C2 "phương pháp = kê khai" thì **mọi** doanh nghiệp kê khai nhận "Áp dụng ưu đãi thuế TNDN: áp dụng". Cùng loại sai với Đ10 k2 thiếu
+Đ18 k4. Đề xuất: gán C6 (ra "cần bổ sung, cần chuyên môn"). Vì vậy ô "Có" của câu 3 ở bảng §1 **không còn đúng**.
+
 ### Giá trị của câu `loai_hinh_kinh_doanh`
 
 Cả 5 điều kiện Luật 108 đã khóa đều nhận **cả ba** lựa chọn (doanh nghiệp, hộ kinh doanh, cá nhân kinh doanh). Vì vậy trả lời gì cũng thỏa; câu này **không phân biệt hồ sơ nào**. Nó chỉ có tác dụng tránh "cần bổ sung" vì để

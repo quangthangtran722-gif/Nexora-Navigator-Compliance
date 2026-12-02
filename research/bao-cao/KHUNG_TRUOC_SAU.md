@@ -321,8 +321,16 @@ phán đoán độc lập của người duyệt. Danh sách khóa trước phi�
 - Người: tóm tắt Đ18 k3 (mục b).
 - Bảng cụm từ của bộ lọc lát: cụm "chuyển nhượng dự án đầu tư" khớp Đ7 k4, trong khi khoản này chỉ nói dự án **thăm dò, khai thác, chế biến khoáng sản**. Bảng câu hỏi vì vậy từng ghi Đ7 k4 là căn cứ
   của câu "có chuyển nhượng vốn, dự án đầu tư không". Câu hỏi này đã gỡ.
-- **Không dùng làm bằng chứng:** nhãn "Cần cho: Điều 1", "Điều 7, khoản 4", "Điều 9, khoản 2" trên ảnh chụp form ngày 2/12. Đó là dữ liệu giả trợ lý gõ vào trang tạm để xem giao diện, không báo trước cho
-  người xem. Trên hệ thống thật, nhãn lấy từ `dieu_khoan` của điều kiện đã duyệt. Đã kiểm 5 nhãn thật (Luật 108 Đ8 k1, Đ10 k2, Đ11 k1, Đ11 k2, Đ48 k1): trích dẫn có trong nguyên văn.
+- **Không dùng làm bằng chứng:** nhãn "Cần cho: Điều 1", "Điều 7, khoản 4", "Điều 9, khoản 2" trên ảnh chụp form ngày 2/12. Đó là dữ liệu giả trợ lý gõ vào trang tạm để xem giao diện (báo cáo
+  có ghi "dữ liệu giả", trên ảnh thì không). Trên hệ thống thật, nhãn lấy từ `dieu_khoan` của điều kiện đã duyệt. Đã kiểm 5 nhãn thật (Luật 108 Đ8 k1, Đ10 k2, Đ11 k1, Đ11 k2, Đ48 k1): trích dẫn có trong nguyên văn.
+
+**(e) Danh sách lỗi đã khóa, không vá** (mục đã duyệt không sửa được; ghi để người đọc biết thư viện có sẵn lỗi nào):
+
+| Mục | Nguyên văn | Điều kiện đã khóa | Ảnh hưởng |
+|---|---|---|---|
+| Luật 108 Đ11 k1 | "cá nhân, hộ gia đình, hộ kinh doanh, cá nhân kinh doanh" | gồm cả `doanh_nghiep` | Không nối nghĩa vụ nào → không đổi kết luận |
+| Luật 108 Đ10 k2, Đ11 k2 | có hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác | chỉ 3 lựa chọn, thiếu các loại này | Doanh nghiệp test không thuộc nhóm thiếu |
+| Luật 108, cả 5 điều kiện `loai_hinh_kinh_doanh` | — | nhận **mọi** lựa chọn | Không phân biệt hồ sơ nào; để trống thì 10 nghĩa vụ ra "cần bổ sung" |
 
 ### 10.3 Cổng chọn lát 2 tỷ / 80 tỷ — giữ thước đo đã định trước
 
@@ -333,7 +341,7 @@ Thước đo và ngưỡng chốt ngày 23/11, trước khi có dữ liệu (`LA
 | **Chính** | Nghĩa vụ khác nhau | **0** | Định trước. **Dự đoán sai** |
 | Phụ | Kết luận khác nhau, gồm mức thuế | 1–2 | **Hậu nghiệm**: thêm ngày 2/12, SAU khi đã thấy số 0 |
 
-- **Hai số trên là mô phỏng** trên 57 đề xuất chưa duyệt. Chạy thật sau khi duyệt, rồi thay số; giữ nguyên thứ bậc chính / phụ dù số ra sao.
+- **Cả hai số trên đều là mô phỏng** trên 57 đề xuất chưa duyệt. Chạy thật sau khi duyệt, rồi thay số; giữ nguyên thứ bậc chính / phụ dù số ra sao.
 - **Lệch so với quy tắc đã định, phải khai:** quy tắc nói bằng 0 thì chọn lại lát. Nhóm **không** chọn lại. Lý do: Đ10 k2, k3 có trong lát và đúng là điều kiện doanh thu; số 0 đến từ chỗ luật viết chúng
   thành mức thuế chứ không thành nghĩa vụ. Lý do này cũng là hậu nghiệm.
 
