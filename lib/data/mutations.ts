@@ -2,7 +2,8 @@
 
 import { fail, fromPostgrest, ok, type Result } from "@/lib/data/errors";
 import { getSupabase } from "@/lib/supabase/client";
-import type { Customer, Department, Entity, Notification, ThuocTinhKhachHang, VanBan, VanBanChunk } from "@/lib/types";
+import { donTraLoi, type TraLoi } from "@/lib/hoSoForm";
+import type { Customer, Department, Entity, Notification, VanBan, VanBanChunk } from "@/lib/types";
 
 /*
  * GHI bảng trực tiếp (không phải RPC) — supabase.from(...).insert/update/upsert với session người dùng.
@@ -45,13 +46,9 @@ export async function updateEntity(id: string, patch: EntityPatch): Promise<Resu
 
 /* ---------- Khách hàng ghi câu trả lời hồ sơ (onboarding + hỏi bổ sung) — CONTRACT §3.1 ---------- */
 
-// Gộp vào thuoc_tinh hiện có (jsonb ghi đè cả cột). null = "Chưa chắc" — vẫn ghi key. DB kiểm tra kiểu/lua_chon (PT400).
-export async function updateCustomerThuocTinh(customerId: string, patch: ThuocTinhKhachHang): Promise<Result<Customer>> {
-  const cur = await db().from("customers").select("thuoc_tinh").eq("id", customerId).maybeSingle();
-  if (cur.error) return { data: null, error: fromPostgrest(cur.error, cur.status)! };
-  if (!cur.data) return fail("PT404", "Không tìm thấy khách hàng.", 404);
-  const thuoc_tinh = { ...((cur.data as Pick<Customer, "thuoc_tinh">).thuoc_tinh ?? {}), ...patch };
-  const { data, error, status } = await db().from("customers").update({ thuoc_tinh }).eq("id", customerId).select("*").maybeSingle();
+// Ghi hai cột cùng lúc (DB kiểm: key ở thuoc_tinh_trong thì thuoc_tinh[ma] phải null). Bỏ câu trả lời của câu đã ẩn trước khi ghi.
+export async function luuTraLoi(customerId: string, traLoi: TraLoi): Promise<Result<Customer>> {
+  const { data, error, status } = await db().from("customers").update(donTraLoi(traLoi)).eq("id", customerId).select("*").maybeSingle();
   if (error) return { data: null, error: fromPostgrest(error, status)! };
   if (!data) return fail("PT404", "Không tìm thấy khách hàng.", 404);
   return ok(data as Customer);
@@ -59,7 +56,7 @@ export async function updateCustomerThuocTinh(customerId: string, patch: ThuocTi
 
 /* ---------- Onboarding: cập nhật customer + phòng ban ---------- */
 
-export type OnboardingInput = Pick<Customer, "ten_cong_ty" | "nganh" | "quy_mo" | "domains" | "thuoc_tinh"> & {
+export type OnboardingInput = Pick<Customer, "ten_cong_ty" | "nganh" | "quy_mo" | "domains" | "thuoc_tinh" | "thuoc_tinh_trong"> & {
   departments: Pick<Department, "ten_phong_ban" | "slug_phong_ban" | "email_head">[];
 };
 

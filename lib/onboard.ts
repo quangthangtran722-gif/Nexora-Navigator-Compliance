@@ -6,7 +6,8 @@ import { PHONG_BAN, type SlugPhongBan } from "./department-codes.ts";
 import type { FilterKetQuaDayDu } from "@/lib/pipeline/filterDomain";
 import { THUOC_TINH_TU_COT, type GiaTriThuocTinh, type TrangThaiApDung } from "./pipeline/ruleEngine.ts";
 
-export type DinhNghiaThuocTinh = { ma: string; kieu: "boolean" | "number" | "text" | "text_array"; lua_chon: string[] | null };
+// phan: null = trường không hỏi nữa (trường cũ, T4) → đăng ký mới không được gửi
+export type DinhNghiaThuocTinh = { ma: string; kieu: "boolean" | "number" | "text" | "text_array" | "date"; lua_chon: string[] | null; phan?: number | null };
 
 export type OnboardPayload = {
   ten_cong_ty: string;
@@ -85,6 +86,10 @@ export function kiemTraOnboard(
         them(truong, "Thuộc tính chưa có trong danh mục thuoc_tinh_ho_so");
         continue;
       }
+      if (def.phan === null) {
+        them(truong, "Form không hỏi trường này");
+        continue;
+      }
       if (v !== null && !hopKieu(def, v)) {
         them(truong, def.lua_chon ? `Kiểu ${def.kieu}, giá trị thuộc: ${def.lua_chon.join(", ")}` : `Phải là kiểu ${def.kieu}`);
         continue;
@@ -138,6 +143,8 @@ function hopKieu(def: DinhNghiaThuocTinh, v: unknown): boolean {
       return typeof v === "boolean";
     case "number":
       return typeof v === "number" && Number.isFinite(v);
+    case "date":
+      return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
     case "text":
       return typeof v === "string" && trongLuaChon(v);
     case "text_array":

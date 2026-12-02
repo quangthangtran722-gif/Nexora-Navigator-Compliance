@@ -6,104 +6,116 @@ import { MessageCircleQuestion, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ThuocTinhField } from "@/components/nexora/thuoc-tinh-field";
-import { ApDungBadge } from "@/components/nexora/status-badges";
-import { TRANG_THAI_AP_DUNG_LABEL } from "@/lib/labels";
-import { COPY } from "@/lib/copy";
+import { CAU_HOI, COPY } from "@/lib/copy";
 import { useErrorHandler } from "@/lib/data/errors";
-import { updateCustomerThuocTinh } from "@/lib/data/mutations";
+import { luuTraLoi } from "@/lib/data/mutations";
 import { filterThenGenerate, PipelineError, toAppError } from "@/lib/data/pipeline";
-import type { GiaTriThuocTinh } from "@/lib/thuoc-tinh-format";
-import type { Customer, Entity, ThuocTinhHoSo, TrangThaiApDung } from "@/lib/types";
+import { cauHoiBoSung, cauHoiHien, nghiaVuDungTruong, traLoiCau, truongDaDoi, type CauHoi, type TraLoi } from "@/lib/hoSoForm";
+import type { Customer, Diagnostic, Entity, EntityGraphRow, LyDoCanBoSung } from "@/lib/types";
 
 /*
- * "Hỏi bổ sung" — vòng đời chua_du_thong_tin (CONTRACT §3.6):
- *  câu hỏi = thuoc_tinh_thieu → thuoc_tinh_ho_so.cau_hoi → trả lời ghi customers.thuoc_tinh
- *  → gọi lại POST /api/pipeline/filter cho RIÊNG entity đó (rule engine ở backend) → áp dụng thì gọi /generate
- *  → màn cha đọc lại bảng diagnostics để hiển thị (không tính trạng thái áp dụng ở client).
- * Dùng chung ThuocTinhField với onboarding (không tạo luồng nhập liệu mới).
+ * "Cần bổ sung thông tin" (HS2, HE_THONG §9.2 phần 2, §11): câu hỏi gom theo TRƯỜNG — một câu doanh thu cho mọi nghĩa vụ dùng nó.
+ * Trả lời → ghi customers → chạy lại S9 cho ĐÚNG các nghĩa vụ dùng trường vừa đổi (backend, không LLM) → áp dụng thì soạn việc
+ * → màn cha đọc lại diagnostics. Nghĩa vụ thiếu vì lý do khác hồ sơ vẫn liệt kê kèm lý do: người đầu mối phải thấy chúng.
  */
 
 type Props = {
   customer: Customer;
-  entity: Entity;
-  thuocTinhThieu: string[]; // hợp các mã thiếu của mọi diagnostic cùng entity
-  dict: ThuocTinhHoSo[];
-  onDone: (r: { entityTen: string; status: TrangThaiApDung | null; error?: string }) => void;
+  diagnostics: Diagnostic[]; // chỉ dòng chua_du_thong_tin
+  entities: Entity[];
+  graph: EntityGraphRow[];
+  cauHoi: CauHoi[];
+  onDone: (message: string) => void;
 };
 
-export function HoiBoSungCard({ customer, entity, thuocTinhThieu, dict, onDone }: Props) {
-  const questions = thuocTinhThieu.map((ma) => dict.find((t) => t.ma === ma)).filter((t): t is ThuocTinhHoSo => !!t);
-  const [answers, setAnswers] = useState<Record<string, GiaTriThuocTinh | undefined>>(() =>
-    Object.fromEntries(questions.map((q) => [q.ma, customer.thuoc_tinh[q.ma] ?? undefined])),
-  );
+const THU_TU: LyDoCanBoSung[] = ["thu_vien_chua_du", "can_chuyen_mon"];
+
+export function HoiBoSung({ customer, diagnostics, entities, graph, cauHoi, onDone }: Props) {
+  const [traLoi, setTraLoi] = useState<TraLoi>({ thuoc_tinh: customer.thuoc_tinh, thuoc_tinh_trong: customer.thuoc_tinh_trong });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<TrangThaiApDung | null>(null);
   const handleError = useErrorHandler();
 
-  const unanswered = questions.filter((q) => answers[q.ma] === undefined);
+  const { hoi, khongHoi } = cauHoiBoSung(cauHoi, diagnostics.flatMap((d) => d.thuoc_tinh_thieu));
+  const hien = cauHoiHien(hoi, traLoi.thuoc_tinh);
+  const coDoi = JSON.stringify(traLoi) !== JSON.stringify({ thuoc_tinh: customer.thuoc_tinh, thuoc_tinh_trong: customer.thuoc_tinh_trong });
+
+  const tenNghiaVu = (ds: Diagnostic[]) => [...new Set(ds.map((d) => d.entity_id))].map((id) => entities.find((e) => e.id === id)).filter((e): e is Entity => !!e);
+  const khac = [
+    ...THU_TU.map((l) => ({ khoa: l as string, tieuDe: CAU_HOI.lyDo[l], muc: tenNghiaVu(diagnostics.filter((d) => d.ly_do.includes(l))) })),
+    { khoa: "khong_hoi", tieuDe: CAU_HOI.khongHoi, muc: tenNghiaVu(diagnostics.filter((d) => d.thuoc_tinh_thieu.some((m) => khongHoi.includes(m)))) },
+  ].filter((n) => n.muc.length > 0);
 
   async function submit() {
     setBusy(true);
     setError(null);
-    // undefined = chưa đụng tới → không gửi; null = "Chưa chắc" → vẫn ghi null (không xoá key)
-    const patch = Object.fromEntries(Object.entries(answers).filter(([, v]) => v !== undefined)) as Record<string, GiaTriThuocTinh>;
-    const { error: err } = await updateCustomerThuocTinh(customer.id, patch);
+    const { data, error: err } = await luuTraLoi(customer.id, traLoi);
     if (err) {
       setBusy(false);
-      return setError(handleError(err)); // PT400: thuộc tính sai kiểu / ngoài lua_chon — message tiếng Việt từ DB
+      return setError(handleError(err)); // PT400: giá trị sai kiểu / ngoài lựa chọn — message từ DB
     }
-    let status: TrangThaiApDung | null = null;
-    let failMsg: string | undefined;
+    const ids = nghiaVuDungTruong(truongDaDoi(customer.thuoc_tinh, data.thuoc_tinh), entities, graph);
     try {
-      // filter (riêng entity này) → nếu áp dụng thì generate (lặp tới khi hết) — filter không tự gọi generate
-      const { filter } = await filterThenGenerate({ customer_id: customer.id, entity_id: entity.id });
-      // ket_qua = [] → entity không còn được duyệt / văn bản không active: hợp lệ, không phải lỗi
-      status = filter.ket_qua[0]?.trang_thai_ap_dung ?? null;
-      setResult(status);
+      if (ids.length > 0) {
+        const { filter } = await filterThenGenerate({ customer_id: customer.id, entity_ids: ids });
+        onDone(CAU_HOI.daCapNhat(filter.ket_qua.length, filter.ket_qua.filter((k) => k.trang_thai_ap_dung === "chua_du_thong_tin").length));
+      } else onDone(CAU_HOI.daLuu);
     } catch (e) {
-      failMsg = (e instanceof PipelineError ? handleError(toAppError(e)) : null) ?? COPY.state.saveError;
-      setError(failMsg);
+      // Câu trả lời đã lưu; chỉ bước đối chiếu lại hỏng
+      const chiTiet = (e instanceof PipelineError ? handleError(toAppError(e)) : null) ?? COPY.state.saveError;
+      setError(`${CAU_HOI.luuNhungChuaDoiChieu} ${chiTiet}`);
     }
     setBusy(false);
-    onDone({ entityTen: entity.ten_entity, status, error: failMsg });
   }
 
   return (
-    <Card className="ring-1 ring-status-chua-du-tt/30">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <MessageCircleQuestion className="size-4 text-status-chua-du-tt" aria-hidden /> {entity.ten_entity}
-        </CardTitle>
-        <CardDescription>
-          Nexora cần thêm thông tin để xác định nghĩa vụ này có áp dụng cho công ty hay không. Trả lời {questions.length} câu dưới đây, chọn
-          &quot;Chưa chắc&quot; nếu chưa có số liệu.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-5">
-        {questions.map((q) => (
-          <ThuocTinhField key={q.ma} tt={q} value={answers[q.ma]} onChange={(v) => setAnswers((a) => ({ ...a, [q.ma]: v }))} />
-        ))}
-        {result && (
-          <p className="flex flex-wrap items-center gap-2 text-sm" role="status">
-            Kết quả mới: <ApDungBadge status={result} />
-            {result === "chua_du_thong_tin" && <span className="text-muted-foreground">— vẫn còn thiếu thông tin.</span>}
-            {(result === "ap_dung" || result === "sap_ap_dung") && <span className="text-muted-foreground">— nghĩa vụ đã có trong danh sách chờ xác nhận bên dưới.</span>}
-            {result === "khong_ap_dung" && <span className="text-muted-foreground">— {TRANG_THAI_AP_DUNG_LABEL.khong_ap_dung.toLowerCase()} với công ty.</span>}
-          </p>
-        )}
-        {error && (
-          <p className="bg-destructive/10 px-3 py-2 text-sm text-destructive" role="alert">
-            {error}
-          </p>
-        )}
-      </CardContent>
-      <CardFooter className="flex-wrap gap-2">
-        <Button onClick={submit} disabled={busy || unanswered.length === questions.length}>
-          <Send /> Lưu câu trả lời
-        </Button>
-        {unanswered.length > 0 && <span className="text-xs text-muted-foreground">Còn {unanswered.length} câu chưa trả lời</span>}
-      </CardFooter>
-    </Card>
+    <div className="space-y-3">
+      {hien.length > 0 && (
+        <Card className="ring-1 ring-status-chua-du-tt/30">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <MessageCircleQuestion className="size-4 text-status-chua-du-tt" aria-hidden /> {CAU_HOI.tieuDe}
+            </CardTitle>
+            <CardDescription>{CAU_HOI.moTa}</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            {hien.map((c) => (
+              <ThuocTinhField
+                key={c.ma}
+                cauHoi={c}
+                value={traLoi.thuoc_tinh[c.ma]}
+                trong={traLoi.thuoc_tinh_trong[c.ma]}
+                onChange={(v, l) => setTraLoi((t) => traLoiCau(t, c.ma, v, l))}
+              />
+            ))}
+            {error && (
+              <p className="bg-destructive/10 px-3 py-2 text-sm text-destructive" role="alert">
+                {error}
+              </p>
+            )}
+          </CardContent>
+          <CardFooter>
+            <Button onClick={submit} disabled={busy || !coDoi}>
+              <Send /> {CAU_HOI.luu}
+            </Button>
+          </CardFooter>
+        </Card>
+      )}
+
+      {khac.map((n) => (
+        <details key={n.khoa} className="border bg-card px-4 py-3 text-sm">
+          <summary className="cursor-pointer">
+            {n.tieuDe} ({n.muc.length})
+          </summary>
+          <ul className="mt-2 space-y-1">
+            {n.muc.map((e) => (
+              <li key={e.id}>
+                {e.ten_entity} <span className="text-xs text-muted-foreground">{e.dieu_khoan}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
   );
 }

@@ -41,7 +41,9 @@ export type TrangThaiChunk = "cho_xu_ly" | "dang_xu_ly" | "da_trich_xuat" | "hoa
 
 export type QuyMo = "nho" | "vua" | "lon";
 
-export type KieuThuocTinh = "boolean" | "number" | "text" | "text_array";
+export type KieuThuocTinh = "boolean" | "number" | "text" | "text_array" | "date"; // date: migration 010
+
+export type LyDoCanBoSung = "thu_vien_chua_du" | "ho_so_thieu" | "can_chuyen_mon"; // migration 009
 
 export type PipelineName = "extract_entities" | "filter_domain" | "generate_diagnostic";
 
@@ -63,6 +65,7 @@ export type Customer = {
   quy_mo: QuyMo | null;
   domains: string[]; // lĩnh vực đăng ký theo dõi; [] = chưa chọn
   thuoc_tinh: ThuocTinhKhachHang; // câu trả lời onboarding + hỏi bổ sung
+  thuoc_tinh_trong: Record<string, "khong_chac" | "khong_muon_tra_loi">; // lý do để trống, thuoc_tinh[ma] = null (migration 010)
   created_at: string;
   updated_at: string;
 };
@@ -80,6 +83,7 @@ export type ThuocTinhHoSo = {
   lua_chon: string[] | null; // chỉ cho text/text_array; null = nhập tự do
   don_vi: string | null;
   mo_ta: string | null;
+  phan: 1 | 2 | null; // 1 đăng ký · 2 hỏi bổ sung · null không hỏi nữa (migration 010)
   created_at: string;
 };
 
@@ -142,6 +146,7 @@ export type DieuKienMayDoc =
   | { thuoc_tinh: string; toan_tu: "eq" | "neq" | "gt" | "gte" | "lt" | "lte"; gia_tri: number } // kieu number
   | { thuoc_tinh: string; toan_tu: "in" | "not_in"; gia_tri: number[] } // kieu number
   | { thuoc_tinh: string; toan_tu: "eq" | "neq"; gia_tri: string } // kieu text
+  | { thuoc_tinh: string; toan_tu: "eq" | "neq" | "gt" | "gte" | "lt" | "lte"; gia_tri: string } // kieu date, YYYY-MM-DD
   | { thuoc_tinh: string; toan_tu: "in" | "not_in"; gia_tri: string[] } // kieu text
   | { thuoc_tinh: string; toan_tu: "contains"; gia_tri: string } // kieu text_array
   | { thuoc_tinh: string; toan_tu: "contains_any"; gia_tri: string[] }; // kieu text_array
@@ -191,7 +196,8 @@ export type Diagnostic = {
   entity_id: string; // luôn là hanh_vi đã duyệt
   department_id: string;
   trang_thai_ap_dung: TrangThaiApDung;
-  thuoc_tinh_thieu: string[]; // ma thuộc tính cần hỏi bổ sung; ≠ [] khi và chỉ khi chua_du_thong_tin
+  ly_do: LyDoCanBoSung[]; // ≠ [] khi và chỉ khi chua_du_thong_tin (migration 009)
+  thuoc_tinh_thieu: string[]; // ma thuộc tính cần hỏi bổ sung; ≠ [] thì ly_do có ho_so_thieu
   noi_dung_diagnostic: string | null; // AI viết; null = chưa generate
   filter_run_id: string;
   generate_run_id: string | null;

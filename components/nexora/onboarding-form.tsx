@@ -18,16 +18,17 @@ import { PageHeader } from "@/components/nexora/page-header";
 import { Stepper } from "@/components/nexora/progress";
 import { ApDungBadge } from "@/components/nexora/status-badges";
 import { ThuocTinhField } from "@/components/nexora/thuoc-tinh-field";
-import { AUTH, COPY, HO_SO } from "@/lib/copy";
+import { COPY, HO_SO } from "@/lib/copy";
 import { PHONG_BAN, PHONG_BAN_LABEL } from "@/lib/department-codes";
-import { domainLabel, KNOWN_DOMAINS, QUY_MO_LABEL } from "@/lib/labels";
+import { domainLabel, KNOWN_DOMAINS } from "@/lib/labels";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { combine, ok, useErrorHandler } from "@/lib/data/errors";
-import { saveOnboarding } from "@/lib/data/mutations";
+import { luuTraLoi, saveOnboarding } from "@/lib/data/mutations";
 import { dangKyDoanhNghiep, lamMoiPhien, OnboardError, quetLaiDoanhNghiep, type OnboardKetQua } from "@/lib/data/onboard";
 import { generateAll } from "@/lib/data/pipeline";
-import { getCustomer, getDepartments, getNganh, getThuocTinhHoSo } from "@/lib/data/queries";
+import { getCauHoiHoSo, getCustomer, getDepartments, getThuocTinhHoSo } from "@/lib/data/queries";
 import { useQuery } from "@/lib/data/use-query";
+import { cauHoiHien, donTraLoi, traLoiCau, type TraLoi } from "@/lib/hoSoForm";
 import {
   onboardingSchema,
   onboardingSchemaDangKy,
@@ -39,10 +40,8 @@ import {
   onboardingStep4DangKy,
   toFieldErrors,
 } from "@/lib/schemas";
-import type { GiaTriThuocTinh } from "@/lib/thuoc-tinh-format";
 import type { QuyMo, ThuocTinhHoSo, TrangThaiApDung } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { THUOC_TINH_TU_COT } from "@/lib/pipeline/ruleEngine";
 
 /*
  * Hồ sơ doanh nghiệp (URL /onboarding giữ nguyên) — 4 bước. 2 chế độ, CÙNG 1 màn kết quả (CONTRACT §8):
@@ -53,13 +52,12 @@ import { THUOC_TINH_TU_COT } from "@/lib/pipeline/ruleEngine";
  *    departments như cũ → POST /api/onboard/{id} quét lại để có cùng dạng kết quả.
  * Sau đối chiếu: tạo việc cần làm (/api/pipeline/generate, AI viết draft chờ người đầu mối duyệt); lỗi bước này
  * không làm mất kết quả — người dùng vẫn bấm "Tạo việc cần làm" ở trang Xác nhận nghĩa vụ.
- * Bước 3 render câu hỏi TỪ thuoc_tinh_ho_so, không hard-code; nganh/quy_mo là cột riêng, không hỏi lại trong thuoc_tinh.
+ * Bước 3 (HS1, HE_THONG §9.2 phần 1): câu hỏi từ cau_hoi_ho_so() — chỉ trường mà quy định đã duyệt dùng tới, kèm căn cứ, lọc
+ * hien_khi. Không hỏi ngành, quy mô (không thuộc §9.2); hồ sơ cũ giữ giá trị. Phần 2 chỉ hỏi ở "Cần bổ sung thông tin".
  */
 
-const CHUA_CHON = "chua_chon";
 const TU_NHAN = "tu_nhan"; // Select không nhận value "" → giá trị riêng cho "Tự nhận diện theo tên phòng"
 
-const QUY_MO_ITEMS = [{ value: CHUA_CHON, label: HO_SO.chuaChon }, ...(Object.keys(QUY_MO_LABEL) as QuyMo[]).map((q) => ({ value: q, label: QUY_MO_LABEL[q] }))];
 const PHONG_BAN_ITEMS = PHONG_BAN.map((s) => ({ value: s, label: PHONG_BAN_LABEL[s] }));
 const PHONG_BAN_ITEMS_DANG_KY = [{ value: TU_NHAN, label: HO_SO.loaiPhongTuNhan }, ...PHONG_BAN_ITEMS];
 const DOMAIN_HINT: Record<string, string> = {
@@ -73,17 +71,17 @@ type DeptState = { ten_phong_ban: string; slug_phong_ban: string; email_head: st
 type FormState = {
   ten_cong_ty: string;
   ma_so_thue: string;
-  nganh: string;
-  quy_mo: QuyMo | typeof CHUA_CHON;
+  nganh: string | null;
+  quy_mo: QuyMo | null;
   domains: string[];
-  thuoc_tinh: Record<string, GiaTriThuocTinh | undefined>;
+  traLoi: TraLoi;
   departments: DeptState[];
 };
 // kq null = doanh nghiệp đã lưu nhưng đối chiếu lỗi → hiện nút "Đối chiếu lại"
 type Done = { id: string; kq: OnboardKetQua | null };
 
 const EMPTY_DEPT: DeptState = { ten_phong_ban: "", slug_phong_ban: "", email_head: "" };
-const EMPTY: FormState = { ten_cong_ty: "", ma_so_thue: "", nganh: "", quy_mo: CHUA_CHON, domains: [], thuoc_tinh: {}, departments: [EMPTY_DEPT] };
+const EMPTY: FormState = { ten_cong_ty: "", ma_so_thue: "", nganh: null, quy_mo: null, domains: [], traLoi: { thuoc_tinh: {}, thuoc_tinh_trong: {} }, departments: [EMPTY_DEPT] };
 
 // Lỗi từng trường từ API (chi_tiet) → key lỗi của form + câu tiếng Việt cho người dùng (không lộ mã nội bộ)
 function loiTuApi(e: OnboardError): Record<string, string> {
@@ -146,10 +144,8 @@ export function OnboardingForm() {
   // Chưa gắn doanh nghiệp → đăng ký mới. Chốt theo lúc mở form: sau khi đăng ký, refreshSession làm customerId có giá trị
   const [laDangKy] = useState(() => !customerId);
   const handleError = useErrorHandler();
-  // Câu hỏi hồ sơ đọc từ bảng thuoc_tinh_ho_so, danh sách ngành từ bảng nganh — KHÔNG hard-code
-  const dictQuery = useQuery(() => combine({ dict: getThuocTinhHoSo(), nganh: getNganh() }), []);
+  const dictQuery = useQuery(() => combine({ dict: getThuocTinhHoSo(), cauHoi: getCauHoiHoSo() }), []);
   const dict = dictQuery.data?.dict ?? [];
-  const nganhItems = [...(dictQuery.data?.nganh ?? [])].sort((a, b) => a.ten_hien_thi.localeCompare(b.ten_hien_thi, "vi")).map((n) => ({ value: n.ma, label: n.ten_hien_thi }));
 
   // Hồ sơ đã có → điền sẵn câu trả lời cũ để sửa, không bắt khai lại từ đầu
   const profile = useQuery(
@@ -163,10 +159,10 @@ export function OnboardingForm() {
     setData({
       ten_cong_ty: c.ten_cong_ty,
       ma_so_thue: c.ma_so_thue ?? "",
-      nganh: c.nganh ?? "",
-      quy_mo: c.quy_mo ?? CHUA_CHON,
+      nganh: c.nganh,
+      quy_mo: c.quy_mo,
       domains: c.domains,
-      thuoc_tinh: c.thuoc_tinh,
+      traLoi: { thuoc_tinh: c.thuoc_tinh, thuoc_tinh_trong: c.thuoc_tinh_trong },
       departments: ds.length ? ds.map((d) => ({ ten_phong_ban: d.ten_phong_ban, slug_phong_ban: d.slug_phong_ban, email_head: d.email_head ?? "" })) : [EMPTY_DEPT],
     });
   }
@@ -179,8 +175,8 @@ export function OnboardingForm() {
 
   // Lĩnh vực: lấy từ danh mục thuoc_tinh_ho_so.domain (thêm lĩnh vực mới chỉ cần thêm dòng trong DB) + lĩnh vực hồ sơ đang có
   const domainList = [...new Set([...KNOWN_DOMAINS, ...dict.flatMap((t) => (t.domain ? [t.domain] : [])), ...data.domains])];
-  // Câu hỏi: dùng chung (domain null) + theo lĩnh vực đã chọn; nganh, quy_mo là cột riêng ở bước 1 → không hỏi lại
-  const questions = dict.filter((t) => !THUOC_TINH_TU_COT.includes(t.ma) && (t.domain === null || data.domains.includes(t.domain)));
+  // Phần 1, không lọc theo lĩnh vực: trường §9.2 dùng chung cho cả ba luật
+  const questions = cauHoiHien((dictQuery.data?.cauHoi ?? []).filter((c) => c.phan === 1), data.traLoi.thuoc_tinh);
 
   const stepSchemas = laDangKy
     ? ([onboardingStep1DangKy, onboardingStep2, onboardingStep3, onboardingStep4DangKy] as const)
@@ -191,11 +187,11 @@ export function OnboardingForm() {
     return {
       ten_cong_ty: data.ten_cong_ty,
       ...(laDangKy ? { ma_so_thue: data.ma_so_thue } : {}),
-      nganh: data.nganh === "" ? null : data.nganh, // mã ngành từ bảng nganh
-      quy_mo: data.quy_mo === CHUA_CHON ? null : data.quy_mo,
+      nganh: data.nganh,
+      quy_mo: data.quy_mo,
       domains: data.domains,
-      // Chưa trả lời (undefined) → không gửi key; "Chưa chắc" → null. Bỏ câu của lĩnh vực đã bỏ chọn.
-      thuoc_tinh: Object.fromEntries(Object.entries(data.thuoc_tinh).filter(([ma, v]) => v !== undefined && questions.some((q) => q.ma === ma))),
+      // Sửa hồ sơ ghi đè cả cột → gửi đủ mọi câu đã trả lời (kể cả phần 2), trừ câu đã ẩn
+      ...donTraLoi(data.traLoi),
       departments: data.departments.map((d) => ({
         ...d,
         slug_phong_ban: d.slug_phong_ban === TU_NHAN ? "" : d.slug_phong_ban,
@@ -243,6 +239,12 @@ export function OnboardingForm() {
         thuoc_tinh: p.thuoc_tinh,
         phong_ban: p.departments.map((d) => ({ ten_phong_ban: d.ten_phong_ban, slug_phong_ban: d.slug_phong_ban, email_head: d.email_head })),
       }, () => setDangDoiChieu(true));
+      // Lý do để trống không có trong onboard_customer → ghi ngay sau khi phiên có customer_id (RLS). Không đổi kết luận S9
+      // (cả hai lý do đều là null); hỏng thì chỉ mất số đo tỉ lệ từ chối trả lời của hồ sơ này.
+      if (Object.keys(p.thuoc_tinh_trong).length > 0) {
+        const { error } = await luuTraLoi(kq.khach_hang_id, { thuoc_tinh: p.thuoc_tinh, thuoc_tinh_trong: p.thuoc_tinh_trong });
+        if (error) console.warn("[Nexora] Không lưu được lý do để trống", error);
+      }
       await taoViec(kq.khach_hang_id, kq);
       setDone({ id: kq.khach_hang_id, kq });
     } catch (e) {
@@ -287,16 +289,13 @@ export function OnboardingForm() {
   // màn đó giữ thêm ~2 giây cho bộ đếm chạy tới số thật rồi mới sang màn kết quả (moKetQua)
   const dangGui = dangDoiChieu || (busy && step === HO_SO.buoc.length - 1);
   if ((!done && dangGui) || (done?.kq && !moKetQua)) {
-    const tenNganh = nganhItems.find((n) => n.value === data.nganh)?.label;
     return (
       <>
         {header}
         <DoiChieuTrucQuan
           hoSo={[
-            ...(tenNganh ? [tenNganh] : []),
-            ...(data.quy_mo !== CHUA_CHON ? [`Quy mô ${QUY_MO_LABEL[data.quy_mo as QuyMo].toLowerCase()}`] : []),
             ...data.domains.map(domainLabel),
-            HO_SO.doiChieu.traLoi(Object.values(data.thuoc_tinh).filter((v) => v !== undefined).length),
+            HO_SO.doiChieu.traLoi(Object.values(data.traLoi.thuoc_tinh).filter((v) => v !== null).length),
           ]}
           phongBan={data.departments.map((d) => d.ten_phong_ban.trim()).filter(Boolean)}
           kq={done?.kq ?? null}
@@ -359,34 +358,6 @@ export function OnboardingForm() {
                   />
                 </FormField>
               )}
-              <FormField label={HO_SO.nganh} error={errors.nganh}>
-                <Select items={nganhItems} value={data.nganh || null} onValueChange={(v) => update({ nganh: (v as string | null) ?? "" })}>
-                  <SelectTrigger className="w-full sm:w-80" aria-invalid={!!errors.nganh}>
-                    <SelectValue placeholder={HO_SO.nganhPh} />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {nganhItems.map((n) => (
-                      <SelectItem key={n.value} value={n.value}>
-                        {n.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </FormField>
-              <FormField label={HO_SO.quyMo} error={errors.quy_mo}>
-                <Select items={QUY_MO_ITEMS} value={data.quy_mo} onValueChange={(v) => update({ quy_mo: ((v as string | null) ?? CHUA_CHON) as FormState["quy_mo"] })}>
-                  <SelectTrigger className="w-full sm:w-56">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {QUY_MO_ITEMS.map((q) => (
-                      <SelectItem key={q.value} value={q.value}>
-                        {q.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </FormField>
             </>
           )}
 
@@ -420,9 +391,10 @@ export function OnboardingForm() {
               {questions.map((q) => (
                 <ThuocTinhField
                   key={q.ma}
-                  tt={q}
-                  value={data.thuoc_tinh[q.ma]}
-                  onChange={(v) => update({ thuoc_tinh: { ...data.thuoc_tinh, [q.ma]: v } })}
+                  cauHoi={q}
+                  value={data.traLoi.thuoc_tinh[q.ma]}
+                  trong={data.traLoi.thuoc_tinh_trong[q.ma]}
+                  onChange={(v, lyDo) => setData((d) => ({ ...d, traLoi: traLoiCau(d.traLoi, q.ma, v, lyDo) }))}
                   error={errors[`thuoc_tinh.${q.ma}`]}
                 />
               ))}

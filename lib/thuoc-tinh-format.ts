@@ -1,24 +1,17 @@
+import { TU_DIEN_HO_SO_V1 } from "@/lib/tuDienHoSo";
 import type { DieuKienMayDoc, ThuocTinhHoSo, ThuocTinhKhachHang } from "@/lib/types";
 
 // Hiển thị giá trị thuộc tính / điều kiện áp dụng cho người đọc (tiếng Việt).
-// Mã lựa chọn (lua_chon) không hiện ra giao diện (wording v1): nhãn đọc từ mo_ta của chính câu hỏi khi mo_ta có dạng
+// Mã lựa chọn (lua_chon) không hiện ra giao diện (wording v1). Trường từ điển v1: nhãn ở lib/tuDienHoSo.ts. Trường cũ: mo_ta dạng
 // "Nhãn: mã_1 = Tên 1; mã_2 = Tên 2." (dữ liệu backend seed) — frontend không tự đặt nhãn. Không có nhãn thì hiện mã.
 
 export type GiaTriThuocTinh = ThuocTinhKhachHang[string];
 
 // Bảng nhãn có thể đứng sau một câu mô tả: "Chọn nhiều. Nhãn: ..." hoặc "Nhãn hiển thị: ..."
 const NHAN_RE = /Nhãn(?: hiển thị)?\s*:/i;
-// Mã nội bộ dạng snake_case (vd ban_hang_qua_san_tmdt) — mô tả có mã là ghi chú cho người nhập liệu, không hiện cho khách
-const MA_NOI_BO_RE = /[a-z0-9]+_[a-z0-9_]+/;
+type CoLuaChon = { ma: string; lua_chon: string[] | null; mo_ta?: string | null };
 
-// Phần mô tả hiển thị cho người trả lời: bỏ bảng nhãn, bỏ ghi chú có mã nội bộ. Không còn gì → null.
-export function moTaHienThi(tt: ThuocTinhHoSo): string | null {
-  const m = tt.mo_ta?.split(NHAN_RE)[0].trim();
-  if (!m || MA_NOI_BO_RE.test(m)) return null;
-  return m;
-}
-
-export function nhanLuaChon(tt: ThuocTinhHoSo | undefined): Record<string, string> {
+function nhanLuaChon(tt: CoLuaChon | undefined): Record<string, string> {
   if (!tt?.mo_ta || !NHAN_RE.test(tt.mo_ta)) return {};
   return Object.fromEntries(
     tt.mo_ta
@@ -34,11 +27,13 @@ const nhanDuPhong = (ma: string) => {
   const s = ma.replace(/_/g, " ");
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
-export const tenLuaChon = (tt: ThuocTinhHoSo | undefined, ma: string) => nhanLuaChon(tt)[ma] ?? (tt?.lua_chon?.includes(ma) ? nhanDuPhong(ma) : ma);
+export const tenLuaChon = (tt: CoLuaChon | undefined, ma: string) =>
+  TU_DIEN_HO_SO_V1.find((t) => t.ma === tt?.ma)?.lua_chon?.find((l) => l.gia_tri === ma)?.nhan ??
+  nhanLuaChon(tt)[ma] ?? (tt?.lua_chon?.includes(ma) ? nhanDuPhong(ma) : ma);
 
-export function formatGiaTri(tt: ThuocTinhHoSo | undefined, v: GiaTriThuocTinh | undefined): string {
+export function formatGiaTri(tt: (CoLuaChon & { don_vi?: string | null }) | undefined, v: GiaTriThuocTinh | undefined): string {
   if (v === undefined) return "Chưa trả lời";
-  if (v === null) return "Chưa chắc";
+  if (v === null) return "Chưa có thông tin";
   if (typeof v === "boolean") return v ? "Có" : "Không";
   if (typeof v === "number") return `${v.toLocaleString("vi-VN")}${tt?.don_vi ? ` ${tt.don_vi}` : ""}`;
   if (Array.isArray(v)) return v.length ? v.map((x) => tenLuaChon(tt, String(x))).join(", ") : "Không có";
@@ -64,6 +59,7 @@ export const TOAN_TU_THEO_KIEU: Record<ThuocTinhHoSo["kieu"], DieuKienMayDoc["to
   number: ["eq", "neq", "gt", "gte", "lt", "lte", "in", "not_in"],
   text: ["eq", "neq", "in", "not_in"],
   text_array: ["contains", "contains_any"],
+  date: ["eq", "neq", "gt", "gte", "lt", "lte"],
 };
 
 export function formatDieuKien(dk: DieuKienMayDoc, dict: ThuocTinhHoSo[]): string {

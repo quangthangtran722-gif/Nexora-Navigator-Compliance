@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ErrorBlock, LoadingBlock } from "@/components/nexora/data-state";
 import { DiagnosticBody } from "@/components/nexora/diagnostic-body";
 import { EmptyGroupLine, GroupHeader } from "@/components/nexora/group-header";
-import { HoiBoSungCard } from "@/components/nexora/hoi-bo-sung";
+import { HoiBoSung } from "@/components/nexora/hoi-bo-sung";
 import { ItemActions, ItemList, ItemMeta, ItemRow } from "@/components/nexora/item-row";
 import { ApDungBadge, DuyetBadge } from "@/components/nexora/status-badges";
 import { TabBar } from "@/components/nexora/tab-bar";
@@ -21,6 +21,7 @@ import { TRANG_THAI_AP_DUNG_LABEL } from "@/lib/labels";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { combine, useErrorHandler } from "@/lib/data/errors";
 import {
+  getCauHoiHoSo,
   getChunks,
   getCustomer,
   getDepartments,
@@ -82,6 +83,7 @@ export function DiagnosticReview() {
         entities: getEntities(),
         graph: getEntityGraph(),
         dict: getThuocTinhHoSo(),
+        cauHoi: getCauHoiHoSo(),
         chunks: getChunks(),
         vanBan: getVanBanList(),
         lyDo: getLyDoDoiChieu(customerId!),
@@ -96,16 +98,13 @@ export function DiagnosticReview() {
   }, [res.loading]);
   if (res.loading) return <LoadingBlock kieu="danhSach" />;
   if (res.error) return <ErrorBlock error={res.error} onRetry={refresh} />;
-  const { customer, departments, diagnostics, entities, graph, dict, chunks, vanBan, lyDo } = res.data!;
+  const { customer, departments, diagnostics, entities, graph, dict, cauHoi, chunks, vanBan, lyDo } = res.data!;
 
   const vanBanOf = (e?: Entity) => vanBan.find((v) => v.id === chunks.find((c) => c.id === e?.chunk_id)?.van_ban_id);
   const contextOf = (entityId: string) => graph.filter((g) => g.target_id === entityId && g.source_trang_thai_duyet === "da_duyet");
 
-  // Cần bổ sung thông tin: gộp theo nghĩa vụ (nhiều phòng ban cùng 1 câu hỏi)
-  const thieuTheoEntity = new Map<string, string[]>();
-  for (const d of diagnostics.filter((x) => x.trang_thai_ap_dung === "chua_du_thong_tin")) {
-    thieuTheoEntity.set(d.entity_id, [...new Set([...(thieuTheoEntity.get(d.entity_id) ?? []), ...d.thuoc_tinh_thieu])]);
-  }
+  // Cần bổ sung thông tin: câu hỏi gom theo trường trong HoiBoSung; số ở tiêu đề đếm theo nghĩa vụ
+  const canBoSung = diagnostics.filter((x) => x.trang_thai_ap_dung === "chua_du_thong_tin");
 
   // Tab trên link không còn tồn tại (phòng ban đã đổi) → về "Tất cả"
   const tabHienTai = tab === ALL || departments.some((d) => d.id === tab) ? tab : ALL;
@@ -127,25 +126,21 @@ export function DiagnosticReview() {
         </p>
       )}
 
-      {thieuTheoEntity.size > 0 && (
+      {canBoSung.length > 0 && (
         <section id="hoi-bo-sung" className="scroll-mt-20 space-y-3">
-          <h2 className="text-base font-semibold">{XAC_NHAN.canBoSung(thieuTheoEntity.size)}</h2>
-          {[...thieuTheoEntity].map(([entityId, thieu]) => {
-            const entity = entities.find((e) => e.id === entityId);
-            return !entity ? null : (
-              <HoiBoSungCard
-                key={entityId}
-                customer={customer}
-                entity={entity}
-                thuocTinhThieu={thieu}
-                dict={dict}
-                onDone={({ entityTen, status, error }) => {
-                  setFlash(error ? `${entityTen}: ${error}` : status ? XAC_NHAN.ketQuaMoi(entityTen, TRANG_THAI_AP_DUNG_LABEL[status]) : XAC_NHAN.daLuuTraLoi(entityTen));
-                  refresh();
-                }}
-              />
-            );
-          })}
+          <h2 className="text-base font-semibold">{XAC_NHAN.canBoSung(new Set(canBoSung.map((d) => d.entity_id)).size)}</h2>
+          <HoiBoSung
+            key={customer.updated_at} // hồ sơ đổi → nạp lại câu trả lời đã lưu
+            customer={customer}
+            diagnostics={canBoSung}
+            entities={entities}
+            graph={graph}
+            cauHoi={cauHoi}
+            onDone={(m) => {
+              setFlash(m);
+              refresh();
+            }}
+          />
         </section>
       )}
 

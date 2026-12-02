@@ -180,6 +180,28 @@ export const TONG_QUAN = {
   moiCapNhat: "Mới cập nhật",
 } as const;
 
+/* ---------- Câu hỏi hồ sơ (form đăng ký + cần bổ sung thông tin) ---------- */
+export const CAU_HOI = {
+  co: "Có",
+  khong: "Không",
+  chonMot: "Chọn 1 phương án",
+  trong: { khong_chac: "Không chắc", khong_muon_tra_loi: "Không muốn trả lời" },
+  canCu: (s: string) => `Cần cho: ${s}`,
+  tieuDe: "Trả lời để xác định nghĩa vụ",
+  moTa: "Mỗi câu dùng cho mọi nghĩa vụ ghi ở dòng “Cần cho”. Để trống thì các nghĩa vụ đó vẫn cần bổ sung thông tin.",
+  luu: "Lưu câu trả lời",
+  daLuu: "Đã lưu câu trả lời.",
+  daCapNhat: (n: number, con: number) => `Đã đối chiếu lại ${n} nghĩa vụ, còn ${con} nghĩa vụ cần bổ sung thông tin.`,
+  luuNhungChuaDoiChieu: "Câu trả lời đã lưu nhưng chưa đối chiếu lại được.",
+  // Lý do không hỏi được công ty
+  lyDo: {
+    thu_vien_chua_du: "Thư viện pháp lý chưa đủ căn cứ để kết luận",
+    can_chuyen_mon: "Cần người có chuyên môn xem xét",
+    ho_so_thieu: "Hồ sơ còn thiếu thông tin",
+  },
+  khongHoi: "Thiếu một thông tin mà hồ sơ hiện không hỏi",
+} as const;
+
 /* ---------- Hồ sơ doanh nghiệp (mục 3.5) ---------- */
 export const HO_SO = {
   buoc: ["Thông tin công ty", "Lĩnh vực theo dõi", "Đặc điểm hoạt động", "Phòng ban & người phụ trách"] as const,
@@ -191,8 +213,8 @@ export const HO_SO = {
   quyMo: "Quy mô doanh nghiệp",
   chuaChon: "Chưa chọn",
   linhVucHoi: "Công ty cần theo dõi quy định thuộc lĩnh vực nào?",
-  dacDiemMoTa: "Trả lời để Nexora xác định nghĩa vụ áp dụng cho công ty. Chưa có số liệu thì chọn \"Chưa chắc\" — Nexora sẽ hỏi lại khi cần.",
-  dacDiemRong: "Chọn ít nhất một lĩnh vực ở bước trước.",
+  dacDiemMoTa: "Trả lời để xác định nghĩa vụ áp dụng cho công ty. Chưa rõ thì chọn “Không chắc”.",
+  dacDiemRong: "Chưa có quy định nào trong thư viện cần thêm thông tin ở bước này. Bấm tiếp tục để khai phòng ban.",
   phongMoTa: "Đặt tên phòng ban theo cách công ty đang gọi; chọn loại phòng ban để Nexora giao việc đúng nơi.",
   tenPhong: "Tên phòng ban",
   loaiPhong: "Loại phòng ban",

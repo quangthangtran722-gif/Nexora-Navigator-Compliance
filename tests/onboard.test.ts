@@ -42,6 +42,17 @@ test("body mẫu của contract hợp lệ, slug phòng ban tự đoán từ tê
   assert.equal(kt.payload!.thuoc_tinh.doanh_thu_nam, 8000000000);
 });
 
+test("từ điển v1: trường phan null bị từ chối, kiểu date kiểm định dạng, ngành để trống được", () => {
+  const dict: DinhNghiaThuocTinh[] = [
+    { ma: "co_giao_dich_lien_ket", kieu: "boolean", lua_chon: null, phan: null },
+    { ma: "ngay_chuyen_nhuong_von", kieu: "date", lua_chon: null, phan: 2 },
+  ];
+  const chay = (thuoc_tinh: object) => kiemTraOnboard({ ...BODY, nganh: null, quy_mo: null, thuoc_tinh }, dict).loi.map((l) => l.truong);
+  assert.deepEqual(chay({ co_giao_dich_lien_ket: true }), ["thuoc_tinh.co_giao_dich_lien_ket"]);
+  assert.deepEqual(chay({ ngay_chuyen_nhuong_von: "3/11/2026" }), ["thuoc_tinh.ngay_chuyen_nhuong_von"]);
+  assert.deepEqual(chay({ ngay_chuyen_nhuong_von: "2026-11-03" }), []);
+});
+
 test("gom đủ lỗi từng trường: khóa lạ, sai kiểu, ngoài lựa chọn, nganh gửi nhầm vào thuoc_tinh, phòng trùng", () => {
   const kt = kiemTraOnboard(
     {

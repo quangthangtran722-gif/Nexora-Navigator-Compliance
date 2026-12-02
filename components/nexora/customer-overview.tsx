@@ -12,12 +12,12 @@ import { COPY, TONG_QUAN } from "@/lib/copy";
 import { domainLabel, formatDate, QUY_MO_LABEL, TRANG_THAI_AP_DUNG_LABEL } from "@/lib/labels";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { combine } from "@/lib/data/errors";
-import { getCustomer, getDepartments, getDiagnostics, getEntities, getNganh, getThuocTinhHoSo } from "@/lib/data/queries";
+import { getCustomer, getDepartments, getDiagnostics, getEntities, getNganh, getCauHoiHoSo } from "@/lib/data/queries";
 import { useQuery } from "@/lib/data/use-query";
 import { CountUp } from "@/lib/use-count-up";
 import { formatGiaTri } from "@/lib/thuoc-tinh-format";
 import type { Diagnostic, TrangThaiApDung } from "@/lib/types";
-import { THUOC_TINH_TU_COT } from "@/lib/pipeline/ruleEngine";
+import { cauHoiHien } from "@/lib/hoSoForm";
 import { cn } from "@/lib/utils";
 
 /*
@@ -47,7 +47,7 @@ export function CustomerOverview() {
         customer: getCustomer(customerId!),
         departments: getDepartments(customerId!),
         diagnostics: getDiagnostics(customerId!),
-        dict: getThuocTinhHoSo(),
+        cauHoi: getCauHoiHoSo(),
         nganh: getNganh(),
         entities: getEntities(),
       }),
@@ -58,8 +58,8 @@ export function CustomerOverview() {
   const { customer, departments, diagnostics, nganh, entities } = res.data!;
   // Tên ngành tiếng Việt từ bảng nganh; mã không có trong bảng thì không hiện mã (wording: không lộ mã nội bộ)
   const tenNganh = (customer.nganh && nganh.find((n) => n.ma === customer.nganh)?.ten_hien_thi) || TONG_QUAN.chuaKhai;
-  // nganh, quy_mo là cột riêng của customers → không lặp lại trong danh sách thuộc tính hồ sơ
-  const dict = res.data!.dict.filter((t) => !THUOC_TINH_TU_COT.includes(t.ma) && (t.domain === null || customer.domains.includes(t.domain)));
+  // Câu hỏi mà thư viện đã duyệt cần và đang hiện với hồ sơ này (HE_THONG §9.2); trường cũ không hỏi nữa thì không tính
+  const dict = cauHoiHien(res.data!.cauHoi, customer.thuoc_tinh);
   const tenNghiaVu = (d: Diagnostic) => entities.find((e) => e.id === d.entity_id)?.ten_entity ?? COPY.page.xacNhan.title;
 
   const count = (items: Diagnostic[], pred: (d: Diagnostic) => boolean) => items.filter(pred).length;
@@ -68,7 +68,7 @@ export function CustomerOverview() {
   const choXacNhan = count(diagnostics, (d) => d.trang_thai_duyet === "cho_duyet" && d.trang_thai_ap_dung !== "khong_ap_dung");
   const daGiao = count(diagnostics, (d) => d.trang_thai_duyet === "da_duyet");
   const canBoSung = nTrangThai("chua_du_thong_tin");
-  // Mức hoàn thiện hồ sơ: thông tin đã trả lời rõ (khác "Chưa chắc" / chưa trả lời) trên tổng của lĩnh vực đang theo dõi
+  // Mức hoàn thiện hồ sơ: thông tin đã trả lời rõ (khác để trống) trên tổng câu hỏi đang cần
   const daDien = dict.filter((t) => customer.thuoc_tinh[t.ma] !== undefined && customer.thuoc_tinh[t.ma] !== null).length;
   const hoanThien = dict.length ? Math.round((daDien / dict.length) * 100) : 0;
   // Mới trong 7 ngày qua: theo diagnostics.created_at (ngày nghĩa vụ được xác định cho công ty)

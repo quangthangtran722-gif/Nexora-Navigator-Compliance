@@ -18,7 +18,7 @@ export type PipelineRoutes = {
     res: { run_id: string; so_entity: number; so_relationship: number; so_bi_loai: number; so_canh_bao: number };
   };
   "/api/pipeline/filter": {
-    body: { customer_id: string; entity_id?: string };
+    body: { customer_id: string; entity_id?: string; entity_ids?: string[] };
     res: { run_id: string; ket_qua: FilterKetQua[] };
   };
   "/api/pipeline/generate": {
@@ -107,10 +107,10 @@ export async function filterThenGenerate(body: PipelineRoutes["/api/pipeline/fil
   const filter = await postPipeline("/api/pipeline/filter", body);
   const canViet = filter.ket_qua.filter((k) => k.trang_thai_ap_dung === "ap_dung" || k.trang_thai_ap_dung === "sap_ap_dung");
   const diagnostic_ids = canViet.flatMap((k) => k.diagnostic_ids);
-  // Chỉ viết cho các diagnostic vừa lọc (khi lọc riêng 1 entity), hoặc mọi mục chờ của khách hàng (khi lọc toàn bộ)
+  // Chỉ viết cho các diagnostic vừa lọc (khi lọc riêng một số nghĩa vụ), hoặc mọi mục chờ của khách hàng (khi lọc toàn bộ)
   const generate =
     diagnostic_ids.length > 0
-      ? await generateAll({ customer_id: body.customer_id, ...(body.entity_id ? { diagnostic_ids } : {}) })
+      ? await generateAll({ customer_id: body.customer_id, ...(body.entity_id || body.entity_ids ? { diagnostic_ids } : {}) })
       : { so_diagnostic: 0, run_ids: [] };
   return { filter, generate };
 }

@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     const caller = await getCaller(request);
     const body = await readJson(request);
 
-    const { data: dict, error: dictError } = await caller.supabase.from("thuoc_tinh_ho_so").select("ma, kieu, lua_chon");
+    const { data: dict, error: dictError } = await caller.supabase.from("thuoc_tinh_ho_so").select("ma, kieu, lua_chon, phan");
     if (dictError) throw fromDb(dictError);
     const kt = kiemTraOnboard(body, dict as DinhNghiaThuocTinh[]);
     if (!kt.payload) throw new ApiError(400, "Hồ sơ doanh nghiệp chưa hợp lệ", "PT400", kt.loi);

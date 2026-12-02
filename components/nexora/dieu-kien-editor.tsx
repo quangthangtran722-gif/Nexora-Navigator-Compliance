@@ -26,7 +26,9 @@ type Props = {
 type Toan = DieuKienMayDoc["toan_tu"];
 const MULTI: Toan[] = ["in", "not_in", "contains_any"];
 
-export function DieuKienEditor({ dict, value, onSave, onCancel, saving }: Props) {
+export function DieuKienEditor({ dict: moiTruong, value, onSave, onCancel, saving }: Props) {
+  // Nhật ký #19: điều kiện chỉ dùng trường trong từ điển v1; cần trường khác → mã C6 + trường ngoài từ điển
+  const dict = moiTruong.filter((t) => t.phan !== null || t.ma === value?.thuoc_tinh);
   const [ma, setMa] = useState(value?.thuoc_tinh ?? "");
   const [toan, setToan] = useState<Toan | "">(value?.toan_tu ?? "");
   // Giá trị nhập thô; chuyển đúng kiểu lúc lưu
@@ -168,6 +170,7 @@ export function DieuKienEditor({ dict, value, onSave, onCancel, saving }: Props)
             </Select>
           ) : (
             <Input
+              type={tt.kieu === "date" ? "date" : undefined}
               inputMode={tt.kieu === "number" ? "numeric" : undefined}
               value={raw}
               onChange={(e) => setRaw(e.target.value)}

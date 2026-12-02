@@ -14,8 +14,7 @@ const slug = z.string().regex(/^[a-z_]+$/, "Chỉ dùng chữ thường không d
 
 export const onboardingStep1 = z.object({
   ten_cong_ty: z.string().trim().min(2, "Nhập tên công ty"),
-  // Bắt buộc: ngành quyết định nghĩa vụ riêng của ngành (vd chứng khoán). DB vẫn cho null với hồ sơ cũ
-  nganh: z.string({ error: "Chọn ngành kinh doanh" }).regex(/^[a-z_]+$/, "Chọn ngành kinh doanh"),
+  nganh: slug.nullable(), // không hỏi nữa (HE_THONG §9.2); hồ sơ cũ giữ giá trị
   quy_mo: z.enum(["nho", "vua", "lon"]).nullable(),
 });
 
@@ -26,6 +25,7 @@ export const onboardingStep2 = z.object({
 // Bước 3 — câu trả lời hồ sơ: kiểm tra chi tiết (đúng kiểu, trong lua_chon) ở validateThuocTinh, giống DB (PT400)
 export const onboardingStep3 = z.object({
   thuoc_tinh: z.record(z.string(), z.union([z.boolean(), z.number(), z.string(), z.array(z.string()), z.null()])),
+  thuoc_tinh_trong: z.record(z.string(), z.enum(["khong_chac", "khong_muon_tra_loi"])),
 });
 
 export const departmentInput = z.object({
