@@ -395,9 +395,11 @@ cho người dùng là một bước kiểm chứng đã bắt được lỗi m�
 **mọi** lựa chọn. S9 ra "áp dụng" cho mọi doanh nghiệp, gồm cả "Khôi phục mã số thuế". Bản sửa ở trên chỉ bắt trường hợp chủ thể C0, không bắt điều kiện máy đọc rỗng nghĩa. Siết thêm thì số "áp dụng" trên 35 mục giảm từ 15 xuống 10 (mô phỏng,
 doanh thu ≤ 3 tỷ).
 
-## 13. Ghi chú — "Thư viện đầy đủ hơn, câu trả lời kém dứt khoát hơn" (TNDN Đ18 k4, 2/12)
+## 13. "Thư viện dựng trung thực thì phần lớn trả 'cần bổ sung'" (gộp ba ca, 2/12)
 
-Không phải lỗi. Mô phỏng trên lát TNDN, hồ sơ doanh thu 2 tỷ:
+Ba ca cùng một hình dạng: Đ18 k4, Đ18 k1, Đ10 k1. Bảng đối chiếu, số đỡ và điều không được viết: `DANH_SACH_PHAT_HIEN.md` §3 (mã Q6). Mục này chỉ giữ chi tiết ca Đ18 k4.
+
+**Đ18 k4.** Không phải lỗi. Mô phỏng trên lát TNDN, hồ sơ doanh thu 2 tỷ:
 
 | Thư viện | Thuế suất 15% (Đ10 k2) |
 |---|---|
@@ -409,3 +411,8 @@ giá là demo ít câu trả lời "có / không" hơn.
 
 **Không viết:** "điều này giải thích vì sao các công cụ tuân thủ khác trả lời dứt khoát". Nhóm không khảo sát công cụ nào. Cũng không viết thành quy luật chung: đây là một ngoại lệ, và thêm một ngoại lệ máy đọc được
 thì câu trả lời có thể dứt khoát hơn.
+
+## 14. Phát hiện quay lại đổi cách làm của chính nhóm (2/12)
+
+Hai ví dụ đã xong: test quét quyền thay quy ước tự thu quyền (và ngày 23/11 chính test đó bắt lỗi của migration 010); danh sách nhóm từ chối thay mã gõ tay. Một ví dụ **dự định**: loại cạnh LLM sai bằng "một người sửa, một người từ
+chối" thay vì xóa, vì xóa cạnh không để lại vết. Ví dụ thứ ba chỉ được viết như việc đã làm sau khi làm xong. Phản ví dụ nêu cùng: 10 lượt nạp ngày 2/12 không gắn người chạy (§10.2a). Bảng: `DANH_SACH_PHAT_HIEN.md` §4.

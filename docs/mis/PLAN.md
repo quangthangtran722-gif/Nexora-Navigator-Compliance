@@ -100,7 +100,7 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 > 2. Cạnh X1 nối nhầm Đ18 k4 vào chủ thể "nộp thuế theo phương pháp kê khai" đã bị loại, trước khi duyệt Đ18 k4. **Không xóa** (xóa cạnh không để lại vết, `CAN_THIEP_KHONG_VET.md` §3): một người sửa cạnh, người kia **từ chối** qua
 >    `approve_relationship`, để `approvals` giữ vết. Chưa thử đường này; thử trên cụm local trước.
 > 3. Chủ thể Đ18 k1 gán **C6**, không gán C2.
-> 4. (**đề xuất của trợ lý 2/12, CHỜ chủ repo**) Điều kiện "ưu đãi thuế suất quy định tại Điều 13" ở Đ10 k1 **không bị từ chối**, gán C6. Trước đây trợ lý đề xuất từ chối cả hai điều kiện của Đ10 k1; **sai**: bỏ điều kiện này thì hồ sơ > 50 tỷ nhận
+> 4. (chủ repo chốt 2/12) Điều kiện "ưu đãi thuế suất quy định tại Điều 13" ở Đ10 k1 **không bị từ chối**, gán C6. Trước đây trợ lý đề xuất từ chối cả hai điều kiện của Đ10 k1; **sai**: bỏ điều kiện này thì hồ sơ > 50 tỷ nhận
 >    "áp dụng 20%" dù có thể được ưu đãi ở Điều 13, phần không có trong lát.
 >
 > Lý do: kết luận thuế suất sai là lời khuyên thuế sai. Chưa qua cổng thì không cho xem; **không cho xem kèm cảnh báo**. Hai cạnh thay thế (Đ10 k2, k3 → Đ10 k1) hoãn được, với điều kiện Đ10 k1 **không** gán phạm vi "Chung".

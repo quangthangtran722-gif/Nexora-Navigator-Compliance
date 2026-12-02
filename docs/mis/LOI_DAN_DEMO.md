@@ -1,0 +1,19 @@
+# Lời dẫn demo — vì sao hệ chưa kết luận (nháp 2/12/2026)
+
+> Số trong [ ] là **mô phỏng**. Thay bằng số thật sau khi đóng băng kết luận (PLAN bước 4). Chưa thay thì không đọc trước người ngoài.
+
+1. "Bản đầu tiên của chính chúng tôi đối chiếu 10 hồ sơ mẫu với 25 nghĩa vụ. 208 trên 250 cặp ra 'áp dụng', chỉ 7 cặp 'cần bổ sung'. 18 trên 25 nghĩa vụ được kết luận khi chưa có điều kiện nào được xác nhận."
+2. "Bản hiện tại không kết luận khi chưa đủ căn cứ. Với hồ sơ mẫu này, [24] trên [35] mục dừng ở 'cần bổ sung', và mỗi mục ghi rõ thiếu ở đâu: thư viện, hồ sơ, hay cần người có chuyên môn."
+3. "Phần lớn là vì thư viện của chúng tôi còn thiếu điều kiện, không phải vì luật mơ hồ. Chúng tôi cho thấy chỗ thiếu thay vì đoán."
+4. "Ví dụ thuế suất 17%: doanh thu của hồ sơ này nằm trong khoảng luật định. Nhưng luật còn loại trừ một số công ty con và công ty có quan hệ liên kết. Hệ không hỏi dữ kiện đó, nên không nói 'bạn được 17%'."
+
+**Chỗ đỡ của từng câu:**
+- Câu 1: `research/baseline/SUMMARY.md` (bản chụp prod 09/11).
+- Câu 2: mô phỏng trên 35 mục. Dùng 24/35, **không** dùng 16/20 (20 mục do trợ lý chọn, cố ý lấy nhiều mục "cần bổ sung").
+- Câu 3: `DANH_SACH_PHAT_HIEN.md` §3.
+- Câu 4: TNDN Đ10 k3, Đ18 k4. Chỉ đúng khi đã qua cổng cứng.
+
+**Không nói:**
+- "Công cụ khác sẽ trả lời chắc nịch cả 20 mục và sai một số câu." Không khảo sát công cụ nào.
+- "16 mục này là chỗ luật thật sự không quyết định được." Phân loại 16 mục ra **0** mục như vậy.
+- "Bản mới chính xác hơn bản cũ." Hai bản dùng hai thư viện và hai tập nghĩa vụ khác nhau; nhóm chưa đo độ chính xác của bản nào.
