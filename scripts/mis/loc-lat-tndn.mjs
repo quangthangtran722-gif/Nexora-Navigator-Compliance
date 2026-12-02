@@ -16,14 +16,17 @@ const BANG = {
   doi_thong_tin_dang_ky: ["thay đổi nội dung đăng ký doanh nghiệp", "thay đổi ngành, nghề"],
   doi_co_dong_ndt_nuoc_ngoai: ["cổ đông là nhà đầu tư nước ngoài"],
 };
-const C5 = /(mức do chính phủ quy định|từ mức chính phủ quy định|mức chính phủ quy định)/u;
+const C5 = /(mức do chính phủ quy định|từ mức chính phủ quy định|mức chính phủ quy định|mức quy định của chính phủ)/u;
+// Chiều kéo ngược chỉ cho hai mức gốc chủ repo duyệt (LAT_TNDN §7, 2/12)
+const KEO_NGUOC = new Set(["10.1", "11.1"]);
 
 const [file, tenRa = "lat-tndn"] = process.argv.slice(2);
 if (!file) throw new Error("cần đường dẫn file văn bản");
 
 // ---- tách Điều / khoản / điểm (bỏ markdown, chú thích [n] của VBHN)
 const sach = (s) => s.replace(/\*\*|\*|\\(?=[.\-()])/g, "").replace(/\[\d+\]/g, "").trim();
-const dong = readFileSync(file, "utf8").split(/\r?\n/).map(sach).filter(Boolean);
+// Thân điều luật dừng ở trang xác thực / dòng phân cách chú thích của VBHN
+const dong = readFileSync(file, "utf8").split(/^(?:XÁC THỰC VĂN BẢN HỢP NHẤT|={20,})/mu)[0].split(/\r?\n/).map(sach).filter(Boolean);
 const dieu = [];
 for (const d of dong) {
   const mDieu = d.match(/^Điều (\d+)\.\s*(.*)$/u);
@@ -34,8 +37,10 @@ for (const d of dong) {
   if (mK) { cur.khoan.push({ so: mK[1], dan: mK[2], diem: [] }); continue; }
   const k = cur.khoan.at(-1);
   if (!k) { cur.khoan.push({ so: "0", dan: d, diem: [] }); continue; }
-  const mD = d.match(/^([a-zđ]{1,2})\)\s+(.*)$/u);
-  if (mD) k.diem.push({ so: mD[1], text: mD[2] });
+  // "b1)" sau điểm có câu dẫn ("b) …, bao gồm:") là TIỂU điểm của điểm đó; "e1)" sau điểm đã kết thúc là điểm chèn thêm (VBHN)
+  const mD = d.match(/^([a-zđ]\d{0,2})\)\s+(.*)$/u);
+  const tieuDiem = mD && /\d/.test(mD[1]) && k.diem.at(-1)?.so === mD[1][0] && k.diem.at(-1).coDan;
+  if (mD && !tieuDiem) k.diem.push({ so: mD[1], text: mD[2], coDan: mD[2].endsWith(":") });
   else if (k.diem.length) k.diem.at(-1).text += " " + d;
   else k.dan += " " + d;
 }
@@ -74,7 +79,7 @@ for (const u of pb) {
 }
 // chiều ngược (LAT_TNDN §7, duyệt SAU khi xem kết quả chạy thử): mức gốc "trừ trường hợp quy định tại khoản <PB>" → KT, một bước
 for (const v of donVi) {
-  if (v.loai) continue;
+  if (v.loai || !KEO_NGUOC.has(`${v.dieu}.${v.khoan}`)) continue;
   const m = normalizeForMatch(v.text).match(/trừ trường hợp quy định tại (?:các )?khoản ([\d, và]+)(?: điều này)?/u);
   const so = m?.[1].match(/\d+/g)?.filter((ks) => laPB(v.dieu, ks)) ?? [];
   if (so.length) { v.loai = "KT"; v.keo_boi = `Đ${v.dieu} k${so.join(", k")} (mức gốc)`; }

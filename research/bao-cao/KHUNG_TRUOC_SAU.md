@@ -291,8 +291,9 @@ văn 21/44; mã nhóm gõ tay sai / thiếu 4/35). Mục này cố định cách
 
 ## 11. Phát hiện bổ sung — điều khoản nghe như phân biệt mạnh nhưng máy không dùng được (2/12)
 
-**Trường hợp:** TNDN Đ4 k14a (bổ sung bởi Luật 09/2026/QH16) miễn thuế với doanh nghiệp có doanh thu năm từ mức Chính phủ quy định
-trở xuống. Nhóm từng xếp khoản này **ưu tiên đầu tiên** cho lát TNDN vì tưởng ngưỡng nằm trong luật. Thực tế ngưỡng được giao cho
+**Trường hợp:** TNDN Đ4 k14a (bổ sung bởi Luật 09/2026/QH16): thu nhập của doanh nghiệp "có tổng doanh thu năm từ mức quy định của
+Chính phủ trở xuống được miễn thuế thu nhập doanh nghiệp". Trước khi đọc nguyên văn, chủ repo xếp khoản này **ưu tiên đầu tiên** cho
+lát TNDN vì tưởng ngưỡng nằm trong luật. Bảng cụm từ của chính nhóm cũng sai chữ ở khoản này (LAT_TNDN §7), cho tới khi có nguyên văn. Thực tế ngưỡng được giao cho
 Chính phủ (C5). Áp đúng tiêu chí đã commit trước khi lọc thì khoản này bị loại: mọi hồ sơ, 2 tỷ hay 80 tỷ, đều nhận "cần bổ sung",
 `thu_vien_chua_du`.
 
@@ -305,4 +306,4 @@ ngưỡng nằm ở văn bản khác.
 1. Nó gồm hai phần. Kiến trúc: hệ không suy ra ngưỡng không có trong thư viện. Phạm vi: nghị định chưa nạp; nạp và duyệt nghị định
    thì điều kiện này có thể mã hóa được. Vì vậy không viết "phương pháp không xử lý được".
 2. Một trường hợp, không phải tỉ lệ.
-3. Nội dung khoản lấy từ HE_THONG §9.1, **chưa đối chiếu** với VBHN 113 (2026). Đối chiếu xong mới đưa vào báo cáo.
+3. Nguyên văn đã đối chiếu với VBHN 113/VBHN-VPQH (20/5/2026), PDF Công báo số 303, ngày 2/12.

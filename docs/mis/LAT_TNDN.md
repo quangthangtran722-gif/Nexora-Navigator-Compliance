@@ -22,7 +22,7 @@ nhật ký #19.** Vận hành hóa bằng bảng cụm từ §3, áp máy móc:
   khoản thuộc khoản đó.
 - **PB (phân biệt):** nguyên văn đơn vị (chữ thường, gộp khoảng trắng) chứa ít nhất một cụm ở §3.
 - **Loại C5:** đơn vị khớp PB **chỉ** qua ngưỡng doanh thu mà ngưỡng đó do Chính phủ quy định (cụm "mức do Chính phủ quy
-  định", "từ mức Chính phủ quy định", "mức Chính phủ quy định") → không phân biệt được (mọi hồ sơ nhận `thu_vien_chua_du`),
+  định", "từ mức Chính phủ quy định", "mức Chính phủ quy định"; thêm 2/12 theo nguyên văn: "mức quy định của Chính phủ") → không phân biệt được (mọi hồ sơ nhận `thu_vien_chua_du`),
   **không** vào lát; ghi vào danh sách loại kèm lý do.
 - **Phạm vi:** bỏ Đ1, Đ6, Đ19, Đ20 (nhật ký #20).
 
@@ -46,8 +46,8 @@ nhật ký #19.** Vận hành hóa bằng bảng cụm từ §3, áp máy móc:
 
 - đơn vị PB ghi "trừ trường hợp quy định tại khoản …" → các khoản đó của cùng Điều;
 - đơn vị ghi "không áp dụng" và dẫn chiếu tới (Điều, khoản) của một đơn vị PB;
-- **(thêm 2/12, §7)** chiều ngược: đơn vị ghi "trừ trường hợp quy định tại khoản …" mà **ít nhất một** khoản được dẫn, cùng
-  Điều, là PB → đơn vị đó vào lát. Chỉ một bước: KT không kéo tiếp KT.
+- **(thêm 2/12, §7)** chiều ngược, **chỉ cho Đ10 k1 và Đ11 k1**: hai mức gốc này ghi "trừ trường hợp quy định tại khoản …" mà
+  ít nhất một khoản được dẫn, cùng Điều, là PB → vào lát. Không áp cho đơn vị khác; KT không kéo tiếp KT.
 
 Lý do: bỏ ngoại lệ thì S9 kết luận "áp dụng" ở chỗ luật nói "trừ khi …" — lát nhỏ hơn nhưng **sai** (ví dụ bỏ Đ18 k4 thì
 doanh nghiệp 2 tỷ nhận "áp dụng 15%" thay vì "cần bổ sung, `can_chuyen_mon`", §10.4). KT không phải tiêu chí chọn thứ hai:
@@ -61,8 +61,10 @@ repo trước khi làm form.
 
 ## 6. Kết quả lọc
 
-Lát chính thức chạy trên VBHN 113/VBHN-VPQH **ban hành năm 2026** (**chưa có file**, 2/12). File `113-vbhn-vpqh.pdf` tải 2/12
-**không phải** văn bản này: đó là số 113 của năm **2025**, hợp nhất Luật Thương mại (ký tháng 8/2025). Số VBHN đánh lại từ đầu
+> **Con số 26 (23/11) và 28 (2/12) dưới đây là trên BẢN GỐC 67/2025, không phải con số cuối.** Bản gốc không có năm khoản chèn (Đ4
+> k11a, k11b, k14a; Đ13 k1a; Đ20 k1a) và ba điểm chèn (Đ12 k2 e1, e2; Đ13 k4 d). Kết quả chính thức: §6.1.
+
+File `113-vbhn-vpqh.pdf` tải đầu tiên 2/12 **không phải** văn bản này: đó là số 113 của năm **2025**, hợp nhất Luật Thương mại (ký tháng 8/2025). Số VBHN đánh lại từ đầu
 mỗi năm; nhận đúng file bằng **tên luật + căn cứ có 09/2026/QH16 + 20 điều**, không bằng số.
 
 **Chạy thử 23/11 trên bản gốc Luật 67/2025/QH15** (`research/lat-tndn/thu-ban-goc-67-2025.md`) — không phải lát chính thức;
@@ -91,3 +93,6 @@ hồ sơ nhận `thu_vien_chua_du` → **không vào lát**. Kiểm lại nguyê
 |---|---|---|
 | 23/11 đề xuất · **chủ repo duyệt, áp 2/12** | §4 thêm chiều ngược: đơn vị ghi "trừ trường hợp quy định tại khoản …" mà khoản đó là PB → vào lát, đánh dấu KT | **Sửa sau khi đã xem kết quả chạy thử** (§6 điểm 1, bản gốc 67/2025). Lý do là một rủi ro demo cụ thể: thiếu Đ10 k1 thì hồ sơ 80 tỷ không có kết luận nào về thuế suất. Không sửa để kết quả đẹp hơn; báo cáo nêu cả kết quả trước và sau khi sửa. Áp trước khi chạy trên VBHN 113 |
 | 2/12 | Đ4 k14a **để ngoài lát** (chủ repo xác nhận; không sửa tiêu chí) | C5: ngưỡng do Chính phủ quy định. Kiểm lại nguyên văn khi có VBHN 113 |
+| 2/12 (sau khi đọc nguyên văn VBHN, **trước** khi chạy lọc trên VBHN) | Chiều ngược thu hẹp: chỉ Đ10 k1, Đ11 k1 | Chủ repo chốt hẹp hơn đề xuất. Chạy thử trên bản gốc **đã bắt** Đ10 k2, k3 (số ghi thẳng trong câu) → bảng cụm từ không sai ở chỗ này, chỉ hai mức gốc cần kéo |
+| 2/12 (như trên) | Cụm C5 thêm "mức quy định của Chính phủ" | Cụm cũ lấy từ HE_THONG §9.1 (diễn đạt lại), sai chữ so với nguyên văn Đ4 k14a: "từ mức quy định của Chính phủ trở xuống". Đúng trường hợp được sửa ở đầu file. Không sửa thì k14a lọt vào lát |
+| 2/12 (như trên) | Script: nhận điểm chèn "e1)", dừng ở trang xác thực | Lỗi đọc văn bản, không phải tiêu chí. Tiểu điểm (b1–b12, c1, c2, g1, g2, a1, a2) vẫn thuộc điểm mẹ vì §2 định nghĩa đơn vị là khoản / điểm |

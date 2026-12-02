@@ -1,0 +1,57 @@
+{
+ "tep": "research/van-ban/vbhn-113-tndn.txt",
+ "sha256_file_nhan": "ff70d249cbe76178f607e6176dba4602db5fc848b837c9132cc63f9f2c3becb8",
+ "sha256_file_ra": "ee9ac02ea609ae54d886a5cf64bd80e32f48890265f9c902aa24a7f49cb100dd",
+ "da_tach": [
+  "Luật Thuế thu nhập doanh nghiệp số 67/2025/QH15 ng",
+  "Căn cứ Hiến pháp",
+  "Quốc hội ban hành Luật Thuế thu nhập doanh nghiệp.",
+  "Luật này quy định",
+  "Căn cứ tính thuế là",
+  "b10) Một số",
+  "b11) Chi phí",
+  "b12) Một số",
+  "3. Doanh nghiệp thực hiện chuyển giao",
+  "- Sản xuất sản phẩm hàng hóa có khả năng",
+  "- Sử dụng thường xuyên trên 6.000",
+  "- Dự án đầu tư thuộc lĩnh vực hạ tầng",
+  "Trường hợp khoản tài trợ nhận được tại k",
+  "Phần thuế giá trị gia tăng nộp theo phươ",
+  "Số thuế giá trị gia tăng đầu vào khi đã ",
+  "Bộ Tài chính quy định hồ sơ của khoản ch",
+  "Doanh thu làm căn cứ xác định doanh nghi",
+  "Trường hợp luật khác có quy định về ưu đ",
+  "Trong cùng một thời gian, nếu doanh nghi",
+  "Thu nhập từ chế biến nông sản, thủy sản ",
+  "Doanh nghiệp phải hạch toán riêng khoản ",
+  "Thuế suất thuế thu nhập doanh nghiệp dùn",
+  "Ưu đãi thuế thu nhập doanh nghiệp theo d"
+ ],
+ "ket_qua": [
+  {
+   "buoc": "Không đổi chữ (dãy từ trước = sau, trừ dấu cách '3. Doanh')",
+   "dat": true,
+   "chi_tiet": "11000 từ; 23 chỗ tách đoạn"
+  },
+  {
+   "buoc": "20 điều liên tục, 4 chương",
+   "dat": true,
+   "chi_tiet": "20 điều; chương I, II, III, IV"
+  },
+  {
+   "buoc": "21 nhãn khoản / điểm chèn đứng riêng đoạn (+ b10–b12)",
+   "dat": true,
+   "chi_tiet": "{\"1a.\":2,\"11a.\":1,\"11b.\":1,\"14a.\":1,\"a1)\":1,\"a2)\":1,\"b1)\":1,\"b2)\":1,\"b3)\":1,\"b4)\":1,\"b5)\":1,\"b6)\":1,\"b7)\":1,\"b8)\":1,\"b9)\":1,\"c1)\":1,\"c2)\":1,\"e1)\":1,\"e2)\":1,\"g1)\":1,\"g2)\":1,\"b10)\":1,\"b11)\":1,\"b12)\":1}"
+  },
+  {
+   "buoc": "Không còn nhãn khoản / điểm nằm giữa đoạn",
+   "dat": true,
+   "chi_tiet": "0 chỗ"
+  },
+  {
+   "buoc": "Chú thích không rò vào thân",
+   "dat": true,
+   "chi_tiet": "{\"có căn cứ ban hành như sau\":0,\"CÔNG BÁO\":0,\"Nghị quyết số 203/2025\":0}"
+  }
+ ]
+}
