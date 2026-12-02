@@ -72,6 +72,13 @@ for (const u of pb) {
   if (!m) continue;
   for (const so of m[1].match(/\d+/g)) for (const v of donVi) if (v.dieu === u.dieu && v.khoan === so && !v.loai) { v.loai = "KT"; v.keo_boi = `Đ${u.dieu} k${u.khoan}`; }
 }
+// chiều ngược (LAT_TNDN §7, duyệt SAU khi xem kết quả chạy thử): mức gốc "trừ trường hợp quy định tại khoản <PB>" → KT, một bước
+for (const v of donVi) {
+  if (v.loai) continue;
+  const m = normalizeForMatch(v.text).match(/trừ trường hợp quy định tại (?:các )?khoản ([\d, và]+)(?: điều này)?/u);
+  const so = m?.[1].match(/\d+/g)?.filter((ks) => laPB(v.dieu, ks)) ?? [];
+  if (so.length) { v.loai = "KT"; v.keo_boi = `Đ${v.dieu} k${so.join(", k")} (mức gốc)`; }
+}
 for (const v of donVi) {
   if (v.loai) continue;
   const g = normalizeForMatch(v.text);
@@ -86,14 +93,14 @@ const ma = (u) => `Đ${u.dieu} k${u.khoan}${u.diem ? ` ${u.diem}` : ""}`;
 const lat = donVi.filter((u) => u.loai === "PB" || u.loai === "KT");
 const out = {
   chay_luc: new Date().toISOString(), file, so_dieu: dieu.length, so_don_vi_xet: donVi.length,
-  PB: pb.length, KT: lat.length - pb.length, loai_C5: donVi.filter((u) => u.loai === "loai_C5").length,
+  PB: pb.length, KT: lat.length - pb.length, so_loai_C5: donVi.filter((u) => u.loai === "loai_C5").length,
   lat: lat.map((u) => ({ ma: ma(u), loai: u.loai, truong: [...new Set(u.khop.map((x) => x.truong))], cum: u.khop.map((x) => x.cum), keo_boi: u.keo_boi ?? null, ten_dieu: u.ten_dieu, text: u.text })),
   loai_C5: donVi.filter((u) => u.loai === "loai_C5").map((u) => ({ ma: ma(u), text: u.text })),
 };
 mkdirSync("research/lat-tndn", { recursive: true });
 writeFileSync(`research/lat-tndn/${tenRa}.json`, JSON.stringify(out, null, 1));
 const md = [`# Lọc lát TNDN — ${tenRa}`, "", `Chạy ${out.chay_luc} trên \`${file}\`. Tiêu chí: \`docs/mis/LAT_TNDN.md\`.`, "",
-  `Số Điều đọc được: ${out.so_dieu}. Đơn vị xét (sau khi bỏ Đ1, Đ6, Đ19, Đ20): ${out.so_don_vi_xet}. **PB ${out.PB}**, KT ${out.KT}, loại C5 ${out.loai_C5}.`, "",
+  `Số Điều đọc được: ${out.so_dieu}. Đơn vị xét (sau khi bỏ Đ1, Đ6, Đ19, Đ20): ${out.so_don_vi_xet}. **PB ${out.PB}**, KT ${out.KT}, loại C5 ${out.so_loai_C5}.`, "",
   "| Đơn vị | Loại | Trường | Cụm khớp / kéo bởi | Nguyên văn (cắt 160 ký tự) |", "|---|---|---|---|---|",
   ...out.lat.map((u) => `| ${u.ma} | ${u.loai} | ${u.truong.join(", ")} | ${u.keo_boi ?? [...new Set(u.cum)].join("; ")} | ${u.text.slice(0, 160).replace(/\|/g, "/")} |`),
   "", "### Loại vì C5", "", ...out.loai_C5.map((u) => `- ${u.ma}: ${u.text.slice(0, 200)}`), ""].join("\n");

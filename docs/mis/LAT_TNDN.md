@@ -45,7 +45,9 @@ nhật ký #19.** Vận hành hóa bằng bảng cụm từ §3, áp máy móc:
 Đơn vị **không** khớp PB nhưng là ngoại lệ của một đơn vị PB thì vào lát, đánh dấu **KT**, **không** tính là phân biệt:
 
 - đơn vị PB ghi "trừ trường hợp quy định tại khoản …" → các khoản đó của cùng Điều;
-- đơn vị ghi "không áp dụng" và dẫn chiếu tới (Điều, khoản) của một đơn vị PB.
+- đơn vị ghi "không áp dụng" và dẫn chiếu tới (Điều, khoản) của một đơn vị PB;
+- **(thêm 2/12, §7)** chiều ngược: đơn vị ghi "trừ trường hợp quy định tại khoản …" mà **ít nhất một** khoản được dẫn, cùng
+  Điều, là PB → đơn vị đó vào lát. Chỉ một bước: KT không kéo tiếp KT.
 
 Lý do: bỏ ngoại lệ thì S9 kết luận "áp dụng" ở chỗ luật nói "trừ khi …" — lát nhỏ hơn nhưng **sai** (ví dụ bỏ Đ18 k4 thì
 doanh nghiệp 2 tỷ nhận "áp dụng 15%" thay vì "cần bổ sung, `can_chuyen_mon`", §10.4). KT không phải tiêu chí chọn thứ hai:
@@ -59,7 +61,9 @@ repo trước khi làm form.
 
 ## 6. Kết quả lọc
 
-Lát chính thức chạy trên VBHN 113/VBHN-VPQH (**chưa có file**, 23/11).
+Lát chính thức chạy trên VBHN 113/VBHN-VPQH **ban hành năm 2026** (**chưa có file**, 2/12). File `113-vbhn-vpqh.pdf` tải 2/12
+**không phải** văn bản này: đó là số 113 của năm **2025**, hợp nhất Luật Thương mại (ký tháng 8/2025). Số VBHN đánh lại từ đầu
+mỗi năm; nhận đúng file bằng **tên luật + căn cứ có 09/2026/QH16 + 20 điều**, không bằng số.
 
 **Chạy thử 23/11 trên bản gốc Luật 67/2025/QH15** (`research/lat-tndn/thu-ban-goc-67-2025.md`) — không phải lát chính thức;
 bản gốc không có Đ4 k14a. 171 đơn vị xét → **PB 23, KT 3, loại C5 0** = 26 đơn vị. Ba điểm thấy được, chưa sửa gì:
@@ -75,6 +79,9 @@ bản gốc không có Đ4 k14a. 171 đơn vị xét → **PB 23, KT 3, loại C
 3. **Cỡ lát:** 26 đơn vị × 2–3 đề xuất / đơn vị ≈ 50–80 đề xuất LLM; với tỉ lệ từ chối ~51% của Luật 108 còn ≈ 25–40 entity
    đã duyệt. "~30 entity" khớp nếu tính entity **đã duyệt**, không khớp nếu tính đề xuất.
 
+**Chạy lại 2/12 sau khi áp §7, cùng bản gốc** (`research/lat-tndn/thu-ban-goc-67-2025-sau-sua.md`): PB 23, **KT 5** (thêm đúng Đ10 k1
+và Đ11 k1), loại C5 0 = 28 đơn vị. Kết quả trước khi sửa giữ nguyên ở file cũ.
+
 **Đ4 k14a theo chính tiêu chí này:** HE_THONG §9.1 ghi ngưỡng của k14a là "mức Chính phủ quy định" → khớp luật loại C5 → mọi
 hồ sơ nhận `thu_vien_chua_du` → **không vào lát**. Kiểm lại nguyên văn khi có VBHN 113.
 
@@ -82,4 +89,5 @@ hồ sơ nhận `thu_vien_chua_du` → **không vào lát**. Kiểm lại nguyê
 
 | Ngày | Sửa gì | Lý do |
 |---|---|---|
-| 23/11 (**đề xuất, CHỜ chủ repo**) | §4 thêm chiều ngược: đơn vị ghi "trừ trường hợp quy định tại khoản …" mà các khoản đó là PB → vào lát, đánh dấu KT | Điểm 1 ở §6. Thấy **sau** khi chạy thử trên bản gốc (cùng luật với VBHN) — nên đây là sửa sau khi xem dữ liệu, ghi rõ trong báo cáo nếu áp |
+| 23/11 đề xuất · **chủ repo duyệt, áp 2/12** | §4 thêm chiều ngược: đơn vị ghi "trừ trường hợp quy định tại khoản …" mà khoản đó là PB → vào lát, đánh dấu KT | **Sửa sau khi đã xem kết quả chạy thử** (§6 điểm 1, bản gốc 67/2025). Lý do là một rủi ro demo cụ thể: thiếu Đ10 k1 thì hồ sơ 80 tỷ không có kết luận nào về thuế suất. Không sửa để kết quả đẹp hơn; báo cáo nêu cả kết quả trước và sau khi sửa. Áp trước khi chạy trên VBHN 113 |
+| 2/12 | Đ4 k14a **để ngoài lát** (chủ repo xác nhận; không sửa tiêu chí) | C5: ngưỡng do Chính phủ quy định. Kiểm lại nguyên văn khi có VBHN 113 |

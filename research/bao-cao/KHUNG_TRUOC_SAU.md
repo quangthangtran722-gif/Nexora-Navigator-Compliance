@@ -268,7 +268,41 @@ văn 21/44; mã nhóm gõ tay sai / thiếu 4/35). Mục này cố định cách
 |---|---|---|---|---|
 | E1 | Nhóm từ chối: thiếu hoặc sai định dạng | 2/35 không ghi; 0/36 có tiền tố đúng | Đếm từ DB | **Bằng 0 theo cấu tạo** (DB bắt buộc chọn 1 trong 5): không phải bằng chứng, chỉ xác nhận ràng buộc chạy |
 | E2 | ~~Nhóm từ chối: chọn nhầm nhóm, chuyên gia đọc lại mỗi luật~~ **Thay 23/11 (nhật ký #24): một phiên duy nhất — kế toán của doanh nghiệp test soát 20 mục** | 2/35 sai nhóm | Một phiên, 20 mục, người soát là kế toán của doanh nghiệp test | **Lý do thay:** nhóm không có chuyên gia pháp lý; Huyền Anh cũng không có đào tạo pháp lý; chỉ nạp lát TNDN, không còn "mỗi luật". **Hệ quả phải nêu:** người soát là kế toán, không phải luật sư — số này đo độ khớp với người làm thuế thực tế ở một doanh nghiệp, không đo tính đúng pháp lý; n = 20, một người |
-| E3 | Thao tác sai luồng bị DB chặn | — (chưa có luồng) | Số dòng ghi khi `approve_entity` / hàm chuyển luồng từ chối thao tác sai luồng | Số lần quy ước tự giữ **sẽ** thất bại nếu không ép. Chỉ đếm được thao tác đi qua hàm (ghi trực tiếp bảng đã bị thu quyền ở 008a) |
+| E3 | ~~Thao tác sai luồng bị DB chặn~~ **Không đo được trong phạm vi hiện tại (chốt 2/12, nhật ký #25)** | — (chưa có luồng) | **Không có số liệu quan sát** | Chỉ có 2 người duyệt và cả hai ở vai chuyên môn, nên không ai bị giới hạn ở luồng A. Số 0 trong `thao_tac_bi_chan` **không phải bằng chứng** người duyệt giữ đúng luồng. "Vai chuyên môn" là quyền trong hệ, không phải bằng cấp pháp lý. Phân luồng được mô tả là **ràng buộc đã cài và test được** (010: 18 ca về luồng, số 20–37, trong tổng 37 ca của file) |
 | E4 | Phân luồng: nhầm sang A, van chuyển A → B | Trong mẫu: `PHAN_LUONG.md` §5 | Ngoài mẫu: `phan-luong-v1` đóng băng trước X1 TNDN | Đáp án là quyết định của người, không phải "đúng luật" |
 | E5 | Tỉ lệ quyết định không đòi hỏi phán đoán pháp lý | — | Mục quyết ở A không bị van chuyển, trên tổng số | Chỉ có sau khi duyệt; trước đó tỉ lệ luồng A chỉ là dự báo |
 | E6 | C6 vì cần trường ngoài từ điển | — | `do:sau`, theo văn bản (nhật ký #19) | Độ phủ của mô hình dữ liệu cố định |
+
+### 10.1 Phiên kế toán — 20 mục (chốt 2/12, trước buổi gặp)
+
+- **Mục là gì:** 20 kết luận S9 trên hồ sơ doanh nghiệp test, chia sẵn theo ba trạng thái (áp dụng / không áp dụng / cần bổ sung).
+  Danh sách chốt và commit **trước** buổi gặp; không thay mục sau khi gặp.
+- **Bắt buộc có mục "cần bổ sung".** Nếu kế toán nói "cái này rõ ràng áp dụng", ghi nhận là **bất đồng**, rồi phân theo `ly_do`
+  **đã lưu trước buổi gặp**:
+
+| `ly_do` hệ đã ghi | Kế toán kết luận được ngay → nghĩa là |
+|---|---|
+| `thu_vien_chua_du` | Bằng chứng **thư viện thiếu** (văn bản dưới luật chưa nạp, phạm vi chưa xác nhận), không phải suy luận sai |
+| `ho_so_thieu` | Hồ sơ chưa khai: hỏi kế toán giá trị trường đó, chạy lại S9 rồi so |
+| `can_chuyen_mon` | Kế toán phán đoán được chỗ hệ chủ ý không phán đoán: giới hạn thiết kế |
+
+- **Không quy mọi bất đồng cho thư viện.** Mục "áp dụng" / "không áp dụng" mà kế toán nói ngược thì kiểm nguyên văn; hệ có thể
+  sai (điều kiện gán sai, thiếu cạnh ngoại lệ, lỗi S9). Báo đủ số bất đồng ở cả ba trạng thái.
+
+## 11. Phát hiện bổ sung — điều khoản nghe như phân biệt mạnh nhưng máy không dùng được (2/12)
+
+**Trường hợp:** TNDN Đ4 k14a (bổ sung bởi Luật 09/2026/QH16) miễn thuế với doanh nghiệp có doanh thu năm từ mức Chính phủ quy định
+trở xuống. Nhóm từng xếp khoản này **ưu tiên đầu tiên** cho lát TNDN vì tưởng ngưỡng nằm trong luật. Thực tế ngưỡng được giao cho
+Chính phủ (C5). Áp đúng tiêu chí đã commit trước khi lọc thì khoản này bị loại: mọi hồ sơ, 2 tỷ hay 80 tỷ, đều nhận "cần bổ sung",
+`thu_vien_chua_du`.
+
+**Ý nghĩa:** thư viện chỉ phân biệt hồ sơ tới mức **văn bản đã nạp** ghi tường minh điều kiện (con số ngưỡng, hoặc phân loại dứt
+khoát như loại hình, phương pháp nộp thuế). Một điều khoản phân biệt rất mạnh về nội dung vẫn không phân biệt được gì với máy nếu
+ngưỡng nằm ở văn bản khác.
+
+**Giới hạn của phát hiện, phải nêu cùng:**
+
+1. Nó gồm hai phần. Kiến trúc: hệ không suy ra ngưỡng không có trong thư viện. Phạm vi: nghị định chưa nạp; nạp và duyệt nghị định
+   thì điều kiện này có thể mã hóa được. Vì vậy không viết "phương pháp không xử lý được".
+2. Một trường hợp, không phải tỉ lệ.
+3. Nội dung khoản lấy từ HE_THONG §9.1, **chưa đối chiếu** với VBHN 113 (2026). Đối chiếu xong mới đưa vào báo cáo.

@@ -1,0 +1,373 @@
+{
+ "chay_luc": "2026-12-02T09:43:43.481Z",
+ "file": "../luật-thuế-thu-nhập-doanh-nghiệp.md",
+ "so_dieu": 20,
+ "so_don_vi_xet": 171,
+ "PB": 23,
+ "KT": 5,
+ "so_loai_C5": 0,
+ "lat": [
+  {
+   "ma": "Đ3 k2 a",
+   "loai": "PB",
+   "truong": [
+    "chuyen_nhuong_von"
+   ],
+   "cum": [
+    "chuyển nhượng vốn",
+    "chuyển nhượng quyền góp vốn"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Thu nhập chịu thuế",
+   "text": "Thu nhập khác bao gồm: … a) Thu nhập từ chuyển nhượng vốn, chuyển nhượng quyền góp vốn, chuyển nhượng chứng khoán;"
+  },
+  {
+   "ma": "Đ3 k2 b",
+   "loai": "PB",
+   "truong": [
+    "nhom_thu_nhap_tndn_d18k3"
+   ],
+   "cum": [
+    "chuyển nhượng bất động sản"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Thu nhập chịu thuế",
+   "text": "Thu nhập khác bao gồm: … b) Thu nhập từ chuyển nhượng bất động sản, trừ thu nhập từ chuyển nhượng bất động sản của doanh nghiệp kinh doanh bất động sản;"
+  },
+  {
+   "ma": "Đ3 k2 c",
+   "loai": "PB",
+   "truong": [
+    "chuyen_nhuong_von"
+   ],
+   "cum": [
+    "chuyển nhượng dự án đầu tư"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Thu nhập chịu thuế",
+   "text": "Thu nhập khác bao gồm: … c) Thu nhập từ chuyển nhượng dự án đầu tư, chuyển nhượng quyền tham gia dự án đầu tư, chuyển nhượng quyền thăm dò, khai thác, chế biến khoáng sản;"
+  },
+  {
+   "ma": "Đ4 k11 c",
+   "loai": "PB",
+   "truong": [
+    "loai_hinh_doanh_nghiep"
+   ],
+   "cum": [
+    "công ty trách nhiệm hữu hạn"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Thu nhập được miễn thuế",
+   "text": "Thu nhập (bao gồm cả lãi tiền gửi ngân hàng, lãi trái phiếu Chính phủ, lãi tín phiếu kho bạc) từ thực hiện nhiệm vụ Nhà nước giao trong các trường hợp sau đây: … c) Thu nhập của Công ty trách nhiệm hữu hạn một thành viên quản lý tài sản của các tổ chức tín dụng Việt Nam;"
+  },
+  {
+   "ma": "Đ5 k1",
+   "loai": "PB",
+   "truong": [
+    "ky_tinh_thue_tndn"
+   ],
+   "cum": [
+    "năm dương lịch",
+    "năm tài chính"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Kỳ tính thuế",
+   "text": "Kỳ tính thuế thu nhập doanh nghiệp được xác định theo năm dương lịch hoặc năm tài chính do doanh nghiệp lựa chọn, trừ trường hợp quy định tại khoản 2 Điều này. Trường hợp doanh nghiệp lựa chọn năm tài chính khác với năm dương lịch thì thông báo với cơ quan thuế quản lý trực tiếp trước khi thực hiện."
+  },
+  {
+   "ma": "Đ5 k2",
+   "loai": "KT",
+   "truong": [],
+   "cum": [],
+   "keo_boi": "Đ5 k1",
+   "ten_dieu": "Kỳ tính thuế",
+   "text": "Kỳ tính thuế đối với doanh nghiệp quy định tại điểm c, điểm d khoản 2 Điều 2 của Luật này thực hiện theo quy định của pháp luật về quản lý thuế. CĂN CỨ VÀ PHƯƠNG PHÁP TÍNH THUẾ"
+  },
+  {
+   "ma": "Đ7 k3",
+   "loai": "PB",
+   "truong": [
+    "nhom_thu_nhap_tndn_d18k3",
+    "chuyen_nhuong_von"
+   ],
+   "cum": [
+    "chuyển nhượng bất động sản",
+    "chuyển nhượng dự án đầu tư"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Xác định thu nhập tính thuế",
+   "text": "Doanh nghiệp có nhiều hoạt động sản xuất, kinh doanh trong kỳ tính thuế thì thu nhập chịu thuế từ hoạt động sản xuất, kinh doanh là tổng thu nhập của tất cả các hoạt động sản xuất, kinh doanh. Trường hợp có hoạt động sản xuất, kinh doanh bị lỗ thì được bù trừ số lỗ vào thu nhập chịu thuế của các hoạt động sản xuất, kinh doanh có thu nhập do doanh nghiệp tự lựa chọn (trừ thu nhập từ hoạt động chuyển nhượng bất động sản, chuyển nhượng dự án đầu tư, chuyển nhượng quyền tham gia dự án đầu tư không bù trừ với thu nhập của hoạt động sản xuất, kinh doanh đang được hưởng ưu đãi thuế). Phần thu nhập còn lại sau khi bù trừ áp dụng mức thuế suất thuế thu nhập doanh nghiệp của hoạt động sản xuất, kinh doanh còn thu nhập."
+  },
+  {
+   "ma": "Đ7 k4",
+   "loai": "PB",
+   "truong": [
+    "chuyen_nhuong_von"
+   ],
+   "cum": [
+    "chuyển nhượng dự án đầu tư"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Xác định thu nhập tính thuế",
+   "text": "Thu nhập chịu thuế từ hoạt động chuyển nhượng dự án đầu tư thăm dò, khai thác, chế biến khoáng sản; chuyển nhượng quyền tham gia dự án đầu tư thăm dò, khai thác, chế biến khoáng sản; chuyển nhượng quyền thăm dò, khai thác, chế biến khoáng sản phải xác định riêng để kê khai nộp thuế, không được bù trừ lỗ, lãi với hoạt động sản xuất, kinh doanh trong kỳ tính thuế."
+  },
+  {
+   "ma": "Đ9 k2 h",
+   "loai": "PB",
+   "truong": [
+    "loai_hinh_doanh_nghiep"
+   ],
+   "cum": [
+    "công ty trách nhiệm hữu hạn",
+    "doanh nghiệp tư nhân"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Các khoản chi được trừ và không được trừ khi xác định thu nhập chịu thuế",
+   "text": "Các khoản chi không được trừ khi xác định thu nhập chịu thuế bao gồm: … h) Tiền lương, tiền công của chủ doanh nghiệp tư nhân, chủ công ty trách nhiệm hữu hạn một thành viên do cá nhân làm chủ; thù lao trả cho sáng lập viên doanh nghiệp không trực tiếp tham gia điều hành sản xuất, kinh doanh; tiền lương, tiền công, các khoản hạch toán chi khác để chi trả cho người lao động nhưng thực tế không chi trả hoặc không có hoá đơn, chứng từ theo quy định của pháp luật;"
+  },
+  {
+   "ma": "Đ9 k2 i",
+   "loai": "PB",
+   "truong": [
+    "nhom_thu_nhap_tndn_d18k3"
+   ],
+   "cum": [
+    "dầu khí"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Các khoản chi được trừ và không được trừ khi xác định thu nhập chịu thuế",
+   "text": "Các khoản chi không được trừ khi xác định thu nhập chịu thuế bao gồm: … i) Phần chi trả lãi tiền vay tương ứng với phần vốn điều lệ còn thiếu; lãi tiền vay trong quá trình đầu tư đã được ghi nhận vào giá trị đầu tư; lãi vay để triển khai thực hiện các hợp đồng tìm kiếm, thăm dò và khai thác dầu khí; phần chi trả lãi tiền vay vốn sản xuất, kinh doanh của đối tượng không phải là tổ chức tín dụng vượt mức theo quy định của Bộ luật Dân sự;"
+  },
+  {
+   "ma": "Đ9 k2 k",
+   "loai": "PB",
+   "truong": [
+    "nhom_thu_nhap_tndn_d18k3"
+   ],
+   "cum": [
+    "dầu khí"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Các khoản chi được trừ và không được trừ khi xác định thu nhập chịu thuế",
+   "text": "Các khoản chi không được trừ khi xác định thu nhập chịu thuế bao gồm: … k) Phần chi phí được phép thu hồi vượt quá tỷ lệ quy định tại hợp đồng dầu khí được duyệt; trường hợp hợp đồng dầu khí không quy định về tỷ lệ thu hồi chi phí thì phần chi phí vượt trên mức do Chính phủ quy định không được tính vào chi phí được trừ;"
+  },
+  {
+   "ma": "Đ10 k1",
+   "loai": "KT",
+   "truong": [],
+   "cum": [],
+   "keo_boi": "Đ10 k2, k3, k4 (mức gốc)",
+   "ten_dieu": "Thuế suất",
+   "text": "Thuế suất thuế thu nhập doanh nghiệp là 20%, trừ trường hợp quy định tại các khoản 2, 3 và 4 Điều này và đối tượng được ưu đãi về thuế suất quy định tại Điều 13 của Luật này."
+  },
+  {
+   "ma": "Đ10 k2",
+   "loai": "PB",
+   "truong": [
+    "khoang_doanh_thu_ky_truoc"
+   ],
+   "cum": [
+    "doanh thu năm không quá",
+    "tỷ đồng"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Thuế suất",
+   "text": "Thuế suất 15% áp dụng đối với doanh nghiệp có tổng doanh thu năm không quá 03 tỷ đồng."
+  },
+  {
+   "ma": "Đ10 k3",
+   "loai": "PB",
+   "truong": [
+    "khoang_doanh_thu_ky_truoc"
+   ],
+   "cum": [
+    "doanh thu năm từ trên",
+    "tỷ đồng"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Thuế suất",
+   "text": "Thuế suất 17% áp dụng đối với doanh nghiệp có tổng doanh thu năm từ trên 03 tỷ đồng đến không quá 50 tỷ đồng. Doanh thu làm căn cứ xác định doanh nghiệp thuộc đối tượng được áp dụng thuế suất 15% và 17% quy định tại khoản 2, khoản 3 Điều này là tổng doanh thu của kỳ tính thuế thu nhập doanh nghiệp trước liền kề. Việc xác định tổng doanh thu làm căn cứ áp dụng thực hiện theo quy định của Chính phủ."
+  },
+  {
+   "ma": "Đ10 k4 a",
+   "loai": "PB",
+   "truong": [
+    "nhom_thu_nhap_tndn_d18k3"
+   ],
+   "cum": [
+    "dầu khí"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Thuế suất",
+   "text": "Thuế suất thuế thu nhập doanh nghiệp đối với một số trường hợp khác được quy định như sau: … a) Đối với hoạt động tìm kiếm, thăm dò và khai thác dầu khí từ 25% đến 50%. Căn cứ vào vị trí, điều kiện khai thác và trữ lượng mỏ, Thủ tướng Chính phủ quyết định mức thuế suất cụ thể phù hợp với từng hợp đồng dầu khí;"
+  },
+  {
+   "ma": "Đ10 k4 b",
+   "loai": "PB",
+   "truong": [
+    "nhom_thu_nhap_tndn_d18k3"
+   ],
+   "cum": [
+    "tài nguyên quý hiếm"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Thuế suất",
+   "text": "Thuế suất thuế thu nhập doanh nghiệp đối với một số trường hợp khác được quy định như sau: … b) Đối với hoạt động thăm dò, khai thác tài nguyên quý hiếm (bao gồm: bạch kim, vàng, bạc, thiếc, wonfram, antimoan, đá quý, đất hiếm và tài nguyên quý hiếm khác theo quy định của pháp luật) là 50%. Trường hợp các mỏ có từ 70% diện tích được giao trở lên ở địa bàn có điều kiện kinh tế - xã hội đặc biệt khó khăn, thuế suất là 40%."
+  },
+  {
+   "ma": "Đ11 k1",
+   "loai": "KT",
+   "truong": [],
+   "cum": [],
+   "keo_boi": "Đ11 k2 (mức gốc)",
+   "ten_dieu": "Phương pháp tính thuế",
+   "text": "Số thuế thu nhập doanh nghiệp phải nộp trong kỳ tính thuế được tính bằng thu nhập tính thuế nhân với thuế suất, trừ trường hợp quy định tại khoản 2 Điều này."
+  },
+  {
+   "ma": "Đ11 k2 a",
+   "loai": "PB",
+   "truong": [
+    "phuong_phap_tinh_thue_tndn"
+   ],
+   "cum": [
+    "tỷ lệ % trên doanh thu"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Phương pháp tính thuế",
+   "text": "Chính phủ quy định số thuế thu nhập doanh nghiệp phải nộp tính theo tỷ lệ % trên doanh thu đối với các trường hợp sau đây: … a) Doanh nghiệp quy định tại điểm c, điểm d khoản 2 Điều 2 của Luật này; đối tượng thực hiện nghĩa vụ kê khai, nộp thuế, thời điểm và cách xác định doanh thu tính thu nhập chịu thuế phát sinh tại Việt Nam;"
+  },
+  {
+   "ma": "Đ11 k2 b",
+   "loai": "PB",
+   "truong": [
+    "khoang_doanh_thu_ky_truoc",
+    "phuong_phap_tinh_thue_tndn"
+   ],
+   "cum": [
+    "doanh thu năm không quá",
+    "tỷ lệ % trên doanh thu",
+    "tỷ đồng"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Phương pháp tính thuế",
+   "text": "Chính phủ quy định số thuế thu nhập doanh nghiệp phải nộp tính theo tỷ lệ % trên doanh thu đối với các trường hợp sau đây: … b) Doanh nghiệp có tổng doanh thu năm không quá 03 tỷ đồng quy định tại khoản 2 Điều 10 của Luật này trong trường hợp xác định được doanh thu nhưng không xác định được chi phí, thu nhập của hoạt động sản xuất, kinh doanh;"
+  },
+  {
+   "ma": "Đ11 k2 c",
+   "loai": "PB",
+   "truong": [
+    "phuong_phap_tinh_thue_tndn"
+   ],
+   "cum": [
+    "tỷ lệ % trên doanh thu"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Phương pháp tính thuế",
+   "text": "Chính phủ quy định số thuế thu nhập doanh nghiệp phải nộp tính theo tỷ lệ % trên doanh thu đối với các trường hợp sau đây: … c) Hợp tác xã, liên hiệp hợp tác xã, đơn vị sự nghiệp và tổ chức khác quy định tại các điểm c, d và đ khoản 1 Điều 2 của Luật này có hoạt động sản xuất, kinh doanh hàng hoá, dịch vụ có thu nhập chịu thuế thu nhập doanh nghiệp (trừ thu nhập được miễn thuế quy định tại Điều 4 của Luật này) mà các đơn vị này hạch toán được doanh thu nhưng không xác định được chi phí, thu nhập của hoạt động sản xuất, kinh doanh. ƯU ĐÃI THUẾ THU NHẬP DOANH NGHIỆP"
+  },
+  {
+   "ma": "Đ13 k6 a",
+   "loai": "PB",
+   "truong": [
+    "khoang_doanh_thu_ky_truoc"
+   ],
+   "cum": [
+    "tỷ đồng"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Thuế suất ưu đãi",
+   "text": "Việc kéo dài thời gian và áp dụng thuế suất ưu đãi được quy định như sau: … a) Thủ tướng Chính phủ quyết định việc kéo dài thêm thời gian áp dụng thuế suất ưu đãi tối đa không quá 15 năm đối với các dự án sau đây: a1) Dự án đầu tư mới quy định tại các điểm a, b, d và đ khoản 2 Điều 12 của Luật này, có quy mô vốn đầu tư tối thiểu 6.000 tỷ đồng, có ảnh hưởng lớn về kinh tế - xã hội cần đặc biệt khuyến khích; a2) Dự án đầu tư quy định tại điểm g khoản 2 Điều 12 của Luật này đáp ứng một trong các tiêu chí sau đây: - Sản xuất sản phẩm hàng hóa có khả năng cạnh tranh toàn cầu, doanh thu đạt trên 20.000 tỷ đồng/năm chậm nhất sau 05 năm kể từ khi có doanh thu từ dự án đầu tư; - Sử dụng thường xuyên trên 6.000 lao động được xác định theo quy định của pháp luật về lao động; - Dự án đầu tư thuộc lĩnh vực hạ tầng kinh tế kỹ thuật, bao gồm: Đầu tư phát triển nhà máy nước, nhà máy điện, hệ thống cấp thoát nước, cầu, đường bộ, đường sắt, cảng hàng không, cảng biển, cảng sông, sân bay, nhà ga, năng lượng mới, năng lượng sạch, công nghiệp tiết kiệm năng lượng, dự án lọc hóa dầu;"
+  },
+  {
+   "ma": "Đ16 k2",
+   "loai": "PB",
+   "truong": [
+    "nhom_thu_nhap_tndn_d18k3"
+   ],
+   "cum": [
+    "khai thác khoáng sản"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Chuyển lỗ",
+   "text": "Doanh nghiệp có lỗ từ hoạt động chuyển nhượng dự án thăm dò, khai thác khoáng sản; chuyển nhượng quyền tham gia dự án thăm dò, khai thác, chế biến khoáng sản; chuyển nhượng quyền thăm dò, khai thác, chế biến khoáng sản được chuyển lỗ sang năm sau vào thu nhập chịu thuế của hoạt động đó. Thời gian chuyển lỗ theo quy định tại khoản 1 Điều này."
+  },
+  {
+   "ma": "Đ18 k1",
+   "loai": "PB",
+   "truong": [
+    "phuong_phap_tinh_thue_tndn"
+   ],
+   "cum": [
+    "phương pháp kê khai"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Điều kiện áp dụng ưu đãi thuế",
+   "text": "Ưu đãi thuế thu nhập doanh nghiệp quy định tại các điều 13, 14 và 15 của Luật này áp dụng đối với doanh nghiệp thực hiện chế độ kế toán, hóa đơn, chứng từ và nộp thuế theo phương pháp kê khai. Ưu đãi thuế thu nhập doanh nghiệp theo diện dự án đầu tư mới (bao gồm cả dự án đầu tư thuộc điểm g khoản 2 Điều 12 của Luật này) quy định tại Điều 13, Điều 14 của Luật này không áp dụng đối với các trường hợp sáp nhập, hợp nhất, chia, tách, chuyển đổi chủ sở hữu, chuyển đổi loại hình doanh nghiệp và trường hợp khác do Chính phủ quy định."
+  },
+  {
+   "ma": "Đ18 k3 a",
+   "loai": "PB",
+   "truong": [
+    "nhom_thu_nhap_tndn_d18k3",
+    "chuyen_nhuong_von"
+   ],
+   "cum": [
+    "chuyển nhượng bất động sản",
+    "chuyển nhượng vốn",
+    "chuyển nhượng quyền góp vốn",
+    "chuyển nhượng dự án đầu tư"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Điều kiện áp dụng ưu đãi thuế",
+   "text": "Thuế suất 15% và 17% quy định tại khoản 2, khoản 3 Điều 10 của Luật này và quy định về ưu đãi thuế tại các điều 4, 13, 14 và 15 của Luật này không áp dụng đối với: … a) Thu nhập từ chuyển nhượng vốn, chuyển nhượng quyền góp vốn; thu nhập từ chuyển nhượng bất động sản, trừ thu nhập từ đầu tư xây dựng nhà ở xã hội quy định tại điểm s khoản 2 Điều 12 của Luật này; thu nhập từ chuyển nhượng dự án đầu tư (trừ chuyển nhượng dự án chế biến khoáng sản), chuyển nhượng quyền tham gia dự án đầu tư, chuyển nhượng quyền thăm dò, khai thác, chế biến khoáng sản; thu nhập từ hoạt động sản xuất, kinh doanh ở ngoài Việt Nam;"
+  },
+  {
+   "ma": "Đ18 k3 b",
+   "loai": "PB",
+   "truong": [
+    "nhom_thu_nhap_tndn_d18k3"
+   ],
+   "cum": [
+    "dầu khí",
+    "tài nguyên quý hiếm",
+    "khai thác khoáng sản"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Điều kiện áp dụng ưu đãi thuế",
+   "text": "Thuế suất 15% và 17% quy định tại khoản 2, khoản 3 Điều 10 của Luật này và quy định về ưu đãi thuế tại các điều 4, 13, 14 và 15 của Luật này không áp dụng đối với: … b) Thu nhập từ hoạt động tìm kiếm, thăm dò và khai thác dầu khí, tài nguyên quý hiếm khác và thu nhập từ hoạt động thăm dò, khai thác khoáng sản;"
+  },
+  {
+   "ma": "Đ18 k3 c",
+   "loai": "PB",
+   "truong": [
+    "nhom_thu_nhap_tndn_d18k3"
+   ],
+   "cum": [
+    "trò chơi điện tử trên mạng",
+    "tiêu thụ đặc biệt"
+   ],
+   "keo_boi": null,
+   "ten_dieu": "Điều kiện áp dụng ưu đãi thuế",
+   "text": "Thuế suất 15% và 17% quy định tại khoản 2, khoản 3 Điều 10 của Luật này và quy định về ưu đãi thuế tại các điều 4, 13, 14 và 15 của Luật này không áp dụng đối với: … c) Thu nhập từ sản xuất, kinh doanh trò chơi điện tử trên mạng; thu nhập từ sản xuất, kinh doanh hàng hóa, dịch vụ thuộc đối tượng chịu thuế tiêu thụ đặc biệt theo quy định của Luật Thuế tiêu thụ đặc biệt, trừ dự án sản xuất, lắp ráp ô tô, máy bay, trực thăng, tàu lượn, du thuyền, lọc hóa dầu;"
+  },
+  {
+   "ma": "Đ18 k3 d",
+   "loai": "KT",
+   "truong": [],
+   "cum": [],
+   "keo_boi": "Đ10 k3",
+   "ten_dieu": "Điều kiện áp dụng ưu đãi thuế",
+   "text": "Thuế suất 15% và 17% quy định tại khoản 2, khoản 3 Điều 10 của Luật này và quy định về ưu đãi thuế tại các điều 4, 13, 14 và 15 của Luật này không áp dụng đối với: … d) Trường hợp đặc thù theo quy định của Chính phủ."
+  },
+  {
+   "ma": "Đ18 k4",
+   "loai": "KT",
+   "truong": [],
+   "cum": [],
+   "keo_boi": "Đ10 k3",
+   "ten_dieu": "Điều kiện áp dụng ưu đãi thuế",
+   "text": "Thuế suất 15% và 17% quy định tại khoản 2, khoản 3 Điều 10 của Luật này không áp dụng đối với doanh nghiệp là công ty con hoặc công ty có quan hệ liên kết mà doanh nghiệp trong quan hệ liên kết không phải là doanh nghiệp đáp ứng điều kiện áp dụng thuế suất quy định tại khoản 2, khoản 3 Điều 10 của Luật này."
+  }
+ ],
+ "loai_C5": []
+}
