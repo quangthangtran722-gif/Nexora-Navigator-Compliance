@@ -96,6 +96,27 @@ còn lại thuộc về nhà cung cấp. Đồ án không tạo đối tượng 
 còn in trạng thái quyền mặc định của `supabase_admin` (Q7) để thấy nếu nền tảng đổi. Giới hạn của cách bù: test chỉ bắt được khi
 có người chạy nó; nó không chặn ở thời điểm tạo đối tượng.
 
+### 5.1. Đo lại trên MIS sau khi áp 011 (2/12/2026)
+
+**Số hàm của schema `public` mà `anon` gọi được: 0.** Đo bằng `has_function_privilege('anon', …)` trên mọi hàm, không rà tay (`docs/mis/011_kiem_sau_khi_ap.sql` dòng 14). Chủ repo chạy trong SQL Editor và báo lại: 16/16 dòng khớp.
+
+Chuỗi số so được với nhau, vì cùng một phép đo: **12** (trước 008a) → **11** (vá tay) → **0** (bản sửa theo test, 11/11) → **0** (2/12, sau khi thêm 009, 010, 011).
+
+Số 0 ngày 2/12 nói rằng ba migration sau **không mở lại** lỗ, không phải 011 đã đóng lỗ: số đã về 0 từ 11/11.
+
+**Không dùng số 0 này làm đối chứng cho cả bốn chỗ a–d.** Dòng 14 chỉ quét hàm:
+
+| Chỗ thừa | Dòng 14 có đo không | Trạng thái 2/12 |
+|---|---|---|
+| a. Ba view cho `authenticated` ghi | Không (vai khác) | Chưa đo lại trên MIS |
+| b. UPDATE `van_ban_thay_the` của `authenticated` | Không (vai khác) | Chưa đo lại trên MIS |
+| c. `anon` gọi được 12 hàm | **Có** | **0** |
+| c. Quyền mặc định của vai `postgres` cấp cho `anon` | Không | Chưa đo lại trên MIS |
+| d. Quyền mặc định của `supabase_admin` | Không | Không sửa được; **không** được viết là đã đóng |
+
+Dòng 14 cũng không quét bảng, view, sequence, nên chưa đủ để viết "0 lỗ cho `anon`" nói chung. Khối `docs/mis/quet_quyen_chi_doc.sql` (chỉ đọc) đo cả những phần này. Đã thử trên cụm local 2/12: bản sạch thì dòng 1–8 khớp; cấy lỗi vào từng chỗ
+rồi rollback thì dòng 1–8 đều báo lệch. **Chưa chạy trên MIS.**
+
 ## 6. Cấp vai trò duyệt
 
 Vai trò chuyên viên (`app_metadata.nexora_role = "curator"`) **do người cấp qua bảng điều khiển quản trị Supabase**, không bao

@@ -87,7 +87,7 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 | T2 23/11 | Ghi #24; **tiêu chí lát TNDN viết ra file và commit trước khi lọc** (`docs/mis/LAT_TNDN.md`) + script lọc; S9 lõi thuần (bắt đầu) | Tải VBHN 113 (TNDN) | File VBHN 113 |
 | T3 24/11 | S9 lõi + hồi quy A/B/C; migration 009, 010 test local → áp MIS, báo cùng ngày | — | — |
 | 24/11–1/12 | **Không có việc nào xong.** Lô câu hỏi 23/11 chờ trả lời 9 ngày; file VBHN 113 chưa có | — | Trễ |
-| T4 2/12 (thực tế) | Nhật ký #25–#27; VBHN 113 kiểm + chuẩn hóa; lát 28 đơn vị; **X1: 57 entity `cho_duyet`**; HS1, HS2, R1; phương án (b) + migration 011 (test local, **chưa áp MIS**); xem form bằng mắt | Trả lời lô câu hỏi; tải VBHN 113 | Trễ so với lịch 23/11: X1 7 ngày (25/11), duyệt lát 7 ngày (26/11 → 3/12) |
+| T4 2/12 (thực tế) | Nhật ký #25–#27; VBHN 113 kiểm + chuẩn hóa; lát 28 đơn vị; **X1: 57 entity `cho_duyet`**; HS1, HS2, R1; phương án (b) + migration 011 (test local; **chủ repo áp MIS tối 2/12**); xem form bằng mắt | Trả lời lô câu hỏi; tải VBHN 113 | Trễ so với lịch 23/11: X1 7 ngày (25/11), duyệt lát 7 ngày (26/11 → 3/12) |
 
 > **GIẢ ĐỊNH (chủ repo, 2/12, nhật ký #31): không chờ doanh nghiệp.** Nhóm **chưa liên hệ được** doanh nghiệp test. Mọi mốc dựng quanh việc họ trả lời đều bỏ, gồm chuỗi "nhắn → trả lời 5/12 → phiên kế toán 7/12" và mốc viết báo cáo 10/12. Hệ phải
 > chạy được end-to-end trên **một hồ sơ mẫu đã có trên MIS**. Doanh nghiệp thật và phiên kế toán là **điểm cộng, không phải điều kiện**. Không có thì **không phải bỏ sót**: đó là lựa chọn phạm vi ghi ở đây.
@@ -109,7 +109,7 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 
 | # | Việc | Ai | Xong khi |
 |---|---|---|---|
-| 0 | Áp migration 011 | Chủ repo | 16 dòng kiểm đều true |
+| 0 | Áp migration 011 — **xong 2/12** | Chủ repo | 16 dòng kiểm đều true: **16/16, chủ repo báo** |
 | 1 | Phiên duyệt 16 đơn vị / 32 entity (3/12), theo `HUONG_DAN_DUYET_3_12.md`; đếm hai nhóm | Chủ repo, Huyền Anh; trợ lý đếm | `research/lat-tndn/phien-3-12.json` |
 | 2 | **Siết S9** cho điều kiện nhận mọi lựa chọn. **Trước khi siết:** chạy và commit trạng thái 5 mục Luật 108 (Đ10 k1 ×4, Đ10 k2) | Trợ lý | Test xanh; bảng trước / sau đã commit |
 | 3 | Thao tác tạo cạnh và sửa / từ chối cạnh trên màn duyệt; duyệt Đ10, Đ18 k1, k4; tạo và duyệt cạnh bác bỏ; loại cạnh X1 nối nhầm → **qua cổng cứng** | Trợ lý làm màn; chủ repo tạo, Huyền Anh duyệt | Bốn điều ở cổng đều đúng |

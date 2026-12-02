@@ -31,7 +31,7 @@ Hành vi này gắn với văn bản cụ thể, không đều. **Không viết*
 | Đ5 | Cạnh LLM: căn cứ hiện như trích dẫn mà không có trong văn bản | 21/44 cạnh; 9/23 cạnh đã duyệt trỏ vào entity đã bị từ chối, không có đường sửa | `CAN_THIEP_KHONG_VET.md` §4, §5 | Không |
 | Đ6 | Quy ước gõ tay trôi, ràng buộc hệ ép thì giữ | Mã lý do từ chối sai hoặc thiếu 4/35; đúng tiền tố quy ước 0/36 | `CAN_THIEP_KHONG_VET.md` §6 | Không |
 | Đ7 | Điều 8: lượt trước viết lại điều cấm ngoài màn duyệt | 7/13 tên viết lại, không có vết → lượt sau 0/13 | `DOI_XUNG_DIEU_8.md` | Không |
-| Đ8 | Vá quyền bằng tay bỏ sót, test quét bắt được | `anon` gọi được 12 hàm; vá tay còn 11; sửa theo test còn 0 | `QUYEN_GOI_HAM.md` | Không |
+| Đ8 | Vá quyền bằng tay bỏ sót, test quét bắt được | `anon` gọi được 12 hàm; vá tay còn 11; sửa theo test còn 0 (11/11); đo lại trên MIS sau 011 vẫn 0 (2/12) | `QUYEN_GOI_HAM.md` | Không |
 | Đ9 | Bộ lọc định tuyến `phan-luong-v1`, **trong mẫu** | 0 mục nhầm sang A; khớp 56/70 (80,0%); bỏ sót 14/34 | `PHAN_LUONG.md` §5 | Không |
 
 Đ9 phải đi kèm ba chữ "trong mẫu" và câu: đáp án là quyết định của một người duyệt. Ngoài mẫu (lát TNDN): A 1, B 56, quá ít để kết luận.
@@ -41,7 +41,7 @@ Hành vi này gắn với văn bản cụ thể, không đều. **Không viết*
 | Mã | Phát hiện | Dấu vết | Chỗ lưu | Phiên KT |
 |---|---|---|---|---|
 | Q1 | Nhật ký ghi "duyệt", dữ liệu mang "từ chối" | **2 entity** (Đ8 k1, Đ10 k5), kèm nguyên văn dòng `approvals` | `CAN_THIEP_KHONG_VET.md` §0 | Không |
-| Q2 | Quyền thừa ở tầng CSDL sau vòng vá đầu | **4 chỗ: 3 vá được, 1 vướng nền tảng** (`supabase_admin`). Riêng: 4 quyền `TRUNCATE`… vá ở M8; 31 quyền lệch khi dựng từ bản dump | `RA_SOAT_QUYEN.md` §1–§5 | Không |
+| Q2 | Quyền thừa ở tầng CSDL sau vòng vá đầu | **4 chỗ: 3 vá được, 1 vướng nền tảng** (`supabase_admin`). Riêng: 4 quyền `TRUNCATE`… vá ở M8; 31 quyền lệch khi dựng từ bản dump. Số 0 ngày 2/12 ở Đ8 chỉ đối chứng cho **phần hàm của chỗ c**, không cho cả bốn chỗ | `RA_SOAT_QUYEN.md` §1–§5, §5.1 | Không |
 | Q3 | Nhãn công cụ nói một, nguyên văn nói khác: Đ4 k14a nghe như phân biệt mạnh mà máy không dùng được | Nguyên văn Đ4 k14a; lọc lát: loại C5 | KHUNG §11 | Không |
 | Q4 | "Có điều kiện" bị đọc thành "mọi doanh nghiệp" trong S9; test không bắt, soạn hướng dẫn thì bắt | Đã sửa, commit `a48fbe9`, có test | KHUNG §12 | Không |
 | Q5 | Cùng họ Q4, **chưa sửa**: điều kiện nhận mọi lựa chọn vẫn cho ra "áp dụng" | Đ10 k1 ×4 (tạm ngừng, thay đổi thông tin, chấm dứt, khôi phục mã số thuế) là dương tính giả **theo đọc nguyên văn**; Đ48 k6 cũng vậy, do người duyệt xác nhận "chung" và khóa | KHUNG §12 | Không |

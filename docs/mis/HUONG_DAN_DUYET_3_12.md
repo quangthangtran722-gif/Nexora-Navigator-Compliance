@@ -7,8 +7,8 @@
 
 | Phần | Số entity | Vì sao |
 |---|---|---|
-| **Điều 10** (cả phần) | 12 | Chờ migration 011 trên MIS: mức thuế phải có ô xác nhận phạm vi trước khi duyệt |
-| **Điều 18** (cả phần) | 11 | Chờ quyết Đ18 k3; nhiều cạnh sai |
+| **Điều 10** (cả phần) | 12 | Migration 011 **đã áp (2/12), nhưng vẫn giữ**: duyệt ở PLAN bước 3, cùng các cạnh của cổng cứng |
+| **Điều 18** (cả phần) | 11 | Đ18 k1, k4 duyệt ở PLAN bước 3 (cổng cứng); Đ18 k3 để ngoài đợt này; nhiều cạnh sai |
 | **Điều 4 khoản 11 c** (cả phần) | 2 | Có mục `miễn giảm`, cùng câu hỏi với Đ18 k3 |
 
 **Không dùng nút "Duyệt tất cả" ở ba phần trên.** Còn lại để duyệt: **32 entity, 7 phần** (Điều 3, 5, 7, 9, 11, 13, 16), ứng với 16 đơn vị của lát.

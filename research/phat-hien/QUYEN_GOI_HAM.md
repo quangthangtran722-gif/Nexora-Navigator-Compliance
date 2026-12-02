@@ -16,6 +16,7 @@ người viết migration vẫn làm, và cũng là cách của M8 một ngày t
 | Chạy test quét **trước** khi áp 008a | Test (Q2: `has_function_privilege('anon', …)` trên mọi hàm của `public`) | Fail — 12 |
 | Áp 008a bản 1: gỡ quyền riêng của `anon` | Bản vá tay (Claude viết, chủ repo duyệt hướng) | **11** — test vẫn fail |
 | Áp 008a bản 2: cấp tường minh cho `authenticated`, `service_role` trên đúng các hàm đang mở cho PUBLIC, rồi thu PUBLIC; thu luôn mặc định EXECUTE-cho-PUBLIC của hàm tạo sau | Sửa sau khi đọc lỗi của test | **0** — Q1–Q6 qua |
+| Đo lại 2/12, sau khi thêm 009, 010, 011 | Quét mọi hàm trên MIS (`011_kiem_sau_khi_ap.sql` dòng 14), chủ repo chạy và báo | **0** — ba migration sau không mở lại. Chỉ đo hàm (`RA_SOAT_QUYEN.md` §5.1) |
 
 Nguyên nhân bản 1 hụt: Postgres mặc định cấp EXECUTE trên mọi hàm mới cho **PUBLIC** — một vai giả mà mọi vai, kể cả `anon`, đều
 là thành viên. `REVOKE … FROM anon` chỉ gỡ được quyền cấp **riêng** cho `anon` (1 hàm); 11 hàm còn lại `anon` gọi được qua PUBLIC.
