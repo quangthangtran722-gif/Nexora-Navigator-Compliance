@@ -1,20 +1,35 @@
-# Phiên kế toán — 20 mục (bản dự kiến 2/12/2026)
+# 20 mục trên hồ sơ demo — dùng cho demo, và cho phiên kế toán nếu có (2/12/2026)
 
-> Một phiên, kế toán của doanh nghiệp test, khoảng 60 phút. Chủ repo hỏi, Huyền Anh ghi. **20 mục dưới đây cố định từ hôm nay; trạng thái của từng mục chốt khi
-> đóng băng thư viện, trước buổi gặp.** Trạng thái hiện ghi là **mô phỏng** (TNDN chưa duyệt).
+> **Phiên kế toán là điểm cộng, không phải điều kiện** (PLAN §0.5, nhật ký #31). Nhóm chưa liên hệ được doanh nghiệp. 20 mục soạn trên **hồ sơ demo**; có doanh nghiệp thật thì đổi hồ sơ, **giữ nguyên 20 mục và cách hỏi**.
+> Trạng thái ghi dưới đây là **mô phỏng** (TNDN chưa duyệt); chốt khi đóng băng kết luận, trước khi bất kỳ người ngoài nào xem.
+
+## 0. Hồ sơ demo
+
+Chọn **`a0000000-0000-4000-8000-000000000003`**: hồ sơ mẫu do nhóm tạo, công ty chứng khoán, quy mô vừa, 4 phòng (pháp chế, kinh doanh, kế toán, ban giám đốc). **Không phải khách hàng, không phải dữ liệu thật.**
+
+| Hồ sơ | Ngành | Vì sao chọn / không chọn |
+|---|---|---|
+| …0001 | Phần mềm | Không. "Sản xuất sản phẩm phần mềm" là ngành ưu đãi (TNDN Đ12 k2 b), ưu đãi nằm ở Đ13–14, ngoài lát → người xem hỏi ngay vì sao không thấy. Hồ sơ này cũng mang tên sản phẩm, dễ bị hiểu là khách hàng thật |
+| …0002 | Y tế | Không. Có thể thuộc xã hội hóa y tế (Đ12 k2 r), cũng ngoài lát. Chỉ 3 phòng |
+| **…0003** | Chứng khoán | **Chọn.** Đ12 k2 không nêu chứng khoán, nên ít nguy cơ bị điều ngoài lát làm kết luận sai. Đủ phòng để cho thấy giao việc |
+
+**Điểm yếu phải biết trước khi demo:** hồ sơ này theo dõi cả lĩnh vực kế toán và chứng khoán, nhưng thư viện chỉ có **thuế** (Thông tư 77/2025 không nạp sang MIS). Nói thẳng khi demo, hoặc bỏ chọn hai lĩnh vực đó trong form.
+
+**Doanh thu:** trường mới chưa khai. Trường cũ ghi 12 tỷ, là số mẫu, và là "doanh thu năm" chứ không phải "kỳ tính thuế trước liền kề". Chủ repo khai khoảng "Từ trên 03 tỷ đồng đến không quá 50 tỷ đồng" **qua form**, không sửa thẳng DB. Đây là giả định của
+hồ sơ mẫu. Trường đang trống nên demo được cả vòng hỏi bổ sung: trống → trả lời → kết luận đổi.
 
 ## 1. Phiên này chứng minh được gì — đọc trước khi dựa vào nó
 
-Trên 35 mục hệ sẽ kết luận:
+Trên 35 mục hệ sẽ kết luận (mô phỏng 2/12; điều kiện "ưu đãi Điều 13" của Đ10 k1 được giữ; Đ18 k1 gán C6; đủ 4 cạnh):
 
-| | Doanh thu ≤ 3 tỷ | > 3–50 tỷ | > 50 tỷ |
+| | Doanh thu ≤ 3 tỷ | > 3–50 tỷ (**hồ sơ demo**) | > 50 tỷ |
 |---|---|---|---|
-| Áp dụng | 15 | 15 | 16 |
-| Cần bổ sung | 19 | 19 | 17 |
+| Áp dụng: trước siết → sau siết S9 | 15 → 10 | **15 → 10** | 15 → 10 |
+| Cần bổ sung: trước → sau | 19 → 24 | **19 → 24** | 18 → 23 |
 | **Không áp dụng** | **1** | **1** | **2** |
 
 1. **Không chia đều ba trạng thái được.** "Không áp dụng" chỉ có 1–2 mục, đều là mức thuế. Không nghĩa vụ nào ra "không áp dụng".
-2. **8 trong 15 mục "áp dụng" là hành vi bị cấm ở Luật 108 Đ8** (chiếm đoạt tiền thuế, làm giả hóa đơn…). Kế toán nào cũng đồng ý; đưa cả 8 vào là bơm tỉ lệ khớp. Danh sách chỉ giữ **1**.
+2. **8 trong 15 mục "áp dụng" (8 trong 10 sau siết) là hành vi bị cấm ở Luật 108 Đ8** (chiếm đoạt tiền thuế, làm giả hóa đơn…). Kế toán nào cũng đồng ý; đưa cả 8 vào là bơm tỉ lệ khớp. Danh sách chỉ giữ **1**.
 3. **n = 20, một người, một doanh nghiệp.** Báo số đếm thô theo từng trạng thái. Không tính kappa, không suy ra "độ chính xác". Đo độ khớp với một người làm thuế thực tế, không đo tính đúng pháp lý.
 4. Phần có giá trị nhất là **các bất đồng**, không phải tỉ lệ khớp.
 
@@ -32,7 +47,7 @@ AD = áp dụng · KAD = không áp dụng · CBS = cần bổ sung. Cột trạ
 
 | # | Căn cứ | Mục | Trạng thái mô phỏng | `ly_do` |
 |---|---|---|---|---|
-| 1 | 113 Đ10 k1 | Mức thuế suất 20% | CBS / CBS / AD | TV |
+| 1 | 113 Đ10 k1 | Mức thuế suất 20% | CBS | CM |
 | 2 | 113 Đ10 k2 | Mức thuế suất 15% | CBS / KAD / KAD | TV |
 | 3 | 113 Đ10 k3 | Mức thuế suất 17% | KAD / CBS / KAD | TV |
 | 4 | 108 Đ8 k4 | Cấm bán hàng không lập hóa đơn, dùng hóa đơn giả | AD | |
@@ -53,29 +68,24 @@ AD = áp dụng · KAD = không áp dụng · CBS = cần bổ sung. Cột trạ
 | 19 | 113 Đ11 k1 | Tính số thuế = thu nhập tính thuế × thuế suất | CBS | TV |
 | 20 | 113 Đ18 k1 | Áp dụng ưu đãi thuế TNDN | CBS | CM |
 
-Cộng: ≤ 3 tỷ: AD 8, KAD 1, CBS 11 · > 3–50 tỷ: AD 8, KAD 1, CBS 11 · > 50 tỷ: AD 9, KAD 2, CBS 9.
+Cộng trước siết: ≤ 3 tỷ: AD 8, KAD 1, CBS 11 · **hồ sơ demo (> 3–50 tỷ): AD 8, KAD 1, CBS 11** · > 50 tỷ: AD 8, KAD 2, CBS 10. Sau siết: 5 mục † chuyển từ AD sang CBS (hồ sơ demo: AD 3, KAD 1, CBS 16).
 
 - **†** Năm mục "có điều kiện" nhưng điều kiện duy nhất nối vào (`loai_hinh_kinh_doanh`) nhận mọi lựa chọn, nên hệ ra "áp dụng" cho mọi doanh nghiệp. Trợ lý dự đoán kế toán **không đồng ý** ở mục 7, 8, 9. Nếu siết engine trước
   phiên thì cả năm thành CBS (TV).
 - **‡** Người duyệt đã xác nhận phạm vi "chung" và khóa. Nguyên văn là quyền có điều kiện (có nợ, có đề nghị, có bảo lãnh). Dự đoán không đồng ý.
 
-## 4. Điều kiện tối thiểu để phiên chạy được
+## 4. Điều kiện tối thiểu
 
-| # | Điều kiện | Ai | Sớm nhất |
-|---|---|---|---|
-| 1 | Migration 011 đã áp, 16 dòng kiểm đều true | Chủ repo | 2/12 |
-| 2 | Duyệt xong 32 entity | Cả hai | 3/12 |
-| 3 | Luật 108 đã bật, lần quét đầu không lỗi | Chủ repo + trợ lý | 3/12 |
-| 4 | Thao tác tạo cạnh và bỏ cạnh trên màn duyệt | Trợ lý | 3/12 tối |
-| 5 | Bỏ cạnh sai của Đ18 k4 → duyệt Đ10, Đ18 k1 (gán C6), Đ18 k4 → tạo và **duyệt** hai cạnh bác bỏ | Chủ repo tạo, Huyền Anh duyệt | 4/12 |
-| 6 | TNDN đã bật | Chủ repo | 5/12 |
-| 7 | Doanh nghiệp trả lời hai câu; hồ sơ nhập vào hệ | Doanh nghiệp, chủ repo | phụ thuộc họ |
-| 8 | Chạy S9 trên hồ sơ thật; đóng băng thư viện; commit 20 kết luận | Trợ lý | 5–6/12 |
-| 9 | Đã hẹn giờ với kế toán | Chủ repo | **hẹn từ 3/12, không chờ câu trả lời hồ sơ** |
+**Để có 20 kết luận đóng băng (dùng cho demo):** các bước 0–4 ở PLAN §0.5. Không cần doanh nghiệp.
 
-**Điều kiện 5 và 8 là cứng.** Sau khi đóng băng (8), không duyệt thêm, không sửa engine cho tới khi phiên xong.
+**Để chạy phiên kế toán, nếu liên hệ được ai đó:**
 
-**Đường lui nếu tối 7/12 điều kiện 5 chưa đạt:** vẫn chạy **bước 1** của phiên (§5), không cho xem kết quả nào của hệ, nên không chạm cổng Đ18 k4. Kết luận của hệ phải commit trước buổi gặp. Bước 2 làm sau khi qua cổng.
+| # | Điều kiện |
+|---|---|
+| 1 | Qua **cổng cứng** (PLAN §0.5). Chưa qua thì chỉ chạy được bước 1 (mù), vì bước 2 cho xem kết luận |
+| 2 | 20 kết luận đã commit **trước** buổi gặp; từ đó tới hết phiên không duyệt thêm, không sửa engine |
+| 3 | Nếu soát trên hồ sơ của chính họ: họ trả lời hai câu ở §6 và khai qua form. Nếu chưa có hồ sơ của họ: soát trên hồ sơ demo, ghi rõ là **hồ sơ mẫu**; câu hỏi thành "với một công ty như thế này…" |
+| 4 | Có người ghi riêng, không phải người hỏi |
 
 ## 5. Cách hỏi và cách ghi
 
@@ -115,13 +125,13 @@ Một bất đồng nhận **một** mã chính. Mục "cần bổ sung" mà k�
 
 **Báo cáo:** số khớp ở bước 1 theo từng trạng thái; số đổi ý ở bước 2; số bất đồng theo mã. Nêu rõ trợ lý đã dự đoán trước mục 7, 8, 9 và 11 là bất đồng.
 
-## 6. Tin gửi doanh nghiệp (bản nháp, hai câu)
+## 6. Tin gửi doanh nghiệp — chỉ dùng khi đã liên hệ được (bản nháp, hai câu)
 
 > Chào anh/chị. Nhóm sinh viên UEH cần anh/chị trả lời **hai câu** về công ty. Nhóm chỉ hỏi khoảng, không hỏi con số. Câu nào không chắc hoặc không muốn trả lời thì ghi như vậy.
 >
 > 1. **Đơn vị của bạn thuộc loại hình nào?** Doanh nghiệp / Hộ kinh doanh / Cá nhân kinh doanh
 > 2. **Tổng doanh thu của kỳ tính thuế thu nhập doanh nghiệp trước liền kề:** Không quá 03 tỷ đồng / Từ trên 03 tỷ đồng đến không quá 50 tỷ đồng / Trên 50 tỷ đồng
 >
-> Nhóm xin hẹn kế toán của công ty một buổi khoảng 60 phút, trong các ngày 7, 8 hoặc 9/12. Kết quả của hệ thống sẽ cho xem tại buổi đó, không gửi trước. Đây là đồ án môn học, không phải tư vấn thuế.
+> Nhóm xin hẹn kế toán của công ty một buổi khoảng 60 phút, vào ngày anh/chị tiện. Kết quả của hệ thống sẽ cho xem tại buổi đó, không gửi trước. Đây là đồ án môn học, không phải tư vấn thuế.
 
-**Con số thật của bộ gửi:** hai câu. Câu 2 có tác dụng (đổi 3 mức thuế, 0 nghĩa vụ). Câu 1 chỉ để tránh bỏ trống.
+**Con số thật của bộ gửi:** hai câu. Câu 2 có tác dụng (đổi **2** mức thuế, 0 nghĩa vụ; trước đây ghi 3, tính trên giả định sai về Đ10 k1). Câu 1 chỉ để tránh bỏ trống.

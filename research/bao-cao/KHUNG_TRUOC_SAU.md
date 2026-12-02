@@ -267,18 +267,28 @@ văn 21/44; mã nhóm gõ tay sai / thiếu 4/35). Mục này cố định cách
 | # | Đo | Lượt 108 (quy ước) | Lượt TNDN, LDN (hệ ép) | Ghi chú phải nêu |
 |---|---|---|---|---|
 | E1 | Nhóm từ chối: thiếu hoặc sai định dạng | 2/35 không ghi; 0/36 có tiền tố đúng | Đếm từ DB | **Bằng 0 theo cấu tạo** (DB bắt buộc chọn 1 trong 5): không phải bằng chứng, chỉ xác nhận ràng buộc chạy |
-| E2 | ~~Nhóm từ chối: chọn nhầm nhóm, chuyên gia đọc lại mỗi luật~~ **Thay 23/11 (nhật ký #24): một phiên duy nhất — kế toán của doanh nghiệp test soát 20 mục** | 2/35 sai nhóm | Một phiên, 20 mục, người soát là kế toán của doanh nghiệp test | **Lý do thay:** nhóm không có chuyên gia pháp lý; Huyền Anh cũng không có đào tạo pháp lý; chỉ nạp lát TNDN, không còn "mỗi luật". **Hệ quả phải nêu:** người soát là kế toán, không phải luật sư — số này đo độ khớp với người làm thuế thực tế ở một doanh nghiệp, không đo tính đúng pháp lý; n = 20, một người |
+| E2 | ~~Nhóm từ chối: chọn nhầm nhóm, chuyên gia đọc lại mỗi luật~~ **Thay 23/11 (nhật ký #24): một phiên duy nhất — kế toán của doanh nghiệp test soát 20 mục. Từ 2/12 (nhật ký #31): CÓ ĐIỀU KIỆN, chưa có doanh nghiệp** | 2/35 sai nhóm | **Nếu có phiên:** một phiên, 20 mục, người soát là kế toán của một doanh nghiệp. **Nếu không: E2 không đo được, ghi đúng như vậy** | **Lý do thay:** nhóm không có chuyên gia pháp lý; Huyền Anh cũng không có đào tạo pháp lý; chỉ nạp lát TNDN, không còn "mỗi luật". **Hệ quả phải nêu:** người soát là kế toán, không phải luật sư — số này đo độ khớp với người làm thuế thực tế ở một doanh nghiệp, không đo tính đúng pháp lý; n = 20, một người |
 | E3 | ~~Thao tác sai luồng bị DB chặn~~ **Không đo được trong phạm vi hiện tại (chốt 2/12, nhật ký #25)** | — (chưa có luồng) | **Không có số liệu quan sát** | Chỉ có 2 người duyệt và cả hai ở vai chuyên môn, nên không ai bị giới hạn ở luồng A. Số 0 trong `thao_tac_bi_chan` **không phải bằng chứng** người duyệt giữ đúng luồng. "Vai chuyên môn" là quyền trong hệ, không phải bằng cấp pháp lý. Phân luồng được mô tả là **ràng buộc đã cài và test được** (010: 18 ca về luồng, số 20–37, trong tổng 37 ca của file) |
 | E4 | Phân luồng: nhầm sang A, van chuyển A → B | Trong mẫu: `PHAN_LUONG.md` §5 | Ngoài mẫu: `phan-luong-v1` đóng băng trước X1 TNDN | Đáp án là quyết định của người, không phải "đúng luật" |
 | E5 | Tỉ lệ quyết định không đòi hỏi phán đoán pháp lý | — | Mục quyết ở A không bị van chuyển, trên tổng số | Chỉ có sau khi duyệt; trước đó tỉ lệ luồng A chỉ là dự báo |
 | E6 | C6 vì cần trường ngoài từ điển | — | `do:sau`, theo văn bản (nhật ký #19) | Độ phủ của mô hình dữ liệu cố định |
 
-### 10.1 Phiên kế toán — 20 mục (chốt 2/12, trước buổi gặp)
+### 10.1 Phiên kế toán — 20 mục (CÓ ĐIỀU KIỆN; đặc tả chốt 2/12)
 
-- **Mục là gì:** 20 kết luận S9 trên hồ sơ doanh nghiệp test, chia sẵn theo ba trạng thái (áp dụng / không áp dụng / cần bổ sung).
+**Phiên này có thể không diễn ra.** Ngày 2/12 nhóm chưa liên hệ được doanh nghiệp nào. Báo cáo phải đứng được khi không có phiên; dùng một trong hai câu:
+
+- **Không có phiên:** "Kết luận của hệ chưa được người làm thuế ngoài nhóm kiểm. Nhóm đã đặc tả phiên kiểm (20 mục, hỏi mù trước) nhưng chưa thực hiện. Không có số liệu về độ khớp với thực tế." Đưa vào **giới hạn** và **hướng tiếp theo**.
+- **Có phiên:** số đếm thô theo từng trạng thái và theo mã bất đồng, kèm n và một người soát.
+
+Không kết quả nào ở §9, §10.2, §10.3, §11, §12, §13 phụ thuộc phiên này.
+
+Đặc tả, nếu có phiên:
+
+
+- **Mục là gì:** 20 kết luận S9 trên **hồ sơ demo** (hoặc hồ sơ doanh nghiệp thật, nếu có), chia sẵn theo ba trạng thái (áp dụng / không áp dụng / cần bổ sung).
   Danh sách chốt và commit **trước** buổi gặp; không thay mục sau khi gặp.
 - **Đặc tả đầy đủ:** `docs/mis/PHIEN_KE_TOAN.md` (20 mục, quy tắc chọn, hỏi mù trước, phiếu ghi, mã phân loại). Ba trạng thái **không chia đều được**: "không áp dụng" chỉ có 1–2 mục.
-- **Hồ sơ gửi doanh nghiệp: hai câu, một câu có tác dụng** (doanh thu: đổi 3 mức thuế, 0 nghĩa vụ; mô phỏng), một câu để tránh bỏ trống (loại hình kinh doanh).
+- **Hồ sơ gửi doanh nghiệp: hai câu, một câu có tác dụng** (doanh thu: đổi 2 mức thuế, 0 nghĩa vụ; mô phỏng), một câu để tránh bỏ trống (loại hình kinh doanh).
 - **Bắt buộc có mục "cần bổ sung".** Nếu kế toán nói "cái này rõ ràng áp dụng", ghi nhận là **bất đồng**, rồi phân theo `ly_do`
   **đã lưu trước buổi gặp**:
 
@@ -331,7 +341,7 @@ phán đoán độc lập của người duyệt. Danh sách khóa trước phi�
 | Mục | Nguyên văn | Điều kiện đã khóa | Ảnh hưởng |
 |---|---|---|---|
 | Luật 108 Đ11 k1 | "cá nhân, hộ gia đình, hộ kinh doanh, cá nhân kinh doanh" | gồm cả `doanh_nghiep` | Không nối nghĩa vụ nào → không đổi kết luận |
-| Luật 108 Đ10 k2, Đ11 k2 | có hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác | chỉ 3 lựa chọn, thiếu các loại này | Doanh nghiệp test không thuộc nhóm thiếu |
+| Luật 108 Đ10 k2, Đ11 k2 | có hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác | chỉ 3 lựa chọn, thiếu các loại này | Hồ sơ demo không thuộc nhóm thiếu |
 | Luật 108, cả 5 điều kiện `loai_hinh_kinh_doanh` | — | nhận **mọi** lựa chọn | Không phân biệt hồ sơ nào; để trống thì 10 nghĩa vụ ra "cần bổ sung" |
 
 ### 10.3 Cổng chọn lát 2 tỷ / 80 tỷ — giữ thước đo đã định trước
@@ -341,7 +351,7 @@ Thước đo và ngưỡng chốt ngày 23/11, trước khi có dữ liệu (`LA
 | | Thước đo | Kết quả | Nhãn |
 |---|---|---|---|
 | **Chính** | Nghĩa vụ khác nhau | **0** | Định trước. **Dự đoán sai** |
-| Phụ | Kết luận khác nhau, gồm mức thuế | 1–2 | **Hậu nghiệm**: thêm ngày 2/12, SAU khi đã thấy số 0 |
+| Phụ | Kết luận khác nhau, gồm mức thuế | 1–2 (giữ điều kiện "ưu đãi Điều 13" của Đ10 k1 thì là **1**) | **Hậu nghiệm**: thêm ngày 2/12, SAU khi đã thấy số 0 |
 
 - **Cả hai số trên đều là mô phỏng** trên 57 đề xuất chưa duyệt. Chạy thật sau khi duyệt, rồi thay số; giữ nguyên thứ bậc chính / phụ dù số ra sao.
 - **Lệch so với quy tắc đã định, phải khai:** quy tắc nói bằng 0 thì chọn lại lát. Nhóm **không** chọn lại. Lý do: Đ10 k2, k3 có trong lát và đúng là điều kiện doanh thu; số 0 đến từ chỗ luật viết chúng

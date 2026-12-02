@@ -88,7 +88,7 @@ trường khác:
 
 | Trường | Đổi **giá trị** làm đổi | Để **trống** làm đổi | Có hiện trên form không |
 |---|---|---|---|
-| Doanh thu kỳ trước | **3 mức thuế, 0 nghĩa vụ** | 1 mục | Có, khi Đ10 k2, k3 đã duyệt |
+| Doanh thu kỳ trước | **2 mức thuế (Đ10 k2, k3), 0 nghĩa vụ** — sửa 2/12, trước ghi 3: số cũ giả định từ chối điều kiện "ưu đãi Điều 13" của Đ10 k1, giả định đó sai | 1 mục | Có, khi Đ10 k2, k3 đã duyệt |
 | `loai_hinh_kinh_doanh` | **0** | 10 nghĩa vụ | Có, khi Luật 108 được bật |
 | Phương pháp nộp thuế | **0** nếu Đ18 k1 gán C6 · 2 nghĩa vụ nếu gán C2 (**kết luận sai**, xem dưới) | 0 · 1 | Không · Có |
 | Kỳ tính thuế | **0** | 0 | **Không** (chưa có điều kiện nào dùng) |

@@ -169,7 +169,8 @@ Trường "ứng viên" chỉ chốt sau khi nạp toàn văn Luật 108 và gá
 
 ## 8. Lịch (nhật ký #24; lịch theo ngày ở PLAN.md §0.5)
 
-**Từ 23/11:** output cuối là báo cáo + MVP + pitch **27/12**, một doanh nghiệp test, hai người duyệt (chủ repo, Huyền Anh).
+**Từ 23/11:** output cuối là báo cáo + MVP + pitch **27/12**, hai người duyệt (chủ repo, Huyền Anh). **Từ 2/12 (nhật ký #31): chạy trên hồ sơ mẫu,
+không chờ doanh nghiệp test.** Người ngoài nhóm không xem kết luận trước khi qua cổng cứng (PLAN §0.5).
 Thứ tự: lát TNDN ~30 entity → S9 / S10 → form 9 trường → cổng 2 hồ sơ (2 tỷ / 80 tỷ: số nghĩa vụ khác nhau phải > 0).
 `phan-luong-v1` đóng băng vĩnh viễn. Bảng dưới là lịch 21/11, giữ làm lịch sử.
 

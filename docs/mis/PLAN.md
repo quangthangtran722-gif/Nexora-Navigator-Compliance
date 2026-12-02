@@ -79,7 +79,7 @@ Phương án dự phòng, theo thứ tự, nếu tối 14/11 còn chậm:
 
 ### 0.5 Lịch 23/11–27/12 (hiện hành, chốt 23/11, nhật ký #24)
 
-Một doanh nghiệp test; hai người duyệt (chủ repo, Huyền Anh); không nạp toàn bộ TNDN / LDN. Thứ tự việc do chủ repo chốt:
+**Từ 2/12 (nhật ký #31): một hồ sơ mẫu, không chờ doanh nghiệp test.** Hai người duyệt (chủ repo, Huyền Anh); không nạp toàn bộ TNDN / LDN. Thứ tự việc do chủ repo chốt:
 lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ làm nếu mọi việc dưới xong trước 10/12.
 
 | Ngày | Claude Code làm | Chủ repo + Huyền Anh | Cổng / cần cung cấp |
@@ -89,34 +89,35 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 | 24/11–1/12 | **Không có việc nào xong.** Lô câu hỏi 23/11 chờ trả lời 9 ngày; file VBHN 113 chưa có | — | Trễ |
 | T4 2/12 (thực tế) | Nhật ký #25–#27; VBHN 113 kiểm + chuẩn hóa; lát 28 đơn vị; **X1: 57 entity `cho_duyet`**; HS1, HS2, R1; phương án (b) + migration 011 (test local, **chưa áp MIS**); xem form bằng mắt | Trả lời lô câu hỏi; tải VBHN 113 | Trễ so với lịch 23/11: X1 7 ngày (25/11), duyệt lát 7 ngày (26/11 → 3/12) |
 
-> **CỔNG CỨNG VỀ Đ18 k4 và k1 (chủ repo, 2/12).** Không doanh nghiệp thật nào nhận kết quả trước khi **cả ba** điều 1, 2, 3 dưới đây đúng:
+> **GIẢ ĐỊNH (chủ repo, 2/12, nhật ký #31): không chờ doanh nghiệp.** Nhóm **chưa liên hệ được** doanh nghiệp test. Mọi mốc dựng quanh việc họ trả lời đều bỏ, gồm chuỗi "nhắn → trả lời 5/12 → phiên kế toán 7/12" và mốc viết báo cáo 10/12. Hệ phải
+> chạy được end-to-end trên **một hồ sơ mẫu đã có trên MIS**. Doanh nghiệp thật và phiên kế toán là **điểm cộng, không phải điều kiện**. Không có thì **không phải bỏ sót**: đó là lựa chọn phạm vi ghi ở đây.
 >
-> 1. Hai cạnh **bác bỏ** Đ18 k4 → Đ10 k2 và Đ18 k4 → Đ10 k3 đã tồn tại **và đã duyệt** (S9 chỉ dùng cạnh đã duyệt).
-> 2. Cạnh X1 nối nhầm Đ18 k4 vào chủ thể "nộp thuế theo phương pháp kê khai" đã bị bỏ, trước khi duyệt Đ18 k4.
->
-> Lý do: thiếu chúng thì hồ sơ 2 tỷ nhận "áp dụng 15%" dù có thể là công ty con. Đó là lời khuyên thuế sai cho doanh nghiệp thật, không phải thiếu sót về độ đầy đủ. **Đến 7/12 chưa đủ thì LÙI ngày gửi. Không gửi kèm cảnh báo.**
-> Hai cạnh thay thế (Đ10 k2, k3 → Đ10 k1) hoãn được: 80 tỷ ra "cần bổ sung" là câu trả lời dở nhưng không sai. **Chỉ đúng nếu** Đ10 k1 **không** gán phạm vi "Chung": thiếu cạnh mà gán "Chung" thì mọi hồ sơ nhận "áp dụng 20%".
->
-> 3. (thêm 2/12, chủ repo chốt) Chủ thể Đ18 k1 gán **C6**, không gán C2 (`BO_CAU_HOI.md` §2).
->
-> **Cổng chặn phần cho họ XEM KẾT QUẢ.** Gửi bộ câu hỏi không vướng cổng: họ điền hồ sơ trước, kết quả chỉ hiện sau khi qua cổng.
+> **Hồ sơ demo: `a0000000-…-0003`** (hồ sơ mẫu do nhóm tạo, công ty chứng khoán, quy mô vừa; không phải khách hàng). Lý do: `PHIEN_KE_TOAN.md` §0.
 
-**Lịch từ 3/12 (cập nhật 2/12):**
+> **CỔNG CỨNG VỀ Đ18 k4, Đ18 k1, Đ10 k1 (chủ repo, 2/12).** **Không người ngoài nhóm nào** (kế toán, doanh nghiệp, **ban giám khảo**) xem kết luận của hệ trước khi cả bốn điều đúng:
+>
+> 1. Hai cạnh **bác bỏ** Đ18 k4 → Đ10 k2 và Đ18 k4 → Đ10 k3 đã tồn tại **và đã duyệt**.
+> 2. Cạnh X1 nối nhầm Đ18 k4 vào chủ thể "nộp thuế theo phương pháp kê khai" đã bị loại, trước khi duyệt Đ18 k4. **Không xóa** (xóa cạnh không để lại vết, `CAN_THIEP_KHONG_VET.md` §3): một người sửa cạnh, người kia **từ chối** qua
+>    `approve_relationship`, để `approvals` giữ vết. Chưa thử đường này; thử trên cụm local trước.
+> 3. Chủ thể Đ18 k1 gán **C6**, không gán C2.
+> 4. (**đề xuất của trợ lý 2/12, CHỜ chủ repo**) Điều kiện "ưu đãi thuế suất quy định tại Điều 13" ở Đ10 k1 **không bị từ chối**, gán C6. Trước đây trợ lý đề xuất từ chối cả hai điều kiện của Đ10 k1; **sai**: bỏ điều kiện này thì hồ sơ > 50 tỷ nhận
+>    "áp dụng 20%" dù có thể được ưu đãi ở Điều 13, phần không có trong lát.
+>
+> Lý do: kết luận thuế suất sai là lời khuyên thuế sai. Chưa qua cổng thì không cho xem; **không cho xem kèm cảnh báo**. Hai cạnh thay thế (Đ10 k2, k3 → Đ10 k1) hoãn được, với điều kiện Đ10 k1 **không** gán phạm vi "Chung".
 
-| Ngày | Claude Code làm | Chủ repo + Huyền Anh | Cổng / cần cung cấp |
+**Thứ tự việc (thay lịch theo ngày; mốc cố định duy nhất là pitch Chủ nhật 27/12, chờ xác nhận ngày). Xong bước nào báo bước đó.**
+
+| # | Việc | Ai | Xong khi |
 |---|---|---|---|
-| T5 3/12, trước và trong phiên | Theo dõi lần quét đầu Luật 108 khi chủ repo nhắn | Áp migration 011 (dán `docs/mis/011_dan_sql_editor.sql`, kiểm bằng `docs/mis/011_kiem_sau_khi_ap.sql`); **duyệt 32 entity** (`HUONG_DAN_DUYET_3_12.md`); bật Luật 108 | 011 đã áp |
-| T5 3/12, sau phiên | Đếm hai nhóm (`dem-phien-3-12.mjs`); Next.js 16.4.2 → 16.4.5 (test hỏng thì báo trước khi sửa); X1 dùng phiên chuyên viên (~1 giờ); ô tạo cạnh và bỏ cạnh LLM sai (~2–3 giờ) | — | — |
-| T6 4/12 | Sửa lỗi từ lần quét đầu | Duyệt Đ10 (12) và Đ18 k1, k4; **bỏ cạnh sai của Đ18 k4 trước khi duyệt k4**; chủ repo tạo 4 cạnh, **Huyền Anh duyệt cạnh** | Ô tạo cạnh xong |
-| T7 5/12 | Chạy cổng 2 tỷ / 80 tỷ **thật**; xuất danh sách câu hỏi từ `cau_hoi_ho_so()`; xem form trên preview | Bật TNDN `active`; duyệt bộ câu hỏi | Kết quả chỉ cho doanh nghiệp xem sau cổng cứng |
-| CN 6/12 | Đệm | Đệm | — |
-| **T2 7/12** | Ghi chép, đếm | **Phiên kế toán: ngày sớm nhất** (`PHIEN_KE_TOAN.md` §4) | Doanh nghiệp trả lời hai câu trước **tối 5/12**; qua cổng cứng |
-| 8–9/12 | L10, G1; phân loại bất đồng | Đệm của phiên kế toán | **Hạn cuối 9/12.** Tối 7/12 chưa qua cổng → chạy bước 1 (mù), không cho xem kết quả |
-| T5 10/12 | Điểm quyết LDN. **Dự báo: không làm**, các việc trên chưa xong trước 10/12 | Quyết | — |
-| 11–16/12 | Số liệu từ phiên kế toán | Viết báo cáo | — |
-| 17–22/12 | Số liệu, đóng băng MVP | Viết báo cáo | — |
-| 23–26/12 | Demo, tập pitch | Slide | — |
-| **CN 27/12** | **Pitch** (lịch cũ ghi nhầm T7; 27/12/2026 là Chủ nhật) | | Xác nhận lại ngày với ban tổ chức |
+| 0 | Áp migration 011 | Chủ repo | 16 dòng kiểm đều true |
+| 1 | Phiên duyệt 16 đơn vị / 32 entity (3/12), theo `HUONG_DAN_DUYET_3_12.md`; đếm hai nhóm | Chủ repo, Huyền Anh; trợ lý đếm | `research/lat-tndn/phien-3-12.json` |
+| 2 | **Siết S9** cho điều kiện nhận mọi lựa chọn. **Trước khi siết:** chạy và commit trạng thái 5 mục Luật 108 (Đ10 k1 ×4, Đ10 k2) | Trợ lý | Test xanh; bảng trước / sau đã commit |
+| 3 | Thao tác tạo cạnh và sửa / từ chối cạnh trên màn duyệt; duyệt Đ10, Đ18 k1, k4; tạo và duyệt cạnh bác bỏ; loại cạnh X1 nối nhầm → **qua cổng cứng** | Trợ lý làm màn; chủ repo tạo, Huyền Anh duyệt | Bốn điều ở cổng đều đúng |
+| 4 | Khai doanh thu cho hồ sơ demo qua form; bật 108 và TNDN (chủ repo bật, trợ lý theo dõi lần quét đầu); chạy S9; **đóng băng kết luận, commit** | Cả hai | File kết luận đã commit |
+| 5 | Next.js 16.4.2 → 16.4.5 (test hỏng thì báo trước khi sửa); X1 dùng phiên chuyên viên | Trợ lý | Build và test xanh |
+| + | **Điểm cộng, không chặn việc nào:** doanh nghiệp thật, phiên kế toán | Chủ repo | — |
+
+LDN: không làm (dự báo từ 2/12; chủ repo quyết nếu muốn mở lại). Báo cáo, slide, tập pitch: chủ repo xếp sau bước 4.
 
 ### 0.4 Lịch 21/11–19/12 (lịch sử — thay bằng §0.5 ngày 23/11)
 

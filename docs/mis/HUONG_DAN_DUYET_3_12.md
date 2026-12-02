@@ -26,7 +26,7 @@
 | **4. Cạnh nối nhầm chủ thể** | Đ18 k3 a–d và k4 | **Bỏ qua** (cả Đ18 đang giữ). Cạnh được duyệt kèm mục nguồn, nên duyệt mục là duyệt luôn cạnh sai |
 
 **"Có điều kiện" ở ba mục trên dẫn tới gì:** hệ trả **"cần bổ sung thông tin", lý do thư viện chưa đủ**, cho mọi doanh nghiệp. Đó là kết luận an toàn khi điều kiện
-chưa vào thư viện, không phải lỗi. Nó cũng là mục tốt cho phiên kế toán (KHUNG §10.1).
+chưa vào thư viện, không phải lỗi. Nó cũng nằm trong 20 mục của hồ sơ demo (`PHIEN_KE_TOAN.md`).
 
 ## Hai mục đi kèm
 
