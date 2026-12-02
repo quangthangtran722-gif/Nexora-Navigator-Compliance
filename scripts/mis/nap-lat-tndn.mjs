@@ -5,7 +5,7 @@
 // - Giãn nhịp Groq 8K token/phút; chunk lỗi quota chạy lại tối đa 3 lần. Chạy lại script: bỏ qua chunk đã trích, entity đã có luồng.
 // Dùng:
 //   node scripts/mis/nap-lat-tndn.mjs          # chạy thử: in chunk, không mạng, không ghi
-//   node scripts/mis/nap-lat-tndn.mjs --ghi    # ghi MIS + gọi Groq
+//   node --experimental-transform-types scripts/mis/nap-lat-tndn.mjs --ghi   # ghi MIS + gọi Groq (lib/api/http.ts cần cờ này)
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { pathToFileURL } from "node:url";

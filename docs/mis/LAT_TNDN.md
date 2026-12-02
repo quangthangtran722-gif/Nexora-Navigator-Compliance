@@ -87,6 +87,40 @@ và Đ11 k1), loại C5 0 = 28 đơn vị. Kết quả trước khi sửa giữ 
 **Đ4 k14a theo chính tiêu chí này:** HE_THONG §9.1 ghi ngưỡng của k14a là "mức Chính phủ quy định" → khớp luật loại C5 → mọi
 hồ sơ nhận `thu_vien_chua_du` → **không vào lát**. Kiểm lại nguyên văn khi có VBHN 113.
 
+### 6.1 Kết quả chính thức — VBHN 113/VBHN-VPQH (2/12, `research/lat-tndn/vbhn-113.md`)
+
+**178 đơn vị xét → PB 23, KT 5, loại C5 1 (Đ4 k14a) = 28 đơn vị**, ghép thành 10 chunk (mỗi Điều một chunk, chỉ nguyên văn đơn vị trong lát).
+
+| So với 26 đơn vị ngày 23/11 (bản gốc) | |
+|---|---|
+| Thêm | Đ10 k1, Đ11 k1 (kéo ngược, §7) |
+| Mất | không |
+| Khoản / điểm chèn của bản hợp nhất | Đ4 k14a → loại C5. Đ4 k11a, k11b; Đ13 k1a; Đ12 k2 e1, e2; Đ13 k4 d → không khớp cụm nào. Đ20 k1a → Điều ngoài phạm vi |
+
+- Nội dung luật ở 28 đơn vị này **không đổi** giữa bản gốc và bản hợp nhất: mọi sửa đổi nằm ở Đ4, Đ12, Đ13 k1a / k4 / k7, Đ14, Đ20.
+- Đ10 k2, k3 được bảng cụm từ bắt ngay từ lần chạy 23/11 (cụm "doanh thu năm không quá", "doanh thu năm từ trên").
+- **Bỏ sót đã biết, không sửa:** Đ15 k4 (doanh nghiệp ở Đ10 k2, k3 thành lập mới từ hộ kinh doanh được miễn 2 năm) phân biệt theo doanh thu
+  qua dẫn chiếu, không qua cụm từ. Sửa thêm nữa là chỉnh tiêu chí theo kết quả; ghi vào giới hạn.
+- **Nguồn:** Công báo số 303 ngày 02/6/2026. Kiểm: `research/van-ban/KIEM_TRA_113.json`; 10.690 từ thân điều luật so với chữ trong PDF tải độc
+  lập, khớp trừ hai công thức dạng bảng ở Đ7 k1, k2 (không thuộc lát).
+- **Lỗi in của chính Công báo, giữ nguyên chữ:** phần mở đầu ghi Luật 67/2025 hiệu lực "01 tháng 10 năm **2026**", trái Đ19 k1 ("01 tháng 10 năm
+  **2025**"); Đ4 k14 b "trong trong"; Đ12 k2 b "vềan ninh". `van_ban.ngay_hieu_luc` ghi 2025-10-01 theo Đ19 k1.
+
+### 6.2 X1 trên lát (2/12, `research/lat-tndn/x1-vbhn-113.json`)
+
+**57 entity, 40 cạnh, tất cả `cho_duyet`**; 0 bị loại vì sai trích dẫn. Loại: 12 `hanh_vi`, 10 `doi_tuong`, 9 `dieu_kien`, 8 `muc_thue`, 7 `chu_the`,
+6 `nguong`, 5 `mien_giam`. Luồng `phan-luong-v1`: **B 56, A 1** (chủ thể "Thủ tướng Chính phủ", Đ13 k6 a). Một mục luồng A là quá ít để kết luận về
+bộ lọc ngoài mẫu; ghi đúng như vậy.
+
+Lỗi nhìn thấy trước khi duyệt (chưa sửa gì, người duyệt quyết):
+
+1. **Đ10 không có `hanh_vi`** → cổng §5 mô phỏng ra **0**. Chi tiết: `BO_CAU_HOI.md` §3.
+2. **Ba entity ghi sai khoản:** hai mục của Đ18 k1 đoạn 2 ghi "Điều 18, khoản 2"; "Không được bù trừ lỗ, lãi…" của Đ7 k4 ghi "Điều 7, khoản 3".
+   `dieu_khoan` bị khóa, không sửa được khi duyệt.
+3. **Thiếu:** Đ11 k2 b (ngưỡng 3 tỷ) và Đ5 k2 không có entity riêng; nghĩa vụ thông báo ở Đ5 k1 thiếu điều kiện "lựa chọn năm tài chính khác".
+4. **Cạnh sai ở Đ18:** các mục k3 a–d và k4 bị nối `ap_dung_cho` vào chủ thể "nộp thuế theo phương pháp kê khai" của k1.
+5. **Tên gây hiểu ngược:** "Miễn ưu đãi thuế cho thu nhập từ…" (Đ18 k3) nghĩa là **không được** ưu đãi.
+
 ## 7. Sửa sau khi khóa
 
 | Ngày | Sửa gì | Lý do |
