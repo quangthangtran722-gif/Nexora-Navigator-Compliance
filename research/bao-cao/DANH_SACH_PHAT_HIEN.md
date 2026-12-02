@@ -4,6 +4,15 @@
 >
 > **Đ** = đo được: có phép đếm hoặc kiểm định, chạy lại được. **Q** = quan sát: có dấu vết, không có mẫu. **H** = hạn chế. "Phiên KT" = kết quả có phụ thuộc phiên kế toán không.
 
+## 0. Số nổi bật (chủ repo chốt 2/12): Đ4
+
+**Engine đầu tiên của nhóm kết luận 18/25 nghĩa vụ (72,0%) khi chưa có điều kiện nào được xác nhận.** Trên 250 cặp hồ sơ × nghĩa vụ: 208 "áp dụng", 35 "không áp dụng", 7 "cần bổ sung".
+
+Đọc cùng ba điều, không tách ra:
+- **18/25 gồm 18/18 nghĩa vụ Luật 108 và 0/7 nghĩa vụ Thông tư 77.** Định nghĩa: nghĩa vụ `active` không có điều kiện máy đọc hiệu lực nào và không nối với chủ thể đã xác nhận "chung" (`research/baseline/SUMMARY.md` §6).
+- **Đây là số về việc kết luận thiếu căn cứ, không phải về kết luận sai.** Không ai chấm 18 nghĩa vụ đó đúng hay sai.
+- **Engine mới cũng từng mắc, ở phạm vi hẹp hơn:** Q4 (đã sửa 2/12) và Q5 (chưa sửa). Không viết "bản mới đã hết lỗi này" trước khi xong PLAN bước 2.
+
 ## 1. Đo được
 
 | Mã | Phát hiện | Số liệu | Chỗ lưu | Phiên KT |

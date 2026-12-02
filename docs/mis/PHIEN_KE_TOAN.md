@@ -13,7 +13,7 @@ Chọn **`a0000000-0000-4000-8000-000000000003`**: hồ sơ mẫu do nhóm tạo
 | …0002 | Y tế | Không. Có thể thuộc xã hội hóa y tế (Đ12 k2 r), cũng ngoài lát. Chỉ 3 phòng |
 | **…0003** | Chứng khoán | **Chọn.** Đ12 k2 không nêu chứng khoán, nên ít nguy cơ bị điều ngoài lát làm kết luận sai. Đủ phòng để cho thấy giao việc |
 
-**Điểm yếu phải biết trước khi demo:** hồ sơ này theo dõi cả lĩnh vực kế toán và chứng khoán, nhưng thư viện chỉ có **thuế** (Thông tư 77/2025 không nạp sang MIS). Nói thẳng khi demo, hoặc bỏ chọn hai lĩnh vực đó trong form.
+**Điểm yếu phải biết trước khi demo:** hồ sơ này theo dõi cả lĩnh vực kế toán và chứng khoán, nhưng thư viện chỉ có **thuế** (Thông tư 77/2025 không nạp sang MIS). **Giữ cả ba lĩnh vực** (chủ repo chốt 2/12); màn hình sẽ ghi lĩnh vực nào thư viện chưa có (PLAN bước 4).
 
 **Doanh thu:** trường mới chưa khai. Trường cũ ghi 12 tỷ, là số mẫu, và là "doanh thu năm" chứ không phải "kỳ tính thuế trước liền kề". Chủ repo khai khoảng "Từ trên 03 tỷ đồng đến không quá 50 tỷ đồng" **qua form**, không sửa thẳng DB. Đây là giả định của
 hồ sơ mẫu. Trường đang trống nên demo được cả vòng hỏi bổ sung: trống → trả lời → kết luận đổi.

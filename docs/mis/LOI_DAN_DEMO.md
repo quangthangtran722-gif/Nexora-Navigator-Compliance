@@ -1,4 +1,4 @@
-# Lời dẫn demo — vì sao hệ chưa kết luận (nháp 2/12/2026)
+# Lời dẫn demo — vì sao hệ chưa kết luận (chủ repo duyệt bốn câu 2/12/2026)
 
 > Số trong [ ] là **mô phỏng**. Thay bằng số thật sau khi đóng băng kết luận (PLAN bước 4). Chưa thay thì không đọc trước người ngoài.
 
@@ -12,6 +12,8 @@
 - Câu 2: mô phỏng trên 35 mục. Dùng 24/35, **không** dùng 16/20 (20 mục do trợ lý chọn, cố ý lấy nhiều mục "cần bổ sung").
 - Câu 3: `DANH_SACH_PHAT_HIEN.md` §3.
 - Câu 4: TNDN Đ10 k3, Đ18 k4. Chỉ đúng khi đã qua cổng cứng.
+
+**Nếu được hỏi về kế toán, chứng khoán** trên hồ sơ demo: "Thư viện của chúng tôi mới có quy định về thuế. Màn hình ghi rõ như vậy, để không ai hiểu nhầm là công ty không có nghĩa vụ ở hai lĩnh vực kia." Chỉ nói sau khi dòng đó đã có trên màn (PLAN bước 4).
 
 **Không nói:**
 - "Công cụ khác sẽ trả lời chắc nịch cả 20 mục và sai một số câu." Không khảo sát công cụ nào.

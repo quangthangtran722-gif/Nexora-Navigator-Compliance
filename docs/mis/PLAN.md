@@ -113,9 +113,17 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 | 1 | Phiên duyệt 16 đơn vị / 32 entity (3/12), theo `HUONG_DAN_DUYET_3_12.md`; đếm hai nhóm | Chủ repo, Huyền Anh; trợ lý đếm | `research/lat-tndn/phien-3-12.json` |
 | 2 | **Siết S9** cho điều kiện nhận mọi lựa chọn. **Trước khi siết:** chạy và commit trạng thái 5 mục Luật 108 (Đ10 k1 ×4, Đ10 k2) | Trợ lý | Test xanh; bảng trước / sau đã commit |
 | 3 | Thao tác tạo cạnh và sửa / từ chối cạnh trên màn duyệt; duyệt Đ10, Đ18 k1, k4; tạo và duyệt cạnh bác bỏ; loại cạnh X1 nối nhầm → **qua cổng cứng** | Trợ lý làm màn; chủ repo tạo, Huyền Anh duyệt | Bốn điều ở cổng đều đúng |
-| 4 | Khai doanh thu cho hồ sơ demo qua form; bật 108 và TNDN (chủ repo bật, trợ lý theo dõi lần quét đầu); chạy S9; **đóng băng kết luận, commit** | Cả hai | File kết luận đã commit |
+| 4 | Khai doanh thu cho hồ sơ demo qua form; bật 108 và TNDN (chủ repo bật, trợ lý theo dõi lần quét đầu); chạy S9; **đóng băng kết luận, commit**; làm **dòng "lĩnh vực chưa có trong thư viện"** (đặc tả dưới bảng) | Cả hai | File kết luận đã commit; dòng hiện đúng trên hồ sơ demo |
 | 5 | Next.js 16.4.2 → 16.4.5 (test hỏng thì báo trước khi sửa); X1 dùng phiên chuyên viên | Trợ lý | Build và test xanh |
 | + | **Điểm cộng, không chặn việc nào:** doanh nghiệp thật, phiên kế toán | Chủ repo | — |
+
+**Dòng "lĩnh vực chưa có trong thư viện" (chủ repo chốt 2/12; ở lại vĩnh viễn, không gỡ sau pitch).** Hồ sơ demo **giữ** cả ba lĩnh vực.
+
+- **Vì sao:** hiện màn hình liệt kê lĩnh vực đang theo dõi rồi im lặng. Người xem hiểu là "không có nghĩa vụ nào". Đó là lỗi sản phẩm với **mọi** người dùng, không riêng hồ sơ demo.
+- **Cách tính, không hardcode:** lĩnh vực trong `customers.domains` mà không có **văn bản `active`** nào mang lĩnh vực đó (`van_ban.domains`). Đổi thư viện thì dòng tự đổi.
+- **Chữ** (đặt ở `lib/copy.ts`): "Thư viện của Nexora chưa có quy định cho lĩnh vực: {danh sách}. Điều này không có nghĩa là công ty không có nghĩa vụ ở các lĩnh vực đó."
+- **Chỗ hiện:** Tổng quan, Xác nhận nghĩa vụ, màn kết quả sau khi lưu hồ sơ. Màn chọn lĩnh vực trong form: ghi ngay cạnh lĩnh vực chưa có văn bản.
+- **Test:** phần tính là hàm thuần; ca không có lĩnh vực nào thiếu, thiếu một phần, thiếu hết, và văn bản `draft` không được tính là có.
 
 LDN: không làm (dự báo từ 2/12; chủ repo quyết nếu muốn mở lại). Báo cáo, slide, tập pitch: chủ repo xếp sau bước 4.
 
