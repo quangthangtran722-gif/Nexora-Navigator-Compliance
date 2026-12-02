@@ -89,7 +89,7 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 | 24/11–1/12 | **Không có việc nào xong.** Lô câu hỏi 23/11 chờ trả lời 9 ngày; file VBHN 113 chưa có | — | Trễ |
 | T4 2/12 (thực tế) | Nhật ký #25–#27; VBHN 113 kiểm + chuẩn hóa; lát 28 đơn vị; **X1: 57 entity `cho_duyet`**; HS1, HS2, R1; phương án (b) + migration 011 (test local, **chưa áp MIS**); xem form bằng mắt | Trả lời lô câu hỏi; tải VBHN 113 | Trễ so với lịch 23/11: X1 7 ngày (25/11), duyệt lát 7 ngày (26/11 → 3/12) |
 
-> **CỔNG CỨNG VỀ Đ18 k4 (chủ repo, 2/12).** Không doanh nghiệp thật nào nhận kết quả trước khi **cả hai** điều sau đúng:
+> **CỔNG CỨNG VỀ Đ18 k4 và k1 (chủ repo, 2/12).** Không doanh nghiệp thật nào nhận kết quả trước khi **cả ba** điều 1, 2, 3 dưới đây đúng:
 >
 > 1. Hai cạnh **bác bỏ** Đ18 k4 → Đ10 k2 và Đ18 k4 → Đ10 k3 đã tồn tại **và đã duyệt** (S9 chỉ dùng cạnh đã duyệt).
 > 2. Cạnh X1 nối nhầm Đ18 k4 vào chủ thể "nộp thuế theo phương pháp kê khai" đã bị bỏ, trước khi duyệt Đ18 k4.
