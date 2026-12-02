@@ -8,8 +8,15 @@
 
 **Engine đầu tiên của nhóm kết luận 18/25 nghĩa vụ (72,0%) khi chưa có điều kiện nào được xác nhận.** Trên 250 cặp hồ sơ × nghĩa vụ: 208 "áp dụng", 35 "không áp dụng", 7 "cần bổ sung".
 
+| Văn bản | Kết luận khi chưa có điều kiện nào xác nhận |
+|---|---|
+| **Luật 108/2025** | **18/18** |
+| **Thông tư 77/2025** | **0/7** |
+
+Hành vi này gắn với văn bản cụ thể, không đều. **Không viết** "engine cũ luôn kết luận bừa". Chỉ có hai văn bản nên cũng không suy ra văn bản nào khác sẽ thế nào.
+
 Đọc cùng ba điều, không tách ra:
-- **18/25 gồm 18/18 nghĩa vụ Luật 108 và 0/7 nghĩa vụ Thông tư 77.** Định nghĩa: nghĩa vụ `active` không có điều kiện máy đọc hiệu lực nào và không nối với chủ thể đã xác nhận "chung" (`research/baseline/SUMMARY.md` §6).
+- **Định nghĩa "chưa có điều kiện nào xác nhận":** nghĩa vụ `active` không có điều kiện máy đọc hiệu lực nào và không nối với chủ thể đã xác nhận "chung" (`research/baseline/SUMMARY.md` §6).
 - **Đây là số về việc kết luận thiếu căn cứ, không phải về kết luận sai.** Không ai chấm 18 nghĩa vụ đó đúng hay sai.
 - **Engine mới cũng từng mắc, ở phạm vi hẹp hơn:** Q4 (đã sửa 2/12) và Q5 (chưa sửa). Không viết "bản mới đã hết lỗi này" trước khi xong PLAN bước 2.
 
