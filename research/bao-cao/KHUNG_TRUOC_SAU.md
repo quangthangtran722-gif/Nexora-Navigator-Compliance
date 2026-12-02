@@ -277,6 +277,8 @@ văn 21/44; mã nhóm gõ tay sai / thiếu 4/35). Mục này cố định cách
 
 - **Mục là gì:** 20 kết luận S9 trên hồ sơ doanh nghiệp test, chia sẵn theo ba trạng thái (áp dụng / không áp dụng / cần bổ sung).
   Danh sách chốt và commit **trước** buổi gặp; không thay mục sau khi gặp.
+- **Đặc tả đầy đủ:** `docs/mis/PHIEN_KE_TOAN.md` (20 mục, quy tắc chọn, hỏi mù trước, phiếu ghi, mã phân loại). Ba trạng thái **không chia đều được**: "không áp dụng" chỉ có 1–2 mục.
+- **Hồ sơ gửi doanh nghiệp: hai câu, một câu có tác dụng** (doanh thu: đổi 3 mức thuế, 0 nghĩa vụ; mô phỏng), một câu để tránh bỏ trống (loại hình kinh doanh).
 - **Bắt buộc có mục "cần bổ sung".** Nếu kế toán nói "cái này rõ ràng áp dụng", ghi nhận là **bất đồng**, rồi phân theo `ly_do`
   **đã lưu trước buổi gặp**:
 
@@ -378,6 +380,10 @@ duyệt: muốn viết "bấm nút này thì hệ trả gì" thì phải đọc 
 
 **Giới hạn:** một lỗi, một lần. Người soạn hướng dẫn là trợ lý AI. Chưa doanh nghiệp nào nhận kết luận sai vì MIS chưa có văn bản `active` và chưa có dòng `diagnostics` nào. Được phép viết: "soạn hướng dẫn thao tác
 cho người dùng là một bước kiểm chứng đã bắt được lỗi mà test tự động bỏ qua". Không viết: "tốt hơn test".
+
+**Cùng họ, còn lại, CHƯA sửa (phát hiện 2/12 khi soạn phiên kế toán):** 5 nghĩa vụ Luật 108 (Đ10 k1: tạm ngừng, thay đổi thông tin, chấm dứt, khôi phục mã số thuế; Đ10 k2) có phạm vi "có điều kiện", nhưng điều kiện duy nhất nối vào nhận
+**mọi** lựa chọn. S9 ra "áp dụng" cho mọi doanh nghiệp, gồm cả "Khôi phục mã số thuế". Bản sửa ở trên chỉ bắt trường hợp chủ thể C0, không bắt điều kiện máy đọc rỗng nghĩa. Siết thêm thì số "áp dụng" trên 35 mục giảm từ 15 xuống 10 (mô phỏng,
+doanh thu ≤ 3 tỷ).
 
 ## 13. Ghi chú — "Thư viện đầy đủ hơn, câu trả lời kém dứt khoát hơn" (TNDN Đ18 k4, 2/12)
 

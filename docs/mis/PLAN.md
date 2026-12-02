@@ -97,7 +97,9 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 > Lý do: thiếu chúng thì hồ sơ 2 tỷ nhận "áp dụng 15%" dù có thể là công ty con. Đó là lời khuyên thuế sai cho doanh nghiệp thật, không phải thiếu sót về độ đầy đủ. **Đến 7/12 chưa đủ thì LÙI ngày gửi. Không gửi kèm cảnh báo.**
 > Hai cạnh thay thế (Đ10 k2, k3 → Đ10 k1) hoãn được: 80 tỷ ra "cần bổ sung" là câu trả lời dở nhưng không sai. **Chỉ đúng nếu** Đ10 k1 **không** gán phạm vi "Chung": thiếu cạnh mà gán "Chung" thì mọi hồ sơ nhận "áp dụng 20%".
 >
-> **Đề xuất thêm vào cổng, CHỜ chủ repo:** Đ18 k1 không gán C2 (`BO_CAU_HOI.md` §2).
+> 3. (thêm 2/12, chủ repo chốt) Chủ thể Đ18 k1 gán **C6**, không gán C2 (`BO_CAU_HOI.md` §2).
+>
+> **Cổng chặn phần cho họ XEM KẾT QUẢ.** Gửi bộ câu hỏi không vướng cổng: họ điền hồ sơ trước, kết quả chỉ hiện sau khi qua cổng.
 
 **Lịch từ 3/12 (cập nhật 2/12):**
 
@@ -106,12 +108,12 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 | T5 3/12, trước và trong phiên | Theo dõi lần quét đầu Luật 108 khi chủ repo nhắn | Áp migration 011 (dán `docs/mis/011_dan_sql_editor.sql`, kiểm bằng `docs/mis/011_kiem_sau_khi_ap.sql`); **duyệt 32 entity** (`HUONG_DAN_DUYET_3_12.md`); bật Luật 108 | 011 đã áp |
 | T5 3/12, sau phiên | Đếm hai nhóm (`dem-phien-3-12.mjs`); Next.js 16.4.2 → 16.4.5 (test hỏng thì báo trước khi sửa); X1 dùng phiên chuyên viên (~1 giờ); ô tạo cạnh và bỏ cạnh LLM sai (~2–3 giờ) | — | — |
 | T6 4/12 | Sửa lỗi từ lần quét đầu | Duyệt Đ10 (12) và Đ18 k1, k4; **bỏ cạnh sai của Đ18 k4 trước khi duyệt k4**; chủ repo tạo 4 cạnh, **Huyền Anh duyệt cạnh** | Ô tạo cạnh xong |
-| T7 5/12 | Chạy cổng 2 tỷ / 80 tỷ **thật**; xuất danh sách câu hỏi từ `cau_hoi_ho_so()`; xem form trên preview | Bật TNDN `active`; duyệt bộ câu hỏi | **Sớm nhất gửi được bộ câu hỏi cho doanh nghiệp test** |
+| T7 5/12 | Chạy cổng 2 tỷ / 80 tỷ **thật**; xuất danh sách câu hỏi từ `cau_hoi_ho_so()`; xem form trên preview | Bật TNDN `active`; duyệt bộ câu hỏi | Kết quả chỉ cho doanh nghiệp xem sau cổng cứng |
 | CN 6/12 | Đệm | Đệm | — |
-| T2 7/12 | Sửa theo phản hồi; L10, G1 | **Mốc gửi thực tế** nếu 3–5/12 trượt một bước | — |
-| 8–11/12 | Nhận trả lời, chạy S9 trên hồ sơ thật; chốt 20 mục và commit **trước** buổi gặp | Hẹn kế toán | Lịch hẹn kế toán |
+| **T2 7/12** | Ghi chép, đếm | **Phiên kế toán: ngày sớm nhất** (`PHIEN_KE_TOAN.md` §4) | Doanh nghiệp trả lời hai câu trước **tối 5/12**; qua cổng cứng |
+| 8–9/12 | L10, G1; phân loại bất đồng | Đệm của phiên kế toán | **Hạn cuối 9/12.** Tối 7/12 chưa qua cổng → chạy bước 1 (mù), không cho xem kết quả |
 | T5 10/12 | Điểm quyết LDN. **Dự báo: không làm**, các việc trên chưa xong trước 10/12 | Quyết | — |
-| 12–16/12 | Hỗ trợ; ghi kết quả | **Phiên kế toán 20 mục** | — |
+| 11–16/12 | Số liệu từ phiên kế toán | Viết báo cáo | — |
 | 17–22/12 | Số liệu, đóng băng MVP | Viết báo cáo | — |
 | 23–26/12 | Demo, tập pitch | Slide | — |
 | **CN 27/12** | **Pitch** (lịch cũ ghi nhầm T7; 27/12/2026 là Chủ nhật) | | Xác nhận lại ngày với ban tổ chức |
