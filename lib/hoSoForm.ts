@@ -1,7 +1,7 @@
 // Form hồ sơ 9 trường (HS1 đăng ký, HS2 hỏi bổ sung) — phần code thuần, không DB, không LLM (tests/hoSoForm.test.ts).
 // Danh sách câu hỏi đến từ RPC cau_hoi_ho_so() (trường mà quy định đã duyệt của văn bản active dùng tới), không giữ danh sách
 // cứng ở đây. HE_THONG §9.2: lọc theo hien_khi, hai lựa chọn để trống, gom câu hỏi theo trường.
-import { evaluateCondition, type DieuKienMayDoc, type GiaTriThuocTinh, type ThuocTinhKhachHang } from "./pipeline/ruleEngine.ts";
+import { evaluateCondition, LOAI_KET_LUAN, type DieuKienMayDoc, type GiaTriThuocTinh, type ThuocTinhKhachHang } from "./pipeline/ruleEngine.ts";
 import { TU_DIEN_HO_SO_V1, type KieuTruong } from "./tuDienHoSo.ts";
 
 export type LyDoTrong = "khong_chac" | "khong_muon_tra_loi";
@@ -92,7 +92,7 @@ export function cauHoiBoSung(ds: readonly CauHoi[], thieu: readonly string[]): {
 type MucDieuKien = { id: string; loai_entity: string; dieu_kien_may_doc: { thuoc_tinh: string } | null };
 type Canh = { source_id: string; target_id: string | null };
 
-// Nghĩa vụ phải chạy lại khi các trường này đổi: nối trực tiếp với một điều kiện dùng trường (cả hai chiều cạnh). Bao đóng ngoại lệ
+// Nghĩa vụ / mức thuế phải chạy lại khi các trường này đổi: nối trực tiếp với một điều kiện dùng trường (cả hai chiều cạnh). Bao đóng ngoại lệ
 // do filterDomain lo. Trường ngày kéo theo điều kiện của câu sự kiện (thời hạn dùng ngày sự kiện).
 export function nghiaVuDungTruong(truong: readonly string[], entities: readonly MucDieuKien[], canh: readonly Canh[]): string[] {
   const ma = new Set([...truong, ...TU_DIEN_HO_SO_V1.filter((t) => t.ma_ngay && truong.includes(t.ma_ngay)).map((t) => t.ma)]);
@@ -102,5 +102,5 @@ export function nghiaVuDungTruong(truong: readonly string[], entities: readonly 
     if (c.target_id && dung.has(c.source_id)) noi.add(c.target_id);
     if (c.target_id && dung.has(c.target_id)) noi.add(c.source_id);
   }
-  return entities.filter((e) => e.loai_entity === "hanh_vi" && noi.has(e.id)).map((e) => e.id);
+  return entities.filter((e) => LOAI_KET_LUAN.includes(e.loai_entity) && noi.has(e.id)).map((e) => e.id);
 }

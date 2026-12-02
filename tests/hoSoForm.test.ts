@@ -22,7 +22,7 @@ test("hien_khi: CTCP thấy niêm yết, TNHH và chưa trả lời thì không"
 
 test("nhóm thu nhập Đ18 k3 chỉ hỏi khi doanh thu ≤ 50 tỷ", () => {
   const hien = (dt: string) => ma(cauHoiHien(DS, { khoang_doanh_thu_ky_truoc: dt })).includes("nhom_thu_nhap_tndn_d18k3");
-  assert.deepEqual(["den_3_ty", "tren_3_den_50_ty", "tren_50_ty", "chua_co_ky_truoc"].map(hien), [true, true, false, false]);
+  assert.deepEqual(["den_3_ty", "tren_3_den_50_ty", "tren_50_ty"].map(hien), [true, true, false]);
 });
 
 test("câu ngày chỉ hiện khi sự kiện = Có, đứng ngay sau câu sự kiện", () => {

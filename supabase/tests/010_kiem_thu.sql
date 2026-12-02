@@ -90,9 +90,10 @@ select pg_temp.mong_loi($q$select public.approve_diagnostic('00000000-0000-4000-
 reset role;
 
 -- ------------------------------------------------------------------ 010: từ điển
-select pg_temp.dung((select count(*) = 12 from public.thuoc_tinh_ho_so where phan is not null), '07 từ điển: 9 trường + 3 trường ngày có phan');
-select pg_temp.dung((select count(*) = 0 from public.thuoc_tinh_ho_so where phan is not null and ma = 'loai_hinh_kinh_doanh'),
-                    '08 loai_hinh_kinh_doanh không hỏi nữa (chỉ đọc)');
+-- 011 đưa loai_hinh_kinh_doanh hỏi lại (nhật ký #27): 9 trường v1 + 3 trường ngày + 1
+select pg_temp.dung((select count(*) = 12 from public.thuoc_tinh_ho_so where phan is not null and ma <> 'loai_hinh_kinh_doanh'), '07 từ điển: 9 trường + 3 trường ngày có phan');
+select pg_temp.dung((select count(*) = 0 from public.thuoc_tinh_ho_so where phan is not null and ma in ('co_giao_dich_lien_ket', 'nganh', 'quy_mo')),
+                    '08 trường T4 và trường cũ ngoài từ điển không hỏi');
 select pg_temp.dung(public.dieu_kien_may_doc_hop_le('{"thuoc_tinh":"ngay_chuyen_nhuong_von","toan_tu":"gte","gia_tri":"2026-07-01"}') is null
                     and public.dieu_kien_may_doc_hop_le('{"thuoc_tinh":"ngay_chuyen_nhuong_von","toan_tu":"gte","gia_tri":"1/7/2026"}') is not null
                     and public.dieu_kien_may_doc_hop_le('{"thuoc_tinh":"khoang_doanh_thu_ky_truoc","toan_tu":"in","gia_tri":["den_3_ty"]}') is null,

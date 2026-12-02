@@ -12,6 +12,7 @@ import { ErrorBlock, LoadingBlock } from "@/components/nexora/data-state";
 import { DiagnosticBody } from "@/components/nexora/diagnostic-body";
 import { EmptyGroupLine, GroupHeader } from "@/components/nexora/group-header";
 import { HoiBoSung } from "@/components/nexora/hoi-bo-sung";
+import { CHUA_GAN_PHONG } from "@/lib/pipeline/phanBoDiagnostic";
 import { ItemActions, ItemList, ItemMeta, ItemRow } from "@/components/nexora/item-row";
 import { ApDungBadge, DuyetBadge } from "@/components/nexora/status-badges";
 import { TabBar } from "@/components/nexora/tab-bar";
@@ -98,21 +99,31 @@ export function DiagnosticReview() {
   }, [res.loading]);
   if (res.loading) return <LoadingBlock kieu="danhSach" />;
   if (res.error) return <ErrorBlock error={res.error} onRetry={refresh} />;
-  const { customer, departments, diagnostics, entities, graph, dict, cauHoi, chunks, vanBan, lyDo } = res.data!;
+  const { customer, departments, diagnostics: tatCa, entities, graph, dict, cauHoi, chunks, vanBan, lyDo } = res.data!;
 
   const vanBanOf = (e?: Entity) => vanBan.find((v) => v.id === chunks.find((c) => c.id === e?.chunk_id)?.van_ban_id);
   const contextOf = (entityId: string) => graph.filter((g) => g.target_id === entityId && g.source_trang_thai_duyet === "da_duyet");
 
+  // Mức thuế (011): kết luận riêng, không phải nghĩa vụ → không vào nhóm phòng ban, không đếm cùng nghĩa vụ
+  const laMucThue = (d: Diagnostic) => entities.find((e) => e.id === d.entity_id)?.loai_entity === "muc_thue";
+  const mucThue = tatCa.filter((d) => laMucThue(d) && d.trang_thai_ap_dung !== "khong_ap_dung");
+  const diagnostics = tatCa.filter((d) => !laMucThue(d));
+  // Nghĩa vụ chưa có phòng nhận (§6.2): một nhóm riêng, người phụ trách chọn phòng khi xác nhận
+  const nhomPhong: Department[] = diagnostics.some((d) => d.department_id === null)
+    ? [{ id: CHUA_GAN_PHONG, customer_id: customer.id, ten_phong_ban: XAC_NHAN.chuaGanPhong, slug_phong_ban: "van_hanh", email_head: null, created_at: "" }, ...departments]
+    : departments;
+  const cuaPhong = (d: Diagnostic, p: Department) => (d.department_id ?? CHUA_GAN_PHONG) === p.id;
+
   // Cần bổ sung thông tin: câu hỏi gom theo trường trong HoiBoSung; số ở tiêu đề đếm theo nghĩa vụ
-  const canBoSung = diagnostics.filter((x) => x.trang_thai_ap_dung === "chua_du_thong_tin");
+  const canBoSung = tatCa.filter((x) => x.trang_thai_ap_dung === "chua_du_thong_tin");
 
   // Tab trên link không còn tồn tại (phòng ban đã đổi) → về "Tất cả"
-  const tabHienTai = tab === ALL || departments.some((d) => d.id === tab) ? tab : ALL;
+  const tabHienTai = tab === ALL || nhomPhong.some((d) => d.id === tab) ? tab : ALL;
   // Mục hết hiệu lực chỉ hiện khi lọc đúng trạng thái "Không áp dụng"
   const hopLoc = (d: Diagnostic) => (loc === ALL ? d.trang_thai_ap_dung !== "khong_ap_dung" : d.trang_thai_ap_dung === loc);
   const itemsOf = (dept: Department) =>
-    diagnostics.filter((d) => d.department_id === dept.id && hopLoc(d)).sort((a, b) => RANK[a.trang_thai_ap_dung] - RANK[b.trang_thai_ap_dung]);
-  const shown = tabHienTai === ALL ? departments : departments.filter((d) => d.id === tabHienTai);
+    diagnostics.filter((d) => cuaPhong(d, dept) && hopLoc(d)).sort((a, b) => RANK[a.trang_thai_ap_dung] - RANK[b.trang_thai_ap_dung]);
+  const shown = tabHienTai === ALL ? nhomPhong : nhomPhong.filter((d) => d.id === tabHienTai);
   const coNghiaVu = shown.filter((d) => itemsOf(d).length > 0);
   const khongNghiaVu = shown.filter((d) => itemsOf(d).length === 0);
   const tong = demDuyet(diagnostics);
@@ -144,6 +155,27 @@ export function DiagnosticReview() {
         </section>
       )}
 
+      {mucThue.length > 0 && (
+        <section aria-labelledby="muc-thue" className="space-y-2">
+          <h2 id="muc-thue" className="text-base font-semibold">{XAC_NHAN.mucThue.tieuDe}</h2>
+          <p className="text-xs text-muted-foreground">{XAC_NHAN.mucThue.moTa}</p>
+          <ul className="border bg-card [&>li+li]:border-t">
+            {mucThue.map((d) => {
+              const e = entities.find((x) => x.id === d.entity_id);
+              return (
+                <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
+                  <span>
+                    <span className="block font-medium">{e?.ten_entity}</span>
+                    <span className="block text-xs text-muted-foreground">{[e?.dieu_khoan, vanBanOf(e)?.so_hieu].filter(Boolean).join(", ")}</span>
+                  </span>
+                  <ApDungBadge status={d.trang_thai_ap_dung} />
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
       {chuaCoGi ? (
         <p className="border bg-card px-4 py-8 text-center text-sm text-muted-foreground">{COPY.state.noObligations}</p>
       ) : (
@@ -153,10 +185,10 @@ export function DiagnosticReview() {
           onValueChange={setTab}
           items={[
             { value: ALL, label: "Tất cả", count: tong.cho, countTone: "action" },
-            ...departments.map((dept) => ({
+            ...nhomPhong.map((dept) => ({
               value: dept.id,
               label: dept.ten_phong_ban,
-              count: demDuyet(diagnostics.filter((d) => d.department_id === dept.id)).cho,
+              count: demDuyet(diagnostics.filter((d) => cuaPhong(d, dept))).cho,
               countTone: "action" as const,
             })),
           ]}
@@ -280,7 +312,7 @@ function DiagnosticRow({
     const { error } = await rpc("approve_diagnostic", {
       p_diagnostic_id: d.id,
       p_quyet_dinh: quyet_dinh,
-      p_department_id: deptId !== d.department_id ? deptId : undefined,
+      p_department_id: deptId && deptId !== d.department_id ? deptId : undefined,
       p_ghi_chu: ghiChu.trim() || undefined,
     });
     setBusy(false);
@@ -367,7 +399,7 @@ function DiagnosticRow({
                 onValueChange={(v) => setDeptId((v as string | null) ?? d.department_id)}
               >
                 <SelectTrigger className="w-full">
-                  <SelectValue />
+                  <SelectValue placeholder={XAC_NHAN.chonPhong} />
                 </SelectTrigger>
                 <SelectContent>
                   {departments.map((x) => (
@@ -383,7 +415,7 @@ function DiagnosticRow({
             <Button size="sm" variant="outline" disabled={busy} onClick={() => setHoiKhongLienQuan(true)}>
               {COPY.action.khongLienQuan}
             </Button>
-            <Button size="sm" disabled={busy} onClick={() => decide("da_duyet")}>
+            <Button size="sm" disabled={busy || deptId === null} onClick={() => decide("da_duyet")}>
               <Send /> {COPY.action.xacNhanGiao}
             </Button>
           </ItemActions>

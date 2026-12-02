@@ -35,7 +35,7 @@ const MAX_PER_REQUEST = 6;
 type DiagnosticRow = {
   id: string;
   entity_id: string;
-  department: { ten_phong_ban: string };
+  department: { ten_phong_ban: string } | null; // null = chưa gắn phòng, người đầu mối chọn khi duyệt
   entity: {
     ten_entity: string;
     noi_dung_goc: string;
@@ -56,13 +56,14 @@ export async function generateDiagnostic(
     .from("diagnostics")
     .select(
       "id, entity_id, department:departments!diagnostics_department_fk (ten_phong_ban), " +
-        "entity:entities!diagnostics_entity_id_fkey (ten_entity, noi_dung_goc, dieu_khoan, ngay_co_hieu_luc, " +
+        "entity:entities!diagnostics_entity_id_fkey!inner (loai_entity, ten_entity, noi_dung_goc, dieu_khoan, ngay_co_hieu_luc, " +
         "chunk:chunk_id (van_ban:van_ban_id (so_hieu, ten_van_ban, ngay_hieu_luc)))",
     )
     .eq("customer_id", customerId)
     .eq("trang_thai_duyet", "cho_duyet")
     .in("trang_thai_ap_dung", ["ap_dung", "sap_ap_dung"])
     .is("noi_dung_diagnostic", null)
+    .eq("entity.loai_entity", "hanh_vi") // mức thuế: chỉ kết luận, không có việc để soạn
     .order("created_at");
   if (options.diagnosticIds) query = query.in("id", options.diagnosticIds);
   const { data: all, error } = await query.returns<DiagnosticRow[]>();
@@ -93,7 +94,7 @@ export async function generateDiagnostic(
         const vb = d.entity.chunk.van_ban;
         return {
           ma: `n${j + 1}`,
-          phong_ban: d.department.ten_phong_ban,
+          phong_ban: d.department?.ten_phong_ban ?? "Chưa gắn phòng",
           van_ban: `${vb.ten_van_ban} (${vb.so_hieu})`,
           dieu_khoan: d.entity.dieu_khoan,
           ten_hanh_vi: d.entity.ten_entity,

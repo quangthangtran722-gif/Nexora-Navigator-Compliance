@@ -1,6 +1,7 @@
+import { LOAI_KET_LUAN } from "./pipeline/ruleEngine.ts";
 import type { BoMaDieuKien, Entity } from "@/lib/types";
 
-// Bản sao phía giao diện của hàm SQL `entity_du_dieu_kien_duyet` (migration 007). Chỉ dùng để khóa nút Duyệt, đếm số mục
+// Bản sao phía giao diện của hàm SQL `entity_du_dieu_kien_duyet` (migration 007, 011). Chỉ dùng để khóa nút Duyệt, đếm số mục
 // "Duyệt tất cả" sẽ bỏ qua và hiện lý do — DB vẫn là nơi chặn thật (approve_entity trả PT400, approve_chunk bỏ qua).
 // Sửa quy tắc ở đây thì phải sửa cùng hàm SQL (tests/entityRules.test.ts giữ hai bên khớp nhau theo từng ca).
 // Trả null nếu đủ trường để duyệt; ngược lại trả lý do (câu giống hàm SQL).
@@ -8,8 +9,8 @@ export function lyDoChuaDuDuyet(
   e: Pick<Entity, "loai_entity" | "pham_vi" | "ma_dieu_kien" | "dieu_kien_may_doc" | "khong_hinh_thuc_hoa" | "van_ban_dan_chieu">,
   boMa: BoMaDieuKien[],
 ): string | null {
-  if (e.loai_entity === "hanh_vi") {
-    return e.pham_vi === null ? "Nghĩa vụ chưa xác nhận phạm vi (chung / có điều kiện)" : null;
+  if (LOAI_KET_LUAN.includes(e.loai_entity)) {
+    return e.pham_vi === null ? `${e.loai_entity === "muc_thue" ? "Mức thuế" : "Nghĩa vụ"} chưa xác nhận phạm vi (chung / có điều kiện)` : null;
   }
   if (e.loai_entity !== "chu_the" && e.loai_entity !== "dieu_kien" && e.loai_entity !== "nguong") return null;
 

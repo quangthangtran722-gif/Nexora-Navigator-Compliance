@@ -8,13 +8,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { CAN_MA_DIEU_KIEN, patchKhiDoiMa } from "@/lib/entity-rules";
+import { LOAI_KET_LUAN } from "@/lib/pipeline/ruleEngine";
 import type { EntityPatch } from "@/lib/data/mutations";
 import { formatDate } from "@/lib/labels";
 import type { BoMaDieuKien, Entity } from "@/lib/types";
 
 /*
  * S6 trên màn duyệt (U1a): chuyên viên phân loại điều kiện trước khi duyệt — HE_THONG_DA_CHOT §4 điểm 2–3.
- * - hanh_vi: xác nhận phạm vi (chung / có điều kiện).
+ * - hanh_vi, muc_thue: xác nhận phạm vi (chung / có điều kiện).
  * - chu_the / dieu_kien / nguong: chọn mã C0–C7; theo nhóm của mã hiện ĐÚNG MỘT thao tác:
  *   nhóm chung → tick xác nhận phạm vi chung; nhóm máy đọc → viết điều kiện (DieuKienEditor ở EntityRow);
  *   nhóm không hình thức hóa → gắn cờ (+ số hiệu văn bản dẫn chiếu với C4 / C5).
@@ -45,9 +46,9 @@ export function PhanLoaiDieuKien({
     <div className="space-y-3 border p-3">
       <p className="text-xs font-medium text-muted-foreground">Phân loại điều kiện (bắt buộc trước khi duyệt)</p>
 
-      {e.loai_entity === "hanh_vi" && (
+      {LOAI_KET_LUAN.includes(e.loai_entity) && (
         <fieldset className="space-y-1.5">
-          <legend className="text-sm">Phạm vi của nghĩa vụ</legend>
+          <legend className="text-sm">{e.loai_entity === "muc_thue" ? "Phạm vi của mức thuế" : "Phạm vi của nghĩa vụ"}</legend>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant={e.pham_vi === "chung" ? "default" : "outline"} disabled={busy} aria-pressed={e.pham_vi === "chung"}
               onClick={() => onPatch({ pham_vi: "chung" })}>

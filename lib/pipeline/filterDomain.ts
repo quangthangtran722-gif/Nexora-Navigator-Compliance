@@ -9,6 +9,7 @@ import { MA_NGAY_THEO_TRUONG } from "@/lib/tuDienHoSo";
 import {
   baoDongQuet,
   dungThuVien,
+  LOAI_KET_LUAN,
   quetKhachHang,
   thuocTinhRuleEngine,
   todayInVietnam,
@@ -20,7 +21,7 @@ import {
   type ThuocTinhKhachHang,
   type TrangThaiApDung,
 } from "./ruleEngine";
-import { phanBoDiagnostic, phongBanNhan } from "./phanBoDiagnostic";
+import { CHUA_GAN_PHONG, phanBoDiagnostic, phongBanNhan } from "./phanBoDiagnostic";
 import { failRun, finishRun, startRun } from "./runs";
 
 export type FilterKetQua = {
@@ -33,6 +34,7 @@ export type FilterKetQua = {
 
 // ten_entity / dieu_khoan / van_ban: cho /api/onboard hiển thị
 export type FilterKetQuaDayDu = FilterKetQua & {
+  loai_entity?: string; // vắng ở lượt quét trước 011 = hanh_vi
   ten_entity: string;
   dieu_khoan: string;
   van_ban: { so_hieu: string; ten_van_ban: string };
@@ -40,8 +42,10 @@ export type FilterKetQuaDayDu = FilterKetQua & {
 
 export type FilterResult = { run_id: string; ngay_danh_gia: string; ket_qua: FilterKetQuaDayDu[] };
 
+// Mục được kết luận: nghĩa vụ hoặc mức thuế (LOAI_KET_LUAN)
 type HanhViRow = {
   id: string;
+  loai_entity: string;
   ten_entity: string;
   dieu_khoan: string;
   domain: string;
@@ -148,13 +152,14 @@ export async function filterDomain(
         ly_do: danhGia.ly_do,
         thuoc_tinh_thieu: danhGia.thuoc_tinh_thieu,
         diagnostic_ids: ids,
+        loai_entity: h.loai_entity,
         ten_entity: h.ten_entity,
         dieu_khoan: h.dieu_khoan,
         van_ban: { so_hieu: h.chunk.van_ban.so_hieu, ten_van_ban: h.chunk.van_ban.ten_van_ban },
       });
       // S10: căn cứ, trường + giá trị hồ sơ đã dùng (trong dieu_kien), lý do, ngày đánh giá
       trace.push({
-        entity_id: h.id, ten_entity: h.ten_entity, dieu_khoan: h.dieu_khoan, so_hieu: h.chunk.van_ban.so_hieu,
+        entity_id: h.id, loai_entity: h.loai_entity, ten_entity: h.ten_entity, dieu_khoan: h.dieu_khoan, so_hieu: h.chunk.van_ban.so_hieu,
         ten_van_ban: h.chunk.van_ban.ten_van_ban, ...danhGia, diagnostic_ids: ids, ghi_chu: ghiChu,
       });
     }
@@ -170,15 +175,15 @@ export async function filterDomain(
   }
 }
 
-// Nghĩa vụ đã duyệt (RLS: khách hàng chỉ thấy da_duyet) thuộc văn bản đang hiệu lực
+// Nghĩa vụ, mức thuế đã duyệt (RLS: khách hàng chỉ thấy da_duyet) thuộc văn bản đang hiệu lực
 async function loadHanhVi(supabase: SupabaseClient): Promise<HanhViRow[]> {
   const { data, error } = await supabase
     .from("entities")
     .select(
-      "id, ten_entity, dieu_khoan, domain, primary_departments, ngay_co_hieu_luc, ngay_het_hieu_luc, pham_vi, " +
+      "id, loai_entity, ten_entity, dieu_khoan, domain, primary_departments, ngay_co_hieu_luc, ngay_het_hieu_luc, pham_vi, " +
         "chunk:chunk_id!inner (van_ban:van_ban_id!inner (so_hieu, ten_van_ban, ngay_hieu_luc, trang_thai))",
     )
-    .eq("loai_entity", "hanh_vi")
+    .in("loai_entity", [...LOAI_KET_LUAN])
     .eq("trang_thai_duyet", "da_duyet")
     .eq("chunk.van_ban.trang_thai", "active")
     .returns<HanhViRow[]>();
@@ -279,7 +284,7 @@ async function donMoCoi(supabase: SupabaseClient, runId: string, existing: Diagn
 
 // Vòng đời diagnostic:
 //   - khong_ap_dung: không tạo mới; dòng cũ còn cho_duyet → đổi sang khong_ap_dung (giữ lịch sử).
-//   - còn lại: 1 dòng / phòng nhận (phongBanNhan). R1 (chưa làm): không có phòng nào → dòng chưa gắn phòng.
+//   - còn lại: 1 dòng / phòng nhận (phongBanNhan); không có phòng nào, hoặc là mức thuế → một dòng chưa gắn phòng.
 //   - dòng đã duyệt / từ chối bị DB khóa → giữ nguyên, chỉ báo lại id.
 async function syncDiagnostics(
   supabase: SupabaseClient,
@@ -319,15 +324,17 @@ async function syncDiagnostics(
     return { ids: [...ids], ghiChu: null };
   }
 
-  const { phong, ghiChu } = phongBanNhan(ctx.hanhVi.primary_departments, ctx.departments);
-  const coPhong = existing.filter((d): d is DiagnosticRow & { department_id: string } => d.department_id !== null);
-  const keHoach = phanBoDiagnostic(coPhong, phong.map((t) => t.id));
-  for (const { id, department_id } of keHoach.capNhat) await capNhat(existing.find((d) => d.id === id)!, department_id);
+  const { phong, ghiChu } = phongBanNhan(ctx.hanhVi.primary_departments, ctx.departments, ctx.hanhVi.loai_entity);
+  const keHoach = phanBoDiagnostic(
+    existing.map((d) => ({ ...d, department_id: d.department_id ?? CHUA_GAN_PHONG })),
+    phong.length ? phong.map((t) => t.id) : [CHUA_GAN_PHONG],
+  );
+  for (const { id, department_id } of keHoach.capNhat) await capNhat(existing.find((d) => d.id === id)!, department_id || null);
   await datKhongApDung(supabase, ctx.runId, keHoach.thua);
   for (const d of existing) if (!keHoach.capNhat.some((c) => c.id === d.id) && !keHoach.thua.includes(d.id)) ids.add(d.id);
 
   const moi = keHoach.taoMoi.map((departmentId) => ({
-    customer_id: ctx.customerId, entity_id: ctx.hanhVi.id, department_id: departmentId, ...giaTri,
+    customer_id: ctx.customerId, entity_id: ctx.hanhVi.id, department_id: departmentId || null, ...giaTri,
   }));
   if (moi.length) {
     const { data, error } = await supabase.from("diagnostics").insert(moi).select("id");

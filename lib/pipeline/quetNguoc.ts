@@ -40,6 +40,7 @@ export async function docKetQuaQuet(
     ly_do: t.ly_do ?? [],
     thuoc_tinh_thieu: t.thuoc_tinh_thieu ?? [],
     diagnostic_ids: t.diagnostic_ids ?? [],
+    loai_entity: t.loai_entity,
     ten_entity: t.ten_entity,
     dieu_khoan: t.dieu_khoan ?? "",
     van_ban: { so_hieu: t.so_hieu, ten_van_ban: t.ten_van_ban ?? t.so_hieu },
@@ -49,6 +50,7 @@ export async function docKetQuaQuet(
 
 type TraceMuc = {
   entity_id: string;
+  loai_entity?: string;
   ten_entity: string;
   dieu_khoan?: string;
   so_hieu: string;
@@ -69,7 +71,7 @@ async function tongHop(supabase: SupabaseClient, customerId: string, ketQua: Ket
   return tongHopKetQua(
     customerId,
     ketQua,
-    diagnostics.data as { id: string; department_id: string }[],
+    diagnostics.data as { id: string; department_id: string | null }[],
     departments.data as { id: string; ten_phong_ban: string }[],
   );
 }

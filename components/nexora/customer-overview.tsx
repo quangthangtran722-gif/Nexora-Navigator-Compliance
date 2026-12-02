@@ -55,19 +55,22 @@ export function CustomerOverview() {
   );
   if (res.loading) return <LoadingBlock kieu="tongQuan" />;
   if (res.error) return <ErrorBlock error={res.error} onRetry={res.reload} />;
-  const { customer, departments, diagnostics, nganh, entities } = res.data!;
+  const { customer, departments, diagnostics: tatCa, nganh, entities } = res.data!;
   // Tên ngành tiếng Việt từ bảng nganh; mã không có trong bảng thì không hiện mã (wording: không lộ mã nội bộ)
   const tenNganh = (customer.nganh && nganh.find((n) => n.ma === customer.nganh)?.ten_hien_thi) || TONG_QUAN.chuaKhai;
   // Câu hỏi mà thư viện đã duyệt cần và đang hiện với hồ sơ này (HE_THONG §9.2); trường cũ không hỏi nữa thì không tính
   const dict = cauHoiHien(res.data!.cauHoi, customer.thuoc_tinh);
   const tenNghiaVu = (d: Diagnostic) => entities.find((e) => e.id === d.entity_id)?.ten_entity ?? COPY.page.xacNhan.title;
 
+  // Mức thuế (011) là kết luận riêng, không đếm là nghĩa vụ — trừ ô "cần bổ sung" vì câu hỏi dùng chung
+  const diagnostics = tatCa.filter((d) => entities.find((e) => e.id === d.entity_id)?.loai_entity !== "muc_thue");
+
   const count = (items: Diagnostic[], pred: (d: Diagnostic) => boolean) => items.filter(pred).length;
   const nTrangThai = (s: TrangThaiApDung) => count(diagnostics, (d) => d.trang_thai_ap_dung === s);
   // Cùng cách đếm với bảng "Theo phòng ban" và trang Xác nhận nghĩa vụ (kể cả nghĩa vụ chưa có việc cần làm)
   const choXacNhan = count(diagnostics, (d) => d.trang_thai_duyet === "cho_duyet" && d.trang_thai_ap_dung !== "khong_ap_dung");
   const daGiao = count(diagnostics, (d) => d.trang_thai_duyet === "da_duyet");
-  const canBoSung = nTrangThai("chua_du_thong_tin");
+  const canBoSung = new Set(tatCa.filter((d) => d.trang_thai_ap_dung === "chua_du_thong_tin").map((d) => d.entity_id)).size;
   // Mức hoàn thiện hồ sơ: thông tin đã trả lời rõ (khác để trống) trên tổng câu hỏi đang cần
   const daDien = dict.filter((t) => customer.thuoc_tinh[t.ma] !== undefined && customer.thuoc_tinh[t.ma] !== null).length;
   const hoanThien = dict.length ? Math.round((daDien / dict.length) * 100) : 0;

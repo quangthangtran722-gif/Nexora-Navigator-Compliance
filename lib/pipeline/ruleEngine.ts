@@ -36,6 +36,10 @@ export const BO_MA_V1: BoMa = {
 };
 
 // Entity của thư viện mà S9 đọc (nghĩa vụ, chủ thể, điều kiện, ngưỡng, đối tượng, thời hạn)
+// Loại entity S9 kết luận (nhật ký #27). Khớp hàm SQL la_loai_ket_luan (migration 011, test so khớp). `muc_thue`: "Thuế suất 15% áp
+// dụng đối với…" là mức thuế áp lên doanh nghiệp, không phải nghĩa vụ — kết luận được nhưng không giao việc, không đếm là nghĩa vụ.
+export const LOAI_KET_LUAN: readonly string[] = ["hanh_vi", "muc_thue"];
+
 export type EntityThuVien = {
   id: string;
   ten_entity: string;
@@ -275,7 +279,7 @@ export function quetKhachHang(input: {
       if (k.trang_thai_ap_dung === "chua_du_thong_tin") return { ket_qua: "chua_xac_dinh", ly_do: k.ly_do, thuoc_tinh_thieu: k.thuoc_tinh_thieu };
       return { ket_qua: "khong_thoa", ly_do: [], thuoc_tinh_thieu: [] };
     }
-    if (!e || e.loai_entity === "hanh_vi") return THU_VIEN; // nguồn ngoài tập nạp / nghĩa vụ chưa vào tập quét
+    if (!e || LOAI_KET_LUAN.includes(e.loai_entity)) return THU_VIEN; // nguồn ngoài tập nạp / nghĩa vụ chưa vào tập quét
     const p = phanLoaiDieuKien(e, "da_duyet", input.thuocTinh, boMa);
     if (!p) return null;
     if (p.ket_qua !== null) return { ket_qua: p.ket_qua ? "thoa" : "khong_thoa", ly_do: [], thuoc_tinh_thieu: [] };

@@ -18,6 +18,12 @@ test("hanh_vi: phải xác nhận phạm vi; xác nhận rồi thì đủ", () =
   assert.equal(lyDoChuaDuDuyet({ ...trong, loai_entity: "hanh_vi", pham_vi: "chung" }, BO_MA), null);
 });
 
+test("muc_thue: phải xác nhận phạm vi như nghĩa vụ (duyệt rồi là khóa); mien_giam chưa", () => {
+  assert.match(lyDoChuaDuDuyet({ ...trong, loai_entity: "muc_thue" }, BO_MA)!, /Mức thuế chưa xác nhận phạm vi/);
+  assert.equal(lyDoChuaDuDuyet({ ...trong, loai_entity: "muc_thue", pham_vi: "co_dieu_kien" }, BO_MA), null);
+  assert.equal(lyDoChuaDuDuyet({ ...trong, loai_entity: "mien_giam" }, BO_MA), null);
+});
+
 test("loại không cần mã (thoi_han, doi_tuong) luôn đủ", () => {
   assert.equal(lyDoChuaDuDuyet({ ...trong, loai_entity: "thoi_han" }, BO_MA), null);
   assert.equal(lyDoChuaDuDuyet({ ...trong, loai_entity: "doi_tuong" }, BO_MA), null);

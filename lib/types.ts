@@ -193,8 +193,8 @@ export type EntityGraphRow = {
 export type Diagnostic = {
   id: string;
   customer_id: string;
-  entity_id: string; // luôn là hanh_vi đã duyệt
-  department_id: string;
+  entity_id: string; // nghĩa vụ hoặc mức thuế đã duyệt (011)
+  department_id: string | null; // null = chưa gắn phòng (009); mức thuế luôn null
   trang_thai_ap_dung: TrangThaiApDung;
   ly_do: LyDoCanBoSung[]; // ≠ [] khi và chỉ khi chua_du_thong_tin (migration 009)
   thuoc_tinh_thieu: string[]; // ma thuộc tính cần hỏi bổ sung; ≠ [] thì ly_do có ho_so_thieu

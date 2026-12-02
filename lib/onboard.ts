@@ -164,12 +164,15 @@ export type OnboardKetQuaMuc = {
   van_ban: { so_hieu: string; ten_van_ban: string; so_dieu: number | null };
 };
 
+export type OnboardMucThue = Omit<OnboardKetQuaMuc, "ten_phong_ban">;
+
 export type OnboardResponse = {
   khach_hang_id: string;
   tong_nghia_vu: number;
   thong_ke: Record<TrangThaiApDung, number>;
   theo_phong_ban: { ten_phong_ban: string; so_nghia_vu: number }[];
   ket_qua: OnboardKetQuaMuc[];
+  muc_thue: OnboardMucThue[]; // mức thuế áp lên doanh nghiệp: kết luận riêng, KHÔNG đếm vào tong_nghia_vu / thong_ke
 };
 
 export type KetQuaQuet = FilterKetQuaDayDu;
@@ -186,7 +189,7 @@ export function soDieu(dieuKhoan: string): number | null {
 export function tongHopKetQua(
   khachHangId: string,
   ketQua: readonly KetQuaQuet[],
-  diagnostics: readonly { id: string; department_id: string }[],
+  diagnostics: readonly { id: string; department_id: string | null }[],
   departments: readonly { id: string; ten_phong_ban: string }[],
 ): OnboardResponse {
   const thongKe: Record<TrangThaiApDung, number> = { ap_dung: 0, sap_ap_dung: 0, khong_ap_dung: 0, chua_du_thong_tin: 0 };
@@ -194,9 +197,9 @@ export function tongHopKetQua(
   const tenPhong = new Map(departments.map((d) => [d.id, d.ten_phong_ban]));
   const phongCuaDiagnostic = new Map(diagnostics.map((d) => [d.id, d.department_id]));
   const muc: OnboardKetQuaMuc[] = [];
+  const mucThue: OnboardMucThue[] = [];
 
   for (const k of ketQua) {
-    thongKe[k.trang_thai_ap_dung] += 1;
     const base = {
       entity_id: k.entity_id,
       ten_entity: k.ten_entity,
@@ -204,8 +207,13 @@ export function tongHopKetQua(
       thuoc_tinh_thieu: k.thuoc_tinh_thieu,
       van_ban: { ...k.van_ban, so_dieu: soDieu(k.dieu_khoan) },
     };
+    if (k.loai_entity === "muc_thue") {
+      mucThue.push(base);
+      continue;
+    }
+    thongKe[k.trang_thai_ap_dung] += 1;
     const giao = k.trang_thai_ap_dung === "ap_dung" || k.trang_thai_ap_dung === "sap_ap_dung";
-    const phong = giao ? [...new Set(k.diagnostic_ids.map((id) => phongCuaDiagnostic.get(id)).filter((x) => x !== undefined))] : [];
+    const phong = giao ? [...new Set(k.diagnostic_ids.map((id) => phongCuaDiagnostic.get(id)).filter((x) => x != null))] : [];
     if (!phong.length) muc.push({ ...base, ten_phong_ban: null });
     for (const deptId of phong) {
       demPhong.set(deptId, (demPhong.get(deptId) ?? 0) + 1);
@@ -227,5 +235,6 @@ export function tongHopKetQua(
       .map((d) => ({ ten_phong_ban: d.ten_phong_ban, so_nghia_vu: demPhong.get(d.id) ?? 0 }))
       .sort((a, b) => b.so_nghia_vu - a.so_nghia_vu),
     ket_qua: muc,
+    muc_thue: mucThue,
   };
 }

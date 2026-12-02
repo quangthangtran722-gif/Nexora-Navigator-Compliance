@@ -1,6 +1,8 @@
 // Từ điển hồ sơ v1 — 9 trường, chốt 21/11 (HE_THONG_DA_CHOT nhật ký #19). NGUỒN SỰ THẬT DUY NHẤT của từ điển: migration 010
 // nạp đúng danh sách này (test tests/tuDienHoSo.test.ts so khớp), form sinh câu hỏi lúc chạy từ thư viện đã duyệt (HS1, HS2),
 // S9 đọc `ma_ngay` để lấy ngày sự kiện. Không thêm trường sau ngày chốt: điều kiện cần trường khác → C6 + `truong_ngoai_tu_dien`.
+// Nhãn câu doanh thu và nhóm thu nhập chép nguyên văn VBHN 113 (test so với file luật). `loai_hinh_kinh_doanh` (trường cũ) hỏi lại từ
+// migration 011 nhưng không thuộc từ điển v1: chỉ điều kiện đã khóa của Luật 108 dùng nó.
 // Ba trường ngày đi kèm câu sự kiện (`ma_ngay`) không tính vào 9 trường.
 import type { DieuKienMayDoc } from "./pipeline/ruleEngine.ts";
 
@@ -52,10 +54,10 @@ export const TU_DIEN_HO_SO_V1: readonly TruongHoSo[] = [
     ma: "khoang_doanh_thu_ky_truoc", cau_hoi: "Tổng doanh thu của kỳ tính thuế thu nhập doanh nghiệp trước liền kề", kieu: "text",
     phan: 2, tang: "T1", hien_khi: null, ma_ngay: null,
     lua_chon: [
-      { gia_tri: "den_3_ty", nhan: "Không quá 3 tỷ đồng" },
-      { gia_tri: "tren_3_den_50_ty", nhan: "Trên 3 tỷ đến 50 tỷ đồng" },
+      // Nguyên văn VBHN 113 Đ10 k2, k3; "trên 50 tỷ" là phần còn lại. Không có "chưa có kỳ trước": luật không nói (nhật ký #27)
+      { gia_tri: "den_3_ty", nhan: "Không quá 03 tỷ đồng" },
+      { gia_tri: "tren_3_den_50_ty", nhan: "Từ trên 03 tỷ đồng đến không quá 50 tỷ đồng" },
       { gia_tri: "tren_50_ty", nhan: "Trên 50 tỷ đồng" },
-      { gia_tri: "chua_co_ky_truoc", nhan: "Chưa có kỳ tính thuế trước" },
     ],
   },
   {
@@ -63,9 +65,9 @@ export const TU_DIEN_HO_SO_V1: readonly TruongHoSo[] = [
     phan: 2, tang: "T3", ma_ngay: null,
     hien_khi: { thuoc_tinh: "khoang_doanh_thu_ky_truoc", toan_tu: "in", gia_tri: ["den_3_ty", "tren_3_den_50_ty"] },
     lua_chon: [
-      { gia_tri: "diem_a", nhan: "Chuyển nhượng vốn, quyền góp vốn, bất động sản, dự án đầu tư" },
-      { gia_tri: "diem_b", nhan: "Tìm kiếm, thăm dò, khai thác dầu khí, tài nguyên quý hiếm, khoáng sản" },
-      { gia_tri: "diem_c", nhan: "Trò chơi điện tử trên mạng; hàng hóa, dịch vụ chịu thuế tiêu thụ đặc biệt" },
+      { gia_tri: "diem_a", nhan: "Thu nhập từ chuyển nhượng vốn, chuyển nhượng quyền góp vốn; thu nhập từ chuyển nhượng bất động sản, trừ thu nhập từ đầu tư xây dựng nhà ở xã hội quy định tại điểm s khoản 2 Điều 12 của Luật này; thu nhập từ chuyển nhượng dự án đầu tư (trừ chuyển nhượng dự án chế biến khoáng sản), chuyển nhượng quyền tham gia dự án đầu tư, chuyển nhượng quyền thăm dò, khai thác, chế biến khoáng sản; thu nhập từ hoạt động sản xuất, kinh doanh ở ngoài Việt Nam" },
+      { gia_tri: "diem_b", nhan: "Thu nhập từ hoạt động tìm kiếm, thăm dò và khai thác dầu khí, tài nguyên quý hiếm khác và thu nhập từ hoạt động thăm dò, khai thác khoáng sản" },
+      { gia_tri: "diem_c", nhan: "Thu nhập từ sản xuất, kinh doanh trò chơi điện tử trên mạng; thu nhập từ sản xuất, kinh doanh hàng hóa, dịch vụ thuộc đối tượng chịu thuế tiêu thụ đặc biệt theo quy định của Luật Thuế tiêu thụ đặc biệt, trừ dự án sản xuất, lắp ráp ô tô, máy bay, trực thăng, tàu lượn, du thuyền, lọc hóa dầu" },
       { gia_tri: "khong_co", nhan: "Không có thu nhập nào ở trên" },
     ],
   },

@@ -124,6 +124,12 @@ export const XAC_NHAN = {
   phongRong: "chưa có nghĩa vụ nào",
   khongKhopLoc: "không có nghĩa vụ khớp bộ lọc",
   canBoSung: (n: number) => `Cần bổ sung thông tin (${n})`,
+  chuaGanPhong: "Chưa gắn phòng",
+  chonPhong: "Chọn phòng ban",
+  mucThue: {
+    tieuDe: "Mức thuế suất áp dụng cho công ty",
+    moTa: "Mức thuế theo hồ sơ hiện tại. Không phải việc cần làm nên không giao cho phòng ban.",
+  },
   choTraLoi: "Đang chờ bạn bổ sung thông tin ở đầu trang.",
   choTraLoiLink: "Trả lời ngay",
   chuaCoViec: "Nghĩa vụ này chưa có việc cần làm. Bấm “Tạo việc cần làm” để Nexora gợi ý.",

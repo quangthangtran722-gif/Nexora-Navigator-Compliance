@@ -4,10 +4,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { dungThuVien, quetKhachHang, type DongCanhView, type EntityThuVien } from "../lib/pipeline/ruleEngine.ts";
+import { dungThuVien, LOAI_KET_LUAN, quetKhachHang, type DongCanhView, type EntityThuVien } from "../lib/pipeline/ruleEngine.ts";
 import { TRUONG_NGAY_V1, TU_DIEN_HO_SO_V1 } from "../lib/tuDienHoSo.ts";
 
 const SQL = readFileSync("supabase/migrations/010_tu_dien_luong_duyet.sql", "utf8");
+const SQL_011 = readFileSync("supabase/migrations/011_ket_luan_muc_thue.sql", "utf8");
 
 test("từ điển v1: đúng 9 trường (+3 trường ngày), mỗi trường có trong migration 010 với cùng kiểu, phần, tầng, lựa chọn", () => {
   assert.equal(TU_DIEN_HO_SO_V1.length, 9);
@@ -18,10 +19,24 @@ test("từ điển v1: đúng 9 trường (+3 trường ngày), mỗi trường 
     assert.equal(m[1], t.kieu, `${t.ma} kiểu`);
     assert.equal(+m[3], t.phan, `${t.ma} phần`);
     assert.equal(m[4], t.tang, `${t.ma} tầng`);
-    const luaChon = m[2] === "null" ? null : m[2].slice(2, -2).split(",");
+    // 011 ghi đè lua_chon của câu doanh thu
+    const ghiDe = SQL_011.match(new RegExp(String.raw`set lua_chon = '\{([^}]*)\}'\s+where ma = '${t.ma}'`));
+    const luaChon = ghiDe ? ghiDe[1].split(",") : m[2] === "null" ? null : m[2].slice(2, -2).split(",");
     assert.deepEqual(luaChon, t.lua_chon?.map((x) => x.gia_tri) ?? null, `${t.ma} lựa chọn`);
   }
   for (const ma of TRUONG_NGAY_V1) assert.match(SQL, new RegExp(String.raw`\('${ma}', '[^']*', 'date'`), ma);
+});
+
+test("nhãn câu nhóm thu nhập và doanh thu là nguyên văn VBHN 113 (nhật ký #27: không diễn giải luật trong câu hỏi)", () => {
+  const luat = readFileSync("research/van-ban/vbhn-113-tndn.txt", "utf8").replace(/\s+/g, " ").toLowerCase();
+  const nhan = (ma: string) => TU_DIEN_HO_SO_V1.find((t) => t.ma === ma)!.lua_chon!;
+  for (const l of nhan("nhom_thu_nhap_tndn_d18k3").filter((l) => l.gia_tri !== "khong_co")) assert.ok(luat.includes(l.nhan.toLowerCase()), l.gia_tri);
+  for (const l of nhan("khoang_doanh_thu_ky_truoc").filter((l) => l.gia_tri !== "tren_50_ty")) assert.ok(luat.includes(l.nhan.toLowerCase()), l.gia_tri);
+});
+
+test("LOAI_KET_LUAN (TS) = la_loai_ket_luan (SQL 011)", () => {
+  const m = SQL_011.match(/select p_loai in \(([^)]*)\)/)!;
+  assert.deepEqual(m[1].split(",").map((x) => x.trim().replace(/'/g, "")), [...LOAI_KET_LUAN]);
 });
 
 test("#5 cùng thư viện: chuyên viên (đọc được entity chờ duyệt) và khách hàng (RLS ẩn) ra cùng kết luận", () => {

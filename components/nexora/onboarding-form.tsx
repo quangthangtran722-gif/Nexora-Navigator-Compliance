@@ -18,7 +18,7 @@ import { PageHeader } from "@/components/nexora/page-header";
 import { Stepper } from "@/components/nexora/progress";
 import { ApDungBadge } from "@/components/nexora/status-badges";
 import { ThuocTinhField } from "@/components/nexora/thuoc-tinh-field";
-import { COPY, HO_SO } from "@/lib/copy";
+import { COPY, HO_SO, XAC_NHAN } from "@/lib/copy";
 import { PHONG_BAN, PHONG_BAN_LABEL } from "@/lib/department-codes";
 import { domainLabel, KNOWN_DOMAINS } from "@/lib/labels";
 import { useAuth } from "@/lib/auth/auth-provider";
@@ -489,7 +489,7 @@ function KetQuaHoSo({
   const R = HO_SO.ketQua;
   // Số văn bản đã đối chiếu = số văn bản khác nhau trong kết quả (mọi trạng thái)
   const soVanBan = kq ? new Set(kq.ket_qua.map((k) => k.van_ban.so_hieu)).size : 0;
-  const nguon = (k: OnboardKetQua["ket_qua"][number]) => [k.van_ban.so_hieu, k.van_ban.so_dieu ? R.dieu(k.van_ban.so_dieu) : null].filter(Boolean).join(", ");
+  const nguon = (k: Pick<OnboardKetQua["ket_qua"][number], "van_ban">) => [k.van_ban.so_hieu, k.van_ban.so_dieu ? R.dieu(k.van_ban.so_dieu) : null].filter(Boolean).join(", ");
   // 1 dòng / nghĩa vụ (chua_du_thong_tin không gắn phòng)
   const canBoSung = kq ? [...new Map(kq.ket_qua.filter((k) => k.trang_thai_ap_dung === "chua_du_thong_tin").map((k) => [k.entity_id, k])).values()] : [];
   const thieuPhong = kq
@@ -573,6 +573,26 @@ function KetQuaHoSo({
               ))}
             </dl>
           </section>
+
+          {/* Mức thuế: kết luận riêng, không đếm là nghĩa vụ */}
+          {kq.muc_thue.some((m) => m.trang_thai_ap_dung !== "khong_ap_dung") && (
+            <section aria-labelledby="muc-thue-title" className="space-y-2">
+              <h3 id="muc-thue-title" className="text-sm font-semibold">{XAC_NHAN.mucThue.tieuDe}</h3>
+              <ul className="border [&>li+li]:border-t">
+                {kq.muc_thue
+                  .filter((m) => m.trang_thai_ap_dung !== "khong_ap_dung")
+                  .map((m) => (
+                    <li key={m.entity_id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-sm">
+                      <span>
+                        <span className="block">{m.ten_entity}</span>
+                        <span className="block text-xs text-muted-foreground">{nguon(m)}</span>
+                      </span>
+                      <ApDungBadge status={m.trang_thai_ap_dung} />
+                    </li>
+                  ))}
+              </ul>
+            </section>
+          )}
 
           {/* Chưa đủ thông tin → nêu đúng câu cần trả lời, dẫn tới khối "Cần bổ sung thông tin" */}
           {canBoSung.length > 0 && (
