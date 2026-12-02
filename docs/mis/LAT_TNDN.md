@@ -59,6 +59,10 @@ Sau khi lát được duyệt: chạy S9 với hai hồ sơ khác nhau rõ rệt
 giống nhau — đếm số nghĩa vụ có kết luận khác nhau giữa hai hồ sơ. **Bằng 0 → lát chọn sai, phải chọn lại.** Báo số cho chủ
 repo trước khi làm form.
 
+> **2/12 — cổng này đang chờ chủ repo định nghĩa lại.** Nguyên văn đếm "**nghĩa vụ** có kết luận khác nhau". Sau phương án (b), S9 kết luận cả trên `muc_thue` mà mức thuế không phải nghĩa vụ. Mô
+> phỏng trên 57 đề xuất X1 (chưa duyệt, không ghi DB): nghĩa vụ khác nhau **0**; mức thuế khác nhau **1** (duyệt nguyên trạng) hoặc **2** (Đ10 k1 và k2, khi có hai cạnh thay thế). Đổi định
+> nghĩa thành "kết luận" là **đổi sau khi đã thấy số**; nếu đổi thì báo cáo nêu cả hai con số.
+
 ## 6. Kết quả lọc
 
 > **Con số 26 (23/11) và 28 (2/12) dưới đây là trên BẢN GỐC 67/2025, không phải con số cuối.** Bản gốc không có năm khoản chèn (Đ4

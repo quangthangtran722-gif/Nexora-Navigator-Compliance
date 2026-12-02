@@ -79,7 +79,7 @@ Mã điều kiện chỉ quyết định **loại thao tác duyệt**, không qu
 
 ## 5. Quy tắc S9 (§8)
 
-Đầu vào: 1 nghĩa vụ đã duyệt, 1 hồ sơ, **ngày đánh giá**. Thứ tự:
+Đầu vào: 1 nghĩa vụ **hoặc mức thuế** (`LOAI_KET_LUAN`, nhật ký #27) đã duyệt, 1 hồ sơ, **ngày đánh giá**. Thứ tự:
 
 1. Văn bản không thuộc lĩnh vực DN theo dõi → không áp dụng (`ngoai_linh_vuc`).
 2. Đã hết hiệu lực tại ngày đánh giá (ngày hết hiệu lực, bị thay thế) → không áp dụng.
@@ -89,7 +89,8 @@ Mã điều kiện chỉ quyết định **loại thao tác duyệt**, không qu
    - C4–C7 gắn cờ không hình thức hóa → chưa xác định;
    - chưa phân loại, chưa xác nhận → chưa xác định.
 4. Nối AND. **Một điều kiện sai thắng điều kiện thiếu** → không áp dụng.
-5. Còn điều kiện chưa xác định hoặc trường trống → **cần bổ sung**, kèm lý do.
+5. Còn điều kiện chưa xác định hoặc trường trống → **cần bổ sung**, kèm lý do. Phạm vi "có điều kiện" mà chỉ có chủ thể C0 nối vào
+   → `thu_vien_chua_du` (nhật ký #27).
 6. Ngoại lệ **chỉ xét khi điều kiện gốc thỏa**. Hai loại:
    - **bác bỏ** (`ngoai_le_bac_bo`): điều kiện ngoại lệ thỏa → không áp dụng, không có gì thay;
    - **thay thế** (`ngoai_le_thay_the`): điều kiện ngoại lệ thỏa → nghĩa vụ gốc không áp dụng, **phải xét tiếp** nghĩa vụ thay thế;
@@ -161,6 +162,8 @@ Trường "ứng viên" chỉ chốt sau khi nạp toàn văn Luật 108 và gá
 - **LLM ở `generateDiagnostic` chỉ nêu**: nghĩa vụ, điều khoản căn cứ, thời hạn, phòng ban nhận. Không đề xuất cách
   làm, không lời khuyên pháp lý. Người đầu mối duyệt trước khi giao.
 - **Hồ sơ chỉ thu T0–T3.** Không thêm câu hỏi T4.
+- **Diễn giải luật phải đối chiếu nguyên văn** (nhật ký #27) trước khi vào `docs/mis/BO_CAU_HOI.md` hoặc báo cáo, kể cả khi diễn giải đó đến từ chủ repo. Lệch nguyên văn thì
+  bác và báo chỗ lệch, không làm theo.
 - **Phân quyền ở tầng DB bằng RLS** (+ GRANT theo cột, trigger). Không kiểm quyền ở tầng ứng dụng thay cho RLS.
 - Mọi lượt chạy (extract, filter, generate) ghi `pipeline_runs`.
 

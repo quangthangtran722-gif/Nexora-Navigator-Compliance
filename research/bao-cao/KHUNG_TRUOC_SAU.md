@@ -289,6 +289,31 @@ văn 21/44; mã nhóm gõ tay sai / thiếu 4/35). Mục này cố định cách
 - **Không quy mọi bất đồng cho thư viện.** Mục "áp dụng" / "không áp dụng" mà kế toán nói ngược thì kiểm nguyên văn; hệ có thể
   sai (điều kiện gán sai, thiếu cạnh ngoại lệ, lỗi S9). Báo đủ số bất đồng ở cả ba trạng thái.
 
+### 10.2 Hạn chế của lượt TNDN 2–3/12
+
+**(a) Lượt nạp không truy được về người nào.** 10 lượt trích xuất ngày 2/12 có `pipeline_runs.nguoi_chay_id` trống. Với một nghiên cứu mà phát hiện trung tâm là về
+nhật ký kiểm toán, đây là lỗ hổng cùng loại, do chính nhóm tạo ra.
+
+- **Nguyên nhân: script đăng nhập bằng khóa service thay vì phiên của một chuyên viên.** Không phải do máy thiếu IPv6: dùng `psql` cũng để trống. Đặc tả X1
+  (`PLAN.md` §1.5) đã ghi "chạy bằng phiên chuyên viên"; trợ lý làm khác đặc tả.
+- **Không riêng ngày 2/12.** 17 lượt Luật 108 nạp lại từ prod (ngày chạy gốc 20/10) cũng trống, vì tài khoản prod không có trên MIS. Tổng **27/27** lượt trích xuất trên
+  MIS không có người chạy.
+- **Hệ quả:** từ CSDL chỉ biết lượt nào, lúc nào, model nào, prompt nào; không biết ai chạy. Bước duyệt thì vẫn truy được (`approvals` ghi `auth.uid()`).
+- **Không sửa lùi:** dòng đã hoàn tất bị khóa, và điền tên người vào sau là tạo ra một vết không có thật.
+
+**(b) Một người duyệt đã đọc "loại trừ phần thu nhập" thành "loại trừ doanh nghiệp".** Ngày 2/12, khi tóm tắt TNDN Đ18 k3 để soạn câu hỏi gửi doanh nghiệp, một trong hai người
+duyệt viết rằng các nhóm thu nhập đó "làm doanh nghiệp mất quyền hưởng thuế suất 15%/17%". Nguyên văn: thuế suất này "không áp dụng đối với: a) **Thu nhập từ**…", tức chỉ
+loại phần thu nhập. Bản tóm tắt cũng thiếu "thu nhập từ hoạt động sản xuất, kinh doanh ở ngoài Việt Nam" và ba mệnh đề "trừ…". Lỗi được bắt khi đối chiếu nguyên văn, trước khi
+vào bộ câu hỏi.
+
+- **Được phép viết:** một quan sát có ghi lại, cùng chiều với luận điểm về năng lực của khâu người duyệt.
+- **Không được viết:** "người duyệt không phân biệt được" như một tính chất chung. Đây là một người, một khoản, lúc viết tóm tắt chứ không phải lúc bấm duyệt; người duyệt thứ hai
+  không được quan sát. Cũng không dùng nó để giải thích κ = 0,40 (§9.1: không quy 21 ca đảo cho riêng yếu tố nào).
+- **Biện pháp từ 2/12:** mọi diễn giải luật phải đối chiếu nguyên văn trước khi vào `BO_CAU_HOI.md` hoặc báo cáo; nhãn câu hỏi chép nguyên văn, có test so với file luật.
+
+**(c) Một số quyết định duyệt ngày 3/12 theo hướng dẫn của trợ lý** (`docs/mis/HUONG_DAN_DUYET_3_12.md`). Báo riêng các mục đó khi tính tỉ lệ từ chối, E4, E5: chúng không đo
+phán đoán độc lập của người duyệt.
+
 ## 11. Phát hiện bổ sung — điều khoản nghe như phân biệt mạnh nhưng máy không dùng được (2/12)
 
 **Trường hợp:** TNDN Đ4 k14a (bổ sung bởi Luật 09/2026/QH16): thu nhập của doanh nghiệp "có tổng doanh thu năm từ mức quy định của

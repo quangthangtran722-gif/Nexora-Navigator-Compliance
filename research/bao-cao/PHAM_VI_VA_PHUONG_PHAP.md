@@ -101,6 +101,18 @@ máy đọc / 33 entity phải gán mã.** Cả 5 là C2 `loai_hinh_kinh_doanh i
 ở chủ thể Đ8 k1 "người nộp thuế", Đ10 k2, Đ11 k1, Đ11 k2, Đ48 k1 "Người nộp thuế". Không có điều kiện máy đọc nào được duyệt
 mà phân biệt được hồ sơ.
 
+### 2.7 Ghi chú nguồn luật: "Bản hợp nhất mâu thuẫn với chính nó" (VBHN 113/VBHN-VPQH, Công báo số 303 ngày 02/6/2026)
+
+Phần mở đầu ghi Luật 67/2025/QH15 "có hiệu lực kể từ ngày 01 tháng 10 năm **2026**"; Điều 19 khoản 1 của cùng văn bản ghi "từ ngày 01 tháng 10 năm **2025** và áp dụng từ kỳ tính
+thuế thu nhập doanh nghiệp năm 2025". Đối chiếu trên PDF Công báo: cả hai là chữ in của Công báo, không phải lỗi chuyển văn bản. Nhóm nạp theo **Điều 19** (`van_ban.ngay_hieu_luc` =
+2025-10-01).
+
+**Ảnh hưởng:** cả hai mốc đều đã qua ở mọi ngày đánh giá dùng trong đồ án (8/11/2026 trở đi) nên không đổi kết luận nào. Đánh giá lùi về trước 01/10/2026 thì có đổi: "sắp áp dụng" so với
+"áp dụng".
+
+**Vì sao đáng ghi:** bản hợp nhất chính thức vẫn cần người đọc đối chiếu. Bộ đọc tự động của màn nhập văn bản lấy ngày hiệu lực ở lần xuất hiện **đầu tiên**, tức sẽ lấy mốc sai. Cùng bản
+còn hai lỗi in ("trong trong" ở Đ4 k14 b, "vềan ninh" ở Đ12 k2 b), giữ nguyên chữ.
+
 ## 3. Ngoài phạm vi MVP — đã thiết kế, chưa triển khai
 
 Phần thiết kế vẫn là kết quả của đồ án; mỗi dòng ghi tài liệu thiết kế còn giữ. Lý do chung: điểm cắt §14.1 (15/11) đến hạn khi

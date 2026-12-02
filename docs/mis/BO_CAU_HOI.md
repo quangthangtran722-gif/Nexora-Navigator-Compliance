@@ -3,6 +3,12 @@
 > Soát trên `research/van-ban/vbhn-113-tndn.txt` và 57 entity X1 đang **chờ duyệt**. **Chưa phải bản gửi doanh nghiệp**: câu nào được hỏi
 > do điều kiện C1–C3 **đã duyệt** quyết (§9.2 nguyên tắc 1), nên cột "Đề xuất" chốt lại sau phiên duyệt.
 
+> **Quy tắc (chủ repo, 2/12):** mọi diễn giải luật, từ bất kỳ ai, phải được đối chiếu nguyên văn trước khi vào file này hoặc vào báo cáo. Chỗ lệch thì bác và báo lại.
+>
+> **Cập nhật tối 2/12, sau phương án (b):** S9 đọc được câu 5 (doanh thu) qua `muc_thue`. Câu 6 **vẫn chưa**: X1 không trả điều kiện "nhóm thu nhập" nào thành entity riêng. Thêm câu 0
+> `loai_hinh_kinh_doanh` (doanh nghiệp / hộ kinh doanh / cá nhân kinh doanh) cho 10 nghĩa vụ Luật 108. Vậy bộ câu hỏi **có tác dụng** hiện là: câu 0, câu 3, câu 5.
+> Đã bỏ "chưa có kỳ trước" và chép nhãn câu 5, 6 theo nguyên văn (`tests/tuDienHoSo.test.ts` so với file luật).
+
 ## 1. Trường nào làm đổi kết luận
 
 "Nguyên văn" = đơn vị trong lát có chữ của trường. "X1" = có entity điều kiện / ngưỡng / chủ thể nối tới một **nghĩa vụ** (`hanh_vi`), tức là thứ
@@ -50,7 +56,7 @@ S9 đọc được. Hai cột khác nhau là điểm đáng chú ý nhất của
 - d) không hỏi (C5)
 - không có thu nhập nào ở trên
 
-Nhãn câu 5, 6 trong `lib/tuDienHoSo.ts` hiện là bản rút gọn cũ. Đổi sau khi chủ repo duyệt mục này.
+Nhãn câu 5, 6 trong `lib/tuDienHoSo.ts` đã đổi theo mục này (2/12).
 
 **Ba điểm về câu 6:**
 1. **Câu 6 không hủy quyền hưởng 15% / 17% của cả doanh nghiệp.** Điểm a, b, c đều mở đầu bằng "Thu nhập từ…": thuế suất ưu đãi không áp cho **phần thu
@@ -72,3 +78,14 @@ S9 chỉ kết luận trên `hanh_vi`. X1 trả Đ10 thành 12 entity: 6 `muc_th
 
 **Nguyên nhân không phải chọn sai luật:** Đ10 k2, k3 có trong lát và đúng là điều kiện doanh thu. Thiết kế §10.2 coi N1–N3 là nghĩa vụ ("kê khai theo thuế suất
 15%"), còn prompt `extract-v4` gọi "thuế suất" là `muc_thue`. Chọn lại lát không sửa được chỗ này.
+
+**Quyết định 2/12:** không đổi loại sang `hanh_vi` (mức thuế không phải hành vi; đổi là ghi phân loại sai vào thư viện để demo ra số). Làm phương án (b), migration 011. Kết quả mô phỏng với engine
+mới, cùng giả định duyệt hết:
+
+| Kịch bản (engine mới) | Mục được kết luận | Khác nhau giữa 2 tỷ và 80 tỷ |
+|---|---|---|
+| Duyệt nguyên trạng | 20 | 1 mức thuế (Đ10 k2) |
+| + từ chối 2 điều kiện tự dẫn chiếu ở Đ10 k1 và 2 mức trùng ở Đ18 k3, + 2 cạnh thay thế | 18 | 2 mức thuế (Đ10 k1, k2) |
+| + cạnh bác bỏ Đ18 k4 (quan hệ liên kết, C6) | 18 | 2 mức thuế, nhưng hồ sơ 2 tỷ ra **"cần bổ sung"**, không phải "áp dụng 15%" |
+
+Kịch bản cuối đúng thiết kế §10.4. **Lời dẫn demo phải theo nó:** hồ sơ 2 tỷ không nhận câu "bạn được 15%", mà nhận "cần người có chuyên môn xem quan hệ liên kết".

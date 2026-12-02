@@ -86,16 +86,24 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 |---|---|---|---|
 | T2 23/11 | Ghi #24; **tiêu chí lát TNDN viết ra file và commit trước khi lọc** (`docs/mis/LAT_TNDN.md`) + script lọc; S9 lõi thuần (bắt đầu) | Tải VBHN 113 (TNDN) | File VBHN 113 |
 | T3 24/11 | S9 lõi + hồi quy A/B/C; migration 009, 010 test local → áp MIS, báo cùng ngày | — | — |
-| T4 25/11 | Lọc lát trên VBHN 113; nạp chunk + X1 lát (chỉ `cho_duyet`); phân luồng `phan-luong-v1` (đo ngoài mẫu); `filterDomain` đọc thư viện mới | — | — |
-| T5 26/11 | Script tạo cạnh ngoại lệ Đ18 (`cho_duyet`); `do:sau` cho lát | **Duyệt lát TNDN** (~30 entity, 1–2 giờ); Huyền Anh duyệt cạnh ngoại lệ Đ18 | — |
-| T6 27/11 | **Cổng chọn lát:** chạy 2 hồ sơ (2 tỷ / 80 tỷ), báo số nghĩa vụ khác kết luận. = 0 → chọn lại lát. Đủ ba điều kiện → báo "sẵn sàng bật" | Bật `active` (nếu đủ điều kiện) | — |
-| 28/11–2/12 | Form hồ sơ 9 trường (HS1 sinh từ thư viện, HS2 hỏi bổ sung); R1; L10 | — | Hồ sơ doanh nghiệp test (chỉ hình dạng, không định danh) |
-| 3–5/12 | G1; chạy end-to-end trên preview với hồ sơ doanh nghiệp test | Kiểm bằng mắt | — |
-| 6–9/12 | Sửa lỗi; chuẩn bị 20 mục cho phiên kế toán | **Phiên kế toán doanh nghiệp test soát 20 mục** (KHUNG §10) | Lịch hẹn kế toán |
-| T5 10/12 | **Điểm quyết LDN:** chỉ làm nếu mọi việc trên đã xong | Quyết | — |
-| 11–20/12 | Đệm; LDN nếu có; số liệu cho báo cáo | Viết báo cáo | — |
-| 21–26/12 | Đóng băng MVP; demo; hỗ trợ pitch | Báo cáo, slide | — |
-| T7 27/12 | **Pitch** | | |
+| 24/11–1/12 | **Không có việc nào xong.** Lô câu hỏi 23/11 chờ trả lời 9 ngày; file VBHN 113 chưa có | — | Trễ |
+| T4 2/12 (thực tế) | Nhật ký #25–#27; VBHN 113 kiểm + chuẩn hóa; lát 28 đơn vị; **X1: 57 entity `cho_duyet`**; HS1, HS2, R1; phương án (b) + migration 011 (test local, **chưa áp MIS**); xem form bằng mắt | Trả lời lô câu hỏi; tải VBHN 113 | Trễ so với lịch 23/11: X1 7 ngày (25/11), duyệt lát 7 ngày (26/11 → 3/12) |
+
+**Lịch từ 3/12 (cập nhật 2/12):**
+
+| Ngày | Claude Code làm | Chủ repo + Huyền Anh | Cổng / cần cung cấp |
+|---|---|---|---|
+| T5 3/12 | Ô tạo cạnh ngoại lệ trên màn duyệt, dùng phiên đăng nhập (chưa có chỗ nào tạo cạnh; ~2–3 giờ); theo dõi lần quét đầu Luật 108 | Duyệt **32 entity** (`HUONG_DAN_DUYET_3_12.md`); bật Luật 108 khi có mặt ở phiên này | **Áp migration 011 lên MIS** (mạng có IPv6, hoặc chủ repo dán vào SQL Editor); quyết Đ18 k3; định nghĩa cổng |
+| T6 4/12 | Sửa lỗi từ lần quét đầu | Duyệt Đ10 (12) và phần Đ18 đã quyết; chủ repo tạo cạnh ngoại lệ, **Huyền Anh duyệt cạnh** | 011 đã áp |
+| T7 5/12 | Chạy cổng 2 tỷ / 80 tỷ **thật**; xuất danh sách câu hỏi từ `cau_hoi_ho_so()`; xem form trên preview | Bật TNDN `active`; duyệt bộ câu hỏi | **Sớm nhất gửi được bộ câu hỏi cho doanh nghiệp test** |
+| CN 6/12 | Đệm | Đệm | — |
+| T2 7/12 | Sửa theo phản hồi; L10, G1 | **Mốc gửi thực tế** nếu 3–5/12 trượt một bước | — |
+| 8–11/12 | Nhận trả lời, chạy S9 trên hồ sơ thật; chốt 20 mục và commit **trước** buổi gặp | Hẹn kế toán | Lịch hẹn kế toán |
+| T5 10/12 | Điểm quyết LDN. **Dự báo: không làm**, các việc trên chưa xong trước 10/12 | Quyết | — |
+| 12–16/12 | Hỗ trợ; ghi kết quả | **Phiên kế toán 20 mục** | — |
+| 17–22/12 | Số liệu, đóng băng MVP | Viết báo cáo | — |
+| 23–26/12 | Demo, tập pitch | Slide | — |
+| **CN 27/12** | **Pitch** (lịch cũ ghi nhầm T7; 27/12/2026 là Chủ nhật) | | Xác nhận lại ngày với ban tổ chức |
 
 ### 0.4 Lịch 21/11–19/12 (lịch sử — thay bằng §0.5 ngày 23/11)
 
