@@ -78,7 +78,7 @@ export function ThuocTinhField({ cauHoi: c, value, trong, onChange, error }: Pro
       {c.kieu === "text_array" && c.lua_chon && (
         <div className="space-y-2">
           {c.lua_chon.map((o) => (
-            <Label key={o} className="flex items-start gap-2 font-normal">
+            <Label key={o} className="flex items-start gap-2 leading-normal font-normal">
               <Checkbox checked={arr.includes(o)} onCheckedChange={(on) => onChange(on ? [...arr, o] : arr.filter((x) => x !== o))} />
               {tenLuaChon(c, o)}
             </Label>

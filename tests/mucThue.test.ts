@@ -44,6 +44,21 @@ test("mức thuế nguồn ngoại lệ chưa nạp vào tập quét → cần b
   assert.deepEqual(quet("tren_50_ty", ["T20"]), ["chua_du_thong_tin"]);
 });
 
+test("'có điều kiện' mà chỉ nối chủ thể C0 → thư viện chưa đủ, không áp dụng cho mọi DN (TNDN Đ5 k1 thiếu điều kiện đổi năm tài chính)", () => {
+  const dn: EntityThuVien = {
+    id: "dn", ten_entity: "Doanh nghiệp", loai_entity: "chu_the", trang_thai_duyet: "da_duyet", pham_vi: "chung", ma_dieu_kien: "C0",
+    dieu_kien_may_doc: null, khong_hinh_thuc_hoa: false, van_ban_dan_chieu: null,
+  };
+  const chay = (phamVi: "chung" | "co_dieu_kien") =>
+    quetKhachHang({
+      nghiaVu: [muc("tb", phamVi)], ...dungThuVien([dong("tb", "dn", "ap_dung_cho", "chu_the")], [dn]),
+      customerDomains: ["thue"], thuocTinh: { ky_tinh_thue_tndn: "nam_duong_lich" }, ngayDanhGia: "2026-12-02",
+    }).get("tb")!;
+  assert.equal(chay("co_dieu_kien").trang_thai_ap_dung, "chua_du_thong_tin");
+  assert.deepEqual(chay("co_dieu_kien").ly_do, ["thu_vien_chua_du"]);
+  assert.equal(chay("chung").trang_thai_ap_dung, "ap_dung");
+});
+
 test("mức thuế không giao phòng nào, kể cả khi có Ban Giám đốc; nghĩa vụ không có phòng khớp → dòng chưa gắn phòng", () => {
   const phong = [{ id: "gd", slug_phong_ban: "ban_giam_doc" }, { id: "kt", slug_phong_ban: "ke_toan" }];
   assert.deepEqual(phongBanNhan([], phong, "muc_thue").phong, []);

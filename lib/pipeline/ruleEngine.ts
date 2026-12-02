@@ -316,6 +316,8 @@ export function quetKhachHang(input: {
         chuaXd.filter((d) => d.ly_do === "ho_so_thieu").map((d) => d.dieu_kien_may_doc!.thuoc_tinh));
     }
     if (!dieuKien.length && n.phamVi !== "chung") return canBoSung(g, ["thu_vien_chua_du"], [], []);
+    // Chuyên viên xác nhận "có điều kiện" mà thư viện chỉ có chủ thể C0 → điều kiện chưa vào thư viện, không phải áp dụng mọi DN
+    if (n.phamVi === "co_dieu_kien" && dieuKien.every((d) => d.nhom === "chung")) return canBoSung(g, ["thu_vien_chua_du"], [], []);
     // 7. Áp dụng / sắp áp dụng (ngoại lệ — bước 6 — xét ở ketLuan)
     return {
       ...g,
