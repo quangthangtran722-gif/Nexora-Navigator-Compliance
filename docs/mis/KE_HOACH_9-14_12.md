@@ -15,10 +15,12 @@
 | 5 | Next.js 16.4.2 → 16.4.5 (test hỏng thì báo trước khi sửa) | 1–2 | Trợ lý | Build + test xanh |
 | | **Cộng** | **17,5–18,5** | | |
 
+**Thêm 9/12 (chủ repo duyệt):** migration 012 điều kiện thêm tay qua màn duyệt (Đ48 k6; Đ10 k1 chờ quyết), +3 giờ, làm sau màn tạo cạnh. Thứ tự: màn tạo cạnh → 012 → gói bằng chứng b, c, e, f, g.
+
 **Cắt:** script X1 bằng phiên chuyên viên; cảnh báo thẻ Miễn giảm (Q14); mọi văn bản luật mới; tách "Nghĩa vụ" / "Quyền lợi" (§3).
 
 **Sau 12/12:** kiểm hồi quy sau khi Ngọc merge (13/12, ~2 giờ): ba trạng thái, lý do "cần bổ sung", căn cứ pháp lý, dòng "thư viện chưa có quy định cho lĩnh vực…", lựa chọn "Không chắc",
-nhãn "Cần cho: Điều X, khoản Y", hai nhóm lý do thu gọn.
+nhãn "Cần cho: Điều X, khoản Y", hai nhóm lý do thu gọn, **tiêu đề Điều hiện kèm căn cứ (Q17, Đ8)**.
 
 ## 2. Gói bằng chứng (hạn 14/12)
 

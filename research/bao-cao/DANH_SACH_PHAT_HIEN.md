@@ -55,6 +55,7 @@ Hành vi này gắn với văn bản cụ thể, không đều. **Không viết*
 | **Q13** | **Mất câu dẫn khi khoản có câu dẫn rồi liệt kê điểm** ("Header Loss", tên do kế toán đặt 7/12). Một trong ba ca **đảo cực** quy định (§6) | 3/7 đơn vị dạng câu dẫn + liệt kê trong lát: Đ4 k11 c, Đ11 k2, Đ18 k3 | §6 | Không |
 | Q14 | Loại `mien_giam` qua màn duyệt bằng một cú bấm, không bước phân loại (§6) | Đ4 k11 c, Đ18 k3 a–d; code `phan-loai-dieu-kien.tsx`, 011 | §6 | Không |
 | **Q16** | **Hai lần mất dấu vết người thực hiện, trong chính dự án nghiên cứu về nhật ký kiểm toán** | 27/27 lượt trích xuất không có `nguoi_chay_id` (H2); 7/12, 31 quyết định entity + 20 cạnh của một kế toán ghi dưới tài khoản chủ repo (H7) | §7 | Không |
+| **Q17** | **Lệnh cấm hiện thành "Áp dụng: <hành vi bị cấm>"** (đọc ngược nghĩa). Cùng nguyên nhân với Q13 (câu dẫn bị tách khỏi đơn vị trích), hậu quả khác: Q13 làm sai phạm vi, Q17 đảo cực khi hiển thị | Luật 108 Đ8: 8/8 mục đã duyệt, "áp dụng" ở mọi hồ sơ | §8 | Không |
 | Q15 | Quyền lợi ("được chuyển lỗ", "được bù trừ lỗ") vào thư viện dưới nhãn nghĩa vụ (§6) | Đ7 k3, Đ16 k2 đã duyệt là `hanh_vi` | §6 | Không |
 
 ## 3. Q6 — ba ca, một hình dạng
@@ -159,3 +160,25 @@ Dự án này nghiên cứu nhật ký kiểm toán của khâu duyệt. Chính 
 - **Hệ quả cho số liệu:** 31 quyết định 7/12 không độc lập với chủ repo (chủ repo hướng dẫn tại chỗ); KHUNG §10.2(g).
 - **Không sửa lùi** (không ghi đè tên người vào dòng đã khóa, KHUNG §10.2a). **Sửa tiến:** bước 3 tạo cạnh qua màn duyệt, không qua script (chủ repo chốt 8/12: "dùng script là lần thứ ba"); người ngoài nhóm nếu duyệt tiếp thì dùng tài khoản riêng.
 - **Viết được:** "Trong chính dự án, nhóm hai lần tạo ra đúng loại lỗ hổng mà nghiên cứu mô tả: một lần nhật ký trống người thực hiện, một lần nhật ký ghi sai người." **Không viết** như một con số tỉ lệ: hai sự kiện, không có mẫu số.
+
+## 8. Q17 — lệnh cấm hiện thành "Áp dụng: <hành vi bị cấm>" (chủ repo yêu cầu ghi riêng, 9/12)
+
+- **Nguyên văn:** Luật 108 "Điều 8. **Các hành vi bị nghiêm cấm** trong quản lý thuế", các khoản 1–5 chỉ liệt kê hành vi. Chữ "cấm" chỉ có ở tiêu đề Điều.
+- **Trong thư viện:** 8 mục Đ8 đã duyệt (`hanh_vi`, phạm vi `chung`), tên, mô tả và trích dẫn đều là chính hành vi, không có chữ "cấm". Sau siết 9/12 cả 8 "áp dụng" ở **mọi** hồ sơ:
+
+| Mục | Điều khoản |
+|---|---|
+| Chiếm đoạt hoặc sử dụng trái phép tiền thuế | Đ8 k1 |
+| Cố tình không kê khai hoặc kê khai không đầy đủ | Đ8 k2 |
+| Cản trở công chức quản lý thuế thi hành công vụ | Đ8 k2 |
+| Chống đối, trì hoãn, không cung cấp thông tin | Đ8 k2 |
+| Sử dụng mã số thuế của người khác trái quy định | Đ8 k3 |
+| Bán hàng không lập hóa đơn và sử dụng hóa đơn giả | Đ8 k4 |
+| Phát tán thông tin sai lệch | Đ8 k5 |
+| Truy cập trái phép và phá hủy hệ thống thông tin | Đ8 k5 |
+
+- **Cùng nguyên nhân với Q13:** đơn vị trích bị tách khỏi câu dẫn mang nghĩa (ở đây là tiêu đề Điều). **Hậu quả khác:** Q13 (Đ18 k3) làm sai phạm vi kết luận; Q17 **không** sai khả áp dụng
+  (lệnh cấm áp cho mọi người nộp thuế) nhưng màn kết quả đọc ngược cực. Không gộp hai mục; không gộp với Điều 8 trước can thiệp (DOI_XUNG_DIEU_8: người duyệt 20/10 viết lại cấm → bắt buộc, khác cơ chế).
+- **Xử lý trước đóng băng (chủ repo 9/12):** dữ liệu **đã có** tiêu đề Điều (`van_ban_chunks.tieu_de`, mọi chunk chứa mục đã duyệt là một Điều). Hiện kèm tiêu đề Điều trên màn kết quả là việc giao diện (Ngọc);
+  không sửa mục đã khóa. Mô tả trường: `docs/mis/PHIEN_BUOC_3.md` mục C.
+- **Không viết:** "lỗi của LLM" (mô tả và tên đều chép đúng nguyên văn khoản); một Điều, 8 mục.

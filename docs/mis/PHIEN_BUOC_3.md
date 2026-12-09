@@ -22,7 +22,7 @@ quyền có điều kiện (có nợ thuế, có đề nghị, được chấp n
 | Trích xuất lại chunk Đ48 để LLM đề xuất điều kiện | API chặn: "Chunk đã có N entity, không trích xuất lại" (PT409) |
 | Ngoại lệ cứng trong S9 / sửa thẳng DB | Chủ repo cấm |
 
-**Đề xuất (cần chủ repo duyệt, là cơ chế MỚI, nhỏ):** migration 012 cho phép chuyên viên **thêm một điều kiện bằng tay**, đi trọn qua màn duyệt:
+**Chủ repo DUYỆT 9/12 (đúng 4 bước dưới; thử trên cụm local trước):** migration 012 cho phép chuyên viên **thêm một điều kiện bằng tay**, đi trọn qua màn duyệt:
 
 1. Chủ repo tạo entity `dieu_kien` trên màn duyệt, `noi_dung_goc` **chép nguyên văn** câu "Việc nộp dần tiền thuế nợ được thủ trưởng cơ quan quản lý thuế xem xét trên cơ sở đề nghị
    của người nộp thuế và phải có bảo lãnh của tổ chức tín dụng." CSDL kiểm câu đó là chuỗi con của chunk Đ48 (grounding ở tầng DB), ép `cho_duyet`, ghi `nguoi_tao_id = auth.uid()`,
@@ -39,9 +39,20 @@ Chỉ liệt kê. **Không sửa.** Chủ repo và HA quyết trong phiên.
 
 | Mục | Nguyên văn (Luật 108) | Nhận xét của trợ lý (để quyết, không phải kết luận) |
 |---|---|---|
-| Đ10 k1 "Đăng ký thuế lần đầu" (`c2d950ca`) | k1: "Phạm vi đăng ký thuế bao gồm **đăng ký thuế lần đầu**; thông báo thay đổi thông tin đăng ký thuế; …". k2: "Doanh nghiệp, … thực hiện đăng ký thuế **cùng với việc đăng ký doanh nghiệp** … theo cơ chế một cửa liên thông." | **Có thể là dương tính giả.** Doanh nghiệp đã có mã số thuế đã đăng ký thuế lần đầu cùng lúc đăng ký doanh nghiệp (k2). Khoản 1 chỉ liệt kê phạm vi, không phải câu giao nghĩa vụ. Hệ không ghi nhận việc đã hoàn thành (§14.3), nên "áp dụng" ở đây đọc như một việc còn phải làm |
+| Đ10 k1 "Đăng ký thuế lần đầu" (`c2d950ca`) — **CẦN HA VÀ CHỦ REPO QUYẾT có dùng cơ chế 012 không** (điều kiện thêm tay, nguyên văn k2) | k1: "Phạm vi đăng ký thuế bao gồm **đăng ký thuế lần đầu**; thông báo thay đổi thông tin đăng ký thuế; …". k2: "Doanh nghiệp, … thực hiện đăng ký thuế **cùng với việc đăng ký doanh nghiệp** … theo cơ chế một cửa liên thông." | **Có thể là dương tính giả.** Doanh nghiệp đã có mã số thuế đã đăng ký thuế lần đầu cùng lúc đăng ký doanh nghiệp (k2). Khoản 1 chỉ liệt kê phạm vi, không phải câu giao nghĩa vụ. Hệ không ghi nhận việc đã hoàn thành (§14.3), nên "áp dụng" ở đây đọc như một việc còn phải làm |
 | Đ8 k2 "Cố tình không kê khai hoặc kê khai không đầy đủ" (`8b1ac774`) | Đ8 tiêu đề: "**Các hành vi bị nghiêm cấm** trong quản lý thuế". k2: "Cố tình không kê khai hoặc kê khai thuế, khoản thu khác không đầy đủ, kịp thời, chính xác …" | **Về khả áp dụng: không phải dương tính giả.** Lệnh cấm áp cho mọi người nộp thuế. **Rủi ro khác:** tên mục và mô tả không có chữ "cấm"; màn kết quả hiện "Áp dụng: Cố tình không kê khai…", đọc ngược cực. Cùng kiểu mất câu dẫn ở Q13 (lần này tiêu đề Điều), nhưng Q13 chỉ đếm TNDN; chưa ghi vào danh sách phát hiện |
 | Đ8 k3 "Sử dụng mã số thuế của người khác trái quy định" (`55b0e904`) | "Sử dụng mã số thuế của người nộp thuế khác để thực hiện hành vi vi phạm pháp luật hoặc cho người khác sử dụng mã số thuế của mình không đúng quy định của pháp luật." | Như Đ8 k2: áp cho mọi người nộp thuế; rủi ro đọc ngược cực |
 | Đ8 k4 "Bán hàng không lập hóa đơn và sử dụng hóa đơn giả" (`38a099b6`) | "Bán hàng hóa, cung cấp dịch vụ không lập hóa đơn theo quy định của pháp luật; sử dụng hóa đơn, chứng từ không hợp pháp, sử dụng không hợp pháp hóa đơn, chứng từ, làm giả hóa đơn, chứng từ **để thực hiện hành vi trái pháp luật**. …" | Như Đ8 k2. Thêm: `mo_ta` (bản LLM, đã duyệt) **bỏ** cụm "sử dụng không hợp pháp hóa đơn, chứng từ" và "để thực hiện hành vi trái pháp luật"; `noi_dung_goc` đủ |
 
 Ghi chú: 5 mục Đ8 khác đã duyệt (k1, k2 ×2, k5 ×2) không thuộc nhóm này (đã "áp dụng" ở mọi hồ sơ từ trước siết) nhưng có cùng rủi ro đọc ngược cực.
+
+## C. Điều 8: tiêu đề Điều có sẵn trong dữ liệu (đoạn gửi Ngọc)
+
+Kiểm trên MIS 9/12 (chỉ đọc): cả 30 mục kết luận đã duyệt nằm trong chunk **một Điều**, `van_ban_chunks.tieu_de` có giá trị (Đ8: "Các hành vi bị nghiêm cấm trong quản lý thuế"). Không cần đổi dữ liệu.
+
+> **Gửi Ngọc:** Trên màn kết quả, cạnh căn cứ "Điều X, khoản Y" của mỗi mục, hiện thêm **tiêu đề Điều**: `entity.chunk_id` → `van_ban_chunks.tieu_de` (vd "Điều 8. Các hành vi bị nghiêm cấm trong quản lý thuế").
+> Màn `diagnostic-review` đã nạp sẵn `getChunks()` (đủ cột). Màn `customer-overview` chưa nạp: được **thêm một lời gọi `getChunks()` có sẵn** trong `lib/data/queries.ts` (ngoại lệ duy nhất của điều kiện 1; không sửa file `lib/data`).
+> Nếu `dieu_khoan_range` của chunk có dấu "–" (chunk gộp nhiều Điều, `tieu_de` nối bằng " · ") thì lấy dòng bắt đầu bằng `Điều {entity.so_dieu}.` trong `van_ban_chunks.noi_dung`; hiện chưa có mục nào rơi vào trường hợp này.
+> Khách hàng chỉ đọc được chunk của văn bản đã `active` (RLS), đúng lúc màn kết quả có dữ liệu. Chữ hiển thị đặt ở `lib/copy.ts`, không thêm câu diễn giải ("bị cấm", "không được làm") ngoài tiêu đề nguyên văn.
+
+Cả 8 mục Đ8 đang "áp dụng" ở mọi hồ sơ: danh sách ở `research/bao-cao/DANH_SACH_PHAT_HIEN.md` §8 (Q17). Kiểm hồi quy 13/12 thêm: tiêu đề Điều hiện đúng cho Đ8.
