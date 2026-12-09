@@ -3,7 +3,7 @@
 import { fail, fromPostgrest, ok, type Result } from "@/lib/data/errors";
 import { getSupabase } from "@/lib/supabase/client";
 import { donTraLoi, type TraLoi } from "@/lib/hoSoForm";
-import type { Customer, Department, Entity, Notification, VanBan, VanBanChunk } from "@/lib/types";
+import type { Customer, Department, Entity, EntityRelationship, Notification, VanBan, VanBanChunk } from "@/lib/types";
 
 /*
  * GHI bảng trực tiếp (không phải RPC) — supabase.from(...).insert/update/upsert với session người dùng.
@@ -42,6 +42,25 @@ export async function updateEntity(id: string, patch: EntityPatch): Promise<Resu
   if (error) return { data: null, error: fromPostgrest(error, status)! };
   if (!data) return fail("PT404", "Không tìm thấy entity.", 404);
   return ok(data as Entity);
+}
+
+/* ---------- Chuyên viên thêm / sửa cạnh (bước 3, 9/12) — quy tắc ở CSDL (008) ---------- */
+
+// INSERT: trigger ép trang_thai_duyet = cho_duyet, nguoi_tao_id = auth.uid(); không gắn pipeline_run_id (cạnh người thêm).
+export type CanhMoi = Pick<EntityRelationship, "chunk_id" | "source_entity_id" | "loai_relationship" | "can_cu" | "chi_mot_phan"> & { target_entity_id: string };
+export async function themCanh(c: CanhMoi): Promise<Result<EntityRelationship>> {
+  const { data, error, status } = await db().from("entity_relationships").insert(c).select("*").maybeSingle();
+  if (error) return { data: null, error: fromPostgrest(error, status)! };
+  if (!data) return fail("PT404", "Không đọc lại được cạnh vừa thêm.", 404);
+  return ok(data as EntityRelationship);
+}
+
+// UPDATE cạnh còn cho_duyet: chỉ target / can_cu (khoa_relationship); trigger ghi nguoi_sua_cuoi_id → cạnh LLM tách khỏi duyệt kèm entity
+export async function suaCanh(id: string, patch: { target_entity_id: string; can_cu: string }): Promise<Result<EntityRelationship>> {
+  const { data, error, status } = await db().from("entity_relationships").update(patch).eq("id", id).select("*").maybeSingle();
+  if (error) return { data: null, error: fromPostgrest(error, status)! };
+  if (!data) return fail("PT404", "Không tìm thấy cạnh.", 404);
+  return ok(data as EntityRelationship);
 }
 
 /* ---------- Khách hàng ghi câu trả lời hồ sơ (onboarding + hỏi bổ sung) — CONTRACT §3.1 ---------- */

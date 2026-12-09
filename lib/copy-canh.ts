@@ -1,0 +1,53 @@
+// Chữ màn "Cạnh điều kiện và ngoại lệ" (chuyên viên). Tách khỏi lib/copy.ts để không đụng file dùng chung với phần giao diện
+// của Ngọc trong đợt làm lại UI (KE_HOACH_9-14_12 §4). Không câu nào mang tính tư vấn.
+export const CANH = {
+  page: {
+    title: "Cạnh điều kiện và ngoại lệ",
+    description: "Nối điều kiện, ngoại lệ vào nghĩa vụ hoặc mức thuế. Cạnh do người thêm hoặc đã sửa cần một chuyên viên khác duyệt.",
+  },
+  lienKet: "Cạnh điều kiện và ngoại lệ",
+  tao: {
+    title: "Thêm cạnh",
+    loai: "Loại cạnh",
+    dich: "Nghĩa vụ hoặc mức thuế nhận cạnh",
+    nguon: "Mục nguồn (điều kiện hoặc ngoại lệ)",
+    chiMotPhan: "Chỉ loại trừ một phần (không bác bỏ nghĩa vụ gốc)",
+    canCu: "Căn cứ: chép nguyên văn từ phần văn bản của mục nguồn",
+    canCuKhop: "Căn cứ khớp nguyên văn phần văn bản của mục nguồn.",
+    canCuKhongKhop: "Căn cứ chưa khớp nguyên văn phần văn bản của mục nguồn.",
+    gui: "Thêm cạnh (chờ duyệt)",
+    daThem: "Đã thêm cạnh. Cần một chuyên viên khác duyệt.",
+    chon: "Chọn…",
+  },
+  loai: {
+    ngoai_le_bac_bo: "Ngoại lệ bác bỏ: thỏa thì nghĩa vụ gốc không áp dụng",
+    ngoai_le_thay_the: "Ngoại lệ thay thế: thỏa thì xét nghĩa vụ thay thế",
+    dieu_kien: "Điều kiện của nghĩa vụ",
+  },
+  rieng: {
+    title: "Cạnh chờ duyệt riêng",
+    rong: "Không có cạnh nào chờ duyệt riêng.",
+    nguoiTao: "Người tạo",
+    nguoiSua: "Người sửa",
+    ban: "bạn",
+    khac: "chuyên viên khác",
+    llm: "đề xuất của hệ thống",
+    canNguoiKhac: "Bạn đã tạo hoặc sửa cạnh này: cần một chuyên viên khác duyệt hoặc từ chối.",
+    dauChuaDuyet: "Một đầu cạnh còn chờ duyệt: duyệt hai đầu trước.",
+    ghiChu: "Ghi chú (bắt buộc khi từ chối)",
+    duyet: "Duyệt cạnh",
+    tuChoi: "Từ chối cạnh",
+  },
+  llm: {
+    title: "Cạnh hệ thống đề xuất, đang chờ duyệt cùng mục nguồn",
+    moTa: "Sửa đích hoặc căn cứ thì cạnh không còn duyệt kèm mục nguồn; một chuyên viên khác duyệt hoặc từ chối riêng.",
+    rong: "Không có cạnh nào.",
+    sua: "Sửa cạnh",
+    luu: "Lưu sửa",
+    huy: "Hủy",
+    dichMoi: "Đích",
+  },
+  locVanBan: "Văn bản",
+  tatCa: "Tất cả",
+  trangThai: { cho_duyet: "chờ duyệt", da_duyet: "đã duyệt", tu_choi: "từ chối" },
+} as const;

@@ -56,3 +56,20 @@ Kiểm trên MIS 9/12 (chỉ đọc): cả 30 mục kết luận đã duyệt n�
 > Khách hàng chỉ đọc được chunk của văn bản đã `active` (RLS), đúng lúc màn kết quả có dữ liệu. Chữ hiển thị đặt ở `lib/copy.ts`, không thêm câu diễn giải ("bị cấm", "không được làm") ngoài tiêu đề nguyên văn.
 
 Cả 8 mục Đ8 đang "áp dụng" ở mọi hồ sơ: danh sách ở `research/bao-cao/DANH_SACH_PHAT_HIEN.md` §8 (Q17). Kiểm hồi quy 13/12 thêm: tiêu đề Điều hiện đúng cho Đ8.
+
+## D. Màn cạnh `/canh` (xong 9/12) và thứ tự thao tác
+
+Màn: Kiểm duyệt văn bản hoặc Thư viện pháp lý → liên kết "Cạnh điều kiện và ngoại lệ". Chỉ dùng đường ghi CSDL đã có (008); thử trên cụm local: `supabase/tests/buoc3_canh_kiem_thu.sql`, 17/17 ca.
+
+**Hai cạnh bác bỏ Đ18 k4** (chủ repo tạo, HA duyệt): loại "Ngoại lệ bác bỏ", đích = mức 15% (Đ10 k2) rồi mức 17% (Đ10 k3), nguồn = Đ18 k4, căn cứ chép nguyên văn từ Đ18 k4
+(màn chặn nút nếu căn cứ không khớp chunk Đ18). Ngay khi cạnh **chờ duyệt**, S9 đã không còn ra "áp dụng" cho 15% / 17% (ngoại lệ chưa xác nhận → cần bổ sung; ca 04).
+HA duyệt cạnh **sau khi** Đ18 k4 đã được xử lý (ca 07: nguồn còn chờ → CSDL chặn).
+
+**Cạnh X1 nối nhầm Đ18 k4 → chủ thể "kê khai" (Đ18 k1) — THỨ TỰ BẮT BUỘC:**
+1. Chủ repo **sửa** cạnh X1 trên màn (mục "Cạnh hệ thống đề xuất"): thay căn cứ đang có "..." bằng nguyên văn Đ18 k4. Cạnh chuyển sang "chờ duyệt riêng", ghi người sửa = chủ repo.
+   **Phải làm TRƯỚC khi ai duyệt Đ18 k4**: duyệt Đ18 k4 khi cạnh X1 chưa bị sửa thì cạnh được duyệt kèm (008), không gỡ được (cổng cứng điều 2).
+2. HA xử lý chủ thể Đ18 k1 (C6, cổng cứng điều 3) và Đ18 k4.
+3. HA **từ chối** cạnh X1, ghi chú lý do (ca 12). Không xóa.
+
+**Lưu ý do kiểm thử tìm ra (ca 17):** người duyệt không được là người tạo **và** không được là người sửa cuối. Nếu HA sửa một cạnh chủ repo tạo thì **không ai trong hai người** duyệt được cạnh đó
+(cần người thứ ba). Trong phiên: HA không sửa cạnh; cạnh sai thì HA **từ chối** và chủ repo tạo lại.
