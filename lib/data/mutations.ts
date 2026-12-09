@@ -63,6 +63,15 @@ export async function suaCanh(id: string, patch: { target_entity_id: string; can
   return ok(data as EntityRelationship);
 }
 
+// 012: điều kiện thêm tay. CSDL ép: chỉ dieu_kien, nguoi_tao_id = auth.uid(), cho_duyet, trích dẫn nguyên văn chunk, người duyệt ≠ người tạo
+export type DieuKienTay = Pick<Entity, "chunk_id" | "ten_entity" | "mo_ta" | "so_dieu" | "dieu_khoan" | "noi_dung_goc" | "domain">;
+export async function themDieuKienTay(d: DieuKienTay): Promise<Result<Entity>> {
+  const { data, error, status } = await db().from("entities").insert({ ...d, loai_entity: "dieu_kien" }).select("*").maybeSingle();
+  if (error) return { data: null, error: fromPostgrest(error, status)! };
+  if (!data) return fail("PT404", "Không đọc lại được điều kiện vừa thêm.", 404);
+  return ok(data as Entity);
+}
+
 /* ---------- Khách hàng ghi câu trả lời hồ sơ (onboarding + hỏi bổ sung) — CONTRACT §3.1 ---------- */
 
 // Ghi hai cột cùng lúc (DB kiểm: key ở thuoc_tinh_trong thì thuoc_tinh[ma] phải null). Bỏ câu trả lời của câu đã ẩn trước khi ghi.

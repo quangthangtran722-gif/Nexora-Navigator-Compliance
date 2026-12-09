@@ -103,7 +103,8 @@ export type Department = {
 export type Entity = {
   id: string;
   chunk_id: string;
-  pipeline_run_id: string;
+  pipeline_run_id: string | null; // null = chuyên viên thêm tay (012, chỉ loại dieu_kien)
+  nguoi_tao_id: string | null; // 012: người thêm tay; null với đề xuất LLM
   ma_tam: string; // id tạm AI đặt (e1, e2...) — chỉ để đối chiếu log
   ten_entity: string;
   loai_entity: LoaiEntity;

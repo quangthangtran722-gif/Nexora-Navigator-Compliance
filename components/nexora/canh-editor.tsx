@@ -10,13 +10,13 @@ import { GroupHeader } from "@/components/nexora/group-header";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { CANH } from "@/lib/copy-canh";
 import { combine, describeError, type AppError } from "@/lib/data/errors";
-import { suaCanh, themCanh } from "@/lib/data/mutations";
+import { suaCanh, themCanh, themDieuKienTay } from "@/lib/data/mutations";
 import { getChunks, getEntities, getRelationships, getVanBanList } from "@/lib/data/queries";
 import { rpc } from "@/lib/data/rpc";
 import { useQuery } from "@/lib/data/use-query";
 import { LOAI_KET_LUAN } from "@/lib/pipeline/ruleEngine";
 import { normalizeForMatch } from "@/lib/pipeline/grounding";
-import type { Entity, EntityRelationship, LoaiRelationship, VanBanChunk } from "@/lib/types";
+import type { Entity, EntityRelationship, LoaiRelationship, VanBan, VanBanChunk } from "@/lib/types";
 
 /*
  * Bước 3 (KE_HOACH_9-14_12): màn cạnh của chuyên viên. Chỉ dùng đường ghi CSDL đã có (008): INSERT / UPDATE
@@ -75,6 +75,7 @@ export function CanhEditor() {
           {vanBan.map((v) => <option key={v.id} value={v.id}>{v.so_hieu}</option>)}
         </select>
       </label>
+      <ThemDieuKienTay ctx={ctx} onDone={q.reload} />
       <ThemCanh ctx={ctx} onDone={q.reload} />
       <section className="space-y-3">
         <GroupHeader title={CANH.rieng.title} counts={[{ label: "chờ duyệt", n: rieng.length, tone: "action" }]} />
@@ -94,6 +95,8 @@ export function CanhEditor() {
 
 type Ctx = {
   entities: Entity[];
+  chunks: VanBanChunk[];
+  vanBan: VanBan[];
   chunkById: Map<string, VanBanChunk>;
   entById: Map<string, Entity>;
   nhan: (e: Entity | undefined) => string;
@@ -108,6 +111,76 @@ function khopNguyenVan(canCu: string, chunk: VanBanChunk | undefined): boolean {
 
 function loiCsdl(err: AppError): string {
   return err.message ? `${describeError(err)} (${err.message})` : describeError(err);
+}
+
+function ThemDieuKienTay({ ctx, onDone }: { ctx: Ctx & { vbLoc?: string }; onDone: () => void }) {
+  const [chunkId, setChunkId] = useState("");
+  const [dieuKhoan, setDieuKhoan] = useState("");
+  const [ten, setTen] = useState("");
+  const [trich, setTrich] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const chunk = ctx.chunks.find((c) => c.id === chunkId);
+  const vb = ctx.vanBan.find((v) => v.id === chunk?.van_ban_id);
+  const soDieu = Number(dieuKhoan.trim().match(/^Điều (\d+)(?!\d)/)?.[1] ?? NaN);
+  const khop = trich.trim().length >= 20 && khopNguyenVan(trich, chunk);
+  const hopLe = !!chunk && !!vb && Number.isInteger(soDieu) && ten.trim().length > 0 && khop;
+
+  async function gui() {
+    if (!hopLe || !chunk || !vb) return;
+    setBusy(true);
+    setMsg(null);
+    const res = await themDieuKienTay({
+      chunk_id: chunk.id, ten_entity: ten.trim(), mo_ta: ten.trim(), so_dieu: soDieu, dieu_khoan: dieuKhoan.trim(),
+      noi_dung_goc: trich.trim(), domain: vb.domains[0],
+    });
+    setBusy(false);
+    if (res.error) return setMsg({ ok: false, text: loiCsdl(res.error) });
+    setMsg({ ok: true, text: CANH.tay.daThem });
+    setTen("");
+    setTrich("");
+    onDone();
+  }
+
+  return (
+    <section className="space-y-3 border bg-card p-4">
+      <h2 className="text-[15px] font-semibold">{CANH.tay.title}</h2>
+      <p className="text-sm text-muted-foreground">{CANH.tay.moTa}</p>
+      <label className="block space-y-1 text-sm">
+        <span>{CANH.tay.phan}</span>
+        <select className={selectCls} value={chunkId} onChange={(e) => setChunkId(e.target.value)}>
+          <option value="">{CANH.tao.chon}</option>
+          {ctx.chunks.filter((c) => ctx.theoVb(ctx.entities.find((e) => e.chunk_id === c.id)) !== false).map((c) => (
+            <option key={c.id} value={c.id}>
+              {ctx.vanBan.find((v) => v.id === c.van_ban_id)?.so_hieu} · {c.dieu_khoan_range ?? c.thu_tu}{c.tieu_de ? ` · ${c.tieu_de}` : ""}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block space-y-1 text-sm">
+        <span>{CANH.tay.dieuKhoan}</span>
+        <input className={selectCls} value={dieuKhoan} onChange={(e) => setDieuKhoan(e.target.value)} />
+        {dieuKhoan.trim() && !Number.isInteger(soDieu) && <span className="text-xs text-destructive">{CANH.tay.dieuKhoanSai}</span>}
+      </label>
+      <label className="block space-y-1 text-sm">
+        <span>{CANH.tay.ten}</span>
+        <input className={selectCls} value={ten} onChange={(e) => setTen(e.target.value)} />
+      </label>
+      <label className="block space-y-1 text-sm">
+        <span>{CANH.tay.trich}</span>
+        <Textarea value={trich} onChange={(e) => setTrich(e.target.value)} rows={3} />
+        {trich.trim() && (
+          <span className={khop ? "text-xs text-muted-foreground" : "text-xs text-destructive"}>
+            {trich.trim().length < 20 ? CANH.tay.trichNgan : khop ? CANH.tao.canCuKhop : CANH.tao.canCuKhongKhop}
+          </span>
+        )}
+      </label>
+      <div className="flex items-center justify-end gap-3">
+        {msg && <span role={msg.ok ? "status" : "alert"} className={msg.ok ? "text-sm" : "text-sm text-destructive"}>{msg.text}</span>}
+        <Button onClick={gui} disabled={busy || !hopLe}>{CANH.tay.gui}</Button>
+      </div>
+    </section>
+  );
 }
 
 function ThemCanh({ ctx, onDone }: { ctx: Ctx; onDone: () => void }) {
