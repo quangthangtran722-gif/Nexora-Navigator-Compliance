@@ -99,6 +99,8 @@ người duyệt gán "có điều kiện" cho mọi nghĩa vụ TNDN. Thay bằ
 - **H5** Lỗi đã khóa, không vá: KHUNG §10.2e.
 - **H6** Một hồ sơ mẫu, một lát của một luật và 9 điều của một luật khác.
 - **H7** Ngày 7/12, **31 quyết định entity và 20 cạnh đi kèm** ghi dưới **tài khoản của chủ repo**. Chủ repo xác nhận 8/12: **kế toán tự bấm, chủ repo ngồi cạnh hướng dẫn**. Từ CSDL chỉ thấy tài khoản chủ repo. Xem Q16, §7.
+- **H9** Ba mục chủ repo tưởng đã quyết ngày 7/12 (hai mục Đ10, một mục trong 22) không có dòng nào trong CSDL. **Không phân biệt được chưa bấm hay bấm mà không lưu**: log Supabase (gói Free, giữ 1 ngày) không được đọc kịp.
+  Bằng chứng gián tiếp nghiêng về "chưa bấm" (chọn mã được lưu ngay khi chọn; cả 16 mục chờ có `updated_at` = 2/12), nhưng không loại được trường hợp từ chối bị lỗi. Hệ không lưu lượt bấm thất bại vào CSDL.
 - **H8** H1 đổi một phần từ 7/12: một kế toán ngoài nhóm (chủ repo mô tả: có nghiệp vụ luật) đã duyệt **thư viện**. Đây **không phải** phiên kế toán E2 (soát 20 **kết luận**, hỏi mù trước); E2 vẫn chưa diễn ra.
   Không gọi người này là "chuyên gia pháp lý" (KHUNG §10 E2).
 
@@ -141,7 +143,7 @@ người duyệt gán "có điều kiện" cho mọi nghĩa vụ TNDN. Thay bằ
 **Q15 — quyền lợi dưới nhãn nghĩa vụ.** Nguyên văn Đ7 k3 "**được** bù trừ số lỗ…", Đ16 k2 "**được** chuyển lỗ sang năm sau…"; cả hai đã duyệt 7/12 là `hanh_vi`, tức "nghĩa vụ" trên màn kết quả.
 
 - **Đã biết ở mức thiết kế:** HE_THONG §5 dòng S5 ghi "chưa có toán tử deontic tường minh"; prompt trích xuất xếp "quyền 'Được…'" vào `hanh_vi`. **Mới:** lỗ hổng này giờ đi tới màn kết quả.
-- **Đề nghị của kế toán:** tách "nghĩa vụ" và "quyền lợi / ưu đãi" trên màn kết quả. **Chưa làm**; chủ repo quyết có đưa vào P0 không. Chỉ đổi cách hiện, không thêm câu tư vấn (CLAUDE.md §1).
+- **Đề nghị của kế toán:** tách "nghĩa vụ" và "quyền lợi / ưu đãi" trên màn kết quả. **Chủ repo chốt 9/12: không tách trước 23/12**; Q15 vào report mục **7.4** (hạn chế + hướng phát triển). Cách làm nếu làm sau: cột phân loại trên entity + RPC gán có vết (4–6 giờ).
 
 ## 7. Q16 — hai lần mất dấu vết người thực hiện (chủ repo yêu cầu ghi thẳng, 8/12)
 

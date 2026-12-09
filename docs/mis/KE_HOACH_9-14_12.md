@@ -1,0 +1,104 @@
+# Kế hoạch 9–14/12/2026 (chủ repo duyệt 9/12)
+
+> Bối cảnh mới (9/12): **report nộp 23/12**, Practical track, tiếng Anh. MVP chỉ còn một nhiệm vụ: **sinh bằng chứng cho các ô [điền] trong report và phục vụ demo**.
+> Việc không có trong file này thì không làm. Ngọc làm lại UI/UX trong một phiên Claude Code riêng, trên nhánh riêng.
+> File này thay §0.5 của `PLAN.md` cho giai đoạn 9–14/12; cổng cứng ở `PLAN.md` §0.5 vẫn giữ nguyên.
+
+## 1. Thứ tự việc (hạn 12/12)
+
+| # | Việc | Giờ ước | Ai | Xong khi |
+|---|---|---|---|---|
+| 1 | **Bước 2: siết S9** cho điều kiện nhận mọi lựa chọn. **Trước khi siết**: chạy và commit trạng thái 5 mục Luật 108 (Đ10 k1 ×4, Đ10 k2) | 3 | Trợ lý | Test xanh; bảng trước / sau đã commit |
+| 2 | **Màn tạo cạnh** (bác bỏ / thay thế), danh sách cạnh chờ duyệt + duyệt / từ chối, đường "một người sửa cạnh LLM, người kia từ chối". Thử trên cụm local với hai tài khoản, rồi push. **Không dùng script** (chủ repo 8/12: "dùng script là lần thứ ba" mất dấu vết người thực hiện) | 8 | Trợ lý | Thử local đủ các đường; push |
+| 3 | **Danh sách mục cho phiên bước 3 với Huyền Anh** (dự kiến 11–12/12): hai cạnh bác bỏ Đ18 k4 → Đ10 k2, k3; loại cạnh X1 nối nhầm Đ18 k4 → chủ thể "kê khai" (sửa rồi từ chối, không xóa); ngưỡng "không quá 03 tỷ" (C1, `den_3_ty`); điều kiện "ưu đãi thuế suất quy định tại Điều 13" của Đ10 k1 (C6); chủ thể Đ18 k1 (C6); Đ18 k4. Mỗi mục kèm nguyên văn, thao tác, kết quả S9 dự kiến | 1 | Trợ lý soạn; chủ repo tạo, HA duyệt | Bốn điều của cổng cứng đều đúng |
+| 4 | **Hồ sơ doanh nghiệp thật** (thay hồ sơ 0003 làm hồ sơ demo): nhập qua form → bật 108 và 113 (**chủ repo có mặt và bật**; không bật 113 trước khi có hai cạnh bác bỏ) → chạy S9 → **đóng băng**, file kết quả ẩn danh; script kiểm đóng băng (§4); **dòng "thư viện chưa có quy định cho lĩnh vực…"** (phần tính: hàm thuần + test; Ngọc đặt chữ lên màn) | 3 + 1,5 | Cả hai | File đóng băng đã commit; script kiểm chạy xanh; dòng lĩnh vực hiện đúng |
+| 5 | Next.js 16.4.2 → 16.4.5 (test hỏng thì báo trước khi sửa) | 1–2 | Trợ lý | Build + test xanh |
+| | **Cộng** | **17,5–18,5** | | |
+
+**Cắt:** script X1 bằng phiên chuyên viên; cảnh báo thẻ Miễn giảm (Q14); mọi văn bản luật mới; tách "Nghĩa vụ" / "Quyền lợi" (§3).
+
+**Sau 12/12:** kiểm hồi quy sau khi Ngọc merge (13/12, ~2 giờ): ba trạng thái, lý do "cần bổ sung", căn cứ pháp lý, dòng "thư viện chưa có quy định cho lĩnh vực…", lựa chọn "Không chắc",
+nhãn "Cần cho: Điều X, khoản Y", hai nhóm lý do thu gọn.
+
+## 2. Gói bằng chứng (hạn 14/12)
+
+Xuất **tiếng Anh**, chỉ tài liệu kỹ thuật lấy từ repo (bảng, lệnh chạy, đường dẫn file). **Không viết văn xuôi cho report** (quy định AI của môn: nhóm tự viết).
+b, c, e, f, g không phụ thuộc bản đóng băng → xen vào lúc chờ trong 9–12/12.
+
+| Mục | Nội dung | Giờ ước | Phụ thuộc đóng băng |
+|---|---|---|---|
+| a | 6 ca T1–T6 (Bảng 5.3): T1 hai hồ sơ chỉ khác doanh thu; T2 để trống doanh thu; T3 nghĩa vụ chưa có điều kiện; T4 xem căn cứ; T5 lượt chạy S9 có `model` rỗng; T6 RLS hai tài khoản. Mỗi ca: kết quả thực tế, đạt / không, ảnh chụp | 3 | Có |
+| b | Đếm lại test tự động (report ghi 43/43, cũ) và tỉ lệ đề xuất LLM giữ / sửa / loại (report ghi 56/10/34, chưa ai đếm lại). Kèm script và lệnh chạy | 2 | Không |
+| c | ERD đúng schema hiện tại | 1,5 | Không |
+| d | Chi phí vận hành thật mỗi tháng. **Supabase: Free. Vercel: Free** (chủ repo 9/12). Lượng gọi Groq đếm từ `pipeline_runs` | 1,5 | Không |
+| e | Cấu hình bảo mật thật: Auth, RLS, sao lưu, chuỗi quét quyền 12 → 11 → 0, phân luồng | 1,5 | Không |
+| f | Trang "bảng số liệu": mỗi con số có thể vào report (κ = 0,40; 8,6 → 19,8 giây; tỉ lệ từ chối; 18/25; buổi duyệt 7/12…), kèm file nguồn, script, lệnh chạy lại. Một thành viên khác phải tự chạy lại được | 2,5 | Không |
+| g | Ánh xạ `DANH_SACH_PHAT_HIEN` vào mục report (5.x, 6.6, 7.4). Đã chốt: **Q15 → 7.4** (hạn chế + hướng phát triển) | 1 | Không |
+
+## 3. Quyết định của chủ repo ngày 9/12
+
+1. Dòng "thư viện chưa có quy định cho lĩnh vực…": **làm**, +1,5 giờ vào bước 4. Trợ lý làm phần tính, Ngọc đặt chữ.
+2. Nghĩa vụ / Quyền lợi: **phương án (c)**: không tách trước 23/12; Q15 giữ trong danh sách phát hiện, ánh xạ sang **7.4**. Bỏ khỏi phần việc của Ngọc. (Phương án (a), cột `tinh_chat` + RPC có vết, 4–6 giờ, không làm.)
+3. Hồ sơ doanh nghiệp thật: chủ repo gửi đủ 4 câu trả lời, lĩnh vực đã chọn và phòng ban **sau khi doanh nghiệp đồng ý** cho dùng trong demo / report. File đóng băng commit vào repo **ẩn danh**.
+4. Log ngày 7/12: không chạy Logs Explorer, coi như đã hết hạn (gói Free giữ 1 ngày). Ghi: **"không phân biệt được chưa bấm hay bấm mà không lưu"** cho 3 mục không có dòng nào. Bằng chứng gián tiếp
+   (chọn mã được lưu ngay khi chọn; cả 16 mục chờ có `updated_at` = 2/12) nghiêng về "chưa bấm", nhưng không loại được trường hợp từ chối bị lỗi. Bước 3 làm tiếp.
+5. Gói hạ tầng: Supabase Free, Vercel Free.
+6. Xen b, c, e, f, g vào lúc chờ trong 9–12/12: đồng ý.
+
+## 4. Ranh giới file với Ngọc (Ngọc merge trước 13/12)
+
+**Trợ lý giữ — Ngọc không sửa:**
+
+- `supabase/**`, `tests/**`, `scripts/**`, `research/**`, `docs/mis/**`
+- `app/api/**`, `app/(curator)/**`
+- `lib/pipeline/**`, `lib/data/**`, `lib/supabase/**`, `lib/api/**`, `lib/auth/**`
+- `lib/types.ts`, `lib/schemas.ts`, `lib/tuDienHoSo.ts`, `lib/hoSoForm.ts`, `lib/onboard.ts`, `lib/entity-rules.ts`, `lib/parse-van-ban.ts`, `lib/van-ban-parse.ts`, `lib/department-codes.ts`
+- Component màn chuyên viên trong `components/nexora/`: `draft-review`, `phan-loai-dieu-kien`, `dieu-kien-editor`, `edge-line`, `entity-library`, `draft-van-ban-list`, `law-input-form`, `activate-van-ban`, `rescan-panel`, `pipeline-log`, `require-role`
+- `package.json`, `package-lock.json`, `next.config.ts`, `vercel.json`, `tsconfig.json` (bước 5 sửa các file này; Ngọc cần thư viện mới thì báo trợ lý)
+
+**Ngọc sửa:**
+
+- `app/(khach-hang)/**`, `app/login`, `app/dang-ky`, `app/page.tsx`, `app/layout.tsx`, CSS toàn cục
+- `components/ui/**`, `components/nexora/landing/**`, `hooks/**`, `lib/copy-landing.ts`, `lib/navigation.ts`
+- Phần còn lại của `components/nexora/`: khung trang, sidebar, header, thẻ, badge; màn khách hàng `customer-overview`, `diagnostic-review`, `diagnostic-body`, `hoi-bo-sung`, `onboarding-form`, `thuoc-tinh-field`, `vi-sao-ap-dung`, `department-inbox`, `so-lieu`, `doi-chieu-truc-quan`
+
+**Ba điều kiện (gửi Ngọc nguyên văn):**
+
+1. Màn khách hàng: **chỉ đổi markup và style**. Không sửa dòng gọi `lib/data/*`, không đổi thứ tự hay điều kiện hiện của trường trong form, không bỏ phần tử nào.
+2. Thành phần dùng chung (`item-row`, `inset-block`, `page-header`, `status-badges`, `components/ui/*`) **giữ nguyên props**: màn chuyên viên dùng chung.
+3. `lib/copy.ts` và `lib/labels.ts` dùng chung: Ngọc sửa chữ, **không đổi khóa**. Giữ nguyên nghĩa: tên ba trạng thái; ba lý do "cần bổ sung"; "Cần cho: Điều X, khoản Y"; hai ô "Không chắc" /
+   "Không muốn trả lời"; hai nhóm lý do thu gọn; không câu nào mang tính tư vấn. Dùng skill `nexora-content` có trong repo.
+
+## 5. Sáu thứ phải khóa khi đóng băng (để nhập lại cùng câu trả lời ra cùng kết luận)
+
+Kết luận S9 tất định. **Không tái lập được:** nội dung việc cần làm do LLM soạn (`generateAll` gọi Groq sau S9) và id / thời điểm bản ghi. Trạng thái, lý do, căn cứ thì tái lập được nếu khóa:
+
+1. **Thư viện:** sau đóng băng không ai duyệt / từ chối thêm mục nào của 108 và 113, kể cả 16 mục đang chờ. CSDL không khóa cứng → **script kiểm**: dấu vân tay mọi entity và cạnh thuộc văn bản `active`, so với bản đóng băng; chạy trước mỗi lần tập và trước giờ demo.
+2. **Bộ mã C0–C7 và từ điển hồ sơ** không đổi (cùng script kiểm).
+3. **Code:** git tag lúc đóng băng, không deploy gì sau tag. Bản merge của Ngọc vào **trước** đóng băng.
+4. **Câu trả lời:** đúng 4 câu, đúng **lĩnh vực đã chọn**, đúng các lựa chọn "Không chắc". Phòng ban đổi phân việc, không đổi kết luận.
+5. **Ngày đánh giá:** hiện không ảnh hưởng (hai luật đã có hiệu lực, không mục nào có ngày hết hiệu lực). Kiểm lại nếu thư viện đổi.
+6. **Không bật / tắt văn bản nào** sau đóng băng.
+
+**Tập lại nhiều lần: không xóa hồ sơ.** Xóa hồ sơ xóa dây chuyền `pipeline_runs`, `approvals`, `diagnostics` của nó, tức xóa nhật ký (lần thứ ba của Q16). Thay vào đó: tạo sẵn tài khoản tập
+(`demo-tap-1`, `demo-tap-2`, …) qua Dashboard + Auto Confirm, ghi rõ là tài khoản tập; mỗi lần tập một tài khoản mới; hồ sơ đóng băng không đụng tới. Thử trọn quy trình trên cụm local ở bước 4
+(gồm có phải đăng nhập lại sau khi tạo hồ sơ không).
+
+## 6. Rủi ro khi demo online (chia sẻ màn hình)
+
+| Rủi ro | Cách tránh |
+|---|---|
+| **Project MIS bị tạm dừng**: Supabase Free tự dừng sau 7 ngày không hoạt động; cron keep-alive (`vercel.json`) chỉ chạy trên production = project prod, không cho MIS | Kiểm MIS sáng hôm demo; truy cập ít nhất 3 ngày / lần |
+| **Cold start** Vercel: lần gọi đầu chậm vài giây | Mở và bấm qua mọi màn 5 phút trước giờ demo |
+| **Hết phiên đăng nhập**: gặp lỗi thì bị đẩy về trang đăng nhập giữa chừng | Đăng nhập lại ngay trước giờ demo; không để tab ngủ lâu |
+| **Vercel Authentication** trên bản preview | Người trình bày đăng nhập Vercel trên đúng trình duyệt demo |
+| **Groq lỗi / chạm giới hạn** khi tạo việc cần làm | Kết luận S9 vẫn có; demo trên hồ sơ đã chạy sẵn, không gọi LLM trực tiếp |
+| **Đăng ký trực tiếp**: email xác nhận tối đa 2 thư / giờ | Không đăng ký trong buổi demo; dùng tài khoản tạo sẵn |
+| **Mạng** | Video quay sẵn trọn luồng + ảnh chụp từng màn làm phương án dự phòng |
+
+## 7. Ràng buộc vẫn giữ
+
+- Cổng cứng (`PLAN.md` §0.5): không người ngoài nhóm nào xem kết luận trước khi đủ bốn điều. **Không bật 113 trước khi có hai cạnh bác bỏ.**
+- LLM không ghi thẳng vào thư viện; mọi duyệt qua `approve_*` với người thật. Người ngoài nhóm nếu duyệt thì dùng tài khoản riêng (Q16).
+- Không đụng prod. Trợ lý không cấp vai, không bật văn bản. Không in giá trị bí mật.
+- Mọi diễn giải luật đối chiếu nguyên văn trước khi vào tài liệu (nhật ký #27).
