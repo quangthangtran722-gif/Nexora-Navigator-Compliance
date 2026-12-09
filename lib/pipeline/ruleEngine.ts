@@ -83,6 +83,7 @@ export type KetQuaDieuKien = {
   gia_tri_ho_so: GiaTriThuocTinh | undefined;
   ket_qua: boolean | null; // true thỏa · false không thỏa · null chưa xác định
   ly_do: LyDoCanBoSung | null; // khi ket_qua = null
+  rong_nghia?: boolean; // điều kiện máy đọc đúng với MỌI lựa chọn của từ điển → không phân biệt hồ sơ nào (KE_HOACH_9-14_12 bước 2)
 };
 
 export type KetQuaNgoaiLe = {
@@ -152,6 +153,32 @@ export function evaluateCondition(dk: DieuKienMayDoc, value: GiaTriThuocTinh | u
   }
 }
 
+// ---------------------------------------------------------------- điều kiện rỗng nghĩa (bước 2, 9/12)
+
+// Từ điển hồ sơ (bảng thuoc_tinh_ho_so): kiểu + tập lựa chọn của mỗi trường.
+export type TuDienHoSo = Readonly<Record<string, { kieu: string; lua_chon: readonly string[] | null }>>;
+
+// Điều kiện máy đọc "rỗng nghĩa": trường có tập giá trị ĐÓNG và điều kiện đúng với MỌI giá trị trong tập → mọi câu trả lời
+// đều thỏa, nên điều kiện không phân biệt được hồ sơ nào. Tập đóng: boolean {true,false}; text có lua_chon. Trường số, text
+// không có lua_chon, text_array (có thể chọn rỗng) → không xét (false). Cùng quy tắc với `rongNghia` ở
+// scripts/research/do-duyet-lib.mjs (PHAM_VI_VA_PHUONG_PHAP §2.6; test so khớp hai bản).
+export function rongNghia(dk: DieuKienMayDoc | null, tt: TuDienHoSo[string] | undefined): boolean {
+  if (!dk || !tt) return false;
+  const tap: readonly (string | boolean)[] | null =
+    tt.kieu === "boolean" ? [true, false] : tt.kieu === "text" && tt.lua_chon?.length ? tt.lua_chon : null;
+  if (!tap) return false;
+  const g = dk.gia_tri;
+  return tap.every((v) => {
+    switch (dk.toan_tu) {
+      case "eq": return v === g;
+      case "neq": return v !== g;
+      case "in": return Array.isArray(g) && (g as (string | number)[]).includes(v as string);
+      case "not_in": return Array.isArray(g) && !(g as (string | number)[]).includes(v as string);
+      default: return false;
+    }
+  });
+}
+
 // ---------------------------------------------------------------- phân loại một entity nối với nghĩa vụ (§8 bước 3)
 
 // null = bỏ qua (entity hoặc cạnh bị từ chối; thời hạn không phải điều kiện)
@@ -160,6 +187,7 @@ export function phanLoaiDieuKien(
   canhTrangThai: TrangThaiDuyet,
   thuocTinh: ThuocTinhKhachHang,
   boMa: BoMa = BO_MA_V1,
+  tuDien: TuDienHoSo = {},
 ): KetQuaDieuKien | null {
   if (e.trang_thai_duyet === "tu_choi" || canhTrangThai === "tu_choi" || e.loai_entity === "thoi_han") return null;
   const base = {
@@ -175,6 +203,10 @@ export function phanLoaiDieuKien(
   }
   if (e.dieu_kien_may_doc) {
     const gia_tri_ho_so = thuocTinh[e.dieu_kien_may_doc.thuoc_tinh];
+    // Rỗng nghĩa: mọi câu trả lời đều thỏa → thỏa, kể cả khi trường trống (hỏi thêm cũng không đổi gì). Không tự làm nghĩa vụ
+    // "áp dụng": bước 5 coi nó như chủ thể C0 — nghĩa vụ "có điều kiện" chỉ có loại này nối vào → thu_vien_chua_du.
+    if (rongNghia(e.dieu_kien_may_doc, tuDien[e.dieu_kien_may_doc.thuoc_tinh]))
+      return { ...base, nhom: "may_doc", gia_tri_ho_so, ket_qua: true, ly_do: null, rong_nghia: true };
     const ket_qua = evaluateCondition(e.dieu_kien_may_doc, gia_tri_ho_so);
     return { ...base, nhom: "may_doc", gia_tri_ho_so, ket_qua, ly_do: ket_qua === null ? "ho_so_thieu" : null };
   }
@@ -199,8 +231,10 @@ export function quetKhachHang(input: {
   thuocTinh: ThuocTinhKhachHang;
   ngayDanhGia: string;
   boMa?: BoMa;
+  tuDien?: TuDienHoSo; // thiếu = không nhận diện điều kiện rỗng nghĩa (chỉ dùng cho test cũ; filterDomain luôn truyền)
 }): Map<string, DanhGia> {
   const boMa = input.boMa ?? BO_MA_V1;
+  const tuDien = input.tuDien ?? {};
   const entityById = new Map(input.entities.map((e) => [e.id, e]));
   const nghiaVuById = new Map(input.nghiaVu.map((n) => [n.id, n]));
   const canhTheoNghiaVu = new Map<string, CanhNghiaVu[]>();
@@ -280,7 +314,7 @@ export function quetKhachHang(input: {
       return { ket_qua: "khong_thoa", ly_do: [], thuoc_tinh_thieu: [] };
     }
     if (!e || LOAI_KET_LUAN.includes(e.loai_entity)) return THU_VIEN; // nguồn ngoài tập nạp / nghĩa vụ chưa vào tập quét
-    const p = phanLoaiDieuKien(e, "da_duyet", input.thuocTinh, boMa);
+    const p = phanLoaiDieuKien(e, "da_duyet", input.thuocTinh, boMa, tuDien);
     if (!p) return null;
     if (p.ket_qua !== null) return { ket_qua: p.ket_qua ? "thoa" : "khong_thoa", ly_do: [], thuoc_tinh_thieu: [] };
     const thieu = p.ly_do === "ho_so_thieu" ? [p.dieu_kien_may_doc!.thuoc_tinh] : [];
@@ -303,7 +337,7 @@ export function quetKhachHang(input: {
       if (c.loai_canh !== "dieu_kien" && c.loai_canh !== "ap_dung_cho") continue;
       const e = entityById.get(c.entity_id);
       if (!e) continue; // đầu kia không nạp được = không thuộc thư viện đọc được (không xảy ra với view 008)
-      const p = phanLoaiDieuKien(e, c.canh_trang_thai_duyet, input.thuocTinh, boMa);
+      const p = phanLoaiDieuKien(e, c.canh_trang_thai_duyet, input.thuocTinh, boMa, tuDien);
       if (p && !dieuKien.some((d) => d.entity_id === p.entity_id)) dieuKien.push(p);
     }
     const g = { ...base, dieu_kien: dieuKien };
@@ -316,8 +350,10 @@ export function quetKhachHang(input: {
         chuaXd.filter((d) => d.ly_do === "ho_so_thieu").map((d) => d.dieu_kien_may_doc!.thuoc_tinh));
     }
     if (!dieuKien.length && n.phamVi !== "chung") return canBoSung(g, ["thu_vien_chua_du"], [], []);
-    // Chuyên viên xác nhận "có điều kiện" mà thư viện chỉ có chủ thể C0 → điều kiện chưa vào thư viện, không phải áp dụng mọi DN
-    if (n.phamVi === "co_dieu_kien" && dieuKien.every((d) => d.nhom === "chung")) return canBoSung(g, ["thu_vien_chua_du"], [], []);
+    // Chuyên viên xác nhận "có điều kiện" mà thư viện chỉ có chủ thể C0 hoặc điều kiện rỗng nghĩa (đúng với mọi lựa chọn) → điều
+    // kiện thật chưa vào thư viện, không phải áp dụng mọi DN (KHUNG §12; siết 9/12)
+    if (n.phamVi === "co_dieu_kien" && dieuKien.every((d) => d.nhom === "chung" || d.rong_nghia))
+      return canBoSung(g, ["thu_vien_chua_du"], [], []);
     // 7. Áp dụng / sắp áp dụng (ngoại lệ — bước 6 — xét ở ketLuan)
     return {
       ...g,

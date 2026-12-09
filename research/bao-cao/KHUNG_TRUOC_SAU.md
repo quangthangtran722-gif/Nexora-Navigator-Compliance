@@ -427,7 +427,7 @@ duyệt: muốn viết "bấm nút này thì hệ trả gì" thì phải đọc 
 **Giới hạn:** một lỗi, một lần. Người soạn hướng dẫn là trợ lý AI. Chưa doanh nghiệp nào nhận kết luận sai vì MIS chưa có văn bản `active` và chưa có dòng `diagnostics` nào. Được phép viết: "soạn hướng dẫn thao tác
 cho người dùng là một bước kiểm chứng đã bắt được lỗi mà test tự động bỏ qua". Không viết: "tốt hơn test".
 
-**Cùng họ, còn lại, CHƯA sửa (phát hiện 2/12 khi soạn phiên kế toán):** 5 nghĩa vụ Luật 108 (Đ10 k1: tạm ngừng, thay đổi thông tin, chấm dứt, khôi phục mã số thuế; Đ10 k2) có phạm vi "có điều kiện", nhưng điều kiện duy nhất nối vào nhận
+**Cùng họ, phát hiện 2/12 khi soạn phiên kế toán, ĐÃ SỬA 9/12** (`research/s9-siet/BANG_TRUOC_SAU.md`; thực đo trên MIS 9/12: H1, H2 áp dụng 15 → 10; kèm một thay đổi nới ở hồ sơ để trống loại hình, ghi trong file đó): 5 nghĩa vụ Luật 108 (Đ10 k1: tạm ngừng, thay đổi thông tin, chấm dứt, khôi phục mã số thuế; Đ10 k2) có phạm vi "có điều kiện", nhưng điều kiện duy nhất nối vào nhận
 **mọi** lựa chọn. S9 ra "áp dụng" cho mọi doanh nghiệp, gồm cả "Khôi phục mã số thuế". Bản sửa ở trên chỉ bắt trường hợp chủ thể C0, không bắt điều kiện máy đọc rỗng nghĩa. Siết thêm thì số "áp dụng" trên 35 mục giảm từ 15 xuống 10 (mô phỏng,
 doanh thu ≤ 3 tỷ).
 

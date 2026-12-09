@@ -8,7 +8,7 @@
 
 | # | Việc | Giờ ước | Ai | Xong khi |
 |---|---|---|---|---|
-| 1 | **Bước 2: siết S9** cho điều kiện nhận mọi lựa chọn. **Trước khi siết**: chạy và commit trạng thái 5 mục Luật 108 (Đ10 k1 ×4, Đ10 k2) | 3 | Trợ lý | Test xanh; bảng trước / sau đã commit |
+| 1 | **Bước 2: siết S9** cho điều kiện nhận mọi lựa chọn. **Trước khi siết**: chạy và commit trạng thái 5 mục Luật 108 (Đ10 k1 ×4, Đ10 k2) | 3 | Trợ lý | Test xanh; bảng trước / sau đã commit. **Xong 9/12**: `research/s9-siet/BANG_TRUOC_SAU.md`, 115/115 test |
 | 2 | **Màn tạo cạnh** (bác bỏ / thay thế), danh sách cạnh chờ duyệt + duyệt / từ chối, đường "một người sửa cạnh LLM, người kia từ chối". Thử trên cụm local với hai tài khoản, rồi push. **Không dùng script** (chủ repo 8/12: "dùng script là lần thứ ba" mất dấu vết người thực hiện) | 8 | Trợ lý | Thử local đủ các đường; push |
 | 3 | **Danh sách mục cho phiên bước 3 với Huyền Anh** (dự kiến 11–12/12): hai cạnh bác bỏ Đ18 k4 → Đ10 k2, k3; loại cạnh X1 nối nhầm Đ18 k4 → chủ thể "kê khai" (sửa rồi từ chối, không xóa); ngưỡng "không quá 03 tỷ" (C1, `den_3_ty`); điều kiện "ưu đãi thuế suất quy định tại Điều 13" của Đ10 k1 (C6); chủ thể Đ18 k1 (C6); Đ18 k4. Mỗi mục kèm nguyên văn, thao tác, kết quả S9 dự kiến | 1 | Trợ lý soạn; chủ repo tạo, HA duyệt | Bốn điều của cổng cứng đều đúng |
 | 4 | **Hồ sơ doanh nghiệp thật** (thay hồ sơ 0003 làm hồ sơ demo): nhập qua form → bật 108 và 113 (**chủ repo có mặt và bật**; không bật 113 trước khi có hai cạnh bác bỏ) → chạy S9 → **đóng băng**, file kết quả ẩn danh; script kiểm đóng băng (§4); **dòng "thư viện chưa có quy định cho lĩnh vực…"** (phần tính: hàm thuần + test; Ngọc đặt chữ lên màn) | 3 + 1,5 | Cả hai | File đóng băng đã commit; script kiểm chạy xanh; dòng lĩnh vực hiện đúng |

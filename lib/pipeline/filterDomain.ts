@@ -19,6 +19,7 @@ import {
   type EntityThuVien,
   type LyDoCanBoSung,
   type ThuocTinhKhachHang,
+  type TuDienHoSo,
   type TrangThaiApDung,
 } from "./ruleEngine";
 import { CHUA_GAN_PHONG, phanBoDiagnostic, phongBanNhan } from "./phanBoDiagnostic";
@@ -120,9 +121,10 @@ export async function filterDomain(
     const { ghi, tinh } = canQuet ? baoDongQuet(canQuet, viewRows as never) : { ghi: null, tinh: null };
     const hanhVi = tinh ? tatCa.filter((h) => tinh.has(h.id)) : tatCa;
     const rows = viewRows.filter((r) => hanhVi.some((h) => h.id === r.hanh_vi_id));
-    const [daDoc, boMa, thoiHan, departments] = await Promise.all([
+    const [daDoc, boMa, tuDien, thoiHan, departments] = await Promise.all([
       loadEntities(supabase, [...new Set(rows.map((r) => r.entity_id))]),
       loadBoMa(supabase),
+      loadTuDien(supabase),
       loadThoiHan(supabase, hanhVi.map((h) => h.id), rows),
       loadDepartments(supabase, customerId),
     ]);
@@ -134,7 +136,7 @@ export async function filterDomain(
         ngayHetHieuLuc: h.ngay_het_hieu_luc, phamVi: h.pham_vi,
       })),
       canh, entities, thoiHan, maNgayTheoTruong: MA_NGAY_THEO_TRUONG,
-      customerDomains: customer.domains, thuocTinh, ngayDanhGia, boMa,
+      customerDomains: customer.domains, thuocTinh, ngayDanhGia, boMa, tuDien,
     });
 
     const ghiHanhVi = ghi ? hanhVi.filter((h) => ghi.has(h.id)) : hanhVi;
@@ -216,6 +218,13 @@ async function loadBoMa(supabase: SupabaseClient): Promise<BoMa> {
   if (error) throw fromDb(error);
   return Object.fromEntries((data as { ma: string; nhom: BoMa[string]["nhom"]; ly_do_mac_dinh: LyDoCanBoSung | null }[])
     .map((r) => [r.ma, { nhom: r.nhom, ly_do_mac_dinh: r.ly_do_mac_dinh }]));
+}
+
+// Từ điển hồ sơ: kiểu + tập lựa chọn, để S9 nhận ra điều kiện rỗng nghĩa (đúng với mọi lựa chọn)
+async function loadTuDien(supabase: SupabaseClient): Promise<TuDienHoSo> {
+  const { data, error } = await supabase.from("thuoc_tinh_ho_so").select("ma, kieu, lua_chon");
+  if (error) throw fromDb(error);
+  return Object.fromEntries((data as { ma: string; kieu: string; lua_chon: string[] | null }[]).map((r) => [r.ma, { kieu: r.kieu, lua_chon: r.lua_chon }]));
 }
 
 // Thời hạn: entity thoi_han đã duyệt nối với nghĩa vụ (thoi_han → nghĩa vụ, hoặc nghĩa vụ → thoi_han qua view). Nguyên văn
