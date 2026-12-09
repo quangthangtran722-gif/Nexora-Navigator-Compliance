@@ -364,12 +364,13 @@ Luật 108, lượt trước và lượt sau; E1–E6 ở §10 không có thời
 | Luật 108 Đ11 k1 | "cá nhân, hộ gia đình, hộ kinh doanh, cá nhân kinh doanh" | gồm cả `doanh_nghiep` | Không nối nghĩa vụ nào → không đổi kết luận |
 | Luật 108 Đ10 k2, Đ11 k2 | có hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác | chỉ 3 lựa chọn, thiếu các loại này | Hồ sơ demo không thuộc nhóm thiếu |
 | Luật 108, cả 5 điều kiện `loai_hinh_kinh_doanh` | — | nhận **mọi** lựa chọn | Không phân biệt hồ sơ nào; để trống thì 10 nghĩa vụ ra "cần bổ sung" |
+| TNDN Đ10 k1, mức 20% (khóa 7/12) | "là 20%, **trừ trường hợp quy định tại các khoản 2, 3 và 4** Điều này và đối tượng được ưu đãi … Điều 13" | Điều kiện "trừ trường hợp … khoản 2, 3 và 4" gán **C6**, cạnh `dieu_kien` vào mức 20% đã duyệt | **Mọi hồ sơ mãi nhận "cần bổ sung (cần chuyên môn)" cho mức 20%.** Cạnh thay thế Đ10 k2, k3 → k1 thêm sau cũng không đổi được: S9 chỉ xét ngoại lệ khi điều kiện gốc thỏa, mà C6 không bao giờ thỏa. Không có hàm hoàn tác. Với hồ sơ demo không mất gì: giữ điều kiện "ưu đãi Điều 13" ở C6 (cổng cứng điều 4) cũng cho đúng kết quả này |
 
 **(g) Lượt 7/12: kế toán duyệt, điều kiện khác hẳn lượt Luật 108. Không so hai tỉ lệ từ chối.**
 
 | | Luật 108, 17/11 | Lát TNDN, 22 mục còn lại, 7/12 |
 |---|---|---|
-| Người quyết | Chủ repo (không có đào tạo pháp lý) | Một kế toán ngoài nhóm (chủ repo mô tả: có nghiệp vụ luật); **ghi dưới tài khoản chủ repo** (DANH_SACH H7) |
+| Người quyết | Chủ repo (không có đào tạo pháp lý) | Một kế toán ngoài nhóm (chủ repo mô tả: có nghiệp vụ luật) tự bấm, **chủ repo ngồi cạnh hướng dẫn**; **ghi dưới tài khoản chủ repo** (DANH_SACH H7, Q16). Không độc lập với chủ repo |
 | Văn bản, tập mục | 70 đề xuất, 9 điều Luật 108 | 22 mục còn lại của 32 mục trong 7 điều TNDN (đã bớt 10 mục dễ hoặc có hướng dẫn ngày 3/12) |
 | Từ chối | 36/70 (51,4%) | **11** từ chối, 9 duyệt, **2 còn chờ** (CSDL 8/12): 11/20 mục đã quyết (55,0%), 11/22 (50,0%) |
 

@@ -54,6 +54,7 @@ Hành vi này gắn với văn bản cụ thể, không đều. **Không viết*
 | Q12 | Phát hiện quay lại đổi cách làm việc của chính nhóm (§4) | Hai ví dụ đã xong, một ví dụ dự định | KHUNG §14 | Không |
 | **Q13** | **Mất câu dẫn khi khoản có câu dẫn rồi liệt kê điểm** ("Header Loss", tên do kế toán đặt 7/12). Một trong ba ca **đảo cực** quy định (§6) | 3/7 đơn vị dạng câu dẫn + liệt kê trong lát: Đ4 k11 c, Đ11 k2, Đ18 k3 | §6 | Không |
 | Q14 | Loại `mien_giam` qua màn duyệt bằng một cú bấm, không bước phân loại (§6) | Đ4 k11 c, Đ18 k3 a–d; code `phan-loai-dieu-kien.tsx`, 011 | §6 | Không |
+| **Q16** | **Hai lần mất dấu vết người thực hiện, trong chính dự án nghiên cứu về nhật ký kiểm toán** | 27/27 lượt trích xuất không có `nguoi_chay_id` (H2); 7/12, 31 quyết định entity + 20 cạnh của một kế toán ghi dưới tài khoản chủ repo (H7) | §7 | Không |
 | Q15 | Quyền lợi ("được chuyển lỗ", "được bù trừ lỗ") vào thư viện dưới nhãn nghĩa vụ (§6) | Đ7 k3, Đ16 k2 đã duyệt là `hanh_vi` | §6 | Không |
 
 ## 3. Q6 — ba ca, một hình dạng
@@ -97,8 +98,7 @@ người duyệt gán "có điều kiện" cho mọi nghĩa vụ TNDN. Thay bằ
 - **H4** E2 (kế toán soát 20 mục) **có thể không diễn ra**; mục duy nhất phụ thuộc phiên kế toán.
 - **H5** Lỗi đã khóa, không vá: KHUNG §10.2e.
 - **H6** Một hồ sơ mẫu, một lát của một luật và 9 điều của một luật khác.
-- **H7** Ngày 7/12, **31 quyết định entity và 20 cạnh đi kèm** ghi dưới **tài khoản của chủ repo**. Theo lời chủ repo, người quyết là một kế toán ngoài nhóm. Từ CSDL không phân biệt được ai bấm. Cùng họ với H2
-  (dấu vết không chỉ đúng người); khác H2 ở chỗ lần này do cách dùng tài khoản, không do script.
+- **H7** Ngày 7/12, **31 quyết định entity và 20 cạnh đi kèm** ghi dưới **tài khoản của chủ repo**. Chủ repo xác nhận 8/12: **kế toán tự bấm, chủ repo ngồi cạnh hướng dẫn**. Từ CSDL chỉ thấy tài khoản chủ repo. Xem Q16, §7.
 - **H8** H1 đổi một phần từ 7/12: một kế toán ngoài nhóm (chủ repo mô tả: có nghiệp vụ luật) đã duyệt **thư viện**. Đây **không phải** phiên kế toán E2 (soát 20 **kết luận**, hỏi mù trước); E2 vẫn chưa diễn ra.
   Không gọi người này là "chuyên gia pháp lý" (KHUNG §10 E2).
 
@@ -142,3 +142,18 @@ người duyệt gán "có điều kiện" cho mọi nghĩa vụ TNDN. Thay bằ
 
 - **Đã biết ở mức thiết kế:** HE_THONG §5 dòng S5 ghi "chưa có toán tử deontic tường minh"; prompt trích xuất xếp "quyền 'Được…'" vào `hanh_vi`. **Mới:** lỗ hổng này giờ đi tới màn kết quả.
 - **Đề nghị của kế toán:** tách "nghĩa vụ" và "quyền lợi / ưu đãi" trên màn kết quả. **Chưa làm**; chủ repo quyết có đưa vào P0 không. Chỉ đổi cách hiện, không thêm câu tư vấn (CLAUDE.md §1).
+
+## 7. Q16 — hai lần mất dấu vết người thực hiện (chủ repo yêu cầu ghi thẳng, 8/12)
+
+Dự án này nghiên cứu nhật ký kiểm toán của khâu duyệt. Chính dự án đã hai lần ghi sai **ai** làm một việc:
+
+| Lần | Việc | Nhật ký ghi | Thực tế | Cơ chế |
+|---|---|---|---|---|
+| 1 (2/12 và nạp lại từ prod) | 27/27 lượt trích xuất trên MIS | `nguoi_chay_id` trống | 10 lượt do trợ lý chạy bằng khóa service; 17 lượt nạp lại từ prod (tài khoản prod không có trên MIS) | Script dùng khóa quản trị thay vì phiên chuyên viên, lệch đặc tả X1 (KHUNG §10.2a) |
+| 2 (7/12) | 31 quyết định entity, 20 cạnh đi kèm | Tài khoản chủ repo | Một kế toán ngoài nhóm bấm, chủ repo ngồi cạnh hướng dẫn | Dùng chung một phiên đăng nhập |
+
+- **Hai cơ chế khác nhau, cùng một kết quả:** nhật ký đúng về **cái gì** và **lúc nào**, sai hoặc trống về **ai**. Lần 1 nhật ký trống (biết là không biết); lần 2 nhật ký ghi **một người khác** (không có dấu hiệu nào cho thấy sai). Lần 2 nặng hơn ở chỗ đó.
+- **Ràng buộc CSDL không bắt được lần 2.** RLS và "người duyệt ≠ người tạo" (008) so **tài khoản**, không so người. Ràng buộc chạy đúng; giả định "một tài khoản là một người" là cái bị vi phạm, và nó nằm ngoài CSDL.
+- **Hệ quả cho số liệu:** 31 quyết định 7/12 không độc lập với chủ repo (chủ repo hướng dẫn tại chỗ); KHUNG §10.2(g).
+- **Không sửa lùi** (không ghi đè tên người vào dòng đã khóa, KHUNG §10.2a). **Sửa tiến:** bước 3 tạo cạnh qua màn duyệt, không qua script (chủ repo chốt 8/12: "dùng script là lần thứ ba"); người ngoài nhóm nếu duyệt tiếp thì dùng tài khoản riêng.
+- **Viết được:** "Trong chính dự án, nhóm hai lần tạo ra đúng loại lỗ hổng mà nghiên cứu mô tả: một lần nhật ký trống người thực hiện, một lần nhật ký ghi sai người." **Không viết** như một con số tỉ lệ: hai sự kiện, không có mẫu số.
