@@ -52,6 +52,9 @@ Hành vi này gắn với văn bản cụ thể, không đều. **Không viết*
 | Q10 | Cổng 2 tỷ / 80 tỷ: dự đoán sai | Nghĩa vụ khác nhau 0. **Mô phỏng**, thay số sau bước 4 | KHUNG §10.3 | Không |
 | Q11 | Đọc "loại trừ phần thu nhập" thành "loại trừ doanh nghiệp" | Một người, một khoản, lúc viết tóm tắt | KHUNG §10.2b | Không |
 | Q12 | Phát hiện quay lại đổi cách làm việc của chính nhóm (§4) | Hai ví dụ đã xong, một ví dụ dự định | KHUNG §14 | Không |
+| **Q13** | **Mất câu dẫn khi khoản có câu dẫn rồi liệt kê điểm** ("Header Loss", tên do kế toán đặt 7/12). Một trong ba ca **đảo cực** quy định (§6) | 3/7 đơn vị dạng câu dẫn + liệt kê trong lát: Đ4 k11 c, Đ11 k2, Đ18 k3 | §6 | Không |
+| Q14 | Loại `mien_giam` qua màn duyệt bằng một cú bấm, không bước phân loại (§6) | Đ4 k11 c, Đ18 k3 a–d; code `phan-loai-dieu-kien.tsx`, 011 | §6 | Không |
+| Q15 | Quyền lợi ("được chuyển lỗ", "được bù trừ lỗ") vào thư viện dưới nhãn nghĩa vụ (§6) | Đ7 k3, Đ16 k2 đã duyệt là `hanh_vi` | §6 | Không |
 
 ## 3. Q6 — ba ca, một hình dạng
 
@@ -94,6 +97,10 @@ người duyệt gán "có điều kiện" cho mọi nghĩa vụ TNDN. Thay bằ
 - **H4** E2 (kế toán soát 20 mục) **có thể không diễn ra**; mục duy nhất phụ thuộc phiên kế toán.
 - **H5** Lỗi đã khóa, không vá: KHUNG §10.2e.
 - **H6** Một hồ sơ mẫu, một lát của một luật và 9 điều của một luật khác.
+- **H7** Ngày 7/12, **31 quyết định entity và 20 cạnh đi kèm** ghi dưới **tài khoản của chủ repo**. Theo lời chủ repo, người quyết là một kế toán ngoài nhóm. Từ CSDL không phân biệt được ai bấm. Cùng họ với H2
+  (dấu vết không chỉ đúng người); khác H2 ở chỗ lần này do cách dùng tài khoản, không do script.
+- **H8** H1 đổi một phần từ 7/12: một kế toán ngoài nhóm (chủ repo mô tả: có nghiệp vụ luật) đã duyệt **thư viện**. Đây **không phải** phiên kế toán E2 (soát 20 **kết luận**, hỏi mù trước); E2 vẫn chưa diễn ra.
+  Không gọi người này là "chuyên gia pháp lý" (KHUNG §10 E2).
 
 **Loại hoặc sửa so với danh sách ứng viên của chủ repo:**
 
@@ -106,3 +113,32 @@ người duyệt gán "có điều kiện" cho mọi nghĩa vụ TNDN. Thay bằ
 | "16/20 là số liệu đỡ cho Q6" | **Loại** | Mẫu do trợ lý chọn (§3) |
 | "27/27 lượt không gắn người chạy" | Chuyển sang hạn chế (H2) | Lỗi cách làm, không phải kết quả nghiên cứu |
 | "Công cụ khác trả lời chắc nịch" | **Loại** | Không khảo sát công cụ nào. Thay bằng Đ4: engine cũ của chính nhóm |
+
+## 6. Phát hiện từ lượt duyệt 7/12 (chủ repo báo 8/12; trợ lý đối chiếu với nguyên văn VBHN 113, code và CSDL)
+
+**Q13 — mất câu dẫn ("Header Loss").** Khoản có câu dẫn rồi liệt kê điểm: máy cắt từng điểm thành entity riêng, phần điều kiện hoặc phủ định nằm ở câu dẫn không đi theo.
+
+| Đơn vị | Câu dẫn (nguyên văn) | Entity máy tạo | Mất gì |
+|---|---|---|---|
+| Đ4 k11 c | "Thu nhập … **từ thực hiện nhiệm vụ Nhà nước giao** trong các trường hợp sau đây:" | `mien_giam` "Miễn thuế thu nhập cho Công ty TNHH một thành viên quản lý tài sản của các tổ chức tín dụng Việt Nam" | Phạm vi "từ nhiệm vụ Nhà nước giao": thành miễn **mọi** thu nhập của công ty đó |
+| Đ11 k2 a, c | "**Chính phủ quy định** số thuế … tính theo **tỷ lệ % trên doanh thu** đối với các trường hợp sau đây:" | Chủ thể "Doanh nghiệp", "Hợp tác xã…"; đối tượng "Doanh thu", "Thu nhập chịu thuế…"; **không có hành vi nào** | Cả nội dung quy định (phương pháp tính, giao Chính phủ). Riêng điểm a còn mất "quy định tại điểm c, điểm d khoản 2 Điều 2", nên chủ thể đọc như mọi doanh nghiệp |
+| Đ18 k3 a–d | "Thuế suất 15% và 17% … và quy định về ưu đãi thuế … **không áp dụng đối với:**" | 4 `mien_giam` "**Miễn** ưu đãi thuế cho thu nhập từ…"; 2 `muc_thue` "Mức thuế suất 15%", "Mức thuế suất 17%" | **Đảo cực**: cụm "không áp dụng" mất; loại `mien_giam` là loại mang nghĩa ưu đãi; hai mức thuế mà khoản này **loại trừ** lại được trích thành mức thuế |
+
+- **Mẫu số:** lát có 7 đơn vị dạng câu dẫn + liệt kê. Mất câu dẫn rõ: **3** (bảng trên). Giữ: **2** (Đ9 k2: hành vi "Không được trừ các khoản chi" nối tới h, i, k; Đ13 k6 a: hành vi "Kéo dài thời gian áp dụng thuế suất ưu đãi" nhận điều kiện từ a1, a2). Không xếp chắc: **2** (Đ3 k2 "Thu nhập khác bao gồm:"; Đ10 k4). Trợ lý đếm, một người, chưa ai kiểm lại.
+- **Viết được:** "Trong lát TNDN, 3 trên 7 khoản có câu dẫn mất câu dẫn khi trích xuất; một trong ba đảo cực quy định." **Không viết** "lỗi hệ thống của bước trích xuất": 7 đơn vị, một văn bản, một lượt chạy.
+- **Đảo cực Đ18 k3 không gộp với Điều 8 Luật 108** (chủ repo đề nghị gộp 8/12; trợ lý bác theo nhật ký #27, chủ repo chưa trả lời). Hai ca khác nguồn và khác hiện tượng:
+  - Điều 8: đề xuất của LLM **giữ** điều cấm ("Cố tình không kê khai…"); **người duyệt lượt trước** viết lại tên thành câu nghĩa vụ ("Kê khai thuế đầy đủ, trung thực"), ngoài màn duyệt (`DOI_XUNG_DIEU_8.md` §2–§3). Đổi toán tử cấm → bắt buộc, phần lớn giữ nghĩa; không xóa phủ định.
+  - Đ18 k3: **LLM** bỏ phủ định nằm ở câu dẫn; quy định loại trừ thành quy định ưu đãi.
+  - Điểm chung có thật: **quy phạm đổi dạng giữa nguyên văn và thư viện, ở cả người và máy**, cùng hình với KHUNG §10.2(d). Chỉ nói được ở mức đó.
+- **Hiện trạng:** Đ18 k3 "Mức thuế suất 15%" đã bị từ chối (TX, 7/12); 4 `mien_giam` và "Mức thuế suất 17%" còn chờ. Đ4 k11 c bị từ chối cả hai mục (TX). Đ11 k2: 3 từ chối, chủ thể "Doanh nghiệp" điểm a còn chờ.
+
+**Q14 — `mien_giam` qua màn duyệt bằng một cú bấm.** Đã kiểm trong code:
+
+- `mien_giam` không thuộc `LOAI_KET_LUAN` (hanh_vi, muc_thue) nên không có nút phạm vi; không thuộc nhóm cần mã (chu_the, dieu_kien, nguong) nên không có ô mã. Hàm `entity_du_dieu_kien_duyet` (011) trả "đủ" ngay. Nút Duyệt bật sẵn, **cùng bộ điều khiển với Đối tượng**; huy hiệu vẫn ghi "Miễn giảm".
+- **Hai chỗ trong mô tả ngày 8/12 lệch với repo:** (1) thiết kế có **9** loại entity, `mien_giam` là một (HE_THONG §5 dòng S5; schema trích xuất), không phải "ngoài 6 loại"; (2) không phải "chưa ai phát hiện": 011 ghi "`mien_giam` CHƯA vào (Đ18 k3 chờ chủ repo quyết)", và hướng dẫn 3/12 giữ Đ4 k11 c vì có mục miễn giảm. **Cái mới:** hệ quả trên màn hình chưa được ghi thành phát hiện, và màn hình không báo gì cho người duyệt.
+- **Ảnh hưởng hôm nay:** không có kết luận sai. S9 và view cạnh chỉ đọc `hanh_vi`, `muc_thue`; trên MIS chưa có `mien_giam` nào được duyệt. **Ảnh hưởng tiềm ẩn:** khi `mien_giam` thành loại kết luận, mục duyệt trước đó không có phạm vi. Kết hợp Q13: loại này đang chứa cả quy định loại trừ (Đ18 k3).
+
+**Q15 — quyền lợi dưới nhãn nghĩa vụ.** Nguyên văn Đ7 k3 "**được** bù trừ số lỗ…", Đ16 k2 "**được** chuyển lỗ sang năm sau…"; cả hai đã duyệt 7/12 là `hanh_vi`, tức "nghĩa vụ" trên màn kết quả.
+
+- **Đã biết ở mức thiết kế:** HE_THONG §5 dòng S5 ghi "chưa có toán tử deontic tường minh"; prompt trích xuất xếp "quyền 'Được…'" vào `hanh_vi`. **Mới:** lỗ hổng này giờ đi tới màn kết quả.
+- **Đề nghị của kế toán:** tách "nghĩa vụ" và "quyền lợi / ưu đãi" trên màn kết quả. **Chưa làm**; chủ repo quyết có đưa vào P0 không. Chỉ đổi cách hiện, không thêm câu tư vấn (CLAUDE.md §1).

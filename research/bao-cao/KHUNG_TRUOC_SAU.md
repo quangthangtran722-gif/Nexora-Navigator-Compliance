@@ -365,6 +365,20 @@ Luật 108, lượt trước và lượt sau; E1–E6 ở §10 không có thời
 | Luật 108 Đ10 k2, Đ11 k2 | có hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác | chỉ 3 lựa chọn, thiếu các loại này | Hồ sơ demo không thuộc nhóm thiếu |
 | Luật 108, cả 5 điều kiện `loai_hinh_kinh_doanh` | — | nhận **mọi** lựa chọn | Không phân biệt hồ sơ nào; để trống thì 10 nghĩa vụ ra "cần bổ sung" |
 
+**(g) Lượt 7/12: kế toán duyệt, điều kiện khác hẳn lượt Luật 108. Không so hai tỉ lệ từ chối.**
+
+| | Luật 108, 17/11 | Lát TNDN, 22 mục còn lại, 7/12 |
+|---|---|---|
+| Người quyết | Chủ repo (không có đào tạo pháp lý) | Một kế toán ngoài nhóm (chủ repo mô tả: có nghiệp vụ luật); **ghi dưới tài khoản chủ repo** (DANH_SACH H7) |
+| Văn bản, tập mục | 70 đề xuất, 9 điều Luật 108 | 22 mục còn lại của 32 mục trong 7 điều TNDN (đã bớt 10 mục dễ hoặc có hướng dẫn ngày 3/12) |
+| Từ chối | 36/70 (51,4%) | **11** từ chối, 9 duyệt, **2 còn chờ** (CSDL 8/12): 11/20 mục đã quyết (55,0%), 11/22 (50,0%) |
+
+- **Không so trực tiếp:** khác văn bản, khác tập mục, khác người, và tập TNDN là phần **còn lại** sau khi đã lấy ra mục có hướng dẫn. Báo cáo chủ repo ghi 12 từ chối, 1 bỏ qua; CSDL có 11 và 2; số trong bảng lấy theo CSDL. Chênh 1 mục chưa giải thích được (hai mục còn chờ: chủ thể "Doanh nghiệp" Đ11 k2 a, điều kiện "hạ tầng kinh tế kỹ thuật" Đ13 k6 a2).
+- **Mô tả được: loại lý do khác nhau.** Luật 108: nhóm "nhà nước" chiếm 25/36 (NN-CT 16, NN-NV 9), GQ 4, DV 5, TX 2. TNDN 7/12: DV **6**/11, TX 2, NN-NV 2, NN-CT 1, GQ 0.
+  Cả 6 DV nằm ở Đ13 k6 a và đi theo **một** quyết định (từ chối hành vi "Kéo dài thời gian áp dụng thuế suất ưu đãi"): đó là hệ quả dây chuyền, không phải 6 phán đoán độc lập. Phần lớn khác biệt về loại lý do
+  phản ánh **nội dung văn bản** (Luật 108 nhiều chủ thể nhà nước) hơn là người duyệt; không quy cho đào tạo của người duyệt.
+- **Ngoài 22 mục:** cùng ngày còn 11 quyết định ở phần giữ lại (Đ4 k11 c 2 từ chối; Đ10 8 duyệt; Đ18 k3 1 từ chối). Không tính vào tỉ lệ trên.
+
 ### 10.3 Cổng chọn lát 2 tỷ / 80 tỷ — giữ thước đo đã định trước
 
 Thước đo và ngưỡng chốt ngày 23/11, trước khi có dữ liệu (`LAT_TNDN.md` §5): số **nghĩa vụ** có kết luận khác nhau giữa hồ sơ 2 tỷ và 80 tỷ; bằng 0 thì "lát chọn sai, phải chọn lại".

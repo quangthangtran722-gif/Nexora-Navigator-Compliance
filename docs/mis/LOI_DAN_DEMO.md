@@ -9,6 +9,13 @@
 5. "Và đây là một chỗ hệ vẫn kết luận thiếu căn cứ: 'Nộp dần tiền thuế nợ: áp dụng'. Luật chỉ cho nộp dần khi có nợ thuế, có đề nghị và có bảo lãnh. Người duyệt đã xác nhận mục này là 'chung' và nó bị khóa. Hệ giữ được vết của quyết định đó, nhưng chưa có đường
    sửa nó một cách có vết. Chúng tôi để nguyên, không sửa thẳng cơ sở dữ liệu."
 
+**Câu dẫn từ người hành nghề (thêm 8/12):** một kế toán ngoài nhóm, sau khi duyệt thư viện ngày 7/12, viết nguyên văn:
+> "Việc gán mã C6 để hệ thống trả về trạng thái cần bổ sung thông tin là giải pháp an toàn pháp lý để không kết luận sai."
+
+- **Nói được:** "Một kế toán đang hành nghề, sau khi duyệt thư viện, nhận xét lựa chọn trả 'cần bổ sung' thay vì kết luận là an toàn về pháp lý."
+- **Không nói:** "chuyên gia xác nhận hệ thống đúng", "kế toán kiểm kết luận của hệ". Câu này nói về **một lựa chọn thiết kế**, không về độ đúng của kết luận nào; một người; người đó chưa xem kết luận S9 nào.
+- **Trước khi đọc:** hỏi người đó có đồng ý cho trích không, và trích có tên hay ẩn danh.
+
 **Chỗ đỡ của từng câu:**
 - Câu 1: `research/baseline/SUMMARY.md` (bản chụp prod 09/11).
 - Câu 2: mô phỏng trên 35 mục. Dùng 24/35, **không** dùng 16/20 (20 mục do trợ lý chọn, cố ý lấy nhiều mục "cần bổ sung").
