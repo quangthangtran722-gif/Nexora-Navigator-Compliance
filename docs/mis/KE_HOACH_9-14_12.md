@@ -4,6 +4,34 @@
 > Việc không có trong file này thì không làm. Ngọc làm lại UI/UX trong một phiên Claude Code riêng, trên nhánh riêng.
 > File này thay §0.5 của `PLAN.md` cho giai đoạn 9–14/12; cổng cứng ở `PLAN.md` §0.5 vẫn giữ nguyên.
 
+## 0. Trạng thái cuối ngày 9/12 (đọc mục này trước khi làm tiếp)
+
+**Đã xong (mọi commit đã push lên `mis/rebuild`, đầu nhánh `59ec7e4` trước commit trạng thái này):**
+
+| Việc | Commit | Bằng chứng / ghi chú |
+|---|---|---|
+| Đổi email tác giả 4 commit tài liệu sang noreply GitHub (push bị chặn do email privacy); repo này đặt `user.email` noreply cục bộ | `385867b`…`8dc7318` | Ngọc tách nhánh từ `8dc7318` trở đi |
+| Bước 2 — chụp S9 trước khi siết | `21c1903` | `research/s9-siet/truoc.json` |
+| Bước 2 — siết điều kiện rỗng nghĩa + bảng trước / sau | `c8d5ec1` | `research/s9-siet/BANG_TRUOC_SAU.md`; 5 mục 108 áp dụng → cần bổ sung; hồ sơ để trống loại hình: 5 mục "chung" → áp dụng (chủ repo giữ); TNDN không đổi |
+| Danh sách phiên bước 3 + Đ48 k6 không sửa được bằng cơ chế cũ | `c1cf6e3` | `docs/mis/PHIEN_BUOC_3.md` mục A, B |
+| Q17 Điều 8 đọc ngược nghĩa; tiêu đề Điều có sẵn (`van_ban_chunks.tieu_de`); đoạn gửi Ngọc | `02ceebc` | `DANH_SACH_PHAT_HIEN.md` §8; `PHIEN_BUOC_3.md` mục C |
+| Màn `/canh` (thêm cạnh, duyệt / từ chối cạnh riêng, sửa cạnh LLM) | `8d966ba` | `supabase/tests/buoc3_canh_kiem_thu.sql` 17/17 trên cụm local; `next build` đạt. **Chưa bấm thử trên trình duyệt** |
+| Migration 012 (điều kiện thêm tay) + form trên `/canh` | `afc3af5` | `supabase/tests/012_kiem_thu.sql` 20/20 local; hồi quy 7 file 175 ca; 115/115 test code. **CHƯA ÁP MIS** |
+| Thứ tự thao tác cuối cho phiên 11/12 (gửi HA) + câu kiểm sau khi áp 012 | `59ec7e4` | `PHIEN_BUOC_3.md` mục D |
+| Bước 5 — kiểm lỗ hổng trước khi nâng | (không commit) | `npm audit` 9/12: 7 advisory `next`, đều `<= 16.4.4`. API advisory bulk của npm: **0** advisory cho 16.4.5 và 16.4.6. Chủ repo chọn 16.4.6 |
+
+**Chủ repo làm trước phiên 11/12:** áp `012_dieu_kien_them_tay.sql` lên MIS (SQL Editor), chạy câu kiểm cuối `PHIEN_BUOC_3.md` mục D (phải ra `t | t | t | t`); bấm thử `/canh` trên preview theo checklist **chỉ đọc**
+(Network chỉ có GET; không bấm 5 nút ghi: "Thêm cạnh (chờ duyệt)", "Thêm điều kiện (chờ duyệt)", "Lưu sửa", "Duyệt cạnh", "Từ chối cạnh"); gửi Ngọc đoạn ở `PHIEN_BUOC_3.md` mục C.
+
+**Việc tiếp theo của trợ lý (10/12):**
+
+1. Bước 5: nâng Next.js 16.4.2 → 16.4.6, chạy lại audit trên bản đã cài, `npm test`, `next build`; test hỏng thì báo trước khi sửa.
+2. Gói bằng chứng b, c, e, f, g (mục 2). Lưu ý b: đếm "đề xuất LLM giữ / sửa / loại" phải lọc `pipeline_run_id is not null` (entity thêm tay 012 không phải đề xuất).
+3. Sau phiên 11/12: chạy `siet-s9.mjs` nhãn `buoc3`, đối chiếu bốn điều cổng cứng (mục D bước 4).
+
+**Còn chờ chủ repo / người khác:** hồ sơ doanh nghiệp thật (chờ HA, chờ doanh nghiệp đồng ý); quyết Đ10 k1 có dùng 012 không (trong phiên); đồng ý trích dẫn của kế toán; xác nhận 27/12 với môn;
+Ngọc merge trước 13/12.
+
 ## 1. Thứ tự việc (hạn 12/12)
 
 | # | Việc | Giờ ước | Ai | Xong khi |
@@ -12,7 +40,7 @@
 | 2 | **Màn tạo cạnh** (bác bỏ / thay thế), danh sách cạnh chờ duyệt + duyệt / từ chối, đường "một người sửa cạnh LLM, người kia từ chối". Thử trên cụm local với hai tài khoản, rồi push. **Không dùng script** (chủ repo 8/12: "dùng script là lần thứ ba" mất dấu vết người thực hiện) | 8 | Trợ lý | Thử local đủ các đường; push |
 | 3 | **Danh sách mục cho phiên bước 3 với Huyền Anh** (dự kiến 11–12/12): hai cạnh bác bỏ Đ18 k4 → Đ10 k2, k3; loại cạnh X1 nối nhầm Đ18 k4 → chủ thể "kê khai" (sửa rồi từ chối, không xóa); ngưỡng "không quá 03 tỷ" (C1, `den_3_ty`); điều kiện "ưu đãi thuế suất quy định tại Điều 13" của Đ10 k1 (C6); chủ thể Đ18 k1 (C6); Đ18 k4. Mỗi mục kèm nguyên văn, thao tác, kết quả S9 dự kiến | 1 | Trợ lý soạn; chủ repo tạo, HA duyệt | Bốn điều của cổng cứng đều đúng |
 | 4 | **Hồ sơ doanh nghiệp thật** (thay hồ sơ 0003 làm hồ sơ demo): nhập qua form → bật 108 và 113 (**chủ repo có mặt và bật**; không bật 113 trước khi có hai cạnh bác bỏ) → chạy S9 → **đóng băng**, file kết quả ẩn danh; script kiểm đóng băng (§4); **dòng "thư viện chưa có quy định cho lĩnh vực…"** (phần tính: hàm thuần + test; Ngọc đặt chữ lên màn) | 3 + 1,5 | Cả hai | File đóng băng đã commit; script kiểm chạy xanh; dòng lĩnh vực hiện đúng |
-| 5 | Next.js 16.4.2 → 16.4.5 (test hỏng thì báo trước khi sửa) | 1–2 | Trợ lý | Build + test xanh |
+| 5 | Next.js 16.4.2 → **16.4.6** (chủ repo chọn 9/12; test hỏng thì báo trước khi sửa). Ba lỗ hổng của công cụ dev (cross-spawn, body-parser, systeminformation — qua eslint, shadcn CLI): **để nguyên** | 1–2 | Trợ lý | Build + test xanh; audit không còn advisory của `next` |
 | | **Cộng** | **17,5–18,5** | | |
 
 **Thêm 9/12 (chủ repo duyệt):** migration 012 điều kiện thêm tay qua màn duyệt (Đ48 k6; Đ10 k1 chờ quyết), +3 giờ, làm sau màn tạo cạnh. Thứ tự: màn tạo cạnh → 012 → gói bằng chứng b, c, e, f, g.
