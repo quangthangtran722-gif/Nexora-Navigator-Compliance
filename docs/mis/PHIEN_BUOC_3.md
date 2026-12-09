@@ -57,19 +57,56 @@ Kiểm trên MIS 9/12 (chỉ đọc): cả 30 mục kết luận đã duyệt n�
 
 Cả 8 mục Đ8 đang "áp dụng" ở mọi hồ sơ: danh sách ở `research/bao-cao/DANH_SACH_PHAT_HIEN.md` §8 (Q17). Kiểm hồi quy 13/12 thêm: tiêu đề Điều hiện đúng cho Đ8.
 
-## D. Màn cạnh `/canh` (xong 9/12) và thứ tự thao tác
+## D. Thứ tự thao tác cuối cùng cho phiên 11/12 (gửi HA)
 
-Màn: Kiểm duyệt văn bản hoặc Thư viện pháp lý → liên kết "Cạnh điều kiện và ngoại lệ". Chỉ dùng đường ghi CSDL đã có (008); thử trên cụm local: `supabase/tests/buoc3_canh_kiem_thu.sql`, 17/17 ca.
+Hai vai, **không đổi vai giữa chừng**: **chủ repo = người tạo** (sửa cạnh X1, thêm cạnh, thêm điều kiện tay); **HA = người duyệt** (phân loại, duyệt, từ chối). CSDL chặn người
+tạo / người sửa tự duyệt (008, 012). **HA không sửa cạnh nào** (ca 17 của `buoc3_canh_kiem_thu.sql`: HA sửa cạnh chủ repo tạo thì không ai trong hai người duyệt được nữa).
+Cạnh sai → HA từ chối, chủ repo tạo lại. Hai màn: **Kiểm duyệt văn bản** (entity) và **`/canh`** (cạnh, điều kiện tay; liên kết ở đầu trang Kiểm duyệt).
 
-**Hai cạnh bác bỏ Đ18 k4** (chủ repo tạo, HA duyệt): loại "Ngoại lệ bác bỏ", đích = mức 15% (Đ10 k2) rồi mức 17% (Đ10 k3), nguồn = Đ18 k4, căn cứ chép nguyên văn từ Đ18 k4
-(màn chặn nút nếu căn cứ không khớp chunk Đ18). Ngay khi cạnh **chờ duyệt**, S9 đã không còn ra "áp dụng" cho 15% / 17% (ngoại lệ chưa xác nhận → cần bổ sung; ca 04).
-HA duyệt cạnh **sau khi** Đ18 k4 đã được xử lý (ca 07: nguồn còn chờ → CSDL chặn).
+**0. Trước phiên (chủ repo, một mình):** áp `supabase/migrations/012_dieu_kien_them_tay.sql` lên MIS (SQL Editor, dán nguyên file) rồi chạy câu kiểm ở cuối mục này; mở bản preview mới nhất.
 
-**Cạnh X1 nối nhầm Đ18 k4 → chủ thể "kê khai" (Đ18 k1) — THỨ TỰ BẮT BUỘC:**
-1. Chủ repo **sửa** cạnh X1 trên màn (mục "Cạnh hệ thống đề xuất"): thay căn cứ đang có "..." bằng nguyên văn Đ18 k4. Cạnh chuyển sang "chờ duyệt riêng", ghi người sửa = chủ repo.
-   **Phải làm TRƯỚC khi ai duyệt Đ18 k4**: duyệt Đ18 k4 khi cạnh X1 chưa bị sửa thì cạnh được duyệt kèm (008), không gỡ được (cổng cứng điều 2).
-2. HA xử lý chủ thể Đ18 k1 (C6, cổng cứng điều 3) và Đ18 k4.
-3. HA **từ chối** cạnh X1, ghi chú lý do (ca 12). Không xóa.
+**1. Chủ repo — trên `/canh`, theo đúng thứ tự:**
 
-**Lưu ý do kiểm thử tìm ra (ca 17):** người duyệt không được là người tạo **và** không được là người sửa cuối. Nếu HA sửa một cạnh chủ repo tạo thì **không ai trong hai người** duyệt được cạnh đó
-(cần người thứ ba). Trong phiên: HA không sửa cạnh; cạnh sai thì HA **từ chối** và chủ repo tạo lại.
+| # | Thao tác | Ở đâu trên màn | Vì sao phải trước |
+|---|---|---|---|
+| 1a | **Sửa cạnh X1** Đ18 k4 → chủ thể Đ18 k1 ("Doanh nghiệp thực hiện chế độ kế toán, hóa đơn, chứng từ và nộp thuế theo kê khai"): thay căn cứ đang có "..." bằng nguyên văn Đ18 k4, giữ nguyên đích, "Lưu sửa" | "Cạnh hệ thống đề xuất", lọc văn bản 113 | Nếu Đ18 k4 được duyệt khi X1 chưa bị sửa, X1 được duyệt kèm và không gỡ được (cổng cứng điều 2) |
+| 1b | **Thêm cạnh bác bỏ** nguồn Đ18 k4 → đích "Mức thuế suất 15%" (Đ10 k2); căn cứ: nguyên văn Đ18 k4 | "Thêm cạnh", loại "Ngoại lệ bác bỏ" | Có cạnh (kể cả chờ duyệt) thì S9 thôi ra "áp dụng" 15% (cổng cứng điều 1) |
+| 1c | Như 1b, đích "Mức thuế suất 17%" (Đ10 k3) | như trên | như trên |
+| 1d | **Thêm điều kiện tay** Luật 108, phần Điều 48, điều khoản "Điều 48, khoản 6", tên "Điều kiện nộp dần: đề nghị của người nộp thuế và bảo lãnh của tổ chức tín dụng", trích dẫn: "Việc nộp dần tiền thuế nợ được thủ trưởng cơ quan quản lý thuế xem xét trên cơ sở đề nghị của người nộp thuế và phải có bảo lãnh của tổ chức tín dụng." | "Thêm điều kiện bằng tay", lọc văn bản 108 | Mục A |
+| 1e | **Thêm cạnh điều kiện** nguồn = điều kiện vừa thêm (1d) → đích "Nộp dần tiền thuế nợ" (Đ48 k6); căn cứ: cùng câu trích ở 1d | "Thêm cạnh", loại "Điều kiện của nghĩa vụ" | Nguồn còn chờ vẫn thêm được; HA duyệt cạnh ở bước 3 |
+| 1f | *(Chỉ nếu chủ repo và HA quyết dùng 012 cho Đ10 k1 "Đăng ký thuế lần đầu", mục B)*: thêm điều kiện tay từ phần Điều 10 của Luật 108, trích nguyên văn k2, rồi cạnh điều kiện → "Đăng ký thuế lần đầu" | như 1d, 1e | Quyết **trong phiên, trước khi làm**; không làm thì mục này giữ "áp dụng" |
+
+**2. HA — trên màn Kiểm duyệt văn bản:**
+
+| # | Mục (văn bản, điều khoản) | Thao tác |
+|---|---|---|
+| 2a | 113 Đ10 k2 "Ngưỡng doanh thu không quá 03 tỷ đồng/năm" | Mã **C1**; điều kiện máy đọc `khoang_doanh_thu_ky_truoc` = "≤ 3 tỷ" (`den_3_ty`); Duyệt. **Mục duy nhất làm thước đo phụ của cổng 2 tỷ / 80 tỷ (mức thuế khác nhau) khác 0** |
+| 2b | 113 Đ10 k1 "Điều kiện ưu đãi thuế suất quy định tại Điều 13" | Mã **C6**; Duyệt (cổng cứng điều 4) |
+| 2c | 113 Đ18 k1 chủ thể "Doanh nghiệp thực hiện chế độ kế toán, hóa đơn, chứng từ và nộp thuế theo kê khai" | Mã **C6**; Duyệt (cổng cứng điều 3) |
+| 2d | 113 Đ18 k4 "Không áp dụng ưu đãi thuế cho doanh nghiệp…" | **Chỉ sau khi 1a xong.** Phạm vi "có điều kiện"; Duyệt |
+| 2e | 108 Đ48 k6 điều kiện thêm tay (1d) — hiện lại ở tab Điều 48 | Mã **C6**, trường ngoài từ điển: "có tiền thuế nợ; được chấp nhận nộp dần"; Duyệt. (Chủ repo bấm sẽ bị chặn: người thêm không tự duyệt) |
+| 2f | *(nếu có 1f)* điều kiện tay Đ10 k1 | Phân loại theo quyết định trong phiên; Duyệt |
+
+Không đụng các mục khác đang chờ (Đ10 k4 a ×2, phần còn lại của Đ18, Đ11 k2 a, Đ13 a2): để chờ là an toàn (S9 coi là thư viện chưa đủ).
+
+**3. HA — trên `/canh`, mục "Cạnh chờ duyệt riêng":**
+
+| # | Cạnh | Quyết định |
+|---|---|---|
+| 3a | X1 (đã sửa ở 1a) Đ18 k4 → chủ thể Đ18 k1 | **Từ chối**, ghi chú "Đ18 k4 không áp dụng cho chủ thể kê khai; X1 nối nhầm" |
+| 3b, 3c | Hai cạnh bác bỏ 1b, 1c | **Duyệt** (cần 2d xong) |
+| 3d | Cạnh điều kiện 1e → Đ48 k6 | **Duyệt** (cần 2e xong) |
+| 3e | *(nếu có 1f)* | **Duyệt** |
+
+**4. Trợ lý — sau phiên, chỉ đọc:** chạy lại `scripts/research/siet-s9.mjs` (thêm nhãn `buoc3`), đối chiếu bốn điều cổng cứng và các kết quả dự kiến:
+15%, 17% → cần bổ sung ở mọi hồ sơ (ngoại lệ Đ18 k4 chưa xác định); 15% khác nhau giữa 2 tỷ và 80 tỷ (thước đo phụ = 1); 20% → cần bổ sung (cần chuyên môn);
+Đ48 k6 → cần bổ sung (cần chuyên môn). Báo chủ repo "đủ bốn điều" hoặc chỉ ra điều nào chưa. **Chủ repo** bật 108 và 113 ở bước 4, không phải trợ lý.
+
+**Câu kiểm sau khi áp 012 (SQL Editor, chỉ đọc), phải ra `t | t | t | t`:**
+
+```sql
+select exists (select 1 from information_schema.columns where table_name = 'entities' and column_name = 'nguoi_tao_id'),
+       (select is_nullable = 'YES' from information_schema.columns where table_name = 'entities' and column_name = 'pipeline_run_id'),
+       (select count(*) = 3 from pg_trigger where tgname in ('entities_truoc_khi_them', 'entities_mo_lai_chunk', 'entities_bon_mat')),
+       not exists (select 1 from public.entities where pipeline_run_id is null);
+```
