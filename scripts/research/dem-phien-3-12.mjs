@@ -2,6 +2,9 @@
 // quyết. Danh sách hướng dẫn khóa và commit TRƯỚC phiên (research/lat-tndn/huong-dan-3-12.json). CHỈ ĐỌC MIS qua REST.
 // Dùng: node scripts/research/dem-phien-3-12.mjs --khoa   # trước phiên, một lần: ghi danh sách
 //       node scripts/research/dem-phien-3-12.mjs          # sau phiên: research/lat-tndn/phien-3-12.json
+//       node scripts/research/dem-phien-3-12.mjs --in     # giữa chừng: chỉ in, không ghi file
+// Từ 7/12 đếm BA nhóm: theo hướng dẫn (7, khóa trước phiên), phân tích khai sau (4, research/lat-tndn/huong-dan-3-12-bo-sung.json),
+// tự quyết (25 − 4 = 21). File khóa không sửa; nhóm khai sau chỉ bớt mục khỏi nhóm tự quyết.
 // Hai nhóm khác nhau về loại mục (nhóm hướng dẫn là các mục đã biết có lỗi) và nhóm tự quyết không có đáp án đúng để so. Chênh lệch giữa
 // hai nhóm KHÔNG đo năng lực người duyệt; chỉ mô tả phiên.
 import { createClient } from "@supabase/supabase-js";
@@ -9,6 +12,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const DS = "research/lat-tndn/huong-dan-3-12.json";
 const RA = "research/lat-tndn/phien-3-12.json";
+const BS = "research/lat-tndn/huong-dan-3-12-bo-sung.json";
 const env = Object.fromEntries(readFileSync(".env.mis.local", "utf8").split(/\r?\n/).map((l) => l.match(/^([A-Z_]+)=(.*)$/)).filter(Boolean)
   .map((m) => [m[1], m[2].trim().replace(/^"|"$/g, "")]));
 if (!env.MIS_SUPABASE_URL?.includes("sttopelrdxvyszfvvcrn")) throw new Error("MIS_SUPABASE_URL không phải project MIS — dừng");
@@ -46,6 +50,8 @@ if (process.argv.includes("--khoa")) {
 }
 
 const khoa = JSON.parse(readFileSync(DS, "utf8"));
+const khaiSau = JSON.parse(readFileSync(BS, "utf8")).phan_tich_khai_sau.ids;
+if (!khaiSau.every((id) => khoa.tu_quyet.includes(id))) throw new Error("mục khai sau phải nằm trong nhóm tự quyết đã khóa");
 const theoId = new Map(ents.map((e) => [e.id, e]));
 const dem = (ids) => {
   const xs = ids.map((id) => theoId.get(id));
@@ -54,13 +60,32 @@ const dem = (ids) => {
   const n = (t) => xs.filter((e) => e.trang_thai_duyet === t).length;
   return { tong: xs.length, duyet: n("da_duyet"), tu_choi: n("tu_choi"), bo_qua: n("cho_duyet"), nhom_tu_choi: nhom };
 };
+// Ai bấm, ngày nào (giờ VN), theo nhóm. Bí danh theo thứ tự lượt duyệt đầu tiên trên MIS; không ghi id tài khoản.
+async function aiBam() {
+  const all = await q(db.from("approvals").select("entity_id, nguoi_duyet_id, created_at").order("created_at").limit(5000));
+  const biDanh = new Map();
+  for (const a of all) if (!biDanh.has(a.nguoi_duyet_id)) biDanh.set(a.nguoi_duyet_id, `nguoi_${biDanh.size + 1}`);
+  const nhomCua = (id) => khoa.huong_dan.some((h) => h.id === id) ? "theo_huong_dan" : khaiSau.includes(id) ? "phan_tich_khai_sau"
+    : khoa.tu_quyet.includes(id) ? "tu_quyet" : null;
+  const out = {};
+  for (const a of all) {
+    const n = a.entity_id && nhomCua(a.entity_id);
+    if (!n) continue;
+    const k = `${biDanh.get(a.nguoi_duyet_id)} ${new Date(Date.parse(a.created_at) + 7 * 3600e3).toISOString().slice(0, 10)} ${n}`;
+    out[k] = (out[k] ?? 0) + 1;
+  }
+  return out;
+}
 const lech = khoa.huong_dan.filter((h) => Object.entries(h.mong_doi).some(([k, v]) => theoId.get(h.id)[k] !== v))
   .map((h) => ({ dieu_khoan: h.dieu_khoan, ten_entity: h.ten_entity, mong_doi: h.mong_doi, thuc_te: Object.fromEntries(Object.keys(h.mong_doi).map((k) => [k, theoId.get(h.id)[k]])) }));
 const ra = {
   dem_luc: new Date().toISOString(),
   theo_huong_dan: { ...dem(khoa.huong_dan.map((h) => h.id)), bam_dung_huong_dan: khoa.huong_dan.length - lech.length, lech },
-  tu_quyet: dem(khoa.tu_quyet),
+  phan_tich_khai_sau: { ...dem(khaiSau), ghi_chu: "người duyệt tự khai 7/12; nội dung phân tích chưa lưu; không kiểm được có bấm đúng phân tích không" },
+  tu_quyet: dem(khoa.tu_quyet.filter((id) => !khaiSau.includes(id))),
+  khong_doc_lap: khoa.huong_dan.length + khaiSau.length,
+  ai_bam_luc_nao: await aiBam(),
   giu_lai: { tong: khoa.giu_lai, da_bi_xu_ly: ents.filter((e) => GIU(e) && e.trang_thai_duyet !== "cho_duyet").length },
 };
-writeFileSync(RA, JSON.stringify(ra, null, 1) + "\n");
+if (!process.argv.includes("--in")) writeFileSync(RA, JSON.stringify(ra, null, 1) + "\n");
 console.log(JSON.stringify(ra, null, 1));

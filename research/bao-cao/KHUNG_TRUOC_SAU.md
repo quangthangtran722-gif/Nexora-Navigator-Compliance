@@ -328,6 +328,27 @@ vào bộ câu hỏi.
 phán đoán độc lập của người duyệt. Danh sách khóa trước phiên: `research/lat-tndn/huong-dan-3-12.json` (**7** theo hướng dẫn, **25** tự quyết, 25 giữ lại); đếm bằng
 `scripts/research/dem-phien-3-12.mjs`. Hai con số này **mô tả** phiên, không đo năng lực: hai nhóm khác nhau về loại mục, và nhóm tự quyết không có đáp án đúng để so.
 
+- **Xếp lại 7/12, sau phiên đầu:** chủ repo tự khai đã nhận **phân tích cụ thể** từ một trợ lý cho 4 mục Điều 11 khoản 2 (hai chủ thể, hai đối tượng). 4 mục ra khỏi nhóm tự quyết, thành nhóm
+  thứ ba "phân tích khai sau" (`research/lat-tndn/huong-dan-3-12-bo-sung.json`). Số đếm: **7 theo hướng dẫn + 4 khai sau = 11 không độc lập; 21 tự quyết**. Danh sách khóa 2/12 không sửa.
+- **Khác 7 mục theo hướng dẫn:** nội dung phân tích chưa lưu và không có trong nhật ký phiên Claude Code ngày 3/12 (phiên đó từ chối chỉ từng mục), nên không kiểm được người bấm có làm theo nó không.
+  Chỉ báo số đếm.
+- **Còn trong nhóm tự quyết, có ghi chú:** Điều 3 khoản 2 a, b, c (chủ repo khai: chỉ được chỉ chỗ đọc, không nhận đáp án); chủ thể "Doanh nghiệp" Điều 16 khoản 2 (tin của trợ lý 3/12 có nêu tên mục,
+  không có đáp án).
+- **Ai bấm:** 7 mục theo hướng dẫn do người duyệt thứ hai bấm (3/12, 09:52–09:55); Điều 3 khoản 2 do chủ repo bấm (3/12, 12:04–12:07). Hệ chỉ lưu người bấm; mục bàn chung không tách được.
+
+**(f) Lượt TNDN không có số thời gian mỗi quyết định so được với lượt 17/11. Không báo M1 cho lượt này.**
+
+Phiên bị cắt làm hai (3/12 và từ 7/12, cách 4 ngày) **không phải lý do chính**. Lượt này vốn đã không so được, và không có phép so nào được đặt trước cho nó (M1 ở §3 chỉ định nghĩa cho cùng 70 entity
+Luật 108, lượt trước và lượt sau; E1–E6 ở §10 không có thời gian):
+
+- **Khác đầu vào:** văn bản khác (TNDN, không phải Luật 108), tập mục khác, tỉ lệ loại mục khác.
+- **11/32 mục không độc lập** (mục c): thời gian của chúng gồm việc đọc hướng dẫn hoặc phân tích, hoặc không gồm, tùy lúc hỏi.
+- **Hai người bấm**, mỗi người một phần khác nhau; lượt 17/11 một người.
+- **Cắt hai phiên:** quy tắc M1 bỏ khoảng trên 10 phút, nên khoảng 4 ngày tự bị loại, không làm sai số. Nhưng mỗi phiên mất khoảng đầu tiên, và phiên sau có thời gian làm quen lại không tách được.
+- **n rất nhỏ:** sau phiên 3/12 chỉ có 6 khoảng (người duyệt thứ hai, đều là mục theo hướng dẫn) và 2 khoảng (chủ repo).
+
+**Được phép viết:** "Lượt TNDN không đo thời gian duyệt so với lượt trước." **Không được viết:** bất kỳ trung vị, p90 hay "nhanh hơn / chậm hơn" nào của lượt TNDN đặt cạnh 19,8 giây.
+
 **(d) Nới một quy định hẹp thành câu rộng: thấy ở người và ở công cụ của nhóm, không thấy ở pipeline LLM.**
 
 - Người: tóm tắt Đ18 k3 (mục b).

@@ -110,7 +110,7 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 | # | Việc | Ai | Xong khi |
 |---|---|---|---|
 | 0 | Áp migration 011 — **xong 2/12** | Chủ repo | 16 dòng kiểm đều true: **16/16, chủ repo báo** |
-| 1 | Phiên duyệt 16 đơn vị / 32 entity (3/12), theo `HUONG_DAN_DUYET_3_12.md`; đếm hai nhóm | Chủ repo, Huyền Anh; trợ lý đếm | `research/lat-tndn/phien-3-12.json` |
+| 1 | Phiên duyệt 16 đơn vị / 32 entity, theo `HUONG_DAN_DUYET_3_12.md`; đếm **ba** nhóm (từ 7/12). **3/12: xong 10/32** (7 theo hướng dẫn, 3 Điều 3). **3–6/12: không có việc nào xong**, kể cả phía trợ lý (bước 2–5 chờ phiên này). Tiếp tục 7/12: 22 mục | Chủ repo, Huyền Anh; trợ lý đếm | `research/lat-tndn/phien-3-12.json` |
 | 2 | **Siết S9** cho điều kiện nhận mọi lựa chọn. **Trước khi siết:** chạy và commit trạng thái 5 mục Luật 108 (Đ10 k1 ×4, Đ10 k2) | Trợ lý | Test xanh; bảng trước / sau đã commit |
 | 3 | Thao tác tạo cạnh và sửa / từ chối cạnh trên màn duyệt; duyệt Đ10, Đ18 k1, k4; tạo và duyệt cạnh bác bỏ; loại cạnh X1 nối nhầm → **qua cổng cứng** | Trợ lý làm màn; chủ repo tạo, Huyền Anh duyệt | Bốn điều ở cổng đều đúng |
 | 4 | Khai doanh thu cho hồ sơ demo qua form; bật 108 và TNDN (**không bật trước bước này**: quét là ghi vào hồ sơ; trợ lý nhắn khi tới bước, chủ repo có mặt và bật); chạy S9; **đóng băng kết luận, commit**; làm **dòng "lĩnh vực chưa có trong thư viện"** (đặc tả dưới bảng) | Cả hai | File kết luận đã commit; dòng hiện đúng trên hồ sơ demo |

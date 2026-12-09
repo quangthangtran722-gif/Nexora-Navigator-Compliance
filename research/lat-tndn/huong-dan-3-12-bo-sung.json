@@ -1,0 +1,32 @@
+{
+ "ghi_luc": "2026-12-07",
+ "vi_sao": "Danh sách huong-dan-3-12.json khóa 2/12, TRƯỚC phiên, không sửa. File này ghi những gì biết SAU phiên: người duyệt tự khai 7/12 là đã nhận phân tích cụ thể từ một trợ lý cho 4 mục, nên 4 mục đó ra khỏi nhóm tự quyết. Xếp lại chỉ theo một chiều (bớt mục tính là độc lập), không chiều ngược lại.",
+ "phan_tich_khai_sau": {
+  "nguon": "Chủ repo tự khai 7/12: ngày 3/12 hỏi trợ lý về 4 mục ở Điều 11 khoản 2 và nhận phân tích cụ thể, không chỉ cách thao tác. Nhật ký phiên Claude Code ngày 3/12 không có phân tích này (phiên đó từ chối chỉ từng mục), nên phân tích đến từ một phiên hoặc công cụ khác. Nội dung phân tích chưa được lưu.",
+  "he_qua": "Không kiểm được người bấm có làm đúng phân tích không (khác 7 mục theo hướng dẫn, vốn có đáp án khóa trước). Chỉ báo số đếm.",
+  "ids": [
+   "55737a2a-a31a-4d57-b523-dad40db7dbed",
+   "dc78f714-f616-456d-88cc-f69cdc899d8b",
+   "d50fc94a-1306-44c4-a57d-c3922df56086",
+   "c82e3110-8725-468f-9b01-32480cfee802"
+  ],
+  "ten": [
+   "Điều 11, khoản 2, điểm a · chu_the · Doanh nghiệp",
+   "Điều 11, khoản 2, điểm a · doi_tuong · Doanh thu",
+   "Điều 11, khoản 2, điểm c · chu_the · Hợp tác xã, liên hiệp hợp tác xã, đơn vị sự nghiệp và tổ chức khác",
+   "Điều 11, khoản 2, điểm c · doi_tuong · Thu nhập chịu thuế thu nhập doanh nghiệp"
+  ]
+ },
+ "van_tu_quyet_nhung_co_ghi_chu": [
+  {
+   "ids": ["7bdc1c7d-bc00-49c2-a9ff-0715923a7b71", "775a7640-9328-4b5b-b3f4-381f10e17d6b", "2fc12816-b3e1-43aa-a988-1416226793be"],
+   "muc": "Điều 3, khoản 2, điểm a, b, c",
+   "ghi_chu": "Chủ repo tự khai 7/12: chỉ được chỉ chỗ để tự đọc, không nhận đáp án. Giữ ở nhóm tự quyết."
+  },
+  {
+   "ids": ["d5de5855-8138-4f8a-a8df-722909753a75"],
+   "muc": "Điều 16, khoản 2 · chu_the · Doanh nghiệp",
+   "ghi_chu": "Tin của trợ lý 3/12 (Claude Code) có câu: 'Chủ thể \"Doanh nghiệp\" ở Đ11 và Đ16 không nằm trong danh sách này, đừng tự động bấm theo Đ5 và Đ7.' Không có đáp án, nhưng có nêu tên mục. Giữ ở nhóm tự quyết; chủ repo quyết có xếp lại không."
+  }
+ ]
+}
