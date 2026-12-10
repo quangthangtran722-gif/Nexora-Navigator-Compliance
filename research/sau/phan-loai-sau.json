@@ -1,5 +1,5 @@
 {
- "chay_luc": "2026-11-21T09:39:59.418Z",
+ "chay_luc": "2026-12-10T07:19:47.229Z",
  "so_entity": 70,
  "con_cho_duyet": 0,
  "dem": {
@@ -453,5 +453,16 @@
    "ghi_chu": null
   }
  ],
- "c6_ngoai_tu_dien": null
+ "c6_ngoai_tu_dien": {
+  "108/2025/QH15": {
+   "c6": 4,
+   "ngoai_tu_dien": 0,
+   "truong": {}
+  },
+  "113/VBHN-VPQH": {
+   "c6": 3,
+   "ngoai_tu_dien": 0,
+   "truong": {}
+  }
+ }
 }

@@ -1,6 +1,6 @@
 # Lượt sau — điều kiện rỗng nghĩa, từ chối theo mã nhóm, Điều 8
 
-Chạy: 2026-11-21T09:39:59.418Z. 70 entity; đã duyệt 34; từ chối 36; còn chờ 0.
+Chạy: 2026-12-10T07:19:47.229Z. 70 entity; đã duyệt 34; từ chối 36; còn chờ 0.
 
 
 ## Điều kiện rỗng nghĩa (PHAM_VI_VA_PHUONG_PHAP §2.6)
@@ -42,7 +42,10 @@ Nhóm đếm theo bảng ngoại lệ `NGOAI_LE_MA` khi có (ghi chú đã khóa
 
 ## C6 vì cần trường ngoài từ điển hồ sơ (nhật ký thiết kế #19)
 
-- Chưa đo: cột `entities.truong_ngoai_tu_dien` có từ migration 010 (HS0). Không suy từ ghi chú tự do.
+| Văn bản | C6 đã duyệt | Trong đó cần trường ngoài từ điển | Trường cần |
+|---|---|---|---|
+| 108/2025/QH15 | 4 | 0 |  |
+| 113/VBHN-VPQH | 3 | 0 |  |
 
 ## Điều 8 — lượt sau (13 entity)
 

@@ -31,10 +31,11 @@ if (!["truoc", "sau"].includes(nguon)) { console.error("Dùng: --nguon truoc|sau
 const deXuat = docDeXuat();
 const ids = new Set(deXuat.map((e) => e.id));
 if (nguon === "sau") {
-  // Đề xuất gốc trong file phải khớp DB (pipeline_runs.output không đổi)
+  // Đề xuất gốc trong file phải khớp DB (pipeline_runs.output không đổi). Chỉ xét đúng các entity trong file: từ 2/12 DB có thêm
+  // đề xuất của VBHN 113, nên không so tổng số (bản cũ so db.size với số trong file → dừng nhầm từ khi có 113).
   const db = new Map(deXuatTuMis().map((e) => [e.id, e]));
-  const lech = deXuat.filter((e) => TRUONG_SO.some((k) => (db.get(e.id)?.[k] ?? null) !== (e[k] ?? null)));
-  if (lech.length || db.size !== deXuat.length) { console.error(`Đề xuất gốc trong file lệch DB (${lech.length} entity) — dừng`); process.exit(1); }
+  const lech = deXuat.filter((e) => !db.has(e.id) || TRUONG_SO.some((k) => (db.get(e.id)[k] ?? null) !== (e[k] ?? null)));
+  if (lech.length) { console.error(`Đề xuất gốc trong file lệch DB (${lech.length} entity) — dừng`); process.exit(1); }
 }
 const { entities, approvals } = nguon === "truoc" ? docTruoc(ids) : docSau(ids);
 const hien = new Map(entities.map((e) => [e.id, e]));

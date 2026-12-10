@@ -89,12 +89,14 @@ ${vbs.map((v) => dong(v, bang[v])).join("\n")}
 - Proposals whose original could not be found in \`pipeline_runs.output\`: ${khongGoc} (excluded above).
 - Conditions added by hand under migration 012 (not proposals, excluded): ${bang.ALL.manual_012}.
 
-## Why "edited" is 0 on the new screen
+## Reading "edited"
 
-The new review screen only writes classification fields: every \`updateEntity\` call in \`components/nexora/draft-review.tsx\`,
-\`phan-loai-dieu-kien.tsx\` and \`entity-library.tsx\` sends only pham_vi, ma_dieu_kien, khong_hinh_thuc_hoa, van_ban_dan_chieu,
-ngay_co_hieu_luc or dieu_kien_may_doc. It has no control to rewrite ten_entity / mo_ta / loai_entity, so a proposal is either approved as
-proposed or rejected. "0 edited" is a property of the screen design, not a measurement of proposal quality.
+Neither review screen has a control to rewrite ten_entity / mo_ta / loai_entity (\`research/bao-cao/KHUNG_TRUOC_SAU.md\` §1). On the new
+screen every \`updateEntity\` call (\`components/nexora/draft-review.tsx\`, \`phan-loai-dieu-kien.tsx\`, \`entity-library.tsx\`) sends only
+classification fields. The database still allows a signed-in curator to update these columns directly (column grants in migration 002).
+So "edited" counts changes made by any route, mostly outside the screen. The 9 edits of the old round were made outside the review
+screen and left no trace (finding Đ7, \`research/phat-hien/CAN_THIEP_KHONG_VET.md\` §2). "0 edited" on MIS means no such change
+happened. It does not measure proposal quality.
 
 ## Same 70 Law 108 proposals on the old review screen (pre-intervention, prod snapshot of 20/10/2026)
 
