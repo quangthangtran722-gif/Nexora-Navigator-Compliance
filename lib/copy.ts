@@ -100,7 +100,7 @@ export const COPY = {
 
   /* ---------- Trạng thái rỗng / đang tải / lỗi (mục 5) ---------- */
   state: {
-    noObligations: "Chưa có nghĩa vụ nào cần xác nhận. Nexora sẽ thông báo khi có văn bản mới ảnh hưởng tới công ty bạn.",
+    noObligations: "Chưa có nghĩa vụ nào cần xác nhận.",
     noNotifications: "Bạn đã xem hết thông báo.",
     loading: "Đang tải…",
     matching: "Đang đối chiếu hồ sơ…",
@@ -288,7 +288,7 @@ export const HO_SO = {
     title: "Hồ sơ đã sẵn sàng",
     body: (soVanBan: number, soNghiaVu: number) =>
       `Nexora đã đối chiếu hồ sơ của bạn với ${soVanBan} văn bản đang có hiệu lực và tìm thấy ${soNghiaVu} nghĩa vụ có thể áp dụng.`,
-    chuaCoVanBan: "Thư viện chưa có văn bản đang có hiệu lực để đối chiếu. Hồ sơ đã được lưu — Nexora sẽ thông báo khi có văn bản mới ảnh hưởng tới công ty bạn.",
+    chuaCoVanBan: "Thư viện chưa có văn bản đang có hiệu lực để đối chiếu. Hồ sơ của công ty đã được lưu.",
     chuaDoiChieu: "Hồ sơ đã được lưu nhưng chưa đối chiếu xong. Bạn thử đối chiếu lại sau ít phút.",
     doiChieuLai: "Đối chiếu lại",
     thieuPhong: (n: number) => `${n} nghĩa vụ chưa có phòng ban nhận — nên thêm phòng ban phù hợp hoặc Ban Giám đốc.`,
