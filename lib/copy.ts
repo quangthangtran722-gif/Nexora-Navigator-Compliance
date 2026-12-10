@@ -273,7 +273,7 @@ export const HO_SO = {
   doiChieu: {
     dang: "Đang đối chiếu hồ sơ",
     xong: "Đối chiếu xong",
-    moTa: "Mỗi điều khoản được so với hồ sơ của công ty. Khớp thì giao về phòng ban phụ trách, không khớp thì bỏ qua. Có thể mất tới 1 phút, đừng đóng trang.",
+    moTa: "Mỗi điều khoản được so với hồ sơ của công ty và nhận một trong ba kết luận: áp dụng thì giao về phòng ban phụ trách, không áp dụng thì bỏ qua, chưa đủ căn cứ thì xếp vào cần bổ sung thông tin. Có thể mất tới 1 phút, đừng đóng trang.",
     vanBan: "Văn bản",
     vanBanMacDinh: ["108/2025/QH15", "77/2025/TT-BTC"],
     hoSo: "Hồ sơ công ty",
