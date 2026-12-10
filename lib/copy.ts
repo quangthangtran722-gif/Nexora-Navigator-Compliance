@@ -275,7 +275,7 @@ export const HO_SO = {
     xong: "Đối chiếu xong",
     moTa: "Mỗi điều khoản được so với hồ sơ của công ty và nhận một trong ba kết luận: áp dụng thì giao về phòng ban phụ trách, không áp dụng thì bỏ qua, chưa đủ căn cứ thì xếp vào cần bổ sung thông tin. Có thể mất tới 1 phút, đừng đóng trang.",
     vanBan: "Văn bản",
-    vanBanMacDinh: ["108/2025/QH15", "77/2025/TT-BTC"],
+    vanBanMacDinh: ["108/2025/QH15", "113/VBHN-VPQH"],
     hoSo: "Hồ sơ công ty",
     boLoc: "Điều kiện",
     phongBan: "Phòng ban",
