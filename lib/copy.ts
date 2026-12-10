@@ -307,7 +307,7 @@ export const HO_SO = {
 
 /* ---------- Đăng nhập / đăng ký (brief mục 5.10) ---------- */
 export const AUTH = {
-  tagline: "Biết kịp văn bản pháp luật mới ảnh hưởng tới doanh nghiệp bạn",
+  tagline: "Biết nghĩa vụ pháp luật nào áp dụng cho doanh nghiệp bạn và phòng nào phải làm",
   email: "Email",
   matKhau: "Mật khẩu",
   login: {
