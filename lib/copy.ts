@@ -144,6 +144,27 @@ export const XAC_NHAN = {
   daLuuTraLoi: (ten: string) => `${ten}: đã lưu câu trả lời.`,
 } as const;
 
+/* ---------- "Vì sao áp dụng" — đọc dấu vết kết luận S9 (lib/pipeline/giaiThich.ts) ---------- */
+// Chỉ thuật lại kết luận và điều kiện đã dùng; không câu nào khuyên làm gì.
+export const VI_SAO = {
+  tieuDeKhong: "Vì sao không áp dụng cho công ty bạn",
+  theoDoi: (linhVuc: string) => `Công ty đang theo dõi lĩnh vực ${linhVuc}`,
+  theoDoiChung: "Nghĩa vụ thuộc lĩnh vực công ty đang theo dõi",
+  dapUng: " và hồ sơ đáp ứng các điều kiện bên dưới",
+  coHieuLucTu: (ngay: string) => `Nghĩa vụ có hiệu lực từ ${ngay}.`,
+  seCoHieuLucTu: (ngay: string) => `Nghĩa vụ sẽ có hiệu lực từ ${ngay}.`,
+  ngoaiLinhVuc: (linhVuc: string) => `Nghĩa vụ thuộc lĩnh vực ${linhVuc} mà công ty hiện không theo dõi.`,
+  linhVucKhac: "khác",
+  hetHieuLuc: "Quy định này không còn hiệu lực tại ngày đối chiếu.",
+  dieuKienKhongThoa: "Hồ sơ của công ty không đáp ứng điều kiện của nghĩa vụ này.",
+  biNgoaiLeBacBo: "Hồ sơ đáp ứng điều kiện của nghĩa vụ, nhưng thuộc trường hợp loại trừ dưới đây.",
+  biThayThe: "Hồ sơ thuộc trường hợp văn bản quy định nghĩa vụ khác thay cho nghĩa vụ này.",
+  ngoaiLe: "Trường hợp loại trừ",
+  thayBang: "Nghĩa vụ thay thế",
+  doiTuong: (ten: string) => `Đối tượng: ${ten}`,
+  ketQua: { dat: "Đáp ứng", khongDat: "Không đáp ứng", chuaXacDinh: "Chưa xác định" },
+} as const;
+
 /* ---------- Thông báo (mục 3.4) ---------- */
 export const THONG_BAO = {
   loc: { all: "Tất cả", unread: "Chưa đọc", read: "Đã đọc" },

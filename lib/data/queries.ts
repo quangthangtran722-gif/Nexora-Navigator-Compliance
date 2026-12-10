@@ -104,13 +104,9 @@ export const getRunsByIds = (ids: string[]) => rows<PipelineRun>(db().from("pipe
 /* ---------- Lý do đối chiếu ("Vì sao áp dụng cho công ty bạn") ---------- */
 // Mỗi lần lọc ghi ket_qua (lý do + điều kiện đã xét) vào pipeline_runs.output (CONTRACT §7).
 // RLS pipeline_runs_select: tài khoản doanh nghiệp đọc được lần chạy của chính công ty mình.
-export type LyDoDoiChieu = {
-  entity_id: string;
-  trang_thai_ap_dung: string;
-  ly_do?: string; // ngoai_linh_vuc | dieu_kien_khong_thoa | thieu_thong_tin | chua_den_ngay_hieu_luc | da_hieu_luc
-  ngay_hieu_luc?: string | null;
-  dieu_kien?: { ten_entity: string; dieu_kien_may_doc: { thuoc_tinh: string }; gia_tri_khach_hang?: unknown; ket_qua: boolean | null }[];
-};
+// Một mục trong pipeline_runs.output.ket_qua (filterDomain: DanhGia của ruleEngine + entity_id, tên, điều khoản…). Để thô:
+// đọc qua giaiThichKetLuan (lib/pipeline/giaiThich.ts), hàm đó kiểm dạng và bỏ qua bản ghi dạng cũ.
+export type LyDoDoiChieu = { entity_id: string; trang_thai_ap_dung: string } & Record<string, unknown>;
 
 // Lấy lý do MỚI NHẤT cho từng nghĩa vụ (lần lọc riêng 1 mục cũng tính) — map entity_id → lý do
 export async function getLyDoDoiChieu(customerId: string): Promise<Result<Record<string, LyDoDoiChieu>>> {

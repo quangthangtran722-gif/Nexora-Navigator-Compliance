@@ -11,12 +11,13 @@ import { ErrorBlock, LoadingBlock } from "@/components/nexora/data-state";
 import { ItemList, ItemRow } from "@/components/nexora/item-row";
 import { SoLieu } from "@/components/nexora/so-lieu";
 import { ApDungBadge, RunBadge } from "@/components/nexora/status-badges";
-import { COPY } from "@/lib/copy";
+import { CAU_HOI, COPY } from "@/lib/copy";
 import { formatDateTime, TRANG_THAI_AP_DUNG_LABEL } from "@/lib/labels";
 import { combine, useErrorHandler } from "@/lib/data/errors";
 import { generateAll, PipelineError, postPipeline, toAppError, type FilterKetQua } from "@/lib/data/pipeline";
 import { getAllDiagnostics, getCustomers, getNganh, getPipelineRuns, getThuocTinhHoSo } from "@/lib/data/queries";
-import { formatGiaTri, type GiaTriThuocTinh } from "@/lib/thuoc-tinh-format";
+import { giaiThichKetLuan, type CauGiaiThich } from "@/lib/pipeline/giaiThich";
+import { formatGiaTri } from "@/lib/thuoc-tinh-format";
 import { useQuery } from "@/lib/data/use-query";
 import type { TrangThaiApDung } from "@/lib/types";
 
@@ -31,20 +32,32 @@ import type { TrangThaiApDung } from "@/lib/types";
 const STATUSES: TrangThaiApDung[] = ["ap_dung", "sap_ap_dung", "chua_du_thong_tin", "khong_ap_dung"];
 
 // 1 mục trong pipeline_runs.output.ket_qua của filter_domain (CONTRACT §7 — ghi chú triển khai)
-type FilterTrace = FilterKetQua & {
-  ten_entity?: string;
-  so_hieu?: string;
-  ly_do?: string;
-  dieu_kien?: { ten_entity: string; dieu_kien_may_doc: { thuoc_tinh: string }; gia_tri_khach_hang?: unknown; ket_qua: boolean | null }[];
-};
+// Phần còn lại (lý do, điều kiện, ngoại lệ — DanhGia của ruleEngine) đọc qua giaiThichKetLuan, không đọc thẳng
+type FilterTrace = FilterKetQua & { ten_entity?: string; so_hieu?: string };
 
-const LY_DO_LABEL: Record<string, string> = {
-  ngoai_linh_vuc: "ngoài lĩnh vực khách hàng theo dõi",
-  dieu_kien_khong_thoa: "có điều kiện không thoả",
-  thieu_thong_tin: "hồ sơ còn thiếu thông tin",
-  chua_den_ngay_hieu_luc: "chưa tới ngày hiệu lực",
-  da_hieu_luc: "đã có hiệu lực, đủ điều kiện",
-};
+// Lý do theo dấu vết S9 hiện tại (lib/pipeline/giaiThich.ts). Dấu vết dạng cũ → không nêu lý do.
+function lyDoText(c: CauGiaiThich): string | null {
+  switch (c.kieu) {
+    case "ap_dung":
+      return "đủ điều kiện";
+    case "sap_ap_dung":
+      return "đủ điều kiện, chưa tới ngày hiệu lực";
+    case "ngoai_linh_vuc":
+      return "ngoài lĩnh vực khách hàng theo dõi";
+    case "het_hieu_luc":
+      return "quy định không còn hiệu lực";
+    case "dieu_kien_khong_thoa":
+      return "có điều kiện không thoả";
+    case "bi_ngoai_le_bac_bo":
+      return "thuộc trường hợp loại trừ";
+    case "bi_thay_the":
+      return "có nghĩa vụ khác thay thế";
+    case "can_bo_sung":
+      return c.lyDo.map((l) => CAU_HOI.lyDo[l]).join("; ") || null;
+    case "khong_co_dau_vet":
+      return null;
+  }
+}
 
 export function RescanPanel() {
   const [busyAll, setBusyAll] = useState(false);
@@ -256,24 +269,27 @@ export function RescanPanel() {
                   <p className="text-sm text-muted-foreground">Thư viện chưa có mục đã kiểm duyệt để đối chiếu.</p>
                 ) : (
                   <ul className="grid gap-3 sm:grid-cols-2">
-                    {ketQua.map((k) => (
-                      <li key={k.entity_id} className="space-y-0.5 text-xs">
-                        <span className="flex flex-wrap items-center gap-1.5">
-                          <ApDungBadge status={k.trang_thai_ap_dung} />
-                          <span className="font-medium">{k.ten_entity ?? "Nghĩa vụ"}</span>
-                        </span>
-                        {k.ly_do && <span className="block text-muted-foreground">Lý do: {LY_DO_LABEL[k.ly_do] ?? k.ly_do}</span>}
-                        {(k.dieu_kien ?? []).map((dk, i) => (
-                          <span key={i} className="block text-muted-foreground">
-                            {dk.ket_qua === true ? "Đạt" : dk.ket_qua === false ? "Không đạt" : "Thiếu thông tin"}: {dk.ten_entity} — hồ sơ khai{" "}
-                            {/* Hiện nhãn tiếng Việt ("Có", "Website/app riêng"…), không lộ mã / true-false */}
-                            {dk.gia_tri_khach_hang === undefined || dk.gia_tri_khach_hang === null
-                              ? "chưa có"
-                              : formatGiaTri(dict.find((t) => t.ma === dk.dieu_kien_may_doc.thuoc_tinh), dk.gia_tri_khach_hang as GiaTriThuocTinh)}
+                    {ketQua.map((k) => {
+                      const g = giaiThichKetLuan(k.trang_thai_ap_dung, k);
+                      const lyDo = lyDoText(g.cau);
+                      return (
+                        <li key={k.entity_id} className="space-y-0.5 text-xs">
+                          <span className="flex flex-wrap items-center gap-1.5">
+                            <ApDungBadge status={k.trang_thai_ap_dung} />
+                            <span className="font-medium">{k.ten_entity ?? "Nghĩa vụ"}</span>
                           </span>
-                        ))}
-                      </li>
-                    ))}
+                          {lyDo && <span className="block text-muted-foreground">Lý do: {lyDo}</span>}
+                          {g.dieuKien.map((dk) => (
+                            <span key={dk.entityId} className="block text-muted-foreground">
+                              {dk.ketQua === true ? "Đạt" : dk.ketQua === false ? "Không đạt" : dk.lyDo ? CAU_HOI.lyDo[dk.lyDo] : "Chưa xác định"}: {dk.ten}
+                              {/* Chỉ điều kiện máy đọc mới có giá trị hồ sơ; nhãn tiếng Việt, không lộ mã / true-false */}
+                              {dk.hienGiaTri &&
+                                ` — hồ sơ khai ${dk.giaTri === undefined || dk.giaTri === null ? "chưa có" : formatGiaTri(dict.find((t) => t.ma === dk.thuocTinh), dk.giaTri)}`}
+                            </span>
+                          ))}
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
               </ItemRow>

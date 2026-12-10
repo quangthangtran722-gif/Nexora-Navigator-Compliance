@@ -358,7 +358,9 @@ function DiagnosticRow({
         )}
       </ItemMeta>
 
-      {!chuaDu && <ViSaoApDung lyDo={lyDo} entity={entity} ngayHieuLucVanBan={ngayHieuLucVanBan} dict={dict} />}
+      {!chuaDu && (
+        <ViSaoApDung trangThai={d.trang_thai_ap_dung} lyDo={lyDo} entity={entity} ngayHieuLucVanBan={ngayHieuLucVanBan} dict={dict} entities={entities} />
+      )}
 
       {chuaDu ? (
         <p className="text-sm text-status-chua-du-tt">
