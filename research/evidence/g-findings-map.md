@@ -17,7 +17,7 @@ English technical extract of the official findings list. Not report prose. Figur
 | 5.8 | (NEW) Expert validation: accountant review session | `DANH_SACH_PHAT_HIEN.md` §6–§8; `dem-phien-3-12.mjs`; Q13, Q14, Q15, Q16 (7/12 part), Q17 |
 | 6.1, 6.2 | Cost and benefit; break-even and NPV | Evidence item d (not done). Supabase Free, Vercel Free (owner 9–10/12) |
 | 6.6 | Security and quality controls | `research/evidence/e-security.md`; Đ5, Đ6, Đ8, Đ9; Q1, Q2, Q3, Q8, Q11, Q12, Q16 |
-| 6.8 | Risk plan | `docs/mis/KE_HOACH_9-14_12.md` §6 (online demo risks); backup restore not tested; Free-plan log retention 1 day (H9) |
+| 6.8 | Risk plan | `docs/mis/KE_HOACH_9-14_12.md` §6 (online demo risks); no automatic backups on Free, restore never tested; Free-plan log retention 1 day (H9) |
 | 7.4 | Limitations | H1–H9; Q9; Q15; four-eyes per account, not per person |
 
 T1–T6 test cases = **Table 5.3**, a table number inside **section 5.4** (owner, 10/12). If T1–T6 are run on the real firm profile, add a note pointing to 5.7.
@@ -92,7 +92,7 @@ does not mean the proposals were better: on the new screen, a proposal that need
 | H8 | An outside accountant (described by the owner as having legal practice) reviewed the library on 7/12. Not E2; not to be called a "legal expert" | 7.4; context for 5.8 |
 | H9 | Three items believed decided on 7/12 have no DB row; "not clicked" vs "clicked but not saved" cannot be told apart (Free-plan logs kept 1 day) | 7.4; risk → 6.8 |
 | – | Approver ≠ creator holds per account, not per person (`e-security.md` §4) | 7.4 |
-| – | Restore of MIS data never tested; backup status pending owner (Dashboard) | 6.8 |
+| – | Free plan: no automatic backups; restore of MIS data never tested (`e-security.md` §6) | 6.8 |
 
 ## 6. Removed or corrected: do not write these
 

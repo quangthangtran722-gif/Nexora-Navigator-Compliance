@@ -1,8 +1,8 @@
 # e. Security configuration (MIS project, read 10/12/2026, after migration 012)
 
 Technical facts only. Every number below comes from a read-only query on MIS. Re-run commands are in section 9.
-Items marked **[owner: Dashboard]** are platform settings that can only be read in the Supabase Dashboard. Reading them from code
-would need the Admin API, which this project does not use. The owner fills them in.
+Platform settings (Auth, backups) were read by the owner in the Supabase Dashboard and reported on 10/12/2026. Reading them from code
+would need the Admin API, which this project does not use.
 
 ## 1. Authentication
 
@@ -14,7 +14,12 @@ would need the Admin API, which this project does not use. The owner fills them 
 | Accounts on MIS | 3 accounts, 3 curators, 0 customers; 0 accounts with a role in `user_metadata` | §9 query |
 | Server API check | Each API route verifies the bearer token with `auth.getUser`, then queries **as that user** (anon key + user token), so RLS applies. `requireCurator` only rejects early before an LLM call; it does not replace RLS | `lib/api/http.ts` |
 | Service-role key | Server-side env only (not `NEXT_PUBLIC_`). Used in 2 routes: `/api/onboard` (scan the firm just created, before the new user's token carries `customer_id`) and `/api/keep-alive`. It cannot approve: every `approve_*` requires `auth.uid()`, which is null for the service role | `lib/api/admin.ts` |
-| Email confirmation, password policy, JWT expiry, rate limits | **[owner: Dashboard → Authentication]** | – |
+| Allow new users to sign up | **On** | Owner, Dashboard, 10/12 |
+| Confirm email | **On** | Owner, Dashboard, 10/12 |
+| Anonymous sign-ins | **Off** | Owner, Dashboard, 10/12 |
+| Manual linking | **Off** | Owner, Dashboard, 10/12 |
+| Minimum password length | **6** characters | Owner, Dashboard, 10/12 |
+| JWT expiry, rate limits | Not reported | – |
 
 ## 2. Authorisation in the database
 
@@ -106,12 +111,12 @@ Known limit: the four-eyes rule is enforced per **account**, not per person. Two
 
 | Item | Value |
 |---|---|
-| Plan | Supabase Free, Vercel Free (owner decision 9/12/2026) |
-| Platform backups on this plan, retention, restore option | **[owner: Dashboard → Database → Backups]** |
+| Plan | Supabase Free, Vercel Free (owner, 9–10/12/2026) |
+| Platform backups | **None.** The Free plan has no automatic backups (owner, Dashboard, 10/12) |
 | Schema rebuild | Migrations 002–012 rebuild the schema; checked 10/12: 0 differences from MIS (`research/evidence/c-erd.md`) |
 | Original LLM output | Kept unchanged in `pipeline_runs.output` (row lock `pipeline_runs_khoa`); `scripts/mis/nap-lai-thu-vien.mjs` rebuilds proposals from it, as pending only |
 | Pre-intervention baseline | Prod snapshot in `research/baseline` (raw archive not committed) |
-| Restore of MIS data | **Not tested** |
+| Restore of MIS data | **Never tested**. Report section 6.8 (risk plan) |
 
 ## 7. Secrets
 
