@@ -63,7 +63,14 @@ Hai vai, **không đổi vai giữa chừng**: **chủ repo = người tạo** (
 tạo / người sửa tự duyệt (008, 012). **HA không sửa cạnh nào** (ca 17 của `buoc3_canh_kiem_thu.sql`: HA sửa cạnh chủ repo tạo thì không ai trong hai người duyệt được nữa).
 Cạnh sai → HA từ chối, chủ repo tạo lại. Hai màn: **Kiểm duyệt văn bản** (entity) và **`/canh`** (cạnh, điều kiện tay; liên kết ở đầu trang Kiểm duyệt).
 
-**0. Trước phiên (chủ repo, một mình):** áp `supabase/migrations/012_dieu_kien_them_tay.sql` lên MIS (SQL Editor, dán nguyên file) rồi chạy câu kiểm ở cuối mục này; mở bản preview mới nhất.
+**0. Trước phiên.** Chủ repo đã áp 012 lên MIS, câu kiểm ra `t t t t` (10/12). **Ngay trước thao tác 1a, chủ repo báo trợ lý chụp S9 (chỉ đọc MIS):**
+
+```
+node scripts/research/siet-s9.mjs --nhan buoc3-truoc --ra research/s9-buoc3
+```
+
+Chụp **trước 1a**, không chỉ trước khi HA duyệt: cạnh bác bỏ còn chờ duyệt đã làm S9 đổi kết luận (view 008 tính cạnh chờ, coi là chưa xác định).
+Tùy chọn: chụp `buoc3-giua` sau bước 1, trước bước 2, để tách tác dụng của cạnh chờ và cạnh đã duyệt. Script không chụp đè file đã có.
 
 **1. Chủ repo — trên `/canh`, theo đúng thứ tự:**
 
@@ -98,9 +105,30 @@ Không đụng các mục khác đang chờ (Đ10 k4 a ×2, phần còn lại c�
 | 3d | Cạnh điều kiện 1e → Đ48 k6 | **Duyệt** (cần 2e xong) |
 | 3e | *(nếu có 1f)* | **Duyệt** |
 
-**4. Trợ lý — sau phiên, chỉ đọc:** chạy lại `scripts/research/siet-s9.mjs` (thêm nhãn `buoc3`), đối chiếu bốn điều cổng cứng và các kết quả dự kiến:
-15%, 17% → cần bổ sung ở mọi hồ sơ (ngoại lệ Đ18 k4 chưa xác định); 15% khác nhau giữa 2 tỷ và 80 tỷ (thước đo phụ = 1); 20% → cần bổ sung (cần chuyên môn);
-Đ48 k6 → cần bổ sung (cần chuyên môn). Báo chủ repo "đủ bốn điều" hoặc chỉ ra điều nào chưa. **Chủ repo** bật 108 và 113 ở bước 4, không phải trợ lý.
+**4. Trợ lý — sau phiên, chỉ đọc:**
+
+```
+node scripts/research/siet-s9.mjs --nhan buoc3-sau --ra research/s9-buoc3
+node scripts/research/siet-s9.mjs --so-sanh buoc3-truoc buoc3-sau --ra research/s9-buoc3 --chi buoc3   # ba mục theo dõi + cạnh nối vào
+node scripts/research/siet-s9.mjs --so-sanh buoc3-truoc buoc3-sau --ra research/s9-buoc3              # cả 30 mục
+```
+
+Ngày đánh giá cố định 2026-12-09 (như bảng 9/12): giữa hai lần chụp chỉ thư viện đổi. Bốn hồ sơ trong bộ nhớ: H1 ≤ 3 tỷ, H2 > 50 tỷ, H3 để trống,
+**H4 > 3–50 tỷ** (thêm 10/12). Ngoại lệ chỉ được xét khi điều kiện gốc thỏa (S9 bước 6), nên tác dụng của cạnh bác bỏ lên 17% chỉ thấy ở H4.
+
+Kết quả dự kiến (sửa 10/12; bản 9/12 ghi "15%, 17% → cần bổ sung ở mọi hồ sơ" là **sai**, vì đã bỏ qua quy tắc trên):
+
+| Mục | Trước (chụp thử 10/12) | Dự kiến sau | Vì sao |
+|---|---|---|---|
+| 15% (113 Đ10 k2) | CBS `thu_vien_chua_du` ở cả 4 hồ sơ (ngưỡng ≤ 3 tỷ còn chờ) | H1 **CBS `thu_vien_chua_du`**; H2 **KAD**; H3 **CBS `ho_so_thieu`**; H4 **KAD** | 2a mã hóa ngưỡng. Chỉ H1 thỏa gốc → xét ngoại lệ Đ18 k4. Đ18 k4 (`hanh_vi`) sau khi duyệt không còn điều kiện nào (X1 bị từ chối) → chính nó CBS `thu_vien_chua_du` → ngoại lệ chưa xác định |
+| 17% (113 Đ10 k3) | H1 KAD; H2 KAD; H3 CBS `ho_so_thieu`; **H4 AD** | H1, H2, H3 không đổi; H4 **AD → CBS `thu_vien_chua_du`** | H4 là hồ sơ duy nhất thỏa gốc. "Áp dụng 17%" cho doanh nghiệp 3–50 tỷ hiện là ca Q6 |
+| Đ48 k6 (108) | AD ở cả 4 hồ sơ | **CBS `can_chuyen_mon`** ở cả 4 | Điều kiện thêm tay C6 (1d, 2e) + cạnh điều kiện (1e, 3d). Chủ thể "Người nộp thuế" C2 rỗng nghĩa, luôn thỏa |
+| Thước đo phụ cổng 2 tỷ / 80 tỷ | 0 | **1** (15%: H1 CBS, H2 KAD) | – |
+| Đ18 k4 | không có trong lần chụp trước (còn chờ) | mục mới, CBS `thu_vien_chua_du` | `--so-sanh` chỉ liệt kê mục có ở lần chụp trước; số đếm cuối bảng có thêm mục này |
+
+Lý do cụ thể của 15% / 17% phụ thuộc cách HA xử lý Đ18 k4 ở bước 2d. Nếu ra lý do khác bảng trên, trợ lý báo và đọc lại từ phần "cạnh nối vào"
+của `--chi buoc3`, **không sửa dự kiến cho khớp**. Sau đó đối chiếu bốn điều cổng cứng, báo chủ repo "đủ bốn điều" hoặc chỉ ra điều nào chưa.
+**Chủ repo** bật 108 và 113 ở bước 4, không phải trợ lý.
 
 **Câu kiểm sau khi áp 012 (SQL Editor, chỉ đọc), phải ra `t | t | t | t`:**
 
