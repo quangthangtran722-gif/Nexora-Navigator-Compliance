@@ -4,6 +4,21 @@
 > Việc không có trong file này thì không làm. Ngọc làm lại UI/UX trong một phiên Claude Code riêng, trên nhánh riêng.
 > File này thay §0.5 của `PLAN.md` cho giai đoạn 9–14/12; cổng cứng ở `PLAN.md` §0.5 vẫn giữ nguyên.
 
+## 0a. Trạng thái 10/12
+
+| Việc | Commit | Ghi chú |
+|---|---|---|
+| Chủ repo áp 012 lên MIS, câu kiểm `t t t t`; bấm thử `/canh` chỉ đọc: đạt | – | Network không thấy request `supabase.co`: **chưa kiểm được host**, vì `/canh` gọi Supabase từ trình duyệt (`lib/supabase/client.ts`). Mở DevTools **trước** khi tải trang (hoặc bật Preserve log) rồi tải lại |
+| Bước 5: Next.js 16.4.6 | `b836d1d` | Advisory 0 trước khi nâng; sau khi nâng `next` hết khỏi audit, `npm audit --omit=dev` 0; tsc, 115/115, build đạt. 15 lỗi lint đều ở `.agents/` (không commit) |
+| Gói bằng chứng b | `74c742c`, `a75cdb2` | 115 test code, 175 ca DB / 7 file; `scripts/test-db-local.sh` + fixtures để người khác chạy lại. 127 đề xuất LLM: giữ 58, sửa 0, loại 53, chờ 16 |
+| c | `26f250a` | ERD sinh từ catalog; schema local = MIS (326 mục, 0 lệch) |
+| e | `d37bbdf` | Khối quét quyền chạy lần đầu trên MIS: 9/9 khớp. **Chủ repo điền:** cấu hình Auth và sao lưu (Dashboard) |
+| f | `a75cdb2` | Chạy lại do:truoc, do:sau, kiem-phan-luong, siet-s9 --so-sanh: mọi số giữ nguyên. Sửa `so-sanh-de-xuat.mjs --nguon sau` bị dừng từ khi có đề xuất 113 |
+| g | `bec250c` | Q15 và mọi H → 7.4; vị trí 5.x / 6.6 **chờ sườn report** |
+
+**Việc tiếp:** phiên 11/12 (mục D `PHIEN_BUOC_3.md`) → trợ lý chạy `siet-s9.mjs` nhãn `buoc3` + `dem-phien-3-12.mjs` (số chốt); hàm thuần "thư viện chưa có quy định cho lĩnh vực…" + test (bước 4);
+mục d (chi phí); mục a sau đóng băng; hồi quy sau khi Ngọc merge (13/12).
+
 ## 0. Trạng thái cuối ngày 9/12 (đọc mục này trước khi làm tiếp)
 
 **Đã xong (mọi commit đã push lên `mis/rebuild`, đầu nhánh `59ec7e4` trước commit trạng thái này):**
