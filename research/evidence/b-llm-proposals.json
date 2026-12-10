@@ -1,0 +1,97 @@
+{
+ "captured_at": "2026-12-10T06:55:47.409Z",
+ "by_document": {
+  "108/2025/QH15": {
+   "proposals": 70,
+   "approved_unchanged": 34,
+   "approved_edited": 0,
+   "rejected": 36,
+   "rejected_after_edit": 0,
+   "pending": 0,
+   "edit_classes": {},
+   "manual_012": 0,
+   "decided": 70,
+   "pct_of_decided": {
+    "kept": 48.6,
+    "edited": 0,
+    "rejected": 51.4
+   },
+   "grounding": {
+    "extract_runs": 17,
+    "runs_failed": 8,
+    "entities_passed": 70,
+    "entities_dropped": 1,
+    "articles_dropped": 0
+   }
+  },
+  "113/VBHN-VPQH": {
+   "proposals": 57,
+   "approved_unchanged": 24,
+   "approved_edited": 0,
+   "rejected": 17,
+   "rejected_after_edit": 0,
+   "pending": 16,
+   "edit_classes": {},
+   "manual_012": 0,
+   "decided": 41,
+   "pct_of_decided": {
+    "kept": 58.5,
+    "edited": 0,
+    "rejected": 41.5
+   },
+   "grounding": {
+    "extract_runs": 10,
+    "runs_failed": 0,
+    "entities_passed": 57,
+    "entities_dropped": 0,
+    "articles_dropped": 0
+   }
+  },
+  "ALL": {
+   "proposals": 127,
+   "approved_unchanged": 58,
+   "approved_edited": 0,
+   "rejected": 53,
+   "rejected_after_edit": 0,
+   "pending": 16,
+   "edit_classes": {},
+   "manual_012": 0,
+   "decided": 111,
+   "pct_of_decided": {
+    "kept": 52.3,
+    "edited": 0,
+    "rejected": 47.7
+   },
+   "grounding": {
+    "extract_runs": 27,
+    "runs_failed": 8,
+    "entities_passed": 127,
+    "entities_dropped": 1,
+    "articles_dropped": 0
+   }
+  }
+ },
+ "edges": {
+  "llm": {
+   "total": 84,
+   "approved": 39,
+   "rejected": 31,
+   "pending": 14,
+   "edited": 0
+  },
+  "human": {
+   "total": 0,
+   "approved": 0,
+   "pending": 0
+  }
+ },
+ "proposals_without_original": 0,
+ "old_screen_same_70": {
+  "y_nguyen": 36,
+  "sua_nho": 1,
+  "doi_nghia": 8,
+  "chua_gan_nhan": 0,
+  "tu_choi": 25,
+  "chua_duyet": 0
+ }
+}
