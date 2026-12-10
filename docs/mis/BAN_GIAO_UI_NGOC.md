@@ -1,6 +1,12 @@
 # Bàn giao giao diện cho Ngọc (10/12/2026, hạn merge 13/12)
 
-> Viết từ bản rà **chỉ đọc** trên `mis/rebuild` ngày 10/12. Không sửa dòng code nào khi viết file này.
+> Viết từ bản rà **chỉ đọc** trên `mis/rebuild` ngày 10/12. Cập nhật cùng ngày theo quyết định của chủ repo:
+> - P0-1 đã sửa ở commit `b976c2b`;
+> - landing bỏ số liệu cũ, gói trả phí, đối tác, "thông báo mỗi tuần";
+> - Ngọc chạy local, không cần Vercel;
+> - có dữ liệu thật từ khoảng chiều 11/12.
+>
+> **Ngọc tách nhánh từ commit mới nhất của `mis/rebuild`**, tức commit chứa bản cập nhật này (có cả `b976c2b`).
 > Nguồn: `docs/mis/KE_HOACH_9-14_12.md` §4–§6, `docs/mis/PHIEN_BUOC_3.md` mục C, `docs/mis/HE_THONG_DA_CHOT.md`.
 > Bối cảnh: MVP giờ chỉ phục vụ **buổi thử với doanh nghiệp** và **buổi thuyết trình 27/12**. Không thêm tính năng.
 
@@ -42,14 +48,14 @@ Cột "Ai sửa": **N** là Ngọc. **T** là trợ lý; Ngọc không đụng p
 
 | # | Route | File (dòng / khóa) | Vấn đề | Hướng sửa | Ai sửa |
 |---|---|---|---|---|---|
-| P0-1 | `/duyet-diagnostic` (mở một nghĩa vụ) | `components/nexora/vi-sao-ap-dung.tsx` dòng 33–60; kiểu dữ liệu `lib/data/queries.ts` dòng 107–113 | **Khối "Vì sao áp dụng" đọc tên trường cũ**, trước khi viết lại S9. Hệ quả:<br>(1) giá trị hồ sơ của **mọi** điều kiện hiện "Chưa trả lời", vì component đọc `gia_tri_khach_hang` còn S9 ghi `gia_tri_ho_so`;<br>(2) `ly_do` giờ là mảng, nên với mục "Không áp dụng" câu giải thích rơi vào nhánh "hồ sơ đáp ứng các điều kiện bên dưới", tức nói ngược kết luận;<br>(3) mục "Sắp có hiệu lực" bị nói thành "có hiệu lực từ" | Sửa phần đọc dữ liệu theo kết quả S9 hiện tại (`gia_tri_ho_so`, `ly_do` mảng, `ly_do_khong_ap_dung`) | **T** (cần chủ repo cho phép). Ngọc chỉ sửa markup file này, không sửa phần tính câu |
+| P0-1 | `/duyet-diagnostic` (mở một nghĩa vụ) | `components/nexora/vi-sao-ap-dung.tsx`; `rescan-panel.tsx` (màn chuyên viên) | **ĐÃ SỬA, commit `b976c2b`.** Khối "Vì sao áp dụng" đọc tên trường cũ, từ trước khi viết lại S9. Hệ quả:<br>- giá trị hồ sơ luôn hiện "Chưa trả lời";<br>- mục "Không áp dụng" được giải thích là "hồ sơ đáp ứng các điều kiện";<br>- mở nghĩa vụ có chủ thể C0 thì vỡ (`dieu_kien_may_doc` null). | Đã sửa bằng hàm thuần `lib/pipeline/giaiThich.ts` + `tests/giaiThich.test.ts`; chữ ở `VI_SAO` trong `lib/copy.ts`. Component nhận thêm prop `trangThai`, `entities` | **T** (xong). Ngọc chỉ đổi markup / style file này. **Không sửa** đoạn gọi `giaiThichKetLuan` và `switch (cau.kieu)` |
 | P0-2 | `/duyet-diagnostic`, `/tong-quan`, `/hop-thu` | xem mục **d** | Căn cứ chỉ ghi "Điều X, khoản Y", chưa có **tiêu đề Điều** | Mục d | **N** |
 | P0-3 | `/onboarding` (màn đang đối chiếu) | `lib/copy.ts` khóa `HO_SO.doiChieu.moTa`; `doi-chieu-truc-quan.tsx` | Câu mô tả chỉ nói hai kết cục: "Khớp thì giao về phòng ban phụ trách, không khớp thì bỏ qua". **Thiếu kết luận thứ ba "cần bổ sung thông tin"**, trái mục e. Hình động cũng chỉ có hai màu ô (vàng vào phòng, xám rơi) | Sửa chữ cho đủ ba kết luận. Hình động: thêm ô màu trạng thái "cần bổ sung" (token `status-chua-du-tt`), chỉ đổi markup/style | **N** |
 | P0-4 | `/onboarding` (màn đang đối chiếu) | `lib/copy.ts` khóa `HO_SO.doiChieu.vanBanMacDinh` = `["108/2025/QH15", "77/2025/TT-BTC"]`; dùng ở `doi-chieu-truc-quan.tsx:110` | Danh sách dự phòng có **TT 77/2025/TT-BTC**. Văn bản này chỉ là dữ liệu trước can thiệp, **không có trong thư viện** (CLAUDE.md §2). Danh sách hiện ra trong lúc danh sách văn bản thật chưa tải xong | Sửa giá trị thành văn bản đang dùng: `108/2025/QH15`, `113/VBHN-VPQH` (Luật Thuế TNDN). Không đổi khóa | **N** |
 | P0-5 | `/onboarding` bước 2 "Lĩnh vực theo dõi" | `components/nexora/onboarding-form.tsx` dòng 64–66 (chữ viết thẳng trong component) | Mô tả lĩnh vực hứa quá thư viện. "Thuế": "Hoá đơn, thuế GTGT, thuế TNDN, kê khai và nộp thuế", nhưng thư viện chỉ có **Thuế TNDN** và **Quản lý thuế (khai, nộp)**, không có GTGT, hóa đơn. "Kế toán", "Chứng khoán": thư viện **chưa có quy định nào** | Sửa chữ "Thuế" cho khớp hai luật đang có. Kế toán / Chứng khoán: **giữ ô chọn, không xóa** (điều kiện 1). Dòng "thư viện chưa có quy định cho lĩnh vực…" là việc của trợ lý (mục e) | **N** (chữ) + **T** (dòng lĩnh vực) |
 | P0-6 | `/tong-quan` | `customer-overview.tsx` dòng 93–99; khóa `TONG_QUAN.dongPhu` | Dòng dưới tên công ty luôn hiện "chưa khai · Quy mô chưa khai" với hồ sơ mới, vì form **không còn hỏi** ngành và quy mô (HE_THONG §9.2). Nhìn như hồ sơ bị thiếu | Phần nào không có giá trị thì ẩn phần đó (markup trong component). Không thêm câu hỏi ngành / quy mô vào form | **N** |
-| P0-7 | `/` landing | `lib/copy-landing.ts` khóa `hero.vanBan`, `hero.minhHoa`, `hero.anh`, `bangChung.*`, `sanPham.anh`, `oLai.anh` | **Số liệu và văn bản cũ từ bản demo trước** (kiểm 21/10):<br>- "25 / 18 / 18 nghĩa vụ";<br>- "Công ty chứng khoán mẫu";<br>- "18 nghĩa vụ chung… 7 nghĩa vụ riêng chỉ ngành chứng khoán";<br>- "Đã kiểm duyệt: 108/2025/QH15 · 77/2025/TT-BTC";<br>- ví dụ "Lập hoá đơn đầy đủ khi bán hàng · Điều 8, khoản 4".<br>Không con số nào trong đó đúng với thư viện hiện tại | **Bỏ hết số liệu** khỏi landing, trừ số do trợ lý đưa từ dữ liệu đã đóng băng. Không tự viết số. Bỏ 77/2025/TT-BTC | **N** (sau màn demo, xem g) |
-| P0-8 | `/` landing | `lib/copy-landing.ts` khóa `goi`, `doiTac`, `oLai.nhan`, `nav.items` (Gói dịch vụ, Đối tác) | Landing nói tới thứ MVP **không có**: gói trả phí "Theo dõi liên tục", "Thông báo văn bản mới", "Xem thông báo mỗi tuần", chương trình đối tác. Hệ thống không tự phát hiện văn bản mới (CLAUDE.md §1, §11) | Bỏ hoặc đổi thành mô tả đúng điều MVP làm. Nếu nhóm cần giữ phần gói / đối tác cho pitch kinh doanh thì ghi rõ là **dự kiến**, không trình bày như tính năng đang chạy | **N** + chủ repo quyết |
+| P0-7 | `/` landing | `lib/copy-landing.ts` khóa `hero.vanBan`, `hero.minhHoa`, `hero.anh`, `bangChung.*`, `sanPham.anh`, `oLai.anh`; markup ở `components/nexora/landing/*` (`hero-minh-hoa.tsx`, `landing-page.tsx`) | **Số liệu và văn bản cũ từ bản demo trước** (kiểm 21/10):<br>- "25 / 18 / 18 nghĩa vụ";<br>- "Công ty chứng khoán mẫu";<br>- "18 nghĩa vụ chung… 7 nghĩa vụ riêng chỉ ngành chứng khoán";<br>- "Đã kiểm duyệt: 108/2025/QH15 · 77/2025/TT-BTC";<br>- ví dụ "Lập hoá đơn đầy đủ khi bán hàng · Điều 8, khoản 4".<br>Không con số nào trong đó đúng với thư viện hiện tại | **Chủ repo chốt 10/12: bỏ hết số liệu cũ.** Bỏ 77/2025/TT-BTC.<br>Chỉ được hiện số **do trợ lý đưa từ dữ liệu đã đóng băng**, kèm ngày kiểm và nguồn. Không tự viết số, không ước lượng.<br>Chưa có số đóng băng thì phần minh họa không có số (vd chỉ tên phòng ban + một nghĩa vụ ví dụ lấy nguyên văn từ thư viện). | **N** (sau màn demo, xem g) |
+| P0-8 | `/` landing | `lib/copy-landing.ts` khóa `goi`, `doiTac`, `oLai.nhan`, `nav.items` (mục "Gói dịch vụ", "Đối tác"), `LIEN_HE_DOI_TAC`; markup ở `components/nexora/landing/*` | Landing nói tới thứ MVP **không có**:<br>- gói trả phí "Theo dõi liên tục", "Thông báo văn bản mới";<br>- "Xem thông báo mỗi tuần";<br>- chương trình đối tác.<br>Hệ thống không tự phát hiện văn bản mới (CLAUDE.md §1, §11) | **Chủ repo chốt 10/12: bỏ hẳn**:<br>- phần gói dịch vụ (cả gói miễn phí / trả phí) và mục "Gói dịch vụ" trên thanh điều hướng;<br>- phần đối tác và mục "Đối tác";<br>- nhãn "Xem thông báo mỗi tuần".<br>Không ghi "dự kiến" để giữ lại. `copy-landing.ts` là file của Ngọc: bỏ markup thì xóa luôn khóa không còn dùng (điều kiện 3 chỉ áp cho `lib/copy.ts` và `lib/labels.ts`) | **N** |
 
 ### P1
 
@@ -102,7 +108,8 @@ Cột "Ai sửa": **N** là Ngọc. **T** là trợ lý; Ngọc không đụng p
 Ghi thêm (không thuộc đoạn nguyên văn):
 - `components/nexora/canh-editor.tsx` là màn chuyên viên, làm sau ngày chốt danh sách trên. Coi như thuộc phần trợ lý giữ.
 - Ngoại lệ duy nhất của điều kiện 1 nằm ở mục d.
-- `vi-sao-ap-dung.tsx` có lỗi P0-1 do trợ lý sửa. Ngọc chỉ đổi markup file này để hai bên không sửa cùng một dòng.
+- `vi-sao-ap-dung.tsx`: trợ lý đã sửa logic ở `b976c2b`, Ngọc chỉ đổi markup / style. `lib/pipeline/giaiThich.ts` là file của trợ lý.
+- `lib/copy.ts` có khối mới `VI_SAO` (thêm ở `b976c2b`). Áp dụng điều kiện 3 như các khối khác.
 
 ---
 
@@ -169,7 +176,7 @@ git fetch origin
 git switch -c ui/ngoc origin/mis/rebuild
 ```
 
-Trợ lý đẩy thêm commit lên `mis/rebuild` (vd sửa P0-1, dòng lĩnh vực ở mục e) thì lấy về bằng `git fetch origin && git rebase origin/mis/rebuild`.
+Trợ lý đẩy thêm commit lên `mis/rebuild` (vd dòng lĩnh vực ở mục e) thì lấy về bằng `git fetch origin && git rebase origin/mis/rebuild`.
 **Không** tách từ `main`: `main` là bản demo cũ và project Supabase cũ.
 
 **2. Cài và chạy local** (Next.js 16 cần Node ≥ 20.9):
@@ -181,35 +188,49 @@ npm run dev     # http://localhost:3000
 
 Next.js 16 khác bản cũ. Đọc `AGENTS.md` và `node_modules/next/dist/docs/` trước khi đụng tới code Next (layout, metadata, route).
 
-**3. Biến môi trường.** Tạo file `.env.local` ở gốc repo. Tên biến dưới đây; **giá trị xin chủ repo gửi riêng**. Không dán vào chat nhóm, không commit.
+**3. Biến môi trường.** Tạo file `.env.local` ở gốc repo (file này đã nằm trong `.gitignore`). Ngọc **chỉ cần 2 biến**. Giá trị xin chủ repo gửi riêng; không dán vào chat nhóm, không commit.
 
-| Tên biến | Cần cho | Ghi chú |
+| Tên biến | Ngọc cần? | Vì sao |
 |---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Mọi màn | Phải là project **MIS**, không phải project cũ (CLAUDE.md §10) |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Mọi màn | Khóa public của project MIS |
-| `SUPABASE_SERVICE_ROLE_KEY` | Gửi hồ sơ onboarding (`/api/onboard`) | Chỉ dùng phía server. **Không** đặt vào biến `NEXT_PUBLIC_*` |
-| `GROQ_API_KEY` | Nút "Tạo việc cần làm" | Thiếu thì các màn vẫn chạy, chỉ nút này báo lỗi |
+| `NEXT_PUBLIC_SUPABASE_URL` | **Bắt buộc** | Địa chỉ project **MIS**. Không dùng project cũ (CLAUDE.md §10). Không có thì app không chạy |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | **Bắt buộc** | Khóa public của project MIS (loại khóa nào trình duyệt cũng thấy). Quyền đọc / ghi do RLS ở DB quyết định |
+| `SUPABASE_SERVICE_ROLE_KEY` | **Không cần, không được xin** | **Khóa bí mật**, vượt qua RLS. Thiếu khóa này, gửi hồ sơ onboarding vẫn chạy theo đường dự phòng có sẵn: `/api/onboard` trả 202 "làm mới phiên", form tự `refreshSession()` rồi quét dưới quyền của chính tài khoản (`onboarding-form.tsx` dòng 48–49). Chỉ chậm hơn vài giây |
+| `GROQ_API_KEY` | **Không cần, không được xin** | **Khóa bí mật** của LLM. Chỉ dùng để soạn "Việc cần làm". Thiếu khóa thì nghĩa vụ "áp dụng" hiện "Nghĩa vụ này chưa có việc cần làm" và bấm "Tạo việc cần làm" sẽ báo lỗi. Kết luận S9 không phụ thuộc khóa này (S9 không gọi LLM). Muốn xem màn có nội dung "Việc cần làm" thì dùng tài khoản tập số 2 (dưới đây) |
 
-Không cần cho giao diện: `CRON_SECRET`, `DEMO_ONBOARD_EMAIL`, `DEMO_ONBOARD_PASSWORD`, `SMOKE_BASE_URL`, `MIS_DB_URL`, `MIS_SUPABASE_URL`, `MIS_SUPABASE_SERVICE_ROLE_KEY` (dùng cho script kiểm và nghiên cứu).
+Không cần, không dùng: `CRON_SECRET`, `DEMO_ONBOARD_EMAIL`, `DEMO_ONBOARD_PASSWORD`, `SMOKE_BASE_URL`, `MIS_DB_URL`, `MIS_SUPABASE_URL`, `MIS_SUPABASE_SERVICE_ROLE_KEY` (script kiểm và nghiên cứu).
 
-**Tài khoản:**
-- Xin chủ repo một **tài khoản tập riêng** cho Ngọc (vd `demo-tap-ngoc`).
+Chưa ai thử đường dự phòng không có khóa service role trên máy khác. Nếu gửi hồ sơ báo lỗi thì chụp màn hình gửi trợ lý; **không** xin khóa bí mật để chữa.
+
+**4. Đăng nhập bằng tài khoản tập** (không cần Vercel)
+
+Chủ repo tạo hai tài khoản tập cho Ngọc trong Supabase Dashboard của project MIS (Authentication → Users → Add user → Create new user, bật **Auto Confirm User**), rồi gửi riêng email + mật khẩu:
+
+| Tài khoản | Trạng thái khi giao | Dùng để |
+|---|---|---|
+| Tập số 1 | Chưa có hồ sơ | Đi luồng `/onboarding` từ đầu: 4 bước → màn đang đối chiếu → màn kết quả |
+| Tập số 2 | Chủ repo đã làm onboarding (sau khi bật 108/113) và đã bấm "Tạo việc cần làm" cho vài nghĩa vụ, trên máy có khóa Groq | Xem `/duyet-diagnostic`, `/tong-quan`, `/hop-thu` có đủ dữ liệu, kể cả "Việc cần làm" |
+
+Cách đăng nhập:
+1. `npm run dev`, mở http://localhost:3000/login.
+2. Nhập email + mật khẩu của tài khoản tập. Không dùng `/dang-ky`: đăng ký cần email xác nhận và bị giới hạn 2 thư/giờ.
+3. Hệ thống tự chuyển trang:
+   - chưa có hồ sơ → `/onboarding`;
+   - đã có hồ sơ → `/tong-quan`.
+
+Quy tắc:
 - **Không** dùng tài khoản của hồ sơ đóng băng / hồ sơ demo.
 - **Không** xóa hồ sơ: xóa hồ sơ là xóa nhật ký (KE_HOACH §5).
-- Muốn xem lại luồng onboarding từ đầu thì xin tài khoản tập mới.
+- Đã làm onboarding trên tập số 1 mà muốn đi lại từ đầu thì xin tài khoản tập mới.
 - Tài khoản tập chỉ ghi vào hồ sơ của chính nó, không đụng thư viện.
+- Tài khoản doanh nghiệp không mở được màn chuyên viên. Phần kiểm màn chuyên viên ở mục h do trợ lý làm.
 
-**Lưu ý dữ liệu (kiểm MIS 10/12):** cả hai văn bản `108/2025/QH15` và `113/VBHN-VPQH` vẫn ở trạng thái `draft`.
-- Khi hai văn bản chưa bật, onboarding trên tài khoản tập ra "Thư viện chưa có văn bản đang có hiệu lực…". Các màn kết quả chỉ có trạng thái rỗng, và RLS chặn đọc chunk nên tiêu đề Điều cũng không hiện.
-- Việc bật văn bản là của **chủ repo** (sau phiên duyệt 11/12 và cổng cứng). Trợ lý không bật.
-- Trước khi bật: làm trạng thái rỗng / đang tải / lỗi, landing, khung trang.
-- Sau khi bật: dùng tài khoản tập mới để có dữ liệu thật, rồi làm mục d và các màn kết quả.
+**Lịch dữ liệu.** Kiểm MIS 10/12: hai văn bản `108/2025/QH15` và `113/VBHN-VPQH` vẫn ở `draft`.
+- **Chủ repo bật cả hai ngay sau phiên duyệt 11/12, có mặt lúc bật.** Trợ lý không bật.
+- Ngọc có **dữ liệu thật từ khoảng chiều 11/12**: tài khoản tập số 2 có sau khi bật; tập số 1 đi onboarding sẽ ra kết quả thật từ lúc đó.
+- Trước lúc đó, onboarding ra "Thư viện chưa có văn bản đang có hiệu lực…". Các màn kết quả chỉ có trạng thái rỗng, và RLS chặn đọc chunk nên tiêu đề Điều cũng chưa hiện.
+  Sáng 11/12 làm các việc không cần dữ liệu (mục g).
 
-**4. URL preview.**
-- `git push -u origin ui/ngoc`. Vercel tự tạo preview deployment cho nhánh.
-- Lấy link ở GitHub, mục kiểm tra của commit/PR (dòng "Vercel – Preview"), hoặc trong Vercel Dashboard → project → Deployments.
-- Preview bật Vercel Authentication: mở link phải đăng nhập Vercel bằng tài khoản có trong team.
-- Preview dùng biến môi trường cấu hình trên Vercel, không dùng `.env.local` của máy.
+Không cần Vercel, không cần push để xem. Push nhánh `ui/ngoc` lên GitHub chỉ để trợ lý lấy về kiểm và merge (push sẽ tự tạo bản preview trên Vercel, Ngọc không cần mở).
 
 **5. Chữ.** Mọi chữ hiển thị viết theo skill `nexora-content` trong repo (`.claude/skills/nexora-content/`):
 - đọc `SKILL.md` → `references/brand-facts.md`, `references/anti-slop.md`, `references/glossary.md`;
@@ -224,33 +245,37 @@ Trong Claude Code, gõ `/nexora-content` để gọi skill.
 
 **Ngày 1 (11/12): P0 của các màn trong luồng demo, theo thứ tự luồng ở mục a**
 
-Nếu sáng 11/12 hai văn bản chưa bật (xem f, "Lưu ý dữ liệu"):
-- làm trước các việc chỉ cần chữ / bố cục: P0-3, P0-4, P0-5, P0-6;
-- làm thêm trạng thái rỗng;
-- tiêu đề Điều (mục d) để tới khi có dữ liệu.
-
+**Sáng 11/12 (chưa có dữ liệu, xem f "Lịch dữ liệu"):** việc chỉ cần chữ / bố cục.
 1. `/onboarding`:
    - P0-5: chữ lĩnh vực, chừa chỗ cho dòng lĩnh vực;
-   - P0-3, P0-4: màn đang đối chiếu;
-   - màn kết quả: giữ đủ 4 ô (mục e).
-2. `/duyet-diagnostic`: P0-2 / mục d (tiêu đề Điều), bố cục khối Cần bổ sung, khối Mức thuế (P1-1 nếu kịp). **P0-1 không đụng** (trợ lý sửa).
-3. `/tong-quan`: P0-6, tiêu đề Điều (thêm `getChunks()`).
+   - P0-3, P0-4: màn đang đối chiếu.
+2. `/tong-quan`: P0-6.
+3. Trạng thái rỗng / đang tải / lỗi của các màn demo.
+
+**Chiều 11/12 (sau khi chủ repo bật 108/113):**
+1. `/onboarding` trên tài khoản tập số 1: đi trọn luồng, sửa màn kết quả (giữ đủ 4 ô, mục e).
+2. `/duyet-diagnostic` trên tài khoản tập số 2:
+   - P0-2 / mục d (tiêu đề Điều);
+   - bố cục khối Cần bổ sung;
+   - khối Mức thuế (P1-1 nếu kịp);
+   - khối "Vì sao áp dụng": chỉ markup (P0-1 đã sửa).
+3. `/tong-quan`: tiêu đề Điều (thêm `getChunks()`).
 4. `/hop-thu`: tiêu đề Điều.
-5. Push để có preview, tự chạy danh sách kiểm h trên preview.
+5. Tự chạy danh sách kiểm h trên máy (`npm run dev`).
 
 **Ngày 2 (12/12): P1 các màn demo, rồi tới landing**
 
 1. P1-1 → P1-7 trên các màn demo.
 2. Landing:
-   - P0-7: bỏ số cũ;
-   - P0-8: tính năng chưa có (chờ chủ repo quyết giữ hay bỏ phần gói / đối tác);
+   - P0-7: bỏ hết số cũ và 77/2025/TT-BTC; chỉ dùng số trợ lý đưa từ dữ liệu đóng băng;
+   - P0-8: bỏ phần gói dịch vụ, đối tác, "Xem thông báo mỗi tuần" và hai mục điều hướng tương ứng;
    - sau đó mới tới bố cục / thẩm mỹ.
 3. **SEO chỉ cho landing**:
    - `metadata` của `app/page.tsx` / `app/layout.tsx` (title, description, Open Graph);
    - không làm SEO cho các màn sau đăng nhập.
 4. P2 nếu còn giờ.
 
-**13/12 sáng:** Ngọc chạy lại danh sách h, báo trợ lý tên nhánh và commit cuối. Trợ lý chạy phần kiểm của mình rồi mới merge vào `mis/rebuild`.
+**13/12 sáng:** Ngọc chạy lại danh sách h, `git push -u origin ui/ngoc`, báo trợ lý tên nhánh và commit cuối. Trợ lý chạy phần kiểm của mình rồi mới merge vào `mis/rebuild`.
 Mọi thay đổi phải vào **trước** khi đóng băng (KE_HOACH §5 mục 3). Sau tag đóng băng không deploy thêm.
 
 ---
@@ -278,7 +303,7 @@ Mọi thay đổi phải vào **trước** khi đóng băng (KE_HOACH §5 mục 
   - `--so-sanh truoc-merge-ui sau-merge-ui --ra research/s9-merge` cho **0 khác biệt**;
   - cả hai lần chụp phải cùng trạng thái thư viện: không duyệt thêm, không bật / tắt văn bản giữa hai lần.
 
-**Bấm tay trên preview, tài khoản tập, cả hai người cùng xem**
+**Bấm tay trên máy (`npm run dev`) bằng tài khoản tập. Ngọc làm trước khi báo, trợ lý / chủ repo làm lại sau merge**
 
 - [ ] `/login` đăng nhập được, vào đúng `/tong-quan` (hoặc `/onboarding` nếu chưa có hồ sơ).
 - [ ] `/onboarding`:
@@ -296,7 +321,14 @@ Mọi thay đổi phải vào **trước** khi đóng băng (KE_HOACH §5 mục 
 - [ ] Đ8: cả 8 mục hiện "Điều 8. Các hành vi bị nghiêm cấm trong quản lý thuế".
 - [ ] `/tong-quan`: số khớp với `/duyet-diagnostic`; không còn "chưa khai · Quy mô chưa khai"; tiêu đề Điều hiện.
 - [ ] `/hop-thu`: ba nhóm; bấm một thông báo đi đúng tới nghĩa vụ (`#diag-<id>`).
-- [ ] Màn chuyên viên vẫn hiện bình thường (dùng chung component), chỉ mở, không bấm nút ghi: `/duyet-ban-nhap`, `/kho-entity`, `/canh`, `/nhat-ky`.
-- [ ] Landing: không còn 77/2025/TT-BTC, không còn số 25 / 18 / 18, không còn tính năng chưa có (hoặc đã ghi "dự kiến").
+- [ ] "Vì sao áp dụng" (mở một nghĩa vụ):
+  - điều kiện máy đọc hiện đúng giá trị hồ sơ đã khai, không phải "Chưa trả lời";
+  - chủ thể chung hiện "Đối tượng: …";
+  - lọc "Không áp dụng" thì tiêu đề là "Vì sao không áp dụng…" và câu nói đúng lý do.
+- [ ] (Chỉ trợ lý / chủ repo, tài khoản chuyên viên) Màn chuyên viên vẫn hiện bình thường (dùng chung component), chỉ mở, không bấm nút ghi: `/duyet-ban-nhap`, `/kho-entity`, `/canh`, `/nhat-ky`, `/quet-lai`.
+- [ ] Landing:
+  - không còn 77/2025/TT-BTC;
+  - không còn số 25 / 18 / 18 hay số nào không do trợ lý đưa;
+  - không còn phần gói dịch vụ, đối tác, "Xem thông báo mỗi tuần", không còn hai mục điều hướng tương ứng.
 - [ ] Giao diện sáng / tối; độ rộng 375 px; bật "giảm chuyển động" thì màn đối chiếu không chạy hình động.
 - [ ] Soát chữ theo `nexora-content`: không câu tư vấn, không lộ thuật ngữ nội bộ (diagnostic, entity, chunk, pipeline, rule engine) trên màn khách hàng.
