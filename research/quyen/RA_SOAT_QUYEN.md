@@ -115,7 +115,9 @@ Số 0 ngày 2/12 nói rằng ba migration sau **không mở lại** lỗ, khôn
 | d. Quyền mặc định của `supabase_admin` | Không | Không sửa được; **không** được viết là đã đóng |
 
 Dòng 14 cũng không quét bảng, view, sequence, nên chưa đủ để viết "0 lỗ cho `anon`" nói chung. Khối `docs/mis/quet_quyen_chi_doc.sql` (chỉ đọc) đo cả những phần này. Đã thử trên cụm local 2/12: bản sạch thì dòng 1–8 khớp; cấy lỗi vào từng chỗ
-rồi rollback thì dòng 1–8 đều báo lệch. **Chưa chạy trên MIS.**
+rồi rollback thì dòng 1–8 đều báo lệch. **Chạy trên MIS lần đầu 10/12/2026 (sau 012, trợ lý chạy chỉ đọc qua psql):** 9/9 dòng có số
+mong đợi đều khớp; dòng 9 = 3 (phần nền tảng đặt, không sửa được); mẫu số 18 bảng, 4 view, 0 sequence, 32 hàm. Bảng đủ:
+`research/evidence/e-security.md` §3. Từ đây chỗ a, b và phần quyền mặc định của chỗ c đã đo lại trên MIS: cả ba về 0 / false.
 
 ## 6. Cấp vai trò duyệt
 
