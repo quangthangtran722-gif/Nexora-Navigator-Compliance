@@ -4,7 +4,7 @@ Not report prose: the group writes the report under the course AI rules.
 
 | Item | File | Status 10/12/2026 |
 |---|---|---|
-| a | T1–T6 test cases (KE_HOACH calls it "Bảng 5.3"; section 5.3 is now predictions, see `g-findings-map.md` §0) | After freeze (needs the frozen build) |
+| a | T1–T6 test cases, Table 5.3 in section 5.4 (note → 5.7 if run on the real firm profile) | After freeze (needs the frozen build) |
 | b | `b-tests.md`, `b-llm-proposals.md` (+ `.json`) | Done |
 | c | `c-erd.md` | Done |
 | d | Monthly running cost (6.1, 6.2) | Not started (Supabase Free, Vercel Free confirmed 10/12; Groq calls from `pipeline_runs`) |

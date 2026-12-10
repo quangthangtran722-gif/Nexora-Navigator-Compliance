@@ -10,7 +10,7 @@ English technical extract of the official findings list. Not report prose. Figur
 | 5.1 | Four indicators and how they are measured | `docs/mis/HE_THONG_DA_CHOT.md` §14.4; `research/bao-cao/KHUNG_TRUOC_SAU.md` §3 |
 | 5.2 | Pre-intervention results (08/11) | `research/baseline/SUMMARY.md`; HE_THONG §13.1; Đ4 |
 | 5.3 | Predictions made before the post-intervention measurement | KHUNG §5 (fixed 17/11) and §9 outcome table; HE_THONG §14.4 "Dự đoán sau"; Q10 |
-| 5.4 | Automated tests and quality of model proposals | `research/evidence/b-tests.md`, `b-llm-proposals.md`; Q7 |
+| 5.4 | Automated tests and quality of model proposals | `research/evidence/b-tests.md`, `b-llm-proposals.md`; Q7; Table 5.3 = T1–T6 (item a) |
 | 5.5 | Three errors found while measuring | HE_THONG §13.2; Q4, Q5 (the first error recurred in the new engine) |
 | 5.6 | The four indicators: before and after the intervention | `research/sau/TRUOC_SAU.md`; KHUNG §9; Đ1, Đ2, Đ3, Đ7; Q6, Q10 |
 | 5.7 | Trial with an SME | Real firm profile (pending consent); S9 on the frozen build (step 4) |
@@ -20,8 +20,7 @@ English technical extract of the official findings list. Not report prose. Figur
 | 6.8 | Risk plan | `docs/mis/KE_HOACH_9-14_12.md` §6 (online demo risks); backup restore not tested; Free-plan log retention 1 day (H9) |
 | 7.4 | Limitations | H1–H9; Q9; Q15; four-eyes per account, not per person |
 
-Check needed: `KE_HOACH_9-14_12.md` calls the T1–T6 test table "Bảng 5.3", but section 5.3 is now "predictions". T1–T6 fits **5.4**
-(or 5.7 if run on the real firm profile). The group decides the table number.
+T1–T6 test cases = **Table 5.3**, a table number inside **section 5.4** (owner, 10/12). If T1–T6 are run on the real firm profile, add a note pointing to 5.7.
 
 ## 1. Must replace in the report: "56 / 10 / 34"
 
