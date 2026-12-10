@@ -61,7 +61,8 @@ const TU_NHAN = "tu_nhan"; // Select không nhận value "" → giá trị riên
 const PHONG_BAN_ITEMS = PHONG_BAN.map((s) => ({ value: s, label: PHONG_BAN_LABEL[s] }));
 const PHONG_BAN_ITEMS_DANG_KY = [{ value: TU_NHAN, label: HO_SO.loaiPhongTuNhan }, ...PHONG_BAN_ITEMS];
 const DOMAIN_HINT: Record<string, string> = {
-  thue: "Hoá đơn, thuế GTGT, thuế TNDN, kê khai và nộp thuế",
+  // Khớp hai luật đang có trong thư viện: Luật Thuế TNDN và Luật Quản lý thuế (khai, nộp). Chưa có GTGT, hóa đơn
+  thue: "Thuế thu nhập doanh nghiệp; khai thuế, nộp thuế",
   ke_toan: "Chứng từ, sổ sách, báo cáo tài chính, lưu trữ",
   chung_khoan: "Môi giới, tự doanh, tư vấn đầu tư, giấy phép UBCKNN",
 };
@@ -372,6 +373,7 @@ export function OnboardingForm() {
                       <span className="space-y-0.5">
                         <span className="block font-medium">{domainLabel(d)}</span>
                         {DOMAIN_HINT[d] && <span className="block text-xs text-muted-foreground">{DOMAIN_HINT[d]}</span>}
+                        {/* Chừa chỗ: dòng "thư viện chưa có quy định cho lĩnh vực…" của lĩnh vực d đặt ở đây (trợ lý làm logic, BAN_GIAO_UI_NGOC mục e.6) */}
                       </span>
                     </Label>
                   );
