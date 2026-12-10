@@ -57,7 +57,8 @@ export function CustomerOverview() {
   if (res.error) return <ErrorBlock error={res.error} onRetry={res.reload} />;
   const { customer, departments, diagnostics: tatCa, nganh, entities } = res.data!;
   // Tên ngành tiếng Việt từ bảng nganh; mã không có trong bảng thì không hiện mã (wording: không lộ mã nội bộ)
-  const tenNganh = (customer.nganh && nganh.find((n) => n.ma === customer.nganh)?.ten_hien_thi) || TONG_QUAN.chuaKhai;
+  // Hồ sơ mới không có ngành / quy mô (form không hỏi): để rỗng, dòng phụ tự bỏ phần đó thay vì in "chưa khai"
+  const tenNganh = (customer.nganh && nganh.find((n) => n.ma === customer.nganh)?.ten_hien_thi) || "";
   // Câu hỏi mà thư viện đã duyệt cần và đang hiện với hồ sơ này (HE_THONG §9.2); trường cũ không hỏi nữa thì không tính
   const dict = cauHoiHien(res.data!.cauHoi, customer.thuoc_tinh);
   const tenNghiaVu = (d: Diagnostic) => entities.find((e) => e.id === d.entity_id)?.ten_entity ?? COPY.page.xacNhan.title;
@@ -94,10 +95,11 @@ export function CustomerOverview() {
           title={customer.ten_cong_ty}
           subtitle={TONG_QUAN.dongPhu(
             tenNganh,
-            customer.quy_mo ? QUY_MO_LABEL[customer.quy_mo].toLowerCase() : TONG_QUAN.chuaKhai,
+            customer.quy_mo ? QUY_MO_LABEL[customer.quy_mo].toLowerCase() : "",
             departments.length,
             customer.domains.map(domainLabel).join(", ") || TONG_QUAN.chuaKhai,
           )}
+          // Chừa chỗ: dòng "thư viện chưa có quy định cho lĩnh vực…" nối sau "Theo dõi: …" (trợ lý làm logic, BAN_GIAO_UI_NGOC mục e.6)
         />
         {/* Mức hoàn thiện hồ sơ: vòng nhỏ cạnh link xem hồ sơ — nhẹ, không thành thẻ số riêng */}
         <details className="border-x border-b bg-card px-4 py-3 text-sm">

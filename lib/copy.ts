@@ -183,7 +183,9 @@ export const THONG_BAO = {
 /* ---------- Tổng quan (mục 3.2) ---------- */
 export const TONG_QUAN = {
   xemHoSo: (da: number, tong: number) => `Xem hồ sơ doanh nghiệp (${da}/${tong} thông tin)`,
-  dongPhu: (nganh: string, quyMo: string, soPhong: number, linhVuc: string) => `${nganh} · Quy mô ${quyMo} · ${soPhong} phòng ban · Theo dõi: ${linhVuc}`,
+  // Ngành, quy mô rỗng thì bỏ phần đó (form không còn hỏi hai trường này, HE_THONG §9.2)
+  dongPhu: (nganh: string, quyMo: string, soPhong: number, linhVuc: string) =>
+    [nganh, quyMo && `Quy mô ${quyMo}`, `${soPhong} phòng ban`, `Theo dõi: ${linhVuc}`].filter(Boolean).join(" · "),
   chuaKhai: "chưa khai",
   canBoSung: (n: number) => `Có ${n} nghĩa vụ cần bổ sung thông tin để xác định.`,
   kpi: {
