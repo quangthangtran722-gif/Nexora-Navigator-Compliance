@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: "%s · Nexora",
   },
   description:
-    "Biết văn bản pháp luật mới nào ảnh hưởng tới doanh nghiệp bạn, và phòng nào phải làm gì.",
+    "Đối chiếu hồ sơ doanh nghiệp với các văn bản pháp luật trong thư viện: nghĩa vụ nào áp dụng, phòng nào phải làm, căn cứ điều khoản nào.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

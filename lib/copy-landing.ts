@@ -22,11 +22,11 @@ export const LANDING = {
   },
   // Bản rút gọn (~1.600 ký tự): mỗi phần 1 tiêu đề + tối đa 1–2 câu; ý phụ thành nhãn ngắn kèm icon
   hero: {
-    tieuDe: "Văn bản pháp luật mới ảnh hưởng gì đến riêng doanh nghiệp bạn, và ai phải làm gì?",
+    tieuDe: "Nghĩa vụ pháp luật nào áp dụng cho riêng doanh nghiệp bạn, và phòng nào phải làm?",
     // Phần "Vấn đề" gộp vào đây thành 1 câu dẫn
     dan: "Ở công ty nhỏ, kế toán vừa làm sổ sách vừa tự đoán luật nào liên quan.",
-    phu: "Khai hồ sơ một lần, xem ngay nghĩa vụ và phòng ban phải làm.",
-    nutChinh: "Quét miễn phí",
+    phu: "Khai hồ sơ doanh nghiệp, đối chiếu với các luật thuế trong thư viện: xem nghĩa vụ nào áp dụng, phòng nào phải làm, và mục nào chưa đủ căn cứ để kết luận.",
+    nutChinh: "Khai hồ sơ doanh nghiệp",
     nutPhu: "Xem cách hoạt động",
     vanBan: "Đã kiểm duyệt: Luật Quản lý thuế 108/2025/QH15",
     // Nửa phải phần đầu: kết quả đối chiếu mẫu, dựng bằng HTML. Không ghi số nghĩa vụ: số liệu chờ bản đo mới.
@@ -47,7 +47,7 @@ export const LANDING = {
   cachHoatDong: {
     tieuDe: "Năm bước, có người kiểm duyệt ở giữa",
     buoc: [
-      { ten: "Nạp văn bản", mo: "Văn bản mới, như Luật Quản lý thuế 108/2025/QH15, được đưa vào thư viện." },
+      { ten: "Nạp văn bản", mo: "Văn bản như Luật Quản lý thuế 108/2025/QH15 được đưa vào thư viện; mỗi quy định phải qua người kiểm duyệt trước khi được dùng." },
       { ten: "AI bóc tách", mo: "Tách từng nghĩa vụ, điều kiện, thời hạn, kèm trích dẫn nguyên văn." },
       { ten: "Người duyệt", mo: "Chuyên viên pháp lý kiểm duyệt từng mục trước khi dùng." },
       { ten: "Đối chiếu", mo: "Quy tắc cố định so điều kiện của nghĩa vụ với hồ sơ doanh nghiệp." },
@@ -60,8 +60,8 @@ export const LANDING = {
     },
   },
   cuoi: {
-    tieuDe: "Quét miễn phí, biết ngay doanh nghiệp bạn có bao nhiêu nghĩa vụ.",
-    nut: "Quét miễn phí",
+    tieuDe: "Xem nghĩa vụ nào áp dụng cho doanh nghiệp bạn, kèm điều khoản căn cứ.",
+    nut: "Khai hồ sơ doanh nghiệp",
   },
   chan: {
     ten: "Nexora Compliance Navigator",
