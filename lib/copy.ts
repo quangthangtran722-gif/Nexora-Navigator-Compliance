@@ -293,7 +293,7 @@ export const HO_SO = {
     chuaCoVanBan: "Thư viện chưa có văn bản đang có hiệu lực để đối chiếu. Hồ sơ của công ty đã được lưu.",
     chuaDoiChieu: "Hồ sơ đã được lưu nhưng chưa đối chiếu xong. Bạn thử đối chiếu lại sau ít phút.",
     doiChieuLai: "Đối chiếu lại",
-    thieuPhong: (n: number) => `${n} nghĩa vụ chưa có phòng ban nhận — nên thêm phòng ban phù hợp hoặc Ban Giám đốc.`,
+    thieuPhong: (n: number) => `${n} nghĩa vụ chưa có phòng ban nhận.`,
     thongKe: "Kết quả đối chiếu",
     phanBo: "Phân bổ theo phòng ban",
     phanBoPhu: "Mọi phòng ban trong hồ sơ, kể cả phòng chưa có nghĩa vụ",
