@@ -42,7 +42,7 @@ export const LANDING = {
   },
   sanPham: {
     tieuDe: "Nghĩa vụ của riêng công ty bạn, kèm lý do và điều khoản",
-    nhan: ["Vì sao áp dụng", "Việc cần làm kèm điều khoản", "Giao đúng phòng"],
+    nhan: ["Vì sao áp dụng", "Việc cần làm kèm điều khoản", "Giao cho phòng phụ trách"],
   },
   cachHoatDong: {
     tieuDe: "Năm bước, có người kiểm duyệt ở giữa",
