@@ -167,20 +167,19 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 4. Sản phẩm làm gì. Ảnh màn Xác nhận nghĩa vụ đã gỡ (dữ liệu cũ, Điều 8); ảnh mới chủ repo đưa sau đóng băng
-            (BAN_GIAO mục i, A3) thì đặt lại cột ảnh bên phải (lg:col-span-7), chữ về lg:col-span-5 */}
+        {/* 4. Sản phẩm làm gì: tiêu đề + 3 ý xếp thành 3 ô ngang (cùng kiểu khung mục Cách hoạt động), điện thoại xếp dọc.
+            Ảnh màn Xác nhận nghĩa vụ đã gỡ (dữ liệu cũ, Điều 8). Khi chủ repo đưa ảnh mới (BAN_GIAO mục i, A3): đổi lại
+            hai cột — chữ + danh sách dọc lg:col-span-5, ảnh lg:col-span-7. */}
         <section id="san-pham" className={cn("scroll-mt-20 border-b bg-card", MUC)} aria-labelledby="san-pham-title">
-          <div className={cn(KHUNG, "grid items-center gap-10 lg:grid-cols-12")}>
-            <div className="space-y-5 lg:col-span-12" data-reveal>
-              <h2 id="san-pham-title" className="text-2xl font-bold text-balance sm:text-3xl">
-                {L.sanPham.tieuDe}
-              </h2>
-              <ul className="space-y-3">
-                {L.sanPham.nhan.map((ten, i) => (
-                  <Y key={ten} icon={[CircleHelp, ListChecks, Building2][i]} ten={ten} />
-                ))}
-              </ul>
-            </div>
+          <div className={cn(KHUNG, "space-y-8")}>
+            <h2 id="san-pham-title" className="max-w-2xl text-2xl font-bold text-balance sm:text-3xl" data-reveal>
+              {L.sanPham.tieuDe}
+            </h2>
+            <ul className="grid gap-px border bg-border sm:grid-cols-3">
+              {L.sanPham.nhan.map((ten, i) => (
+                <Y key={ten} icon={[CircleHelp, ListChecks, Building2][i]} ten={ten} className="bg-card p-5" style={tre(i * 60)} />
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -251,9 +250,22 @@ export function LandingPage() {
 
 
 // 1 ý: icon Lucide trong ô vuông nền accent (như thẻ KPI) + tên + 1 câu
-function Y({ icon: Icon, ten, mo }: { icon: React.ComponentType<{ className?: string }>; ten: string; mo?: string }) {
+function Y({
+  icon: Icon,
+  ten,
+  mo,
+  className,
+  style,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  ten: string;
+  mo?: string;
+  className?: string;
+  style?: React.CSSProperties;
+}) {
   return (
-    <li className={cn("flex gap-3", !mo && "items-center")}>
+    <li className={cn("flex gap-3", !mo && "items-center", className)} style={style} data-reveal>
+
       <span className="flex size-9 shrink-0 items-center justify-center bg-accent" aria-hidden>
         <Icon className="size-[18px] text-gold-text" />
       </span>
