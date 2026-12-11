@@ -41,7 +41,7 @@ export const LANDING = {
     },
   },
   sanPham: {
-    tieuDe: "Khai hồ sơ một lần, nhận đúng nghĩa vụ của công ty bạn",
+    tieuDe: "Nghĩa vụ của riêng công ty bạn, kèm lý do và điều khoản",
     nhan: ["Vì sao áp dụng", "Việc cần làm kèm điều khoản", "Giao đúng phòng"],
   },
   cachHoatDong: {
@@ -49,7 +49,7 @@ export const LANDING = {
     buoc: [
       { ten: "Nạp văn bản", mo: "Văn bản như Luật Quản lý thuế 108/2025/QH15 được đưa vào thư viện; mỗi quy định phải qua người kiểm duyệt trước khi được dùng." },
       { ten: "AI bóc tách", mo: "Tách từng nghĩa vụ, điều kiện, thời hạn, kèm trích dẫn nguyên văn." },
-      { ten: "Người duyệt", mo: "Chuyên viên pháp lý kiểm duyệt từng mục trước khi dùng." },
+      { ten: "Người duyệt", mo: "Người kiểm duyệt đọc từng mục cạnh trích dẫn gốc trước khi cho vào thư viện." },
       { ten: "Đối chiếu", mo: "Quy tắc cố định so điều kiện của nghĩa vụ với hồ sơ doanh nghiệp." },
       { ten: "Giao việc", mo: "Người phụ trách tuân thủ xác nhận, việc chuyển tới phòng ban." },
     ],
