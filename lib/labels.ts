@@ -51,7 +51,8 @@ export const PIPELINE_NAME_LABEL: Record<PipelineName, string> = COPY.status.buo
 // domain là text slug tự do (CONTRACT §2). Nhãn cho các giá trị đang dùng; slug lạ hiển thị nguyên văn.
 // Lĩnh vực có nhãn sẵn; onboarding còn lấy thêm từ danh mục thuoc_tinh_ho_so.domain
 export const KNOWN_DOMAINS = ["thue", "ke_toan", "chung_khoan"] as const;
-const DOMAIN_LABEL: Record<string, string> = { thue: "Thuế", ke_toan: "Kế toán", chung_khoan: "Chứng khoán" };
+// doanh_nghiep: lĩnh vực Luật Doanh nghiệp (thư viện chưa có văn bản). Chỉ thêm nhãn; KNOWN_DOMAINS và logic ẩn/hiện giữ nguyên tới đóng băng
+const DOMAIN_LABEL: Record<string, string> = { thue: "Thuế", ke_toan: "Kế toán", chung_khoan: "Chứng khoán", doanh_nghiep: "Doanh nghiệp" };
 export function domainLabel(slug: string) {
   return DOMAIN_LABEL[slug] ?? slug;
 }

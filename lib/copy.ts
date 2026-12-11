@@ -70,6 +70,8 @@ export const COPY = {
     dieuKien: "Điều kiện áp dụng",
     tomTat: "Tóm tắt",
     trichNguyenVan: "Trích nguyên văn",
+    // Tiêu đề Điều cạnh căn cứ (BAN_GIAO_UI_NGOC mục d): so = entity.so_dieu, tieuDe = van_ban_chunks.tieu_de, giữ nguyên văn
+    tieuDeDieu: (so: number, tieuDe: string) => `Điều ${so}. ${tieuDe}`,
     hetHieuLuc: "Không áp dụng cho công ty bạn",
     lienKet: "Liên kết", // quan hệ giữa các mục trích xuất (vd chế tài của, áp dụng cho)
     chuaCoLienKet: "Chưa có liên kết nào.",
