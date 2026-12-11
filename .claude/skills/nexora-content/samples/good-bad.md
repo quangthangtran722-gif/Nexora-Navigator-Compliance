@@ -19,7 +19,8 @@ Mỗi cặp ghi lỗi chính (theo `references/anti-slop.md`).
    *Lỗi: "không chỉ… mà còn", "một cách hiệu quả".*
 
 5. **Sáo:** "Nhanh chóng, chính xác, tiện lợi — trải nghiệm tuân thủ thế hệ mới."
-   **Tốt:** "Công ty chứng khoán mẫu nhận 25 nghĩa vụ, công ty công nghệ nhận 18, từ cùng hai văn bản."
+   **Tốt:** "Khai hồ sơ một lần. Nexora so với Luật Quản lý thuế và Luật Thuế TNDN, mỗi nghĩa vụ ghi rõ áp dụng, không áp dụng hay cần bổ sung thông tin, kèm điều khoản."
+   *(Số liệu chỉ dùng khi lấy từ dữ liệu đã đóng băng, xem `references/brand-facts.md`.)*
    *Lỗi: ba tính từ, gạch ngang nối, không có bằng chứng.*
 
 6. **Sáo:** "Bạn có đang lo lắng về những thay đổi pháp luật liên tục?"

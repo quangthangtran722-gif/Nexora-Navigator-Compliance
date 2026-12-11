@@ -7,6 +7,14 @@
 > - có dữ liệu thật từ khoảng chiều 11/12.
 >
 > **Ngọc tách nhánh từ commit mới nhất của `mis/rebuild`**, tức commit chứa bản cập nhật này (có cả `b976c2b`).
+>
+> Cập nhật 11/12 (sau báo cáo của Ngọc, nhánh `ui/ngoc-redesign`). Ngọc **merge `origin/mis/rebuild` vào nhánh mình** để lấy các thay đổi sau:
+> - nhãn "Doanh nghiệp" cho mã lĩnh vực `doanh_nghiep` (`lib/labels.ts`; logic ẩn/hiện lĩnh vực giữ nguyên tới đóng băng);
+> - khóa `COPY.term.tieuDeDieu` (mục d);
+> - `brand-facts.md` của skill `nexora-content` viết lại theo hiện trạng;
+> - ESLint bỏ qua `.agents/`, `.codex/`, `docs/pitch/`.
+>
+> Hai việc trợ lý làm sau đóng băng: xem mục i.
 > Nguồn: `docs/mis/KE_HOACH_9-14_12.md` §4–§6, `docs/mis/PHIEN_BUOC_3.md` mục C, `docs/mis/HE_THONG_DA_CHOT.md`.
 > Bối cảnh: MVP giờ chỉ phục vụ **buổi thử với doanh nghiệp** và **buổi thuyết trình 27/12**. Không thêm tính năng.
 
@@ -56,6 +64,7 @@ Cột "Ai sửa": **N** là Ngọc. **T** là trợ lý; Ngọc không đụng p
 | P0-6 | `/tong-quan` | `customer-overview.tsx` dòng 93–99; khóa `TONG_QUAN.dongPhu` | Dòng dưới tên công ty luôn hiện "chưa khai · Quy mô chưa khai" với hồ sơ mới, vì form **không còn hỏi** ngành và quy mô (HE_THONG §9.2). Nhìn như hồ sơ bị thiếu | Phần nào không có giá trị thì ẩn phần đó (markup trong component). Không thêm câu hỏi ngành / quy mô vào form | **N** |
 | P0-7 | `/` landing | `lib/copy-landing.ts` khóa `hero.vanBan`, `hero.minhHoa`, `hero.anh`, `bangChung.*`, `sanPham.anh`, `oLai.anh`; markup ở `components/nexora/landing/*` (`hero-minh-hoa.tsx`, `landing-page.tsx`) | **Số liệu và văn bản cũ từ bản demo trước** (kiểm 21/10):<br>- "25 / 18 / 18 nghĩa vụ";<br>- "Công ty chứng khoán mẫu";<br>- "18 nghĩa vụ chung… 7 nghĩa vụ riêng chỉ ngành chứng khoán";<br>- "Đã kiểm duyệt: 108/2025/QH15 · 77/2025/TT-BTC";<br>- ví dụ "Lập hoá đơn đầy đủ khi bán hàng · Điều 8, khoản 4".<br>Không con số nào trong đó đúng với thư viện hiện tại | **Chủ repo chốt 10/12: bỏ hết số liệu cũ.** Bỏ 77/2025/TT-BTC.<br>Chỉ được hiện số **do trợ lý đưa từ dữ liệu đã đóng băng**, kèm ngày kiểm và nguồn. Không tự viết số, không ước lượng.<br>Chưa có số đóng băng thì phần minh họa không có số (vd chỉ tên phòng ban + một nghĩa vụ ví dụ lấy nguyên văn từ thư viện). | **N** (sau màn demo, xem g) |
 | P0-8 | `/` landing | `lib/copy-landing.ts` khóa `goi`, `doiTac`, `oLai.nhan`, `nav.items` (mục "Gói dịch vụ", "Đối tác"), `LIEN_HE_DOI_TAC`; markup ở `components/nexora/landing/*` | Landing nói tới thứ MVP **không có**:<br>- gói trả phí "Theo dõi liên tục", "Thông báo văn bản mới";<br>- "Xem thông báo mỗi tuần";<br>- chương trình đối tác.<br>Hệ thống không tự phát hiện văn bản mới (CLAUDE.md §1, §11) | **Chủ repo chốt 10/12: bỏ hẳn**:<br>- phần gói dịch vụ (cả gói miễn phí / trả phí) và mục "Gói dịch vụ" trên thanh điều hướng;<br>- phần đối tác và mục "Đối tác";<br>- nhãn "Xem thông báo mỗi tuần".<br>Không ghi "dự kiến" để giữ lại. `copy-landing.ts` là file của Ngọc: bỏ markup thì xóa luôn khóa không còn dùng (điều kiện 3 chỉ áp cho `lib/copy.ts` và `lib/labels.ts`) | **N** |
+| P0-9 (thêm 11/12) | `/login`, `/dang-ky`, thẻ tiêu đề trình duyệt / kết quả tìm kiếm | `lib/copy.ts` khóa `AUTH.tagline` ("Biết kịp văn bản pháp luật mới ảnh hưởng tới doanh nghiệp bạn"); `app/layout.tsx` `metadata.description` ("Biết văn bản pháp luật mới nào ảnh hưởng…") | Hai câu ngụ ý hệ thống theo dõi văn bản mới. Hệ thống **không tự phát hiện văn bản mới** (`brand-facts.md`) | Sửa chữ (không đổi khóa), vd nói về nghĩa vụ áp dụng cho doanh nghiệp từ các văn bản trong thư viện. Theo `brand-facts.md` | **N** |
 
 ### P1
 
@@ -122,6 +131,17 @@ Kiểm trên MIS ngày 9/12 (chỉ đọc): cả 30 mục kết luận đã duy�
 > Nếu `dieu_khoan_range` của chunk có dấu "–" (chunk gộp nhiều Điều, `tieu_de` nối bằng " · ") thì lấy dòng bắt đầu bằng `Điều {entity.so_dieu}.` trong `van_ban_chunks.noi_dung`; hiện chưa có mục nào rơi vào trường hợp này.
 > Khách hàng chỉ đọc được chunk của văn bản đã `active` (RLS), đúng lúc màn kết quả có dữ liệu. Chữ hiển thị đặt ở `lib/copy.ts`, không thêm câu diễn giải ("bị cấm", "không được làm") ngoài tiêu đề nguyên văn.
 
+**Khóa chữ (thêm 11/12):** `COPY.term.tieuDeDieu(so, tieuDe)` trong `lib/copy.ts`, ra `"Điều {so}. {tieuDe}"`. Ví dụ `COPY.term.tieuDeDieu(8, "Các hành vi bị nghiêm cấm trong quản lý thuế")`.
+- `so`: dùng `entity.so_dieu`.
+- `tieuDe`: dùng `van_ban_chunks.tieu_de`, giữ nguyên văn.
+- Không ghép chuỗi tay trong component.
+
+Kiểm MIS 11/12 (chỉ đọc), chunk của các mục kết luận đã duyệt:
+- Luật 108: `dieu_khoan_range` dạng "Điều 8", "Điều 10"…
+- Văn bản 113: dạng "Điều 10 (khoản 1; 2; 3; 4)".
+- Không chunk nào gộp nhiều Điều.
+- `tieu_de` không chứa sẵn chữ "Điều N.", nên phải ghép qua khóa trên.
+
 Chỗ cần hiện, theo rà ngày 10/12:
 
 | Màn | Chỗ đang in "Điều X, khoản Y" | Đã nạp `getChunks()`? |
@@ -173,7 +193,7 @@ Kiểm sau khi làm: cả 8 mục Đ8 (đang "áp dụng" ở mọi hồ sơ, xe
 
 ```bash
 git fetch origin
-git switch -c ui/ngoc origin/mis/rebuild
+git switch -c ui/ngoc-redesign origin/mis/rebuild
 ```
 
 Trợ lý đẩy thêm commit lên `mis/rebuild` (vd dòng lĩnh vực ở mục e) thì lấy về bằng `git fetch origin && git rebase origin/mis/rebuild`.
@@ -230,7 +250,7 @@ Quy tắc:
 - Trước lúc đó, onboarding ra "Thư viện chưa có văn bản đang có hiệu lực…". Các màn kết quả chỉ có trạng thái rỗng, và RLS chặn đọc chunk nên tiêu đề Điều cũng chưa hiện.
   Sáng 11/12 làm các việc không cần dữ liệu (mục g).
 
-Không cần Vercel, không cần push để xem. Push nhánh `ui/ngoc` lên GitHub chỉ để trợ lý lấy về kiểm và merge (push sẽ tự tạo bản preview trên Vercel, Ngọc không cần mở).
+Không cần Vercel, không cần push để xem. Push nhánh `ui/ngoc-redesign` lên GitHub chỉ để trợ lý lấy về kiểm và merge (push sẽ tự tạo bản preview trên Vercel, Ngọc không cần mở).
 
 **5. Chữ.** Mọi chữ hiển thị viết theo skill `nexora-content` trong repo (`.claude/skills/nexora-content/`):
 - đọc `SKILL.md` → `references/brand-facts.md`, `references/anti-slop.md`, `references/glossary.md`;
@@ -275,17 +295,17 @@ Trong Claude Code, gõ `/nexora-content` để gọi skill.
    - không làm SEO cho các màn sau đăng nhập.
 4. P2 nếu còn giờ.
 
-**13/12 sáng:** Ngọc chạy lại danh sách h, `git push -u origin ui/ngoc`, báo trợ lý tên nhánh và commit cuối. Trợ lý chạy phần kiểm của mình rồi mới merge vào `mis/rebuild`.
+**13/12 sáng:** Ngọc chạy lại danh sách h, `git push -u origin ui/ngoc-redesign`, báo trợ lý tên nhánh và commit cuối. Trợ lý chạy phần kiểm của mình rồi mới merge vào `mis/rebuild`.
 Mọi thay đổi phải vào **trước** khi đóng băng (KE_HOACH §5 mục 3). Sau tag đóng băng không deploy thêm.
 
 ---
 
 ## h. Danh sách kiểm hồi quy sau merge
 
-**Ngọc tự kiểm trước khi báo (trên nhánh `ui/ngoc`)**
+**Ngọc tự kiểm trước khi báo (trên nhánh `ui/ngoc-redesign`)**
 
-- [ ] `git diff --stat origin/mis/rebuild...ui/ngoc` chỉ có file thuộc danh sách "Ngọc sửa" ở mục c.
-- [ ] `git diff origin/mis/rebuild...ui/ngoc -- lib/copy.ts lib/labels.ts`: chỉ đổi chuỗi bên phải dấu `:`, không thêm / xóa / đổi tên khóa.
+- [ ] `git diff --stat origin/mis/rebuild...ui/ngoc-redesign` chỉ có file thuộc danh sách "Ngọc sửa" ở mục c.
+- [ ] `git diff origin/mis/rebuild...ui/ngoc-redesign -- lib/copy.ts lib/labels.ts`: chỉ đổi chuỗi bên phải dấu `:`, không thêm / xóa / đổi tên khóa.
 - [ ] Không thêm import / lời gọi `lib/data/*` nào, trừ đúng một `getChunks()` ở `customer-overview.tsx`.
 - [ ] Không đổi props của `item-row`, `inset-block`, `page-header`, `status-badges`, `components/ui/*`.
 - [ ] `npx tsc --noEmit` sạch.
@@ -332,3 +352,14 @@ Mọi thay đổi phải vào **trước** khi đóng băng (KE_HOACH §5 mục 
   - không còn phần gói dịch vụ, đối tác, "Xem thông báo mỗi tuần", không còn hai mục điều hướng tương ứng.
 - [ ] Giao diện sáng / tối; độ rộng 375 px; bật "giảm chuyển động" thì màn đối chiếu không chạy hình động.
 - [ ] Soát chữ theo `nexora-content`: không câu tư vấn, không lộ thuật ngữ nội bộ (diagnostic, entity, chunk, pipeline, rule engine) trên màn khách hàng.
+
+---
+
+## i. Trợ lý còn nợ Ngọc (làm sau đóng băng / sau khi bật 113)
+
+Ngọc **không tự điền** hai chỗ này. Trong lúc chờ, để trống phần đó hoặc bỏ hẳn khỏi landing.
+
+| # | Việc | Khi nào | Ràng buộc |
+|---|---|---|---|
+| A3 | Đưa **một ví dụ nghĩa vụ "áp dụng"** cho landing (tên nghĩa vụ, "Điều X, khoản Y", tên văn bản, phòng nhận) | Sau đóng băng thư viện | Lấy từ dữ liệu đóng băng, kèm **ngày kiểm và nguồn** (câu truy vấn / file).<br>**Không** lấy Điều 8 Luật 108 (các hành vi bị nghiêm cấm).<br>**Không** lấy Điều 48 khoản 6.<br>Ví dụ hiện tại trên landing ("Lập hoá đơn đầy đủ khi bán hàng · Điều 8, khoản 4") rơi đúng lỗi Q17 (`research/bao-cao/DANH_SACH_PHAT_HIEN.md` §8), phải bỏ |
+| B1 | Đưa **câu chính xác cho dòng "Đã kiểm duyệt"** trên landing (`LANDING.hero.vanBan`) | Sau khi chủ repo bật 113 | Khớp DB: chỉ văn bản ở `active`, đúng số hiệu trong bảng `van_ban`. Kèm ngày kiểm |
