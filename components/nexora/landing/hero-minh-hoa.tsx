@@ -1,11 +1,10 @@
 "use client";
 
-import { ArrowRight, CheckSquare } from "lucide-react";
-
 import { LANDING } from "@/lib/copy-landing";
 
 /*
- * Nửa phải phần đầu landing: kết quả đối chiếu mẫu — các phòng ban nhận nghĩa vụ + một thẻ nghĩa vụ đã được giao.
+ * Nửa phải phần đầu landing: kết quả đối chiếu mẫu — các phòng ban nhận nghĩa vụ.
+ * Thẻ "Ví dụ một nghĩa vụ" đã gỡ (ví dụ cũ là Điều 8 Luật 108, hành vi bị nghiêm cấm); chờ ví dụ mới ở BAN_GIAO mục i (A3).
  * Dựng bằng HTML (không phải ảnh chụp) để đọc rõ ở mọi bề rộng và theo đúng giao diện sáng/tối. Không hiện số nghĩa vụ.
  * start = chuyển động mở đầu đã xong → vạch vàng mọc lần lượt (tắt khi giảm chuyển động). Chữ ở lib/copy-landing.ts.
  */
@@ -35,20 +34,7 @@ export function HeroMinhHoa({ start }: { start: boolean }) {
         </ul>
       </div>
 
-      {/* Một thẻ nghĩa vụ → phòng ban */}
-      <div className="space-y-2 border-t bg-accent px-5 py-4">
-        <p className="text-xs font-medium text-muted-foreground">{M.the.nhan}</p>
-        <div className="flex items-start gap-2.5">
-          <CheckSquare className="mt-0.5 size-4 shrink-0 text-gold-text" aria-hidden />
-          <div className="min-w-0 space-y-0.5">
-            <p className="text-[15px] leading-snug font-semibold">{M.the.ten}</p>
-            <p className="text-xs text-muted-foreground">{M.the.nguon}</p>
-          </div>
-        </div>
-        <p className="flex items-center gap-1.5 pl-6.5 text-xs font-medium text-gold-text">
-          <ArrowRight className="size-3.5" aria-hidden /> {M.the.giaoCho}
-        </p>
-      </div>
+      {/* Chừa chỗ: thẻ "Ví dụ một nghĩa vụ → phòng ban" đặt ở đây khi có ví dụ từ dữ liệu đóng băng (BAN_GIAO mục i, A3) */}
     </figure>
   );
 }

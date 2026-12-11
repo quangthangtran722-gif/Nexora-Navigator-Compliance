@@ -7,7 +7,6 @@ import { ArrowRight, Building2, CircleHelp, ListChecks, Menu, ShieldCheck } from
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { INTRO_KEY, LandingIntro } from "@/components/nexora/landing/landing-intro";
-import { LandingShot } from "@/components/nexora/landing/landing-shot";
 import { HeroMinhHoa } from "@/components/nexora/landing/hero-minh-hoa";
 import { LogoLockup } from "@/components/nexora/landing/logo-lockup";
 import { LANDING, LIEN_HE_DOI_TAC } from "@/lib/copy-landing";
@@ -168,10 +167,11 @@ export function LandingPage() {
           </div>
         </section>
 
-        {/* 4. Sản phẩm làm gì — chữ trái, ảnh phải */}
+        {/* 4. Sản phẩm làm gì. Ảnh màn Xác nhận nghĩa vụ đã gỡ (dữ liệu cũ, Điều 8); ảnh mới chủ repo đưa sau đóng băng
+            (BAN_GIAO mục i, A3) thì đặt lại cột ảnh bên phải (lg:col-span-7), chữ về lg:col-span-5 */}
         <section id="san-pham" className={cn("scroll-mt-20 border-b bg-card", MUC)} aria-labelledby="san-pham-title">
           <div className={cn(KHUNG, "grid items-center gap-10 lg:grid-cols-12")}>
-            <div className="space-y-5 lg:col-span-5" data-reveal>
+            <div className="space-y-5 lg:col-span-12" data-reveal>
               <h2 id="san-pham-title" className="text-2xl font-bold text-balance sm:text-3xl">
                 {L.sanPham.tieuDe}
               </h2>
@@ -180,9 +180,6 @@ export function LandingPage() {
                   <Y key={ten} icon={[CircleHelp, ListChecks, Building2][i]} ten={ten} />
                 ))}
               </ul>
-            </div>
-            <div className="lg:col-span-7" data-reveal style={tre(80)}>
-              <LandingShot name="xac-nhan-nghia-vu" alt={L.sanPham.anh} />
             </div>
           </div>
         </section>

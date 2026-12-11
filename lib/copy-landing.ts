@@ -35,14 +35,14 @@ export const LANDING = {
       congTy: "Doanh nghiệp mẫu",
       phongNhan: "Nghĩa vụ chia theo phòng ban",
       phong: ["Phòng Kế toán", "Ban Giám đốc", "Phòng Kinh doanh"],
-      the: { nhan: "Ví dụ một nghĩa vụ", ten: "Lập hoá đơn đầy đủ khi bán hàng", nguon: "Điều 8, khoản 4 · Luật Quản lý thuế", giaoCho: "Ban Giám đốc" },
-      moTa: "Kết quả đối chiếu của một doanh nghiệp mẫu: nghĩa vụ chia cho Phòng Kế toán, Ban Giám đốc và Phòng Kinh doanh, kèm một nghĩa vụ ví dụ",
+      // Chừa chỗ: ví dụ một nghĩa vụ "áp dụng" do trợ lý đưa từ dữ liệu đóng băng (BAN_GIAO_UI_NGOC mục i, A3).
+      // Không lấy Điều 8 Luật 108 (hành vi bị nghiêm cấm), không lấy Điều 48 khoản 6.
+      moTa: "Kết quả đối chiếu của một doanh nghiệp mẫu: nghĩa vụ chia cho Phòng Kế toán, Ban Giám đốc và Phòng Kinh doanh",
     },
   },
   sanPham: {
     tieuDe: "Khai hồ sơ một lần, nhận đúng nghĩa vụ của công ty bạn",
     nhan: ["Vì sao áp dụng", "Việc cần làm kèm điều khoản", "Giao đúng phòng"],
-    anh: "Một nghĩa vụ đang mở: vì sao áp dụng cho công ty, việc cần làm và căn cứ Điều 8, khoản 4 Luật Quản lý thuế",
   },
   cachHoatDong: {
     tieuDe: "Năm bước, có người kiểm duyệt ở giữa",
