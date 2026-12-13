@@ -4,7 +4,7 @@
 
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ApiError, fromDb } from "@/lib/api/http";
-import { tongHopKetQua, type KetQuaQuet, type OnboardResponse } from "@/lib/onboard";
+import { soDieu, tieuDeDieuCuaChunk, tongHopKetQua, type KetQuaQuet, type OnboardResponse } from "@/lib/onboard";
 import { filterDomain } from "./filterDomain";
 import type { LyDoCanBoSung, TrangThaiApDung } from "./ruleEngine";
 
@@ -61,17 +61,30 @@ type TraceMuc = {
   diagnostic_ids?: string[];
 };
 
+type ChunkTieuDe = { tieu_de: string | null; dieu_khoan_range: string | null };
+
+// Dùng chung cho POST /api/onboard (quetNguoc) và GET /api/onboard/[id] (docKetQuaQuet).
 async function tongHop(supabase: SupabaseClient, customerId: string, ketQua: KetQuaQuet[]): Promise<OnboardResponse> {
-  const [diagnostics, departments] = await Promise.all([
+  const entityIds = [...new Set(ketQua.map((k) => k.entity_id))];
+  const [diagnostics, departments, entities] = await Promise.all([
     supabase.from("diagnostics").select("id, department_id").eq("customer_id", customerId),
     supabase.from("departments").select("id, ten_phong_ban").eq("customer_id", customerId).order("created_at"),
+    entityIds.length
+      ? supabase.from("entities").select("id, chunk:chunk_id (tieu_de, dieu_khoan_range)").in("id", entityIds)
+      : Promise.resolve({ data: [], error: null }),
   ]);
   if (diagnostics.error) throw fromDb(diagnostics.error);
   if (departments.error) throw fromDb(departments.error);
+  if (entities.error) throw fromDb(entities.error);
+  const chunkCua = new Map(
+    (entities.data as unknown as { id: string; chunk: ChunkTieuDe | null }[]).map((e) => [e.id, e.chunk]),
+  );
+  const tieuDe = new Map(ketQua.map((k) => [k.entity_id, tieuDeDieuCuaChunk(chunkCua.get(k.entity_id), soDieu(k.dieu_khoan))]));
   return tongHopKetQua(
     customerId,
     ketQua,
     diagnostics.data as { id: string; department_id: string | null }[],
     departments.data as { id: string; ten_phong_ban: string }[],
+    tieuDe,
   );
 }

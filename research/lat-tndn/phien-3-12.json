@@ -1,0 +1,48 @@
+{
+ "dem_luc": "2026-12-13T07:08:51.003Z",
+ "theo_huong_dan": {
+  "tong": 7,
+  "duyet": 6,
+  "tu_choi": 1,
+  "bo_qua": 0,
+  "nhom_tu_choi": {
+   "TX": 1
+  },
+  "bam_dung_huong_dan": 7,
+  "lech": []
+ },
+ "phan_tich_khai_sau": {
+  "tong": 4,
+  "duyet": 0,
+  "tu_choi": 3,
+  "bo_qua": 1,
+  "nhom_tu_choi": {
+   "NN-NV": 1,
+   "TX": 2
+  },
+  "ghi_chu": "người duyệt tự khai 7/12; nội dung phân tích chưa lưu; không kiểm được có bấm đúng phân tích không"
+ },
+ "tu_quyet": {
+  "tong": 21,
+  "duyet": 10,
+  "tu_choi": 10,
+  "bo_qua": 1,
+  "nhom_tu_choi": {
+   "TX": 1,
+   "NN-NV": 1,
+   "DV": 7,
+   "NN-CT": 1
+  }
+ },
+ "khong_doc_lap": 11,
+ "ai_bam_luc_nao": {
+  "nguoi_2 2026-12-03 theo_huong_dan": 7,
+  "nguoi_1 2026-12-03 tu_quyet": 3,
+  "nguoi_1 2026-12-07 tu_quyet": 17,
+  "nguoi_1 2026-12-07 phan_tich_khai_sau": 3
+ },
+ "giu_lai": {
+  "tong": 25,
+  "da_bi_xu_ly": 15
+ }
+}

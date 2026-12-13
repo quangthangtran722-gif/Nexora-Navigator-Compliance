@@ -1,0 +1,10 @@
+# Chỉ đọc MIS (sttopelrdxvyszfvvcrn), lấy lúc 2026-12-11T13:40:01.003Z
+# Văn bản: 113/VBHN-VPQH · chunk: Điều kiện áp dụng ưu đãi thuế
+# entity id: 31db6037-7022-479a-abf2-e1fe38991c6f
+# loai_entity: hanh_vi · trang_thai_duyet: cho_duyet
+# dieu_khoan: Điều 18, khoản 4
+# ten_entity: Không áp dụng ưu đãi thuế cho doanh nghiệp là công ty con hoặc công ty có quan hệ liên kết không đáp ứng điều kiện thuế suất
+# noi_dung_goc nguyên văn nằm giữa hai dòng ----- (không thêm, không bớt ký tự):
+-----
+Thuế suất 15% và 17% quy định tại khoản 2, khoản 3 Điều 10 của Luật này không áp dụng đối với doanh nghiệp là công ty con hoặc công ty có quan hệ liên kết mà doanh nghiệp trong quan hệ liên kết không phải là doanh nghiệp đáp ứng điều kiện áp dụng thuế suất quy định tại khoản 2, khoản 3 Điều 10 của Luật này.
+-----

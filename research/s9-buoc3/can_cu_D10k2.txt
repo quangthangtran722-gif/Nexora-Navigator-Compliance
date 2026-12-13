@@ -1,0 +1,16 @@
+# Chỉ đọc MIS (sttopelrdxvyszfvvcrn), lấy lúc 2026-12-12T04:09:25.940Z
+# Văn bản: 108/2025/QH15 (van_ban.trang_thai = draft)
+# van_ban_chunks.id: a2cd9432-1b31-4b97-b5d2-b628a399249a · dieu_khoan_range: Điều 10 · tieu_de: Đăng ký thuế
+# Khoản 2 = đoạn bắt đầu bằng "2. " trong noi_dung (tách theo dòng trống), nguyên văn giữa hai dòng -----:
+-----
+2. Doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác, hộ kinh doanh, cá nhân kinh doanh thực hiện đăng ký thuế cùng với việc đăng ký doanh nghiệp, đăng ký hợp tác xã, đăng ký liên hiệp hợp tác xã, đăng ký tổ hợp tác, đăng ký hộ kinh doanh, đăng ký hoạt động, kinh doanh theo cơ chế một cửa liên thông.
+-----
+# Số câu trong khoản 2 (không tính số thứ tự "2."): 1 — cả khoản là một câu, chính là câu có cụm "cùng với việc đăng ký doanh nghiệp", nên không ghi riêng.
+
+# Entity Đ10 k1 "Đăng ký thuế lần đầu":
+# id: c2d950ca-2b50-4a0a-936a-fe9158e971f7
+# loai_entity: hanh_vi · trang_thai_duyet: da_duyet · dieu_khoan: Điều 10, khoản 1
+# noi_dung_goc của entity, nguyên văn giữa hai dòng -----:
+-----
+đăng ký thuế lần đầu
+-----
