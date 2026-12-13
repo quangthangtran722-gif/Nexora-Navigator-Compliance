@@ -246,3 +246,62 @@ Chủ repo và HA bỏ thao tác 1f (dùng Đ10 k2 làm căn cứ cho Đ10 k1). 
   `tu_choi`) có nguồn Đ18 k4 đã duyệt nhưng đích là chủ thể, không phải nghĩa vụ, nên không hiện trên màn kết quả; ở Thư viện quy định thì có hiện.
 - **Không sửa trước 23/12:** cần migration tạo lại view (thêm cột trạng thái cạnh) rồi đổi bộ lọc. Sửa sau 23/12.
 - **Không viết** "màn hình hiện sai căn cứ": hôm nay 0 ca trên màn kết quả. Viết được: "lớp hiển thị và lớp kết luận không dùng chung một điều kiện lọc cạnh".
+
+## 10. Phát hiện 13/12 tối, khi Ngọc gửi hồ sơ tập — Q21, Q22 xếp report **6.6 + 7.4**; Q23 xếp **7.4**
+
+**Q21 — đối chiếu lại bị 403: lỗi quyền lọt qua bộ test vì không có ca "đối chiếu lại dưới JWT". Người dùng thử phát hiện.** Xếp **6.6 + 7.4**.
+
+- **Người phát hiện:** Ngọc gửi hồ sơ trên tài khoản tập (khách hàng `e6ef2395`, tạo 13/12 21:03 giờ VN), bấm đối chiếu lại thì lỗi; Claude Code của Ngọc chẩn đoán. Trợ lý xác minh lại.
+- **Vết trên MIS (`pipeline_runs` của khách hàng này):** 21:03:35 `onboard` `hoan_tat` (lần quét đầu, chỉ INSERT); 21:04:40 `filter` `loi`, `error_log` = "permission denied
+  for table diagnostics".
+- **Nguyên nhân:** `002_ner_graph.sql:1177–1179` thu quyền UPDATE cả bảng `diagnostics` rồi cấp lại theo cột. `009` thêm `ly_do`, `ngay_danh_gia`, không cấp quyền UPDATE.
+  S9 chạy bằng JWT người gọi (`lib/api/http.ts` `getCaller`, không dùng service role), và `filterDomain` UPDATE hai cột này. Đọc `information_schema.column_privileges`
+  trên MIS 13/12: authenticated chỉ có UPDATE ở 6 cột của 002.
+- **Hỏng:** trả lời "Cần bổ sung", "Quét lại", gửi lại hồ sơ. Lần quét đầu chạy được, nên mọi lần thử trước đều qua.
+- **Vì sao lọt** (trợ lý kiểm repo 13/12): 009 không có file test DB; hai file test DB có chạm `diagnostics` (010, 011) ghi bằng vai `postgres` (vd
+  `010_kiem_thu.sql:84` UPDATE cả `ly_do` ngay trước `set local role authenticated`), không ca nào UPDATE dưới vai `authenticated`. Test TS (`doiXung.test.ts`) chạy
+  `ruleEngine` thuần trên fixture, không chạm CSDL. Test quét quyền (`quyen_kiem_thu.sql`) chỉ bắt quyền **thừa**, không bắt quyền **thiếu**. Trên MIS chưa có lượt
+  đối chiếu nào trước lượt của Ngọc (trợ lý đọc 13/12 14:08 giờ VN: 0 lượt ngoài trích xuất).
+- **Sửa:** migration `013_quyen_cap_nhat_ly_do.sql` (chỉ thêm hai cột vào GRANT, không đổi RLS, không đổi trigger) + `supabase/tests/013_kiem_thu.sql`: 9 ca, có ca
+  "đối chiếu lại dưới JWT khách hàng" và "dưới JWT chuyên viên". Trên cụm local: bỏ quyền hai cột thì ca 02 ra "permission denied for table diagnostics"; có 013 thì 9/9.
+- **Không viết** "hệ thống không chạy được": lần quét đầu và màn kết quả chạy; hỏng là đường đối chiếu lại.
+
+**Q22 — S9 ghi bằng JWT khách hàng, nên khách hàng tự sửa được kết luận của chính mình.** Xếp **6.6 + 7.4**. Hạn chế toàn vẹn dữ liệu, **không sửa trước 23/12**.
+
+- **Kiểm trên cụm local** (đóng vai khách hàng bằng `request.jwt.claims`, gọi thẳng bảng như PostgREST nhận từ trình duyệt với khóa anon + JWT của chính khách hàng;
+  không qua `/api/pipeline/*`). Ca "GHI NHẬN" ở cuối `013_kiem_thu.sql`:
+
+  | Thao tác của khách hàng trên dòng của chính mình | Trước 013 | Sau 013 |
+  |---|---|---|
+  | Q22a "cần bổ sung" → "không áp dụng" (dòng chờ duyệt) | bị chặn (42501, vì phải ghi `ly_do`) | **làm được** |
+  | Q22b "không áp dụng" → "áp dụng" | **làm được** (chỉ cần `trang_thai_ap_dung`, cấp từ 002) | **làm được** |
+  | Q22c chèn dòng kết luận mới, gắn vào một lượt S9 có sẵn của mình | **làm được** (INSERT cấp cả bảng từ 002) | **làm được** |
+  | Q22d đổi `ngay_danh_gia` của dòng đã được người đầu mối xử lý | bị chặn (42501) | **làm được** (`khoa_diagnostic` không liệt kê cột này) |
+  | Đổi kết luận của dòng đã xử lý | bị chặn (PT409) | bị chặn (PT409) |
+  | Sửa dòng của công ty khác | 0 dòng (RLS) | 0 dòng (RLS) |
+
+- **Đọc đúng:** đây là hạn chế **có từ thiết kế 002** (S9 chạy bằng JWT, quyền ở DB), 013 mở rộng thêm hai cột. Kết luận khách hàng tự sửa vẫn nằm trong bảng `diagnostics`
+  dưới dạng dòng bình thường; vết duy nhất là `filter_run_id` không khớp `output.ket_qua` của lượt đó và `updated_at`. Người đầu mối là người của chính doanh nghiệp, nên rủi
+  ro là doanh nghiệp tự sửa hồ sơ tuân thủ của mình, không phải người ngoài sửa.
+- **Không sửa trước 23/12** (chủ repo chốt 13/12): sửa đúng là S9 ghi qua một hàm `security definer` (hoặc route dùng khóa riêng) và thu quyền UPDATE / INSERT kết luận của
+  `authenticated`, đụng RLS, trigger và route. Chưa đo chi phí.
+- **Không viết** "khách hàng đã sửa kết luận": không có dấu hiệu nào trên MIS; đây là khả năng, kiểm trên cụm local.
+
+**Q23 — bốn quan sát trên màn hình và thư viện, chủ repo ghi 13/12** (trợ lý đối chiếu MIS + code, chỉ đọc). Xếp **7.4**.
+
+- **a. Căn cứ của cạnh chỉ là mảnh câu.** Cạnh đã duyệt, `can_cu` (nguyên văn, đúng chữ) nhưng không đủ một câu:
+  - VBHN 113 Đ7 k3 (`24b48ed9`, "Bù trừ lỗ…"), cạnh điều kiện: "Trường hợp có hoạt động sản xuất, kinh doanh bị lỗ";
+  - VBHN 113 Đ10 k1 (`61fd709f`, mức 20%), hai cạnh điều kiện: "trừ trường hợp quy định tại các khoản 2, 3 và 4 Điều này" và "đối tượng được ưu đãi về thuế suất quy định
+    tại Điều 13 của Luật này";
+  - VBHN 113 Đ10 k4 điểm b (`3c0b6e5a`, mức 40%), cạnh điều kiện từ ngưỡng: "các mỏ có từ 70% diện tích được giao trở lên".
+
+  Hệ quả với đoạn "Vì sao" gửi Ngọc (BAN_GIAO mục j: hiện `can_cu` của cạnh trước, `noi_dung_goc` sau): người đọc thấy một mệnh đề cụt. Không sai chữ; thiếu ngữ cảnh.
+- **b. Đ9 k2 ghi "mục k" thay vì "điểm k".** Entity `91aedf5d-3bdb-4aac-bec5-b4faea0266e8` (VBHN 113, `doi_tuong` — không phải `dieu_kien`; LLM tạo, đã duyệt; không có
+  cạnh ra, nên S9 không dùng), `dieu_khoan` = "Điều 9, khoản 2, mục k". Nguyên văn chunk: "k) Phần chi phí được phép thu hồi …", là **điểm** k; chunk không có chữ "mục k";
+  các entity khác ghi "điểm" (vd "Điều 27, khoản 2, điểm b"). `dieu_khoan` đã qua grounding, không sửa được sau duyệt.
+- **c. Dòng thu gọn ở /duyet-diagnostic chỉ có badge "Chờ xác nhận".** `components/nexora/diagnostic-review.tsx` dòng 348–349: "Thu gọn: chỉ 1 badge (trạng thái xác nhận);
+  trạng thái áp dụng nằm ở dòng meta khi mở". Chính trợ lý của Ngọc đọc nhầm Đ18 k4 ("Không áp dụng ưu đãi thuế…", `hanh_vi`) khi chỉ nhìn dòng thu gọn. Gộp với Q19 (tên
+  Đ18 k4 sai nghĩa): tên bắt đầu bằng "Không áp dụng" + badge "Chờ xác nhận", không có trạng thái kết luận bên cạnh.
+- **d. /tong-quan hiện 22 và 17 cho cùng "cần bổ sung".** Khách hàng tập `e6ef2395`: 31 dòng = 9 `hanh_vi` áp dụng + 17 `hanh_vi` cần bổ sung + 5 `muc_thue` cần bổ sung.
+  `components/nexora/customer-overview.tsx`: ô "cần bổ sung" (dòng 73, 119–121, 142) đếm **mọi** entity kể cả mức thuế = 22; thanh phân bố và bảng theo phòng (dòng 66,
+  69) bỏ mức thuế = 17. Lệch **có chủ ý trong code** (chú thích dòng 65: "trừ ô cần bổ sung vì câu hỏi dùng chung"), nhưng màn hình không nói hai số đếm hai tập khác nhau.
