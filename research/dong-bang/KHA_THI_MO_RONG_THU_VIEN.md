@@ -4,7 +4,16 @@ Nguồn: đọc MIS 13/12 (19 chunk, mọi entity và cạnh của 108 và 113, 
 `lib/pipeline/ruleEngine.ts`; migration 012. Kết quả dự kiến: **mô phỏng trong bộ nhớ** bằng `ruleEngine.quetKhachHang` trên thư viện MIS 13/12, thêm điều
 kiện giả định, không ghi DB. Đây **không** phải bản dự kiến chính thức của gd3: nếu làm, bản dự kiến phải ghi và commit trước phiên duyệt.
 
-## 0. Kết luận trước
+## Quyết định của chủ repo (13/12, tối)
+
+- **Chỉ làm X5** (113 Đ5 k1), chiều 14/12. Kịch bản: `docs/mis/PHIEN_MO_RONG_14_12.md`. Dự kiến gd3 ghi trước phiên: `du-kien-doanh-nghiep-a-gd3.json` (commit `4a19e0b`).
+  Sau khi A trả lời "Năm dương lịch": **9 AD · 20 CBS · 2 KAD** (chủ repo ước "9 · 21 · 2"; thư viện có 31 mục, Đ5 k1 chuyển từ CBS sang KAD nên CBS giảm 1).
+- **Bỏ X11** (113 Đ11 k1). Lý do: (1) mã hóa là **suy luận**: "không thuộc khoản 2" ⇔ "kê khai" không có trong nguyên văn (§1); (2) **báo cáo kế toán** (file Word,
+  không nằm trong repo; chủ repo đọc, trợ lý chưa xem) cảnh báo **Đ11 k2 mất câu dẫn**, mà điều kiện của X11 chính là phần loại trừ dẫn sang khoản 2 đó; (3) báo cáo kế toán
+  **không nhận xét** gì về Đ5 k1 hay Đ11 k1, nên không có ý kiến người hành nghề đỡ cho cách đọc ở (1).
+- Mục "không tìm thấy file báo cáo kế toán" ở §0 dưới: file có, là file Word ngoài repo. Xếp hạng §1 **không** đối chiếu với file đó; trợ lý ghi lại theo lời chủ repo ở trên.
+
+## 0. Kết luận trước (bản phân tích 13/12, giữ nguyên)
 
 - **Chỉ 1 ứng viên đạt đủ tiêu chí** (X5), **1 ứng viên trung bình** cần HA đọc nguyên văn và chốt cách hiểu (X11). Không có ứng viên thứ 3: các dữ kiện còn lại
   hoặc không có câu nào trong 19 chunk của thư viện, hoặc phải suy diễn, hoặc dính Header Loss. Mục tiêu 3–5 kết luận **không đạt được** mà không phá tiêu chí.

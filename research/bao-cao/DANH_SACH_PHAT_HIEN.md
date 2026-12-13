@@ -354,4 +354,5 @@ Trường loại hình chi tiết trong từ điển (`loai_hinh_doanh_nghiep`, 
 - **Không viết:** "hệ bỏ phí dữ liệu" hay "thiếu 7 kết luận": mỗi trường không dùng là vì **không có câu nguyên văn đã duyệt** dùng tới, không phải vì code bỏ qua.
 - **Hướng phát triển:** nạp LDN (loại hình, niêm yết, cổ đông nước ngoài); tách điều kiện trong câu "Trường hợp … thì …" mà LLM bỏ sót (cùng hình Đ48 k6, migration 012).
   Khả thi trước 23/12: `research/dong-bang/KHA_THI_MO_RONG_THU_VIEN.md` — đạt tiêu chí chỉ 113 Đ5 k1 (`ky_tinh_thue_tndn`), trung bình 113 Đ11 k1 (`phuong_phap_tinh_thue_tndn`).
-- **Cập nhật** bảng này nếu thư viện được mở rộng trước khi đóng băng.
+- **Cập nhật** bảng này nếu thư viện được mở rộng trước khi đóng băng. **Chờ phiên 14/12** (`docs/mis/PHIEN_MO_RONG_14_12.md`, chỉ 113 Đ5 k1): nếu xong và gd3 khớp, sửa
+  thành "hệ dùng **2/9** trường từ điển (doanh thu, kỳ tính thuế) và một trường thô ngoài từ điển". Chưa sửa trước khi có số đo.

@@ -1,0 +1,146 @@
+# Phiên mở rộng thư viện, chiều 14/12: một điều kiện, 113 Đ5 k1
+
+> Chủ repo chốt 13/12: **chỉ** 113 Đ5 k1. Bỏ 113 Đ11 k1 (lý do ở `research/dong-bang/KHA_THI_MO_RONG_THU_VIEN.md` §1).
+> Dự kiến kết quả ghi **trước** phiên: `research/dong-bang/du-kien-doanh-nghiep-a-gd3.json`, commit `4a19e0b`, không sửa sau.
+> Nhãn trên màn hình đọc từ code nhánh `mis/rebuild` ngày 13/12. **Nếu PR #7 của Ngọc merge trước phiên**, trợ lý đọc lại nhãn trước khi bắt đầu.
+
+## Nguyên văn và việc cần làm
+
+**113/VBHN-VPQH Điều 5 khoản 1** (chunk `270beb31`):
+
+> "1. Kỳ tính thuế thu nhập doanh nghiệp được xác định theo năm dương lịch hoặc năm tài chính do doanh nghiệp lựa chọn, trừ trường hợp quy định tại khoản 2 Điều này.
+> **Trường hợp doanh nghiệp lựa chọn năm tài chính khác với năm dương lịch thì thông báo với cơ quan thuế quản lý trực tiếp trước khi thực hiện.**"
+
+- Nghĩa vụ "Thông báo với cơ quan thuế quản lý trực tiếp trước khi thực hiện" (`47f76e01`) đã duyệt và khóa. Hiện chỉ nối với chủ thể C0 "Doanh nghiệp", nên S9 ra
+  "cần bổ sung, thư viện chưa đủ" ở mọi hồ sơ.
+- Câu in đậm là **một** điều kiện, **một** trường (`ky_tinh_thue_tndn`), không có AND/OR, không phải suy diễn. LLM không tách câu này thành điều kiện. Thêm tay qua 012,
+  cùng đường với Đ48 k6 ở phiên bước 3.
+- Câu trích để dán: **`docs/mis/can_cu_D5k1.txt`** (lấy thẳng từ `noi_dung` của chunk trên MIS; trợ lý đã kiểm: khớp đúng 1 lần). Dùng cho **cả** ô trích dẫn
+  của điều kiện (1a) **lẫn** ô căn cứ của cạnh (1b).
+
+**Hai vai, không đổi vai giữa chừng:** **chủ repo = người tạo** (thêm điều kiện, thêm cạnh); **HA = người duyệt** (gán mã, điền điều kiện máy đọc, duyệt).
+CSDL chặn người tạo tự duyệt (012, 008). **HA không sửa cạnh.** Bấm sai thì HA từ chối, chủ repo tạo lại.
+
+## 0. Trước phiên
+
+1. Chủ repo báo trợ lý. Trợ lý chạy (chỉ đọc MIS):
+
+   ```
+   node scripts/research/dong-bang.mjs --doi-chieu 334b5614-ed07-4aa4-84b9-804e2b26ef57        # Doanh nghiệp A phải KHỚP trước khi bắt đầu
+   node scripts/research/siet-s9.mjs --nhan mo-rong-truoc --ra research/s9-mo-rong
+   ```
+
+   Phải chụp **trước 1a**: view cạnh tính cả cạnh đang chờ duyệt.
+2. Không ai bấm "Quét lại tất cả" hay sửa hồ sơ Doanh nghiệp A cho tới bước 4.
+
+## 1. Chủ repo, trên màn `/canh` ("Cạnh điều kiện và ngoại lệ", có liên kết ở đầu trang Kiểm duyệt văn bản)
+
+Có thể chọn ô lọc **"Văn bản"** = 113/VBHN-VPQH để danh sách ngắn lại.
+
+**1a. Khung "Thêm điều kiện bằng tay"**
+
+| Ô trên màn hình | Giá trị |
+|---|---|
+| Phần văn bản | `113/VBHN-VPQH · Điều 5 (khoản 1; 2) · Kỳ tính thuế` |
+| Điều khoản (vd: Điều 48, khoản 6) | `Điều 5, khoản 1` |
+| Tên điều kiện | `Doanh nghiệp lựa chọn năm tài chính khác với năm dương lịch` |
+| Trích dẫn gốc: chép nguyên văn, ít nhất 20 ký tự | dán nguyên dòng trong `docs/mis/can_cu_D5k1.txt` |
+
+Dưới ô trích dẫn phải hiện **"Căn cứ khớp nguyên văn phần văn bản của mục nguồn."** Bấm **"Thêm điều kiện (chờ duyệt)"**. Màn báo "Đã thêm. Mở màn Kiểm duyệt văn bản…".
+
+**1b. Khung "Thêm cạnh"**
+
+| Ô trên màn hình | Giá trị |
+|---|---|
+| Loại cạnh | `Điều kiện của nghĩa vụ` |
+| Nghĩa vụ hoặc mức thuế nhận cạnh | `113/VBHN-VPQH · Điều 5, khoản 1 · Thông báo với cơ quan thuế quản lý trực tiếp trước khi thực hiện (đã duyệt)` |
+| Mục nguồn (điều kiện hoặc ngoại lệ) | `113/VBHN-VPQH · Điều 5, khoản 1 · Doanh nghiệp lựa chọn năm tài chính khác với năm dương lịch (chờ duyệt)` (điều kiện vừa thêm ở 1a) |
+| Căn cứ: chép nguyên văn từ phần văn bản của mục nguồn | dán lại đúng dòng trong `docs/mis/can_cu_D5k1.txt` |
+
+- **Chú ý ô đích:** Điều 5 khoản 1 có **hai** nghĩa vụ. Chọn **"Thông báo với cơ quan thuế…"**, **không** chọn "Xác định kỳ tính thuế theo năm dương lịch hoặc năm tài chính".
+- Phải hiện "Căn cứ khớp nguyên văn phần văn bản của mục nguồn.", rồi bấm **"Thêm cạnh (chờ duyệt)"**.
+
+## 2. HA, trên màn "Kiểm duyệt văn bản"
+
+Tab **`113/VBHN-VPQH · Phần … · Điều 5 (khoản 1; 2)`** hiện lại: 012 mở lại phần văn bản khi có điều kiện thêm tay. Mở mục **"Doanh nghiệp lựa chọn năm tài chính khác với năm
+dương lịch"** (điều kiện, chờ duyệt). **Không** đụng mục nào khác trong tab: các mục đó đã khóa.
+
+| # | Ô / nút | Giá trị |
+|---|---|---|
+| 2a | Phân loại điều kiện → **Mã điều kiện** | `C2 — Phân loại dứt khoát` |
+| 2b | Nút **"Điền điều kiện"** → **Thuộc tính hồ sơ** | `Kỳ tính thuế thu nhập doanh nghiệp` |
+| 2c | **Toán tử** | `=` |
+| 2d | **Giá trị** | **`nam_tai_chinh_khac`**: danh sách này hiện **mã**, không hiện nhãn. **Không** chọn `nam_duong_lich` |
+| 2e | **"Lưu điều kiện"** | Dòng hiển thị phải đọc: **"Kỳ tính thuế thu nhập doanh nghiệp = Năm tài chính khác năm dương lịch"** |
+| 2f | **"Duyệt"** | Chủ repo bấm sẽ bị chặn (người thêm không tự duyệt) |
+
+**Vì sao chọn `nam_tai_chinh_khac`:** nguyên văn là "Trường hợp doanh nghiệp lựa chọn năm tài chính khác với năm dương lịch **thì** thông báo…". Nghĩa vụ áp dụng khi điều kiện
+đúng, tức khi kỳ tính thuế **là** năm tài chính khác.
+
+## 3. HA, trên `/canh`, khung "Cạnh chờ duyệt riêng"
+
+Cạnh điều kiện từ 1b (người tạo: "chuyên viên khác") → **"Duyệt cạnh"**. Làm **sau** 2f. Nếu điều kiện còn chờ, màn hiện "Một đầu cạnh còn chờ duyệt: duyệt hai đầu
+trước." và không duyệt được.
+
+## 4. Chủ repo: cập nhật Doanh nghiệp A
+
+Màn **"Cập nhật khách hàng"** (`/quet-lai`) → hàng Doanh nghiệp A → nút **"Thao tác"** → **"Cập nhật khách hàng này"**. **Chỉ** hàng này, **không** bấm "Quét lại tất cả".
+Báo trợ lý.
+
+Các hồ sơ khác (hồ sơ tập của Ngọc, dự phòng) **không** cập nhật theo: `--doi-chieu` trên các hồ sơ đó sẽ **lệch** ở Đ5 k1 cho tới khi được cập nhật. Tạo tài khoản dự
+phòng **sau** phiên. Form onboarding từ giờ hỏi thêm câu phần 1 "Kỳ tính thuế thu nhập doanh nghiệp".
+
+## 5. Trợ lý, sau bước 4 (chỉ đọc)
+
+```
+node scripts/research/dong-bang.mjs --chup 334b5614-ed07-4aa4-84b9-804e2b26ef57 --nhan doanh-nghiep-a-gd3a --so-voi gd3a_sau_phien_truoc_tra_loi --kem-nhat-ky
+node scripts/research/siet-s9.mjs --nhan mo-rong-sau --ra research/s9-mo-rong
+node scripts/research/siet-s9.mjs --so-sanh mo-rong-truoc mo-rong-sau --ra research/s9-mo-rong --chi mo_rong
+node scripts/research/siet-s9.mjs --so-sanh mo-rong-truoc mo-rong-sau --ra research/s9-mo-rong
+```
+
+## 6. Chủ repo: Doanh nghiệp A trả lời kỳ tính thuế, MỘT LẦN
+
+Đăng nhập tài khoản Doanh nghiệp A → khối **"Cần bổ sung thông tin"** → câu **"Kỳ tính thuế thu nhập doanh nghiệp"** → chọn **"Năm dương lịch"** → **"Lưu câu trả lời"**.
+
+- Chỉ lưu **một lần**: phần trả lời ở khối này không sửa lại được trên giao diện (Q24). Câu này là phần 1, nên vẫn sửa được ở màn Hồ sơ, nhưng **không** dùng đường đó trong phiên.
+- Báo trợ lý ngay sau khi lưu.
+
+## 7. Trợ lý, sau bước 6 (chỉ đọc)
+
+```
+node scripts/research/dong-bang.mjs --chup 334b5614-ed07-4aa4-84b9-804e2b26ef57 --nhan doanh-nghiep-a-gd3 --so-voi gd3b_sau_tra_loi_nam_duong_lich --kem-nhat-ky
+node scripts/research/dong-bang.mjs --doi-chieu 334b5614-ed07-4aa4-84b9-804e2b26ef57 --ghi doanh-nghiep-a-gd3
+```
+
+Sau đó: cập nhật Q25 (2/9 trường từ điển), ghi kết quả vào `research/dong-bang/KET_QUA_BUOC4.md`. Đóng băng (`--ghi-van-tay` + git tag) chỉ làm khi đủ ba việc:
+phiên xong, đã chụp gd3, PR #7 đã merge.
+
+## Dự kiến (từ `du-kien-doanh-nghiep-a-gd3.json`, ngày đánh giá 2026-12-14)
+
+| Giai đoạn | Hồ sơ A | Tổng | Đ5 k1 "Thông báo… trước khi thực hiện" |
+|---|---|---|---|
+| gd2 (đã chụp 13/12) | loại hình + doanh thu | 9 AD · 21 CBS · 1 KAD | CBS `thu_vien_chua_du` |
+| Giữa phiên (điều kiện, cạnh còn chờ) | như gd2 | 9 · 21 · 1 | CBS `thu_vien_chua_du` (không đổi) |
+| **gd3a**: sau bước 4, chưa trả lời | như gd2 | **9 · 21 · 1** | **CBS `ho_so_thieu`**, thiếu `ky_tinh_thue_tndn` |
+| **gd3b**: sau bước 6, "Năm dương lịch" | + `ky_tinh_thue_tndn = nam_duong_lich` | **9 AD · 20 CBS · 2 KAD** | **KAD** (`dieu_kien_khong_thoa`) |
+
+- 30 mục còn lại không đổi so với gd2. Đây là **nghĩa vụ** đầu tiên ra "không áp dụng" (KAD kia là mức thuế 15%).
+- Tổng gd3b là **9 · 20 · 2**, không phải "9 · 21 · 2": thư viện có 31 mục, Đ5 k1 chuyển từ CBS sang KAD.
+- Bốn hồ sơ mẫu của `siet-s9` (ngày 2026-12-09): H1, H2, H4 có `ky_tinh_thue_tndn = nam_duong_lich` → Đ5 k1 **KAD**; H3 (trống) → **CBS `ho_so_thieu`**.
+  "Xác định kỳ tính thuế…" (`a800b111`) không đổi ở cả bốn hồ sơ.
+- Thư viện sau phiên so với lúc dự kiến: `entities` và `canh` **phải** đổi (thêm 1 điều kiện, 1 cạnh). `chunks` về như cũ (phần văn bản về `hoan_tat` khi HA duyệt xong).
+  Các phần còn lại không đổi.
+
+Ra khác bảng trên thì trợ lý báo và đọc lại từ phần "cạnh nối vào" của `--chi mo_rong`, **không sửa dự kiến cho khớp**.
+
+**Câu kiểm sau phiên (SQL Editor, chỉ đọc).** Ba cột đầu phải ra `1 | 1 | hoan_tat`; cột thứ tư là điều kiện máy đọc:
+
+```sql
+select (select count(*) from public.entities e join public.van_ban_chunks c on c.id = e.chunk_id
+         where c.id::text like '270beb31%' and e.nguoi_tao_id is not null and e.trang_thai_duyet = 'da_duyet' and e.ma_dieu_kien = 'C2') as dieu_kien_tay,
+       (select count(*) from public.entity_relationships r
+         where r.target_entity_id = '47f76e01-6571-4c72-8a21-b08a5a20a621' and r.loai_relationship = 'dieu_kien' and r.trang_thai_duyet = 'da_duyet') as canh,
+       (select trang_thai from public.van_ban_chunks where id::text like '270beb31%') as chunk,
+       (select dieu_kien_may_doc from public.entities e where e.chunk_id::text like '270beb31%' and e.nguoi_tao_id is not null) as dk;
+```
