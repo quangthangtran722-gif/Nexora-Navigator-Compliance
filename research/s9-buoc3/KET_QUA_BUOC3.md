@@ -88,6 +88,15 @@ DANH_SACH_PHAT_HIEN H12. → **Đủ bốn điều cổng cứng.**
 | Người duyệt ≠ người tạo | 11/11 dòng `approvals` từ 12/12 do một tài khoản (`bc528c3e…`, chủ repo cho biết là HA). Mọi entity / cạnh do người tạo (1b, 1c, 1d, 1e) và cạnh do người sửa (X1) đều ghi tài khoản chủ repo (`bd390d4a…`). Không dòng nào người duyệt = người tạo / người sửa. Từ CSDL chỉ thấy **tài khoản**, không thấy người (Q16) |
 | Ngoài danh sách | Không entity nào khác đổi `updated_at` từ 12/12; không dòng `approvals` nào khác |
 
+## 6b. Bật 108 và 113 (chủ repo, 13/12)
+
+- **Thời điểm bật thật** (`van_ban.updated_at`, trigger `set_updated_at`): 108/2025/QH15 → `active` **13/12 14:42:07** giờ VN; 113/VBHN-VPQH → `active` **14:42:12**.
+  Chủ repo bật qua trang Nhập văn bản của bản preview `git-mis-rebuild`, kiểm lại bằng SQL Editor (project nexora-mis). Không thao tác nào trên prod.
+- Trước đó cùng ngày chủ repo báo "đã bật" nhưng chưa bấm; trợ lý đọc MIS lúc 14:08 thấy cả hai còn `draft` và báo lại. Không có lượt nhập hồ sơ nào trong khoảng đó.
+- Trợ lý kiểm sau khi bật (chỉ đọc): 3 hồ sơ mẫu cũ (`a0000000-…0001/0002/0003`) không đổi (`updated_at` 09/11), **0** lượt `filter_domain`, **0** diagnostics ("Cập nhật
+  khách hàng" không chạy). Thư viện (entity, cạnh, chunk, bộ mã, từ điển) **không đổi** so với lúc tính dự kiến Doanh nghiệp A; chỉ trạng thái văn bản đổi.
+  `cau_hoi_ho_so()` trả `loai_hinh_kinh_doanh` (phần 1), `khoang_doanh_thu_ky_truoc` (phần 2), đúng như `research/dong-bang/HO_SO_DOANH_NGHIEP_A.md` §1.
+
 ## 7. Ghi nhận: trường ngoài từ điển ở 2e
 
 Kế hoạch 2e ghi "Mã C6, trường ngoài từ điển: 'có tiền thuế nợ; được chấp nhận nộp dần'". Màn duyệt **không có ô đó**: cột `entities.truong_ngoai_tu_dien` có từ 010
