@@ -239,6 +239,7 @@ export function DiagnosticReview() {
                         lyDo={lyDo[d.entity_id]}
                         dict={dict}
                         context={contextOf(d.entity_id)}
+                        graph={graph}
                         entities={entities}
                         departments={departments}
                         open={openId === d.id}
@@ -274,6 +275,7 @@ function DiagnosticRow({
   lyDo,
   dict,
   context,
+  graph,
   entities,
   departments,
   open,
@@ -287,6 +289,7 @@ function DiagnosticRow({
   lyDo?: LyDoDoiChieu;
   dict: ThuocTinhHoSo[];
   context: EntityGraphRow[];
+  graph: EntityGraphRow[];
   entities: Entity[];
   departments: Department[];
   open: boolean;
@@ -359,7 +362,7 @@ function DiagnosticRow({
       </ItemMeta>
 
       {!chuaDu && (
-        <ViSaoApDung trangThai={d.trang_thai_ap_dung} lyDo={lyDo} entity={entity} ngayHieuLucVanBan={ngayHieuLucVanBan} dict={dict} entities={entities} />
+        <ViSaoApDung trangThai={d.trang_thai_ap_dung} lyDo={lyDo} entity={entity} ngayHieuLucVanBan={ngayHieuLucVanBan} dict={dict} entities={entities} graph={graph} />
       )}
 
       {chuaDu ? (

@@ -1,11 +1,12 @@
 import { Check, CircleHelp, X } from "lucide-react";
 
+import { InsetBlock } from "@/components/nexora/inset-block";
 import { CAU_HOI, COPY, VI_SAO } from "@/lib/copy";
 import type { LyDoDoiChieu } from "@/lib/data/queries";
 import { domainLabel, formatDate } from "@/lib/labels";
 import { giaiThichKetLuan } from "@/lib/pipeline/giaiThich";
 import { formatGiaTri } from "@/lib/thuoc-tinh-format";
-import type { Entity, ThuocTinhHoSo, TrangThaiApDung } from "@/lib/types";
+import type { Entity, EntityGraphRow, ThuocTinhHoSo, TrangThaiApDung } from "@/lib/types";
 
 /*
  * "Vì sao áp dụng cho công ty bạn" (buổi mentoring): đọc dấu vết lần đối chiếu gần nhất (pipeline_runs.output — cùng
@@ -21,13 +22,15 @@ export function ViSaoApDung({
   ngayHieuLucVanBan,
   dict,
   entities = [],
+  graph = [],
 }: {
   trangThai: TrangThaiApDung;
   lyDo?: LyDoDoiChieu;
   entity?: Entity;
   ngayHieuLucVanBan?: string | null;
   dict: ThuocTinhHoSo[];
-  entities?: Entity[]; // để nêu tên + điều khoản của ngoại lệ / nghĩa vụ thay thế
+  entities?: Entity[]; // để nêu điều khoản + nguyên văn của ngoại lệ / nghĩa vụ thay thế
+  graph?: EntityGraphRow[]; // cạnh ngoại lệ → can_cu nguyên văn
 }) {
   if (trangThai === "chua_du_thong_tin") return null;
   const { cau, dieuKien } = giaiThichKetLuan(trangThai, lyDo);
@@ -40,6 +43,7 @@ export function ViSaoApDung({
   let doan: string;
   let lienQuan: string[] = []; // ngoại lệ đã thỏa / nghĩa vụ thay thế
   let nhanLienQuan = "";
+  let laThayBang = false; // nghĩa vụ thay thế: không có cạnh ngoại lệ trỏ vào mục này, dùng noi_dung_goc
   switch (cau.kieu) {
     case "ap_dung":
     case "sap_ap_dung":
@@ -69,6 +73,7 @@ export function ViSaoApDung({
       doan = VI_SAO.biThayThe;
       lienQuan = cau.thayBang ? [cau.thayBang] : cau.ngoaiLe;
       nhanLienQuan = cau.thayBang ? VI_SAO.thayBang : VI_SAO.ngoaiLe;
+      laThayBang = !!cau.thayBang;
       break;
     case "can_bo_sung":
       return null;
@@ -108,19 +113,34 @@ export function ViSaoApDung({
         </ul>
       )}
       {lienQuan.length > 0 && (
-        <div className="space-y-1 text-sm">
+        <div className="space-y-1.5 text-sm">
           <p className="text-xs font-semibold text-muted-foreground">{nhanLienQuan}</p>
-          <ul className="space-y-1">
-            {/* Không tìm thấy mục (vd chưa tải) thì bỏ, không hiện mã nội bộ */}
+          <ul className="space-y-3">
+            {/*
+             * Dòng chính là căn cứ nguyên văn, không phải ten_entity (tên do máy đặt, có thể sai nghĩa — vd Đ18 k4).
+             * Ngoại lệ: can_cu của cạnh ngoại lệ trỏ vào mục này; không có cạnh thì noi_dung_goc. Nghĩa vụ thay thế: noi_dung_goc.
+             * Không có nguyên văn nào → bỏ mục, không hiện mã nội bộ. Không viết lại hay rút gọn câu trích.
+             */}
             {lienQuan.flatMap((id) => {
               const e = ten(id);
-              return e
-                ? [
-                    <li key={id}>
-                      {e.ten_entity} {e.dieu_khoan && <span className="text-xs text-muted-foreground">{e.dieu_khoan}</span>}
-                    </li>,
-                  ]
-                : [];
+              const canh = laThayBang
+                ? undefined
+                : graph.find(
+                    (g) =>
+                      g.source_id === id &&
+                      g.target_id === entity?.id &&
+                      (g.loai_relationship === "ngoai_le_bac_bo" || g.loai_relationship === "ngoai_le_thay_the"),
+                  );
+              const nguyenVan = canh?.can_cu || e?.noi_dung_goc;
+              if (!nguyenVan) return [];
+              return [
+                <li key={id} className="space-y-1.5">
+                  {e?.dieu_khoan && <p className="font-medium">{e.dieu_khoan}</p>}
+                  <InsetBlock as="blockquote" className="text-muted-foreground">
+                    {nguyenVan}
+                  </InsetBlock>
+                </li>,
+              ];
             })}
           </ul>
         </div>
