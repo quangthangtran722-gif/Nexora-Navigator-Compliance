@@ -12,7 +12,8 @@ import { COPY, TONG_QUAN } from "@/lib/copy";
 import { domainLabel, formatDate, QUY_MO_LABEL, TRANG_THAI_AP_DUNG_LABEL } from "@/lib/labels";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { combine } from "@/lib/data/errors";
-import { getCustomer, getDepartments, getDiagnostics, getEntities, getNganh, getCauHoiHoSo } from "@/lib/data/queries";
+import { getChunks, getCustomer, getDepartments, getDiagnostics, getEntities, getNganh, getCauHoiHoSo } from "@/lib/data/queries";
+import { tieuDeDieuCua } from "@/components/nexora/tieu-de-dieu";
 import { useQuery } from "@/lib/data/use-query";
 import { CountUp } from "@/lib/use-count-up";
 import { formatGiaTri } from "@/lib/thuoc-tinh-format";
@@ -50,18 +51,21 @@ export function CustomerOverview() {
         cauHoi: getCauHoiHoSo(),
         nganh: getNganh(),
         entities: getEntities(),
+        chunks: getChunks(), // BAN_GIAO mục d: lời gọi duy nhất được thêm, để lấy tiêu đề Điều
       }),
     [customerId],
   );
   if (res.loading) return <LoadingBlock kieu="tongQuan" />;
   if (res.error) return <ErrorBlock error={res.error} onRetry={res.reload} />;
-  const { customer, departments, diagnostics: tatCa, nganh, entities } = res.data!;
+  const { customer, departments, diagnostics: tatCa, nganh, entities, chunks } = res.data!;
   // Tên ngành tiếng Việt từ bảng nganh; mã không có trong bảng thì không hiện mã (wording: không lộ mã nội bộ)
   // Hồ sơ mới không có ngành / quy mô (form không hỏi): để rỗng, dòng phụ tự bỏ phần đó thay vì in "chưa khai"
   const tenNganh = (customer.nganh && nganh.find((n) => n.ma === customer.nganh)?.ten_hien_thi) || "";
   // Câu hỏi mà thư viện đã duyệt cần và đang hiện với hồ sơ này (HE_THONG §9.2); trường cũ không hỏi nữa thì không tính
   const dict = cauHoiHien(res.data!.cauHoi, customer.thuoc_tinh);
   const tenNghiaVu = (d: Diagnostic) => entities.find((e) => e.id === d.entity_id)?.ten_entity ?? COPY.page.xacNhan.title;
+  // Tiêu đề Điều nguyên văn cạnh tên nghĩa vụ (BAN_GIAO mục d); không đọc được chunk thì không hiện
+  const tieuDeDieu = (d: Diagnostic) => tieuDeDieuCua(entities.find((e) => e.id === d.entity_id), chunks) ?? undefined;
 
   // Mức thuế (011) là kết luận riêng, không đếm là nghĩa vụ — trừ ô "cần bổ sung" vì câu hỏi dùng chung
   const diagnostics = tatCa.filter((d) => entities.find((e) => e.id === d.entity_id)?.loai_entity !== "muc_thue");
@@ -237,6 +241,7 @@ export function CustomerOverview() {
                 <ItemRow
                   key={d.id}
                   title={tenNghiaVu(d)}
+                  hint={tieuDeDieu(d)}
                   href={`/duyet-diagnostic#diag-${d.id}`}
                   right={
                     <>
@@ -267,7 +272,7 @@ export function CustomerOverview() {
                 <ItemRow
                   key={d.id}
                   title={tenNghiaVu(d)}
-                  hint={d.trang_thai_ap_dung === "khong_ap_dung" ? COPY.term.hetHieuLuc : undefined}
+                  hint={d.trang_thai_ap_dung === "khong_ap_dung" ? COPY.term.hetHieuLuc : tieuDeDieu(d)}
                   muted={d.trang_thai_ap_dung === "khong_ap_dung"}
                   href={`/duyet-diagnostic#diag-${d.id}`}
                   // Như dòng thu gọn ở Xác nhận nghĩa vụ: chỉ 1 badge (trạng thái xác nhận)

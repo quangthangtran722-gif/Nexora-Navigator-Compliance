@@ -16,6 +16,7 @@ import { CHUA_GAN_PHONG } from "@/lib/pipeline/phanBoDiagnostic";
 import { ItemActions, ItemList, ItemMeta, ItemRow } from "@/components/nexora/item-row";
 import { ApDungBadge, DuyetBadge } from "@/components/nexora/status-badges";
 import { TabBar } from "@/components/nexora/tab-bar";
+import { tieuDeDieuCua } from "@/components/nexora/tieu-de-dieu";
 import { ViSaoApDung } from "@/components/nexora/vi-sao-ap-dung";
 import { COPY, XAC_NHAN } from "@/lib/copy";
 import { TRANG_THAI_AP_DUNG_LABEL } from "@/lib/labels";
@@ -168,6 +169,7 @@ export function DiagnosticReview() {
                   <span>
                     <span className="block font-medium">{e?.ten_entity}</span>
                     <span className="block text-xs text-muted-foreground">{[e?.dieu_khoan, vanBanOf(e)?.so_hieu].filter(Boolean).join(", ")}</span>
+                    {tieuDeDieuCua(e, chunks) && <span className="block text-xs text-muted-foreground">{tieuDeDieuCua(e, chunks)}</span>}
                   </span>
                   <ApDungBadge status={d.trang_thai_ap_dung} />
                 </li>
@@ -236,6 +238,7 @@ export function DiagnosticReview() {
                         diagnostic={d}
                         entity={entity}
                         tenVanBan={vb?.ten_van_ban}
+                        tieuDeDieu={tieuDeDieuCua(entity, chunks)}
                         ngayHieuLucVanBan={vb?.ngay_hieu_luc}
                         lyDo={lyDo[d.entity_id]}
                         dict={dict}
@@ -272,6 +275,7 @@ function DiagnosticRow({
   diagnostic: d,
   entity,
   tenVanBan,
+  tieuDeDieu,
   ngayHieuLucVanBan,
   lyDo,
   dict,
@@ -286,6 +290,7 @@ function DiagnosticRow({
   diagnostic: Diagnostic;
   entity: Entity | undefined;
   tenVanBan?: string;
+  tieuDeDieu?: string | null; // "Điều N. <tiêu đề>" — BAN_GIAO mục d
   ngayHieuLucVanBan?: string | null;
   lyDo?: LyDoDoiChieu;
   dict: ThuocTinhHoSo[];
@@ -344,7 +349,7 @@ function DiagnosticRow({
       id={`diag-${d.id}`}
       title={entity?.ten_entity ?? COPY.page.xacNhan.title}
       // Thu gọn: tên + 1 dòng tinh gọn (điều khoản — văn bản) để quét nhanh
-      hint={hetHieuLuc ? COPY.term.hetHieuLuc : entity ? [entity.dieu_khoan, tenVanBan].filter(Boolean).join(" — ") : undefined}
+      hint={hetHieuLuc ? COPY.term.hetHieuLuc : entity ? [entity.dieu_khoan, tieuDeDieu, tenVanBan].filter(Boolean).join(" — ") : undefined}
       muted={hetHieuLuc}
       prominent
       open={open}
@@ -360,6 +365,7 @@ function DiagnosticRow({
             {tenVanBan && ` — ${tenVanBan}`}
           </span>
         )}
+        {tieuDeDieu && <span>{tieuDeDieu}</span>}
       </ItemMeta>
 
       {!chuaDu && (
@@ -374,7 +380,7 @@ function DiagnosticRow({
           </a>
         </p>
       ) : (
-        <DiagnosticBody noiDung={d.noi_dung_diagnostic} entity={entity} nguon={tenVanBan} context={context} entities={entities} prominent />
+        <DiagnosticBody noiDung={d.noi_dung_diagnostic} entity={entity} nguon={tenVanBan} tieuDeDieu={tieuDeDieu} context={context} entities={entities} prominent />
       )}
       {hetHieuLuc && <p className="text-xs text-muted-foreground">{XAC_NHAN.hetHieuLuc}</p>}
       {d.ghi_chu_duyet && <p className="text-xs text-muted-foreground">{XAC_NHAN.ghiChuDaXacNhan(d.ghi_chu_duyet)}</p>}
