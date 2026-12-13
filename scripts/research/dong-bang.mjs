@@ -8,7 +8,11 @@
 //                                                                → research/dong-bang/ket-qua-<nhãn>.json + so với dự kiến (in bảng)
 //                                                                  thêm --khong-ghi để chạy thử (chỉ in)
 //   node scripts/research/dong-bang.mjs --ghi-van-tay            → research/dong-bang/van-tay.json  (lúc đóng băng, sau khi bật 108/113)
-//   node scripts/research/dong-bang.mjs --kiem                   → so dấu vân tay hiện tại với van-tay.json; lệch → mã thoát 1
+//   node scripts/research/dong-bang.mjs --kiem [--khach <id>]    → so dấu vân tay hiện tại với van-tay.json (+ đối chiếu hồ sơ nếu có --khach); lệch → mã thoát 1
+//   node scripts/research/dong-bang.mjs --doi-chieu <customer_id> [--ngay YYYY-MM-DD] [--day-du] [--ghi <nhãn>]
+//                                                                → KIỂM SOÁT BÙ Q22: tính lại S9 từ hồ sơ đang lưu, so từng dòng diagnostics + vết
+//                                                                  lượt chạy; lệch → mã thoát 1. --ghi → research/dong-bang/doi-chieu-<nhãn>.json
+//   node scripts/research/dong-bang.mjs --tu-kiem <customer_id>  → tự kiểm bộ so: sửa giả trong bộ nhớ (CBS→KAD, KAD→AD, đổi ngày, xóa dòng), phải bắt đủ
 //
 // Dấu vân tay (KE_HOACH §5 mục 1, 2, 6): mọi entity + cạnh của mọi văn bản (mọi trạng thái duyệt, kể cả mục đang chờ), chunk, trạng thái văn bản,
 // bộ mã C0–C7, từ điển hồ sơ. Cột thời gian không tính (chỉ nội dung). Băm sha256 từng phần để lệch thì biết lệch ở đâu.
@@ -76,6 +80,96 @@ async function vanTay() {
   for (const e of phan.entities) duyet[`entity ${e.trang_thai_duyet}`] = (duyet[`entity ${e.trang_thai_duyet}`] ?? 0) + 1;
   for (const r of phan.canh) duyet[`canh ${r.trang_thai_duyet}`] = (duyet[`canh ${r.trang_thai_duyet}`] ?? 0) + 1;
   return { luc: new Date().toISOString(), van_ban_trang_thai: trangThai, dem, dem_trang_thai_duyet: duyet, bam: Object.fromEntries(Object.entries(phan).map(([k, v]) => [k, bam(v)])) };
+}
+
+// KIỂM SOÁT BÙ cho Q22 (khách hàng tự sửa được kết luận qua PostgREST; không sửa trước 23/12). Tính lại S9 từ hồ sơ ĐANG LƯU của một
+// khách hàng, cùng thư viện và cùng cách nạp như lib/pipeline/filterDomain.ts (nghĩa vụ + mức thuế đã duyệt của văn bản active, view
+// cạnh mọi trạng thái, thuocTinhRuleEngine, MA_NGAY_THEO_TRUONG), rồi so với từng dòng diagnostics đang lưu:
+//   (1) kết luận: trạng thái + lý do + trường thiếu của dòng = kết quả tính lại;
+//   (2) vết: filter_run_id là lượt filter_domain hoan_tat của chính khách hàng, và output của lượt đó (pipeline_runs khóa sau khi
+//       kết thúc — trigger khoa_pipeline_run) ghi dòng này với cùng kết luận; ngay_danh_gia của dòng = ngày của lượt đó.
+// Không ghi gì lên DB. Phòng ban chỉ in để xem (người đầu mối được chọn phòng khi duyệt), không tính là lệch.
+async function doiChieu(customerId, ngay, gia = null) {
+  const rq = (p) => import(pathToFileURL(`${GOC}/${p}`).href);
+  const { quetKhachHang, dungThuVien, LOAI_KET_LUAN, thuocTinhRuleEngine } = await rq("lib/pipeline/ruleEngine.ts");
+  const { MA_NGAY_THEO_TRUONG } = await rq("lib/tuDienHoSo.ts");
+  const { phongBanNhan } = await rq("lib/pipeline/phanBoDiagnostic.ts");
+  const kh = await q(db.from("customers").select("id, nganh, quy_mo, domains, thuoc_tinh").eq("id", customerId).single());
+  const hv = (await q(db.from("entities")
+    .select("id, loai_entity, dieu_khoan, domain, primary_departments, ngay_co_hieu_luc, ngay_het_hieu_luc, pham_vi, chunk:chunk_id!inner (van_ban:van_ban_id!inner (so_hieu, ngay_hieu_luc, trang_thai))")
+    .in("loai_entity", [...LOAI_KET_LUAN]).eq("trang_thai_duyet", "da_duyet"))).filter((h) => h.chunk.van_ban.trang_thai === "active");
+  const rows = hv.length ? await q(db.from("canh_dieu_kien_nghia_vu")
+    .select("hanh_vi_id, entity_id, loai_canh, entity_trang_thai_duyet, canh_trang_thai_duyet, chi_mot_phan, entity_loai").in("hanh_vi_id", hv.map((h) => h.id))) : [];
+  const daDoc = rows.length ? await q(db.from("entities")
+    .select("id, ten_entity, loai_entity, trang_thai_duyet, pham_vi, ma_dieu_kien, dieu_kien_may_doc, khong_hinh_thuc_hoa, van_ban_dan_chieu")
+    .in("id", [...new Set(rows.map((r) => r.entity_id))])) : [];
+  const boMa = Object.fromEntries((await q(db.from("bo_ma_dieu_kien").select("ma, nhom, ly_do_mac_dinh"))).map((r) => [r.ma, { nhom: r.nhom, ly_do_mac_dinh: r.ly_do_mac_dinh }]));
+  const tuDien = Object.fromEntries((await q(db.from("thuoc_tinh_ho_so").select("ma, kieu, lua_chon"))).map((r) => [r.ma, { kieu: r.kieu, lua_chon: r.lua_chon }]));
+  const { canh, entities } = dungThuVien(rows, daDoc);
+  const tinhLai = quetKhachHang({
+    nghiaVu: hv.map((h) => ({ id: h.id, domain: h.domain, ngayHieuLuc: h.ngay_co_hieu_luc ?? h.chunk.van_ban.ngay_hieu_luc, ngayHetHieuLuc: h.ngay_het_hieu_luc, phamVi: h.pham_vi })),
+    canh, entities, thoiHan: new Map(), maNgayTheoTruong: MA_NGAY_THEO_TRUONG,
+    customerDomains: kh.domains, thuocTinh: thuocTinhRuleEngine(kh), ngayDanhGia: ngay, boMa, tuDien,
+  });
+  const pb = await q(db.from("departments").select("id, slug_phong_ban").eq("customer_id", customerId));
+  const slug = Object.fromEntries(pb.map((p) => [p.id, p.slug_phong_ban]));
+  const runs = await q(db.from("pipeline_runs").select("id, trang_thai, input, output").eq("customer_id", customerId).eq("pipeline_name", "filter_domain"));
+  const runCua = new Map(runs.map((r) => [r.id, r]));
+  const dg = await q(db.from("diagnostics").select("id, entity_id, department_id, trang_thai_ap_dung, ly_do, thuoc_tinh_thieu, ngay_danh_gia, trang_thai_duyet, filter_run_id").eq("customer_id", customerId));
+  if (gia) gia(dg); // --tu-kiem: sửa giả trong BỘ NHỚ để chứng minh bộ so bắt được; không ghi DB
+
+  const sx = (a) => [...(a ?? [])].sort();
+  const kl = (t, l, k) => `${{ ap_dung: "AD", sap_ap_dung: "SAD", khong_ap_dung: "KAD", chua_du_thong_tin: "CBS" }[t] ?? t}${l?.length ? ` (${sx(l).join(", ")})` : ""}${k?.length ? ` thiếu ${sx(k).join(", ")}` : ""}`;
+  const hvCua = new Map(hv.map((h) => [h.id, h]));
+  const ketQua = [];
+  const vet = (d) => {
+    const r = runCua.get(d.filter_run_id);
+    if (!r) return "filter_run_id không phải lượt filter_domain của khách hàng này";
+    if (r.trang_thai !== "hoan_tat") return `lượt ${d.filter_run_id.slice(0, 8)} ${r.trang_thai}`;
+    if ((r.input?.ngay_danh_gia ?? null) !== d.ngay_danh_gia) return `ngay_danh_gia dòng ${d.ngay_danh_gia} ≠ lượt ${r.input?.ngay_danh_gia}`;
+    const mc = (r.output?.diagnostic_mo_coi ?? []).find((x) => x.diagnostic_id === d.id);
+    if (mc) return d.trang_thai_ap_dung === "khong_ap_dung" ? null : "lượt ghi mồ côi → KAD, dòng không phải KAD";
+    const k = (r.output?.ket_qua ?? []).find((x) => x.entity_id === d.entity_id && (x.diagnostic_ids ?? []).includes(d.id));
+    if (!k) return `lượt ${d.filter_run_id.slice(0, 8)} không ghi dòng này`;
+    return kl(k.trang_thai_ap_dung, k.ly_do, k.thuoc_tinh_thieu) === kl(d.trang_thai_ap_dung, d.ly_do, d.thuoc_tinh_thieu) ? null
+      : `lượt ghi ${kl(k.trang_thai_ap_dung, k.ly_do, k.thuoc_tinh_thieu)}`;
+  };
+  for (const h of hv) {
+    const g = tinhLai.get(h.id);
+    const mong = kl(g.trang_thai_ap_dung, g.ly_do, g.thuoc_tinh_thieu);
+    const cua = dg.filter((d) => d.entity_id === h.id);
+    const phongDuKien = ["ap_dung", "sap_ap_dung"].includes(g.trang_thai_ap_dung)
+      ? phongBanNhan(h.primary_departments ?? [], pb, h.loai_entity).phong.map((p) => p.slug_phong_ban).sort() : [];
+    if (!cua.length) {
+      ketQua.push({ entity_id: h.id, dieu_khoan: `${h.chunk.van_ban.so_hieu} ${h.dieu_khoan}`, tinh_lai: mong, luu: "—",
+        lech: g.trang_thai_ap_dung === "khong_ap_dung" ? null : "không có dòng nào", vet: null });
+      continue;
+    }
+    for (const d of cua) {
+      const luu = kl(d.trang_thai_ap_dung, d.ly_do, d.thuoc_tinh_thieu);
+      ketQua.push({ entity_id: h.id, dieu_khoan: `${h.chunk.van_ban.so_hieu} ${h.dieu_khoan}`, tinh_lai: mong, luu, trang_thai_duyet: d.trang_thai_duyet,
+        phong: d.department_id ? slug[d.department_id] ?? "?" : null, phong_du_kien: phongDuKien,
+        lech: luu === mong ? null : d.trang_thai_duyet === "cho_duyet" ? "kết luận khác tính lại" : "kết luận khác tính lại (dòng đã xử lý — có thể do hồ sơ / thư viện đổi sau khi duyệt)",
+        vet: vet(d) });
+    }
+  }
+  for (const d of dg.filter((x) => !hvCua.has(x.entity_id))) {
+    const luu = kl(d.trang_thai_ap_dung, d.ly_do, d.thuoc_tinh_thieu);
+    ketQua.push({ entity_id: d.entity_id, dieu_khoan: "(ngoài thư viện đang hiệu lực)", tinh_lai: "KAD", luu, trang_thai_duyet: d.trang_thai_duyet,
+      lech: d.trang_thai_ap_dung === "khong_ap_dung" || d.trang_thai_duyet !== "cho_duyet" ? null : "dòng chờ duyệt ngoài thư viện mà không phải KAD", vet: vet(d) });
+  }
+  const soLech = ketQua.filter((k) => k.lech).length, soVet = ketQua.filter((k) => k.vet).length;
+  return { customer_id: customerId, ngay_tinh_lai: ngay, luc: new Date().toISOString(), so_muc_thu_vien: hv.length, so_dong_diagnostics: dg.length,
+    so_lech_ket_luan: soLech, so_lech_vet: soVet, ket_qua: ketQua };
+}
+
+function inDoiChieu(r, dayDu) {
+  console.log(`Đối chiếu khách hàng ${r.customer_id.slice(0, 8)} — tính lại S9 ngày ${r.ngay_tinh_lai}: ${r.so_muc_thu_vien} mục thư viện, ${r.so_dong_diagnostics} dòng diagnostics`);
+  console.log("| Điều khoản | entity | Tính lại | Đang lưu | Duyệt | Phòng (dự kiến) | Kết luận | Vết |\n|---|---|---|---|---|---|---|---|");
+  for (const k of r.ket_qua.filter((x) => dayDu || x.lech || x.vet))
+    console.log(`| ${k.dieu_khoan} | ${k.entity_id.slice(0, 8)} | ${k.tinh_lai} | ${k.luu} | ${k.trang_thai_duyet ?? ""} | ${k.phong ?? "—"}${k.phong_du_kien?.length ? ` (${k.phong_du_kien.join(", ")})` : ""} | ${k.lech ? `**LỆCH** ${k.lech}` : "khớp"} | ${k.vet ? `**LỆCH** ${k.vet}` : "khớp"} |`);
+  console.log(`Kết luận lệch: ${r.so_lech_ket_luan} · vết lệch: ${r.so_lech_vet} / ${r.ket_qua.length} dòng so sánh${dayDu ? "" : " (chỉ in dòng lệch; --day-du để in hết)"}`);
+  return r.so_lech_ket_luan + r.so_lech_vet === 0;
 }
 
 const tomTat = (g) => ({ trang_thai: g.trang_thai_ap_dung, ly_do: g.ly_do ?? [], thieu: g.thuoc_tinh_thieu ?? [], ly_do_khong_ap_dung: g.ly_do_khong_ap_dung ?? null,
@@ -162,7 +256,48 @@ if (arg("--du-kien")) {
   if (Object.values(vt.van_ban_trang_thai).some((t) => t !== "active")) throw new Error(`chưa bật đủ văn bản: ${JSON.stringify(vt.van_ban_trang_thai)} — đóng băng sau khi bật`);
   ghiMoi(`${RA}/van-tay.json`, vt);
   console.log(JSON.stringify(vt, null, 1));
+} else if (arg("--doi-chieu")) {
+  const id = arg("--doi-chieu");
+  if (typeof id !== "string" || !/^[0-9a-f-]{36}$/.test(id)) throw new Error("--doi-chieu <customer_id>");
+  const ngay = typeof arg("--ngay") === "string" ? arg("--ngay") : homNayVN();
+  const r = await doiChieu(id, ngay);
+  const ok = inDoiChieu(r, !!arg("--day-du"));
+  const ten = arg("--ghi");
+  if (typeof ten === "string") {
+    if (!/^[a-z0-9-]+$/.test(ten)) throw new Error("--ghi <nhãn>: chữ thường, số, gạch nối");
+    ghiMoi(`${RA}/doi-chieu-${ten}.json`, r);
+  }
+  console.log(ok ? "KHỚP: kết luận đang lưu = tính lại từ hồ sơ, vết đủ" : "CÓ LỆCH — không tập / demo trên hồ sơ này cho tới khi chủ repo xem");
+  if (!ok) process.exit(1);
+} else if (arg("--tu-kiem")) {
+  // Tự kiểm bộ phát hiện Q22 trên một khách hàng đang khớp: giả khách tự sửa (như ca GHI NHẬN Q22a/b/d của 013_kiem_thu.sql) trong bộ nhớ.
+  const id = arg("--tu-kiem");
+  if (typeof id !== "string" || !/^[0-9a-f-]{36}$/.test(id)) throw new Error("--tu-kiem <customer_id>");
+  const goc = await doiChieu(id, homNayVN());
+  if (goc.so_lech_ket_luan + goc.so_lech_vet) throw new Error("hồ sơ đang lệch — tự kiểm cần một hồ sơ khớp");
+  const ca = {
+    "Q22a CBS → KAD": (dg) => { const d = dg.find((x) => x.trang_thai_ap_dung === "chua_du_thong_tin" && x.trang_thai_duyet === "cho_duyet"); Object.assign(d, { trang_thai_ap_dung: "khong_ap_dung", ly_do: [], thuoc_tinh_thieu: [] }); },
+    "Q22b KAD → AD": (dg) => { const d = dg.find((x) => x.trang_thai_ap_dung === "khong_ap_dung" && x.trang_thai_duyet === "cho_duyet"); Object.assign(d, { trang_thai_ap_dung: "ap_dung" }); },
+    "Q22d đổi ngay_danh_gia": (dg) => { dg[0].ngay_danh_gia = "2020-01-01"; },
+    "xóa một dòng AD": (dg) => { dg.splice(dg.findIndex((x) => x.trang_thai_ap_dung === "ap_dung"), 1); },
+  };
+  let hong = 0;
+  for (const [ten, sua] of Object.entries(ca)) {
+    let r;
+    try { r = await doiChieu(id, homNayVN(), sua); } catch (e) { console.log(`  BỎ QUA ${ten}: hồ sơ không có dòng phù hợp (${e.message})`); continue; }
+    const bat = r.so_lech_ket_luan + r.so_lech_vet > 0;
+    if (!bat) hong++;
+    console.log(`  ${bat ? "BẮT ĐƯỢC" : "**LỌT**"}  ${ten} — kết luận lệch ${r.so_lech_ket_luan}, vết lệch ${r.so_lech_vet}`);
+  }
+  console.log(hong ? "BỘ SO CÓ CA LỌT" : "Bộ so bắt đủ các ca giả");
+  if (hong) process.exit(1);
 } else if (arg("--kiem")) {
+  const khach = arg("--khach");
+  if (typeof khach === "string") {
+    const ok = inDoiChieu(await doiChieu(khach, homNayVN()), false);
+    console.log(ok ? "Hồ sơ: KHỚP" : "Hồ sơ: CÓ LỆCH");
+    if (!ok) process.exitCode = 1;
+  }
   const goc = JSON.parse(readFileSync(`${RA}/van-tay.json`, "utf8"));
   const nay = await vanTay();
   const doi = Object.keys(goc.bam).filter((k) => goc.bam[k] !== nay.bam[k]);
@@ -175,5 +310,5 @@ if (arg("--du-kien")) {
   }
   console.log("ĐÓNG BĂNG NGUYÊN VẸN");
 } else {
-  console.log("Dùng: --du-kien | --liet-ke | --chup <customer_id> --nhan <tên> | --ghi-van-tay | --kiem");
+  console.log("Dùng: --du-kien | --liet-ke | --chup <customer_id> --nhan <tên> | --ghi-van-tay | --kiem [--khach <id>] | --doi-chieu <customer_id>");
 }
