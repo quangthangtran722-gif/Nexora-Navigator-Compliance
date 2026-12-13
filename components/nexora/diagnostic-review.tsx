@@ -354,8 +354,14 @@ function DiagnosticRow({
       prominent
       open={open}
       onToggle={onToggle}
-      // Thu gọn: chỉ 1 badge (trạng thái xác nhận); trạng thái áp dụng nằm ở dòng meta khi mở
-      right={<DuyetBadge status={d.trang_thai_duyet} />}
+      // Thu gọn: trạng thái kết luận + trạng thái xác nhận — chỉ có "Chờ xác nhận" thì mục "cần bổ sung" (vd Đ18 k4) dễ bị đọc
+      // thành nghĩa vụ đang áp dụng
+      right={
+        <span className="flex flex-wrap items-center justify-end gap-1.5">
+          <ApDungBadge status={d.trang_thai_ap_dung} />
+          <DuyetBadge status={d.trang_thai_duyet} />
+        </span>
+      }
     >
       <ItemMeta>
         <ApDungBadge status={d.trang_thai_ap_dung} />
