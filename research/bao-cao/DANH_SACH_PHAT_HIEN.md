@@ -316,3 +316,16 @@ Chủ repo và HA bỏ thao tác 1f (dùng Đ10 k2 làm căn cứ cho Đ10 k1). 
 - **d. /tong-quan hiện 22 và 17 cho cùng "cần bổ sung".** Khách hàng tập `e6ef2395`: 31 dòng = 9 `hanh_vi` áp dụng + 17 `hanh_vi` cần bổ sung + 5 `muc_thue` cần bổ sung.
   `components/nexora/customer-overview.tsx`: ô "cần bổ sung" (dòng 73, 119–121, 142) đếm **mọi** entity kể cả mức thuế = 22; thanh phân bố và bảng theo phòng (dòng 66,
   69) bỏ mức thuế = 17. Lệch **có chủ ý trong code** (chú thích dòng 65: "trừ ô cần bổ sung vì câu hỏi dùng chung"), nhưng màn hình không nói hai số đếm hai tập khác nhau.
+
+**Q24 — câu trả lời phần 2 của hồ sơ (doanh thu kỳ trước) không sửa được sau khi đã lưu.** Xếp **7.4** (rủi ro demo + dùng được). Ngọc phát hiện 13/12; trợ lý đối
+chiếu code. **Không làm tính năng sửa trước 23/12**; hồ sơ tập của Ngọc (`e6ef2395`) giữ nguyên, **không sửa tay DB** (chủ repo chốt 13/12).
+
+- **Code:** khối "Cần bổ sung" (`components/nexora/hoi-bo-sung.tsx` dòng 39, `lib/hoSoForm.ts` `cauHoiBoSung`) chỉ hỏi trường đang nằm trong `thuoc_tinh_thieu` của
+  dòng "cần bổ sung". Trả lời xong, S9 chạy lại, trường hết thiếu → câu hỏi biến mất. Màn "Hồ sơ doanh nghiệp" (`/onboarding`, mục "Hồ sơ" ở thanh bên) sửa được và
+  quét lại, nhưng chỉ hiện câu **phần 1** (`onboarding-form.tsx` dòng 179: `c.phan === 1`) — hiện là loại hình. Doanh thu là **phần 2** → không màn nào hiện lại.
+- **Đọc đúng:** "không sửa được" đúng cho phần 2, **không** đúng cho phần 1 (loại hình, lĩnh vực, phòng ban sửa được ở màn Hồ sơ). Lưu lại màn Hồ sơ **không** xóa doanh thu
+  đã trả lời (form điền sẵn toàn bộ `thuoc_tinh` cũ, dòng 159–166).
+- **Vết trên hồ sơ tập:** lần trả lời đầu (`den_3_ty`, 21:04) gặp lỗi 403 (Q21) nên S9 không chạy lại, dòng vẫn "cần bổ sung" và câu hỏi còn hiện; nhờ vậy lần trả lời thứ
+  hai (`tren_3_den_50_ty`, 21:59, sau 013) mới ghi đè được. Không có lỗi 403 thì câu trả lời đầu đã bị khóa trên giao diện.
+- **Rủi ro demo:** bấm nhầm khoảng doanh thu khi trình bày thì không sửa trên giao diện được → đổi sang tài khoản dự phòng (`research/dong-bang/TAI_KHOAN_DU_PHONG.md`).
+- **Không viết** "khách hàng không sửa được hồ sơ": chỉ phần 2.
