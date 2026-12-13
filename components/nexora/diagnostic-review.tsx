@@ -147,6 +147,7 @@ export function DiagnosticReview() {
             entities={entities}
             graph={graph}
             cauHoi={cauHoi}
+            lyDo={lyDo}
             onDone={(m) => {
               setFlash(m);
               refresh();

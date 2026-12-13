@@ -5,11 +5,14 @@ import { MessageCircleQuestion, Send } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { InsetBlock } from "@/components/nexora/inset-block";
 import { ThuocTinhField } from "@/components/nexora/thuoc-tinh-field";
 import { CAU_HOI, COPY } from "@/lib/copy";
 import { useErrorHandler } from "@/lib/data/errors";
 import { luuTraLoi } from "@/lib/data/mutations";
 import { filterThenGenerate, PipelineError, toAppError } from "@/lib/data/pipeline";
+import type { LyDoDoiChieu } from "@/lib/data/queries";
+import { giaiThichKetLuan } from "@/lib/pipeline/giaiThich";
 import { cauHoiBoSung, cauHoiHien, nghiaVuDungTruong, traLoiCau, truongDaDoi, type CauHoi, type TraLoi } from "@/lib/hoSoForm";
 import type { Customer, Diagnostic, Entity, EntityGraphRow, LyDoCanBoSung } from "@/lib/types";
 
@@ -25,12 +28,15 @@ type Props = {
   entities: Entity[];
   graph: EntityGraphRow[];
   cauHoi: CauHoi[];
+  lyDo: Record<string, LyDoDoiChieu>; // dấu vết S9 theo entity_id (cùng nguồn với "Vì sao áp dụng")
   onDone: (message: string) => void;
 };
 
+type DongGayRa = { id: string; dieuKhoan: string | undefined; nguyenVan: string; lyDo: LyDoCanBoSung[] };
+
 const THU_TU: LyDoCanBoSung[] = ["thu_vien_chua_du", "can_chuyen_mon"];
 
-export function HoiBoSung({ customer, diagnostics, entities, graph, cauHoi, onDone }: Props) {
+export function HoiBoSung({ customer, diagnostics, entities, graph, cauHoi, lyDo, onDone }: Props) {
   const [traLoi, setTraLoi] = useState<TraLoi>({ thuoc_tinh: customer.thuoc_tinh, thuoc_tinh_trong: customer.thuoc_tinh_trong });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,6 +51,28 @@ export function HoiBoSung({ customer, diagnostics, entities, graph, cauHoi, onDo
     ...THU_TU.map((l) => ({ khoa: l as string, tieuDe: CAU_HOI.lyDo[l], muc: tenNghiaVu(diagnostics.filter((d) => d.ly_do.includes(l))) })),
     { khoa: "khong_hoi", tieuDe: CAU_HOI.khongHoi, muc: tenNghiaVu(diagnostics.filter((d) => d.thuoc_tinh_thieu.some((m) => khongHoi.includes(m)))) },
   ].filter((n) => n.muc.length > 0);
+
+  /*
+   * Dòng gây ra "cần bổ sung" của một mục, đọc từ dấu vết S9 (không tính lại):
+   * - điều kiện chưa xác định mà không phải do hồ sơ thiếu (C4–C7, chưa phân loại) — hồ sơ thiếu đã có câu hỏi phía trên;
+   * - ngoại lệ chưa xác định.
+   * Mỗi dòng: điều khoản + nguyên văn (can_cu của cạnh trỏ vào mục → noi_dung_goc → bỏ dòng). Không lấy ten_entity
+   * làm dòng chính: tên do máy đặt, có thể sai nghĩa. Không có dấu vết / dạng cũ → không có dòng nào, giữ như cũ.
+   */
+  function dongGayRa(mucId: string): DongGayRa[] {
+    const { cau, dieuKien, ngoaiLe } = giaiThichKetLuan("chua_du_thong_tin", lyDo[mucId]);
+    if (cau.kieu === "khong_co_dau_vet") return [];
+    const nguon = [
+      ...dieuKien.filter((d) => d.ketQua === null && d.lyDo !== "ho_so_thieu").map((d) => ({ id: d.entityId, lyDo: d.lyDo ? [d.lyDo] : [] })),
+      ...ngoaiLe.filter((n) => n.ket_qua === "chua_xac_dinh").map((n) => ({ id: n.entity_id, lyDo: n.ly_do })),
+    ];
+    return nguon.flatMap(({ id, lyDo: ld }) => {
+      const e = entities.find((x) => x.id === id);
+      const canh = graph.find((g) => g.source_id === id && g.target_id === mucId);
+      const nguyenVan = canh?.can_cu || e?.noi_dung_goc;
+      return nguyenVan ? [{ id, dieuKhoan: e?.dieu_khoan, nguyenVan, lyDo: [...new Set(ld)] }] : [];
+    });
+  }
 
   async function submit() {
     setBusy(true);
@@ -107,12 +135,30 @@ export function HoiBoSung({ customer, diagnostics, entities, graph, cauHoi, onDo
           <summary className="cursor-pointer">
             {n.tieuDe} ({n.muc.length})
           </summary>
-          <ul className="mt-2 space-y-1">
-            {n.muc.map((e) => (
-              <li key={e.id}>
-                {e.ten_entity} <span className="text-xs text-muted-foreground">{e.dieu_khoan}</span>
-              </li>
-            ))}
+          <ul className="mt-2 space-y-3">
+            {n.muc.map((e) => {
+              const gayRa = dongGayRa(e.id);
+              return (
+                <li key={e.id} className="space-y-2">
+                  <p>
+                    {e.ten_entity} <span className="text-xs text-muted-foreground">{e.dieu_khoan}</span>
+                  </p>
+                  {gayRa.length > 0 && (
+                    <ul className="space-y-2.5 border-l pl-3">
+                      {gayRa.map((g) => (
+                        <li key={g.id} className="space-y-1.5">
+                          {g.dieuKhoan && <p className="font-medium">{g.dieuKhoan}</p>}
+                          <InsetBlock as="blockquote" className="text-muted-foreground">
+                            {g.nguyenVan}
+                          </InsetBlock>
+                          {g.lyDo.length > 0 && <p className="text-xs text-muted-foreground">{g.lyDo.map((l) => CAU_HOI.lyDo[l]).join(" · ")}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </details>
       ))}
