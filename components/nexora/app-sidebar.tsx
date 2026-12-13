@@ -49,7 +49,7 @@ export function AppSidebar({ role }: { role: Role }) {
         <Link href="/" aria-label={COPY.shell.home} className="flex items-center gap-2.5 overflow-hidden outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
           <Image src="/logo-mark-v2.png" alt="" width={28} height={28} priority className="size-7 shrink-0" />
           <span className="leading-[1.15] whitespace-nowrap transition-opacity duration-150 group-data-[collapsible=icon]:opacity-0">
-            <span className="block text-[15px] font-bold tracking-[0.06em] text-gold-text">NEXORA</span>
+            <span className="block text-[15px] font-bold tracking-[0.06em] text-gold-text">VERITAX</span>
             <span className="block text-[10.5px] font-semibold tracking-[0.08em] text-logo-sub">COMPLIANCE NAVIGATOR</span>
           </span>
         </Link>

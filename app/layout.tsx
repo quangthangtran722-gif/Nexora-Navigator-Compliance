@@ -19,8 +19,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Nexora Compliance Navigator",
-    template: "%s · Nexora",
+    default: "VERITAX Compliance Navigator",
+    template: "%s · Veritax",
   },
   description:
     "Đối chiếu hồ sơ doanh nghiệp với các văn bản pháp luật trong thư viện: nghĩa vụ nào áp dụng, phòng nào phải làm, căn cứ điều khoản nào.",

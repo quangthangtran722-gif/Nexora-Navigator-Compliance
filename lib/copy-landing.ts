@@ -8,7 +8,7 @@
 export const LIEN_HE_DOI_TAC: string | null = null;
 
 export const LANDING = {
-  brand: { ten: "NEXORA", phu: "COMPLIANCE NAVIGATOR", tenDayDu: "Nexora Compliance Navigator" },
+  brand: { ten: "VERITAX", phu: "COMPLIANCE NAVIGATOR", tenDayDu: "VERITAX Compliance Navigator" },
   nav: {
     items: [
       { href: "#san-pham", label: "Sản phẩm" },
@@ -64,7 +64,7 @@ export const LANDING = {
     nut: "Khai hồ sơ doanh nghiệp",
   },
   chan: {
-    ten: "Nexora Compliance Navigator",
+    ten: "VERITAX Compliance Navigator",
     team: "Team THE TANK",
     dangNhap: "Đăng nhập",
     dangKy: "Đăng ký",
