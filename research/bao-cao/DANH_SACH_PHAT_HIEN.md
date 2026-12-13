@@ -116,6 +116,10 @@ người duyệt gán "có điều kiện" cho mọi nghĩa vụ TNDN. Thay bằ
   nợ; được chấp nhận nộp dần'". Cột `entities.truong_ngoai_tu_dien` có từ 010 và có trong test 012, nhưng **không component nào ghi vào** (trợ lý làm màn). HA chỉ gán C6 + tick
   không hình thức hóa; điều kiện thêm tay `36d09f4b` (Đ48 k6) duyệt với trường này trống, đã khóa. Kết luận S9 không đổi (C6 → `can_chuyen_mon` dù có hay không); cái mất là
   CSDL không ghi doanh nghiệp thiếu dữ kiện gì, chỉ kế hoạch phiên ghi. Chi tiết: `research/s9-buoc3/KET_QUA_BUOC3.md` §7.
+- **H12** (hạn chế quy trình, 13/12) **Kế hoạch tự mâu thuẫn về thứ tự loại X1.** PLAN §0.5 cổng cứng điều 2 ghi X1 "đã bị loại, **trước khi duyệt Đ18 k4**"; PHIEN_BUOC_3 D
+  (trợ lý soạn) lại đặt bước duyệt Đ18 k4 (2d) **trước** bước từ chối X1 (3a). Phiên làm đúng kế hoạch: Đ18 k4 duyệt 13/12 09:24, X1 từ chối 09:40. Bảo vệ thật là thao tác
+  sửa 1a (12/12, trước 2d): 008 không duyệt kèm cạnh LLM đã bị sửa, nên X1 **chưa từng `da_duyet`**. **Chủ repo chốt 13/12: điều 2 đạt theo bản chất; chữ "loại X1 trước
+  2d" trong kế hoạch là sai chữ → đủ bốn điều cổng cứng.**
 
 **Loại hoặc sửa so với danh sách ứng viên của chủ repo:**
 

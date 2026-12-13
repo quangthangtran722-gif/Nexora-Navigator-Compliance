@@ -71,6 +71,9 @@ Mục "áp dụng" ở mỗi hồ sơ H1–H3: **10 → 9** (Đ48 k6). 17% khôn
 
 Chủ repo quyết điều 2 có tính là đúng hay không. Trợ lý không báo "đủ bốn điều" khi một điều lệch chữ.
 
+**Chủ repo chốt 13/12:** điều 2 **đạt theo bản chất** (X1 chưa từng được duyệt; bảo vệ thật là 1a làm trước 2d). Thứ tự "loại X1 trước 2d" trong kế hoạch là sai chữ, ghi
+DANH_SACH_PHAT_HIEN H12. → **Đủ bốn điều cổng cứng.**
+
 ## 6. Kiểm thao tác phiên
 
 | Kiểm | Kết quả |

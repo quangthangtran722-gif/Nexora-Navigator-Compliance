@@ -363,3 +363,37 @@ Ngọc **không tự điền** hai chỗ này. Trong lúc chờ, để trống p
 |---|---|---|---|
 | A3 | Đưa **một ví dụ nghĩa vụ "áp dụng"** cho landing (tên nghĩa vụ, "Điều X, khoản Y", tên văn bản, phòng nhận) | Sau đóng băng thư viện | Lấy từ dữ liệu đóng băng, kèm **ngày kiểm và nguồn** (câu truy vấn / file).<br>**Không** lấy Điều 8 Luật 108 (các hành vi bị nghiêm cấm).<br>**Không** lấy Điều 48 khoản 6.<br>Ví dụ hiện tại trên landing ("Lập hoá đơn đầy đủ khi bán hàng · Điều 8, khoản 4") rơi đúng lỗi Q17 (`research/bao-cao/DANH_SACH_PHAT_HIEN.md` §8), phải bỏ |
 | B1 | Đưa **câu chính xác cho dòng "Đã kiểm duyệt"** trên landing (`LANDING.hero.vanBan`) | Sau khi chủ repo bật 113 | Khớp DB: chỉ văn bản ở `active`, đúng số hiệu trong bảng `van_ban`. Kèm ngày kiểm |
+
+---
+
+> Mục j, k: hai đoạn chủ repo đã gửi Ngọc trực tiếp ngày 13/12. Chép vào đây để lưu vết: **nội dung như bản trợ lý đưa chủ repo** (13/12); chủ repo có thể đã chỉnh câu chữ khi gửi. Bối cảnh: phiên bước 3
+> (`research/s9-buoc3/KET_QUA_BUOC3.md`); tên entity Đ18 k4 do máy đặt sai nghĩa (`research/bao-cao/DANH_SACH_PHAT_HIEN.md` Q19).
+
+## j. "Vì sao áp dụng": hiện nguyên văn căn cứ của ngoại lệ
+
+**Vì sao áp dụng — hiện nguyên văn căn cứ của ngoại lệ / nghĩa vụ thay thế** (file `components/nexora/vi-sao-ap-dung.tsx`, khối danh sách ngoại lệ cuối component;
+`diagnostic-review.tsx` truyền thêm prop `graph` — đã có trong `res.data`). Hiện mỗi ngoại lệ chỉ hiện tên mục + điều khoản. Sửa: với mỗi id trong danh sách, tìm dòng
+`graph` có `source_id` = id đó, `target_id` = `d.entity_id`, `loai_relationship` là `ngoai_le_bac_bo` hoặc `ngoai_le_thay_the`; hiện **điều khoản** làm dòng đầu và
+`can_cu` của dòng đó trong khung trích dẫn (`InsetBlock as="blockquote"`, như mục Căn cứ pháp lý trong `diagnostic-body.tsx`). Không có dòng cạnh thì dùng `noi_dung_goc`
+của entity; không có cả hai thì bỏ mục như hiện nay. Với nghĩa vụ thay thế (`thayBang`) thì hiện `noi_dung_goc` của nghĩa vụ đó. **Không lấy `ten_entity` làm dòng chính**:
+tên do máy đặt và có thể sai nghĩa (Đ18 k4 ghi "ưu đãi thuế" trong khi nguyên văn nói "thuế suất 15% và 17%"); căn cứ là nguyên văn. Nhãn dùng lại `VI_SAO.ngoaiLe` /
+`VI_SAO.thayBang`, không thêm khóa. Không tự viết lại hay rút gọn câu trích.
+
+## k. "Cần bổ sung thông tin": hiện điều khoản và nguyên văn gây ra
+
+**Cần bổ sung thông tin — hiện điều khoản và nguyên văn gây ra.** Sửa ở `components/nexora/hoi-bo-sung.tsx` (danh sách trong các khối `<details>`).
+`diagnostic-review.tsx` truyền thêm prop `lyDo` (map dấu vết đã có trong `res.data`, đang truyền từng phần tử cho `ViSaoApDung`); `graph` và `entities` đã có sẵn trong
+`HoiBoSung`.
+
+Với mỗi mục trong danh sách, gọi `giaiThichKetLuan("chua_du_thong_tin", lyDo[e.id])` (`lib/pipeline/giaiThich.ts`, có sẵn) và lấy các dòng gây ra:
+
+- điều kiện: `dieuKien` có `ketQua === null` và `lyDo !== "ho_so_thieu"` (điều kiện C4–C7 và điều kiện chưa phân loại; điều kiện thiếu hồ sơ đã có câu hỏi ở trên);
+- ngoại lệ: `ngoaiLe` có `ket_qua === "chua_xac_dinh"`.
+
+Mỗi dòng gây ra: hiện **điều khoản** (`dieu_khoan` của entity đó) và **câu nguyên văn** trong khung trích dẫn, lấy theo thứ tự: `can_cu` của dòng `graph` có `source_id` =
+id đó và `target_id` = mục đang xét → không có thì `noi_dung_goc` của entity → không có cả hai thì bỏ dòng. Có thể hiện `CAU_HOI.lyDo[...]` của dòng (khóa có sẵn). **Không**
+lấy `ten_entity` của entity gây ra làm dòng chính (cùng lý do như đoạn "Vì sao"). Không có dấu vết / dấu vết dạng cũ (`khong_co_dau_vet`), hoặc mục không có dòng gây ra
+nào (vd Đ18 k4), thì giữ như hiện nay.
+
+**Kiểm sau khi bật 113, hồ sơ doanh thu ≤ 3 tỷ:** "Mức thuế suất 15%" phải hiện "Điều 18, khoản 4" + câu "Thuế suất 15% và 17% … không áp dụng đối với doanh nghiệp là
+công ty con…". "Nộp dần tiền thuế nợ" phải hiện "Điều 48, khoản 6" + câu "Việc nộp dần tiền thuế nợ … phải có bảo lãnh của tổ chức tín dụng."
