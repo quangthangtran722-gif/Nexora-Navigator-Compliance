@@ -68,3 +68,13 @@ Bảng đầy đủ 31 mục: in ra bởi lệnh trên; dữ liệu đầy đủ
 3. Ngay sau onboarding: `node scripts/research/dong-bang.mjs --liet-ke` (lấy id) → `--chup <id> --nhan doanh-nghiep-a-gd1`.
 4. Trả lời doanh thu ở khối Cần bổ sung → `--chup <id> --nhan doanh-nghiep-a-gd2`.
 5. Sau khi Ngọc merge và code chốt: `--ghi-van-tay` (đòi hai văn bản `active`) → git tag. Trước mỗi lần tập / demo: `--kiem`.
+
+## 5. Nhập thật (13/12) — ghi sau khi nhập; §3 không sửa
+
+- **Hồ sơ Doanh nghiệp A:** `customer_id` `334b5614-ed07-4aa4-84b9-804e2b26ef57`, tạo 13/12 **22:26:51** giờ VN, trên preview `git-mis-rebuild`, tài khoản demo riêng.
+  Thuế + Kế toán; phòng Kế toán + Ban Giám đốc (email trống); loại hình Doanh nghiệp; mã số thuế trống. Tên lưu khác "Doanh nghiệp A" đúng **một dấu** (bỏ dấu thì trùng):
+  vẫn ẩn danh, không phải tên thật.
+- **Không có gd1 trên hồ sơ A.** Chủ repo làm liền hai bước (onboarding 22:26:53, trả lời doanh thu 22:28:18) và quên báo chụp giữa hai bước; bước 3 của §4 bị bỏ qua.
+  **Không dựng lại số gd1** (chủ repo chốt 13/12). gd1 được bù bằng **hồ sơ dự phòng số 1 nhập giống hệt** (nhãn `du-phong-1-gd1`), ghi rõ là hồ sơ khác.
+  Lượt `filter_domain` onboarding `44b7617a` (22:26:53) có ghi vết kết luận lúc chưa có doanh thu; vết này **không** được dùng làm số gd1 khi chưa có quyết định của chủ repo.
+- **gd2:** `ket-qua-doanh-nghiep-a-gd2.json` — **lệch 0/31** so với dự kiến gd2 (§3). Kết quả chi tiết: `KET_QUA_BUOC4.md`.
