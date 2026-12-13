@@ -189,7 +189,11 @@ export const TONG_QUAN = {
   dongPhu: (nganh: string, quyMo: string, soPhong: number, linhVuc: string) =>
     [nganh, quyMo && `Quy mô ${quyMo}`, `${soPhong} phòng ban`, `Theo dõi: ${linhVuc}`].filter(Boolean).join(" · "),
   chuaKhai: "chưa khai",
-  canBoSung: (n: number) => `Có ${n} nghĩa vụ cần bổ sung thông tin để xác định.`,
+  // Mức thuế không phải nghĩa vụ: nêu riêng để khớp ô đếm "Cần bổ sung thông tin" (chỉ đếm nghĩa vụ)
+  canBoSung: (nghiaVu: number, mucThue = 0) =>
+    mucThue > 0
+      ? `Cần bổ sung thông tin để xác định: ${nghiaVu} nghĩa vụ · ${mucThue} mức thuế.`
+      : `Có ${nghiaVu} nghĩa vụ cần bổ sung thông tin để xác định.`,
   kpi: {
     apDung: "Nghĩa vụ đang áp dụng",
     apDungPhu: (cho: number, da: number) => `${cho} chờ xác nhận · ${da} đã giao việc`,
