@@ -112,6 +112,10 @@ người duyệt gán "có điều kiện" cho mọi nghĩa vụ TNDN. Thay bằ
   Nhật ký MIS từ 09/12 14:51 đến 1b (12/12 10:59): không có entity tạo/sửa (có trigger `updated_at`), không có cạnh mới, không có dòng `approvals`, `van_ban`,
   `thuoc_tinh_ho_so`, `pipeline_runs` mới. **Không kiểm được:** sửa/xóa cạnh (`entity_relationships` chỉ có `created_at`; chính thao tác 1a cũng không thấy trong nhật ký)
   và `bo_ma_dieu_kien` (không có cột thời gian). Sửa tiến: từ 12/12 không xóa file chụp / kết quả nào trong `research/`, kể cả bản thử.
+- **H11** (hạn chế quy trình, 13/12) **Kế hoạch phiên đòi một ô mà màn duyệt không có.** PHIEN_BUOC_3 D bước 2e (trợ lý soạn): "Mã C6, trường ngoài từ điển: 'có tiền thuế
+  nợ; được chấp nhận nộp dần'". Cột `entities.truong_ngoai_tu_dien` có từ 010 và có trong test 012, nhưng **không component nào ghi vào** (trợ lý làm màn). HA chỉ gán C6 + tick
+  không hình thức hóa; điều kiện thêm tay `36d09f4b` (Đ48 k6) duyệt với trường này trống, đã khóa. Kết luận S9 không đổi (C6 → `can_chuyen_mon` dù có hay không); cái mất là
+  CSDL không ghi doanh nghiệp thiếu dữ kiện gì, chỉ kế hoạch phiên ghi. Chi tiết: `research/s9-buoc3/KET_QUA_BUOC3.md` §7.
 
 **Loại hoặc sửa so với danh sách ứng viên của chủ repo:**
 
@@ -191,7 +195,7 @@ Dự án này nghiên cứu nhật ký kiểm toán của khâu duyệt. Chính 
   không sửa mục đã khóa. Mô tả trường: `docs/mis/PHIEN_BUOC_3.md` mục C.
 - **Không viết:** "lỗi của LLM" (mô tả và tên đều chép đúng nguyên văn khoản); một Điều, 8 mục.
 
-## 9. Phát hiện trong phiên bước 3 (12/12, chủ repo + HA) — xếp report mục **7.4**
+## 9. Phát hiện trong phiên bước 3 (12–13/12, chủ repo + HA) — Q18, Q19 xếp report mục **7.4**; Q20 xếp **6.6 + 7.4**
 
 Chủ repo và HA bỏ thao tác 1f (dùng Đ10 k2 làm căn cứ cho Đ10 k1). Ghi lại thay vì sửa. Số liệu dưới đây lấy từ `research/s9-buoc3/buoc3-giua.json`
 (chụp 12/12 11:16 giờ VN, sau 1a–1e, trước khi HA duyệt; ngày đánh giá cố định 09/12) và đọc MIS, chỉ đọc.
@@ -224,3 +228,17 @@ Chủ repo và HA bỏ thao tác 1f (dùng Đ10 k2 làm căn cứ cho Đ10 k1). 
 - **Vì sao đáng ghi:** entity này là nguồn của hai cạnh bác bỏ tạo ở 1b, 1c (`bbdcee54-…`, `c8dba379-…`, cùng `cho_duyet`). Nếu duyệt nguyên tên, màn kết quả và phần
   "Vì sao" sẽ ghi lý do loại trừ 15% / 17% bằng một câu nói về ưu đãi thuế.
 - **Không gộp với Q13** (mất câu dẫn): khoản 4 không có câu dẫn + liệt kê. Điểm gần có thật: cùng Điều 18, máy lẫn "thuế suất" với "ưu đãi thuế". Một entity.
+- **Cập nhật 13/12:** HA duyệt Đ18 k4 với nguyên tên (bước 2d; từ chối thì mất hai cạnh bác bỏ, hỏng cổng cứng điều 1). Tên sai giờ nằm trong thư viện đã khóa; màn kết
+  quả dựa vào nguyên văn để không đọc sai (đoạn giao diện gửi Ngọc 13/12).
+
+**Q20 — khối "Căn cứ pháp lý" có thể hiện cạnh chưa duyệt (view `entity_graph`).** Xếp report **6.6 + 7.4**.
+
+- **Code:** view `entity_graph` (002) có trạng thái duyệt của **hai đầu** (`source_trang_thai_duyet`, `target_trang_thai_duyet`) nhưng **không có trạng thái duyệt của
+  cạnh** (`entity_relationships.trang_thai_duyet`, thêm ở 008, view không tạo lại). Màn kết quả lọc căn cứ theo `source_trang_thai_duyet = 'da_duyet'`
+  (`components/nexora/diagnostic-review.tsx` `contextOf`, `department-inbox.tsx`); Thư viện quy định cũng vậy (`entity-library.tsx`).
+- **Hệ quả:** cạnh `cho_duyet` hoặc `tu_choi` có nguồn đã duyệt vẫn hiện làm căn cứ của nghĩa vụ, trong khi S9 chỉ dùng cạnh đã duyệt (view `canh_dieu_kien_nghia_vu`).
+  Màn hình và kết luận có thể dựa trên hai tập cạnh khác nhau.
+- **Hiện trạng (đọc MIS 12/12 sau 1a–1e, và lại 13/12 sau phần 2, 3):** **0** cạnh lọt (cạnh chưa duyệt, nguồn đã duyệt, đích là nghĩa vụ / mức thuế đã duyệt). Ví dụ có thể xảy ra: X1 (`87bfda4c`,
+  `tu_choi`) có nguồn Đ18 k4 đã duyệt nhưng đích là chủ thể, không phải nghĩa vụ, nên không hiện trên màn kết quả; ở Thư viện quy định thì có hiện.
+- **Không sửa trước 23/12:** cần migration tạo lại view (thêm cột trạng thái cạnh) rồi đổi bộ lọc. Sửa sau 23/12.
+- **Không viết** "màn hình hiện sai căn cứ": hôm nay 0 ca trên màn kết quả. Viết được: "lớp hiển thị và lớp kết luận không dùng chung một điều kiện lọc cạnh".
