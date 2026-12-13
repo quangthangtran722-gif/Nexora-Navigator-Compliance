@@ -491,6 +491,10 @@ function KetQuaHoSo({
   const R = HO_SO.ketQua;
   // Số văn bản đã đối chiếu = số văn bản khác nhau trong kết quả (mọi trạng thái)
   const soVanBan = kq ? new Set(kq.ket_qua.map((k) => k.van_ban.so_hieu)).size : 0;
+  // Tiêu đề Điều nguyên văn (BAN_GIAO mục d) dưới dòng nguồn: không có thì người xem có thể đọc ngược nghĩa (vd lệnh cấm Điều 8
+  // thành việc phải làm). Thiếu số Điều hoặc tiêu đề (chunk gộp nhiều Điều) → không hiện.
+  const tieuDeDieu = (k: Pick<OnboardKetQua["ket_qua"][number], "van_ban">) =>
+    k.van_ban.so_dieu && k.van_ban.tieu_de_dieu ? COPY.term.tieuDeDieu(k.van_ban.so_dieu, k.van_ban.tieu_de_dieu) : null;
   const nguon = (k: Pick<OnboardKetQua["ket_qua"][number], "van_ban">) => [k.van_ban.so_hieu, k.van_ban.so_dieu ? R.dieu(k.van_ban.so_dieu) : null].filter(Boolean).join(", ");
   // 1 dòng / nghĩa vụ (chua_du_thong_tin không gắn phòng)
   const canBoSung = kq ? [...new Map(kq.ket_qua.filter((k) => k.trang_thai_ap_dung === "chua_du_thong_tin").map((k) => [k.entity_id, k])).values()] : [];
@@ -548,8 +552,10 @@ function KetQuaHoSo({
                               <span className="block text-xs text-muted-foreground" title={v.van_ban.ten_van_ban}>
                                 {nguon(v)}
                               </span>
+                              {tieuDeDieu(v) && <span className="block text-xs text-muted-foreground">{tieuDeDieu(v)}</span>}
                             </span>
-                            {v.trang_thai_ap_dung !== "ap_dung" && <ApDungBadge status={v.trang_thai_ap_dung} />}
+                            {/* Badge cho mọi trạng thái, kể cả "áp dụng": nằm dưới phòng ban không có nghĩa là việc phải làm */}
+                            <ApDungBadge status={v.trang_thai_ap_dung} />
                           </li>
                         ))}
                       </ul>
@@ -588,6 +594,7 @@ function KetQuaHoSo({
                       <span>
                         <span className="block">{m.ten_entity}</span>
                         <span className="block text-xs text-muted-foreground">{nguon(m)}</span>
+                        {tieuDeDieu(m) && <span className="block text-xs text-muted-foreground">{tieuDeDieu(m)}</span>}
                       </span>
                       <ApDungBadge status={m.trang_thai_ap_dung} />
                     </li>
@@ -615,6 +622,7 @@ function KetQuaHoSo({
                     <li key={k.entity_id} className="space-y-0.5 px-3 py-2 text-sm">
                       <span className="block">{k.ten_entity}</span>
                       <span className="block text-xs text-muted-foreground">{nguon(k)}</span>
+                      {tieuDeDieu(k) && <span className="block text-xs text-muted-foreground">{tieuDeDieu(k)}</span>}
                       {hoi.length > 0 && (
                         <span className="block text-xs">
                           <span className="text-muted-foreground">{R.canTraLoi} </span>
