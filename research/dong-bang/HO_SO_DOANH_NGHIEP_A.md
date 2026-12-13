@@ -74,7 +74,8 @@ Bảng đầy đủ 31 mục: in ra bởi lệnh trên; dữ liệu đầy đủ
 - **Hồ sơ Doanh nghiệp A:** `customer_id` `334b5614-ed07-4aa4-84b9-804e2b26ef57`, tạo 13/12 **22:26:51** giờ VN, trên preview `git-mis-rebuild`, tài khoản demo riêng.
   Thuế + Kế toán; phòng Kế toán + Ban Giám đốc (email trống); loại hình Doanh nghiệp; mã số thuế trống. Tên lưu khác "Doanh nghiệp A" đúng **một dấu** (bỏ dấu thì trùng):
   vẫn ẩn danh, không phải tên thật.
-- **Không có gd1 trên hồ sơ A.** Chủ repo làm liền hai bước (onboarding 22:26:53, trả lời doanh thu 22:28:18) và quên báo chụp giữa hai bước; bước 3 của §4 bị bỏ qua.
-  **Không dựng lại số gd1** (chủ repo chốt 13/12). gd1 được bù bằng **hồ sơ dự phòng số 1 nhập giống hệt** (nhãn `du-phong-1-gd1`), ghi rõ là hồ sơ khác.
-  Lượt `filter_domain` onboarding `44b7617a` (22:26:53) có ghi vết kết luận lúc chưa có doanh thu; vết này **không** được dùng làm số gd1 khi chưa có quyết định của chủ repo.
+- **Không chụp `diagnostics` giữa hai bước.** Chủ repo làm liền hai bước (onboarding 22:26:53, trả lời doanh thu 22:28:18) và quên báo chụp; bước 3 của §4 bị bỏ qua.
+  **Sửa 13/12, tối (chủ repo chốt):** số gd1 lấy từ lượt `filter_domain` onboarding `44b7617a` (22:26:53) — **nguồn: nhật ký lượt đối chiếu của hệ lúc onboarding,
+  trước khi trả lời doanh thu** — `ket-qua-doanh-nghiep-a-gd1.json`, lệch 0/31 (KET_QUA_BUOC4 §1). Không tính lại, không dựng lại. Bù trên hồ sơ dự phòng số 1
+  (nhãn `du-phong-1-gd1`) chuyển thành **không bắt buộc**.
 - **gd2:** `ket-qua-doanh-nghiep-a-gd2.json` — **lệch 0/31** so với dự kiến gd2 (§3). Kết quả chi tiết: `KET_QUA_BUOC4.md`.

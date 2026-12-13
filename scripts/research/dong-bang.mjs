@@ -7,6 +7,8 @@
 //   node scripts/research/dong-bang.mjs --chup <customer_id> --nhan <nhãn>
 //                                                                → research/dong-bang/ket-qua-<nhãn>.json + so với dự kiến (in bảng)
 //                                                                  thêm --khong-ghi để chạy thử (chỉ in)
+//                                                                  thêm --den-luot <run_id>: chỉ dùng nhật ký các lượt filter_domain TỚI lượt đó (kết luận
+//                                                                  lúc đó, đọc từ pipeline_runs.output — không tính lại); không ghi diagnostics hiện tại
 //   node scripts/research/dong-bang.mjs --ghi-van-tay            → research/dong-bang/van-tay.json  (lúc đóng băng, sau khi bật 108/113)
 //   node scripts/research/dong-bang.mjs --kiem [--khach <id>]    → so dấu vân tay hiện tại với van-tay.json (+ đối chiếu hồ sơ nếu có --khach); lệch → mã thoát 1
 //   node scripts/research/dong-bang.mjs --doi-chieu <customer_id> [--ngay YYYY-MM-DD] [--day-du] [--ghi <nhãn>]
@@ -216,18 +218,26 @@ if (arg("--du-kien")) {
   const runs = await q(db.from("pipeline_runs").select("id, pipeline_name, trang_thai, created_at, completed_at, input, output, model, parent_run_id").eq("customer_id", id).order("created_at"));
   const dg = await q(db.from("diagnostics").select("entity_id, department_id, trang_thai_ap_dung, ly_do, thuoc_tinh_thieu, trang_thai_duyet, filter_run_id, generate_run_id, noi_dung_diagnostic").eq("customer_id", id));
   // Kết luận hiện hành mỗi mục = lượt filter_domain thành công gần nhất có mục đó (onboard quét hết; trả lời bổ sung chỉ quét lại mục dùng trường vừa đổi)
+  const denLuot = arg("--den-luot");
+  let moc = null;
+  if (denLuot) {
+    moc = runs.find((x) => x.id === denLuot || (typeof denLuot === "string" && denLuot.length >= 8 && x.id.startsWith(denLuot)));
+    if (!moc || moc.pipeline_name !== "filter_domain" || moc.trang_thai !== "hoan_tat") throw new Error("--den-luot: không phải lượt filter_domain hoan_tat của khách hàng này");
+  }
   const hienHanh = {};
-  for (const r of runs.filter((x) => x.pipeline_name === "filter_domain" && x.trang_thai === "hoan_tat"))
+  for (const r of runs.filter((x) => x.pipeline_name === "filter_domain" && x.trang_thai === "hoan_tat" && (!moc || x.created_at <= moc.created_at)))
     for (const k of r.output?.ket_qua ?? []) hienHanh[k.entity_id] = { run_id: r.id, ngay_danh_gia: r.input?.ngay_danh_gia ?? null, ...tomTat(k) };
   const slug = Object.fromEntries(pb.map((p) => [p.id, p.slug_phong_ban]));
   const ra = {
     ho_so: "Doanh nghiệp A", nhan: ten, chup_luc: new Date().toISOString(),
+    ...(moc ? { nguon: `nhật ký lượt đối chiếu của hệ (pipeline_runs.output) tới lượt ${moc.id} (${moc.created_at}, kich_hoat ${moc.input?.kich_hoat}), hồ sơ lúc đó: ${JSON.stringify(moc.input?.thuoc_tinh)}`,
+      thuoc_tinh_luc_do: moc.input?.thuoc_tinh ?? null } : {}),
     customer: { id: kh.id, created_at: kh.created_at, updated_at: kh.updated_at, domains: kh.domains, thuoc_tinh: kh.thuoc_tinh, thuoc_tinh_trong: kh.thuoc_tinh_trong },
     phong_ban: pb.map((p) => p.slug_phong_ban).sort(),
     luot_chay: runs.map((r) => ({ id: r.id, pipeline_name: r.pipeline_name, trang_thai: r.trang_thai, created_at: r.created_at, model: r.model, parent_run_id: r.parent_run_id,
       so_muc: r.output?.ket_qua?.length ?? null, ngay_danh_gia: r.input?.ngay_danh_gia ?? null })),
     ket_luan: hienHanh,
-    diagnostics: dg.map((d) => ({ entity_id: d.entity_id, phong_ban: d.department_id ? slug[d.department_id] ?? "?" : null, trang_thai: d.trang_thai_ap_dung, ly_do: d.ly_do,
+    diagnostics: moc ? "không ghi: diagnostics là trạng thái HIỆN TẠI, không phải lúc lượt mốc" : dg.map((d) => ({ entity_id: d.entity_id, phong_ban: d.department_id ? slug[d.department_id] ?? "?" : null, trang_thai: d.trang_thai_ap_dung, ly_do: d.ly_do,
       thieu: d.thuoc_tinh_thieu, trang_thai_duyet: d.trang_thai_duyet, filter_run_id: d.filter_run_id, co_noi_dung: d.noi_dung_diagnostic !== null }))
       .sort((a, b) => (a.entity_id + (a.phong_ban ?? "")).localeCompare(b.entity_id + (b.phong_ban ?? ""))),
     van_tay: await vanTay(),
@@ -236,8 +246,10 @@ if (arg("--du-kien")) {
   else ghiMoi(`${RA}/ket-qua-${ten}.json`, ra);
   // So với dự kiến: chọn giai đoạn theo hồ sơ đã có doanh thu hay chưa
   const dk = JSON.parse(readFileSync(`${RA}/du-kien-doanh-nghiep-a.json`, "utf8"));
-  const gd = kh.thuoc_tinh?.khoang_doanh_thu_ky_truoc ? "gd2_sau_bo_sung_doanh_thu" : "gd1_sau_onboarding";
-  console.log(`So với dự kiến ${gd} (thuoc_tinh thực: ${JSON.stringify(kh.thuoc_tinh)}; trống: ${JSON.stringify(kh.thuoc_tinh_trong)})`);
+  const ttSo = moc ? moc.input?.thuoc_tinh ?? {} : kh.thuoc_tinh ?? {};
+  const gd = ttSo.khoang_doanh_thu_ky_truoc ? "gd2_sau_bo_sung_doanh_thu" : "gd1_sau_onboarding";
+  if (moc) console.log(`NGUỒN: ${ra.nguon}`);
+  console.log(`So với dự kiến ${gd} (thuoc_tinh ${moc ? "lúc lượt mốc" : "thực"}: ${JSON.stringify(ttSo)}${moc ? "" : `; trống: ${JSON.stringify(kh.thuoc_tinh_trong)}`})`);
   let lech = 0;
   for (const m of dk.muc) {
     const a = dk.ket[gd][m.id], b = hienHanh[m.id];
