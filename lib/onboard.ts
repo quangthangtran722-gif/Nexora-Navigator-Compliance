@@ -161,7 +161,9 @@ export type OnboardKetQuaMuc = {
   trang_thai_ap_dung: TrangThaiApDung;
   ten_phong_ban: string | null; // null = không áp dụng / chưa đủ thông tin → không giao phòng nào
   thuoc_tinh_thieu: string[];
-  van_ban: { so_hieu: string; ten_van_ban: string; so_dieu: number | null };
+  // tieu_de_dieu: nguyên văn van_ban_chunks.tieu_de của chunk chứa entity (qua entities.chunk_id), null nếu chunk gộp nhiều Điều,
+  // không khớp so_dieu, hoặc người gọi không đọc được chunk. Chỉ để hiển thị (nhóm theo Điều); S9 không dùng.
+  van_ban: { so_hieu: string; ten_van_ban: string; so_dieu: number | null; tieu_de_dieu: string | null };
 };
 
 export type OnboardMucThue = Omit<OnboardKetQuaMuc, "ten_phong_ban">;
@@ -184,13 +186,26 @@ export function soDieu(dieuKhoan: string): number | null {
   return m ? Number(m[1]) : null;
 }
 
+// Tiêu đề Điều của một entity: trả NGUYÊN VĂN chunk.tieu_de chỉ khi chunk chứa đúng một Điều và Điều đó là so_dieu của entity.
+// Chunk gộp nhiều Điều (parse-van-ban.ts nối các tiêu đề bằng " · ") → null, không cắt chuỗi đoán tiêu đề.
+export function tieuDeDieuCuaChunk(
+  chunk: { tieu_de: string | null; dieu_khoan_range: string | null } | null | undefined,
+  soDieuEntity: number | null,
+): string | null {
+  if (!chunk?.tieu_de?.trim() || soDieuEntity == null) return null;
+  const m = /^Điều\s+(\d+)\s*(?:\(|$)/u.exec((chunk.dieu_khoan_range ?? "").normalize("NFC").trim());
+  return m && Number(m[1]) === soDieuEntity ? chunk.tieu_de : null;
+}
+
 // thong_ke / tong_nghia_vu đếm theo NGHĨA VỤ (entity hanh_vi); theo_phong_ban đếm diagnostic giao cho từng phòng
 // (1 nghĩa vụ có thể giao nhiều phòng). Mọi phòng đều có mặt, kể cả 0 — form hiện đủ cơ cấu đã khai.
+// tieuDeDieu: entity_id → tiêu đề Điều (tieuDeDieuCuaChunk), quetNguoc.tongHop nạp; thiếu → null.
 export function tongHopKetQua(
   khachHangId: string,
   ketQua: readonly KetQuaQuet[],
   diagnostics: readonly { id: string; department_id: string | null }[],
   departments: readonly { id: string; ten_phong_ban: string }[],
+  tieuDeDieu: ReadonlyMap<string, string | null> = new Map(),
 ): OnboardResponse {
   const thongKe: Record<TrangThaiApDung, number> = { ap_dung: 0, sap_ap_dung: 0, khong_ap_dung: 0, chua_du_thong_tin: 0 };
   const demPhong = new Map(departments.map((d) => [d.id, 0]));
@@ -205,7 +220,7 @@ export function tongHopKetQua(
       ten_entity: k.ten_entity,
       trang_thai_ap_dung: k.trang_thai_ap_dung,
       thuoc_tinh_thieu: k.thuoc_tinh_thieu,
-      van_ban: { ...k.van_ban, so_dieu: soDieu(k.dieu_khoan) },
+      van_ban: { ...k.van_ban, so_dieu: soDieu(k.dieu_khoan), tieu_de_dieu: tieuDeDieu.get(k.entity_id) ?? null },
     };
     if (k.loai_entity === "muc_thue") {
       mucThue.push(base);

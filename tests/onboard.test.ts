@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { doanSlugPhongBan, kiemTraOnboard, soDieu, tongHopKetQua, type DinhNghiaThuocTinh } from "../lib/onboard.ts";
+import { doanSlugPhongBan, kiemTraOnboard, soDieu, tieuDeDieuCuaChunk, tongHopKetQua, type DinhNghiaThuocTinh } from "../lib/onboard.ts";
 
 const DICT: DinhNghiaThuocTinh[] = [
   { ma: "loai_hinh_kinh_doanh", kieu: "text", lua_chon: ["cong_ty_tnhh", "cong_ty_co_phan", "ho_kinh_doanh"] },
@@ -134,5 +134,43 @@ test("tổng hợp: thong_ke theo nghĩa vụ, theo_phong_ban theo diagnostic, �
     ["e4", null],
     ["e3", null],
   ]);
-  assert.deepEqual(r.ket_qua[0].van_ban, { ...vb, so_dieu: 10 });
+  assert.deepEqual(r.ket_qua[0].van_ban, { ...vb, so_dieu: 10, tieu_de_dieu: null }); // không truyền bản đồ tiêu đề → null
+});
+
+test("tiêu đề Điều: nguyên văn chunk.tieu_de khi chunk đúng một Điều và khớp so_dieu; còn lại null", () => {
+  const d8 = { tieu_de: "Các hành vi bị nghiêm cấm trong quản lý thuế", dieu_khoan_range: "Điều 8" };
+  assert.equal(tieuDeDieuCuaChunk(d8, 8), "Các hành vi bị nghiêm cấm trong quản lý thuế");
+  // dạng VBHN 113 trên MIS: "Điều 5 (khoản 1; 2)"
+  assert.equal(tieuDeDieuCuaChunk({ tieu_de: "Kỳ tính thuế", dieu_khoan_range: "Điều 5 (khoản 1; 2)" }, 5), "Kỳ tính thuế");
+  assert.equal(tieuDeDieuCuaChunk(d8, 9), null, "so_dieu khác Điều của chunk");
+  assert.equal(tieuDeDieuCuaChunk({ tieu_de: "Đăng ký thuế · Khai thuế", dieu_khoan_range: "Điều 10–11" }, 10), null, "chunk gộp nhiều Điều");
+  assert.equal(tieuDeDieuCuaChunk({ tieu_de: "", dieu_khoan_range: "Điều 8" }, 8), null);
+  assert.equal(tieuDeDieuCuaChunk(null, 8), null, "không đọc được chunk (RLS)");
+  assert.equal(tieuDeDieuCuaChunk(d8, null), null);
+});
+
+test("tổng hợp: tieu_de_dieu đi vào cả ket_qua (mọi dòng phòng) lẫn muc_thue", () => {
+  const vb = { so_hieu: "108/2025/QH15", ten_van_ban: "Luật Quản lý thuế" };
+  const vb113 = { so_hieu: "113/VBHN-VPQH", ten_van_ban: "Luật Thuế thu nhập doanh nghiệp" };
+  const r = tongHopKetQua(
+    "kh1",
+    [
+      { entity_id: "e8", ten_entity: "Cấm thông đồng", dieu_khoan: "Điều 8, khoản 1", van_ban: vb, trang_thai_ap_dung: "ap_dung", thuoc_tinh_thieu: [], ly_do: [], diagnostic_ids: ["d1", "d2"] },
+      { entity_id: "t15", loai_entity: "muc_thue", ten_entity: "Thuế suất 15%", dieu_khoan: "Điều 10, khoản 2", van_ban: vb113, trang_thai_ap_dung: "khong_ap_dung", thuoc_tinh_thieu: [], ly_do: [], diagnostic_ids: [] },
+      { entity_id: "e9", ten_entity: "Không có chunk", dieu_khoan: "Điều 9", van_ban: vb, trang_thai_ap_dung: "khong_ap_dung", thuoc_tinh_thieu: [], ly_do: [], diagnostic_ids: [] },
+    ],
+    [{ id: "d1", department_id: "gd" }, { id: "d2", department_id: "kt" }],
+    [{ id: "gd", ten_phong_ban: "Ban Giám đốc" }, { id: "kt", ten_phong_ban: "Kế toán" }],
+    new Map([["e8", "Các hành vi bị nghiêm cấm trong quản lý thuế"], ["t15", "Thuế suất"]]),
+  );
+  assert.deepEqual(
+    r.ket_qua.map((k) => [k.entity_id, k.ten_phong_ban, k.van_ban.tieu_de_dieu]),
+    [
+      ["e8", "Ban Giám đốc", "Các hành vi bị nghiêm cấm trong quản lý thuế"],
+      ["e8", "Kế toán", "Các hành vi bị nghiêm cấm trong quản lý thuế"],
+      ["e9", null, null],
+    ],
+  );
+  assert.deepEqual(r.muc_thue.map((m) => [m.entity_id, m.van_ban.tieu_de_dieu, m.van_ban.so_dieu]), [["t15", "Thuế suất", 10]]);
+  assert.equal(r.thong_ke.ap_dung, 1, "tiêu đề không đổi đếm");
 });
