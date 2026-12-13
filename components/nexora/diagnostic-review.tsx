@@ -38,7 +38,7 @@ import {
 import { useQuery } from "@/lib/data/use-query";
 import { generateAll, PipelineError, toAppError } from "@/lib/data/pipeline";
 import { rpc } from "@/lib/data/rpc";
-import type { Department, Diagnostic, Entity, EntityGraphRow, ThuocTinhHoSo, TrangThaiApDung } from "@/lib/types";
+import type { Department, Diagnostic, Entity, EntityGraphRow, ThuocTinhHoSo, TrangThaiApDung, VanBanChunk } from "@/lib/types";
 
 /*
  * Xác nhận nghĩa vụ (URL /duyet-diagnostic giữ nguyên) — người phụ trách tuân thủ xác nhận nghĩa vụ (CONTRACT §3.6).
@@ -149,6 +149,7 @@ export function DiagnosticReview() {
             graph={graph}
             cauHoi={cauHoi}
             lyDo={lyDo}
+            chunks={chunks}
             onDone={(m) => {
               setFlash(m);
               refresh();
@@ -244,6 +245,7 @@ export function DiagnosticReview() {
                         dict={dict}
                         context={contextOf(d.entity_id)}
                         graph={graph}
+                        chunks={chunks}
                         entities={entities}
                         departments={departments}
                         open={openId === d.id}
@@ -281,6 +283,7 @@ function DiagnosticRow({
   dict,
   context,
   graph,
+  chunks,
   entities,
   departments,
   open,
@@ -296,6 +299,7 @@ function DiagnosticRow({
   dict: ThuocTinhHoSo[];
   context: EntityGraphRow[];
   graph: EntityGraphRow[];
+  chunks: VanBanChunk[];
   entities: Entity[];
   departments: Department[];
   open: boolean;
@@ -375,7 +379,7 @@ function DiagnosticRow({
       </ItemMeta>
 
       {!chuaDu && (
-        <ViSaoApDung trangThai={d.trang_thai_ap_dung} lyDo={lyDo} entity={entity} ngayHieuLucVanBan={ngayHieuLucVanBan} dict={dict} entities={entities} graph={graph} />
+        <ViSaoApDung trangThai={d.trang_thai_ap_dung} lyDo={lyDo} entity={entity} ngayHieuLucVanBan={ngayHieuLucVanBan} dict={dict} entities={entities} graph={graph} chunks={chunks} />
       )}
 
       {chuaDu ? (
@@ -386,7 +390,7 @@ function DiagnosticRow({
           </a>
         </p>
       ) : (
-        <DiagnosticBody noiDung={d.noi_dung_diagnostic} entity={entity} nguon={tenVanBan} tieuDeDieu={tieuDeDieu} context={context} entities={entities} prominent />
+        <DiagnosticBody noiDung={d.noi_dung_diagnostic} entity={entity} nguon={tenVanBan} tieuDeDieu={tieuDeDieu} context={context} entities={entities} chunks={chunks} prominent />
       )}
       {hetHieuLuc && <p className="text-xs text-muted-foreground">{XAC_NHAN.hetHieuLuc}</p>}
       {d.ghi_chu_duyet && <p className="text-xs text-muted-foreground">{XAC_NHAN.ghiChuDaXacNhan(d.ghi_chu_duyet)}</p>}

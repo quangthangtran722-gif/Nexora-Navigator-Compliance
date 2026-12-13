@@ -194,6 +194,7 @@ export function DepartmentInbox() {
                         tieuDeDieu={tieuDeDieu}
                         context={graph.filter((x) => x.target_id === d.entity_id && x.source_trang_thai_duyet === "da_duyet")}
                         entities={entities}
+                        chunks={chunks}
                         prominent
                       />
                     )}

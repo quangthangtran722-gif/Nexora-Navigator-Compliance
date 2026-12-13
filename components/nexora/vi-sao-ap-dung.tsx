@@ -1,12 +1,13 @@
 import { Check, CircleHelp, X } from "lucide-react";
 
 import { InsetBlock } from "@/components/nexora/inset-block";
+import { ToanVanDieu } from "@/components/nexora/toan-van-dieu";
 import { CAU_HOI, COPY, VI_SAO } from "@/lib/copy";
 import type { LyDoDoiChieu } from "@/lib/data/queries";
 import { domainLabel, formatDate } from "@/lib/labels";
 import { giaiThichKetLuan } from "@/lib/pipeline/giaiThich";
 import { formatGiaTri } from "@/lib/thuoc-tinh-format";
-import type { Entity, EntityGraphRow, ThuocTinhHoSo, TrangThaiApDung } from "@/lib/types";
+import type { Entity, EntityGraphRow, ThuocTinhHoSo, TrangThaiApDung, VanBanChunk } from "@/lib/types";
 
 /*
  * "Vì sao áp dụng cho công ty bạn" (buổi mentoring): đọc dấu vết lần đối chiếu gần nhất (pipeline_runs.output — cùng
@@ -23,6 +24,7 @@ export function ViSaoApDung({
   dict,
   entities = [],
   graph = [],
+  chunks = [],
 }: {
   trangThai: TrangThaiApDung;
   lyDo?: LyDoDoiChieu;
@@ -31,6 +33,7 @@ export function ViSaoApDung({
   dict: ThuocTinhHoSo[];
   entities?: Entity[]; // để nêu điều khoản + nguyên văn của ngoại lệ / nghĩa vụ thay thế
   graph?: EntityGraphRow[]; // cạnh ngoại lệ → can_cu nguyên văn
+  chunks?: VanBanChunk[]; // toàn văn Điều (nút "Xem toàn văn Điều N")
 }) {
   if (trangThai === "chua_du_thong_tin") return null;
   const { cau, dieuKien } = giaiThichKetLuan(trangThai, lyDo);
@@ -139,6 +142,7 @@ export function ViSaoApDung({
                   <InsetBlock as="blockquote" className="text-muted-foreground">
                     {nguyenVan}
                   </InsetBlock>
+                  <ToanVanDieu entity={e} chunks={chunks} trich={nguyenVan} />
                 </li>,
               ];
             })}

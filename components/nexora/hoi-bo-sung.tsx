@@ -6,6 +6,7 @@ import { MessageCircleQuestion, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { InsetBlock } from "@/components/nexora/inset-block";
+import { ToanVanDieu } from "@/components/nexora/toan-van-dieu";
 import { ThuocTinhField } from "@/components/nexora/thuoc-tinh-field";
 import { CAU_HOI, COPY } from "@/lib/copy";
 import { useErrorHandler } from "@/lib/data/errors";
@@ -14,7 +15,7 @@ import { filterThenGenerate, PipelineError, toAppError } from "@/lib/data/pipeli
 import type { LyDoDoiChieu } from "@/lib/data/queries";
 import { giaiThichKetLuan } from "@/lib/pipeline/giaiThich";
 import { cauHoiBoSung, cauHoiHien, nghiaVuDungTruong, traLoiCau, truongDaDoi, type CauHoi, type TraLoi } from "@/lib/hoSoForm";
-import type { Customer, Diagnostic, Entity, EntityGraphRow, LyDoCanBoSung } from "@/lib/types";
+import type { Customer, Diagnostic, Entity, EntityGraphRow, LyDoCanBoSung, VanBanChunk } from "@/lib/types";
 
 /*
  * "Cần bổ sung thông tin" (HS2, HE_THONG §9.2 phần 2, §11): câu hỏi gom theo TRƯỜNG — một câu doanh thu cho mọi nghĩa vụ dùng nó.
@@ -29,6 +30,7 @@ type Props = {
   graph: EntityGraphRow[];
   cauHoi: CauHoi[];
   lyDo: Record<string, LyDoDoiChieu>; // dấu vết S9 theo entity_id (cùng nguồn với "Vì sao áp dụng")
+  chunks: VanBanChunk[]; // toàn văn Điều (nút "Xem toàn văn Điều N")
   onDone: (message: string) => void;
 };
 
@@ -36,7 +38,7 @@ type DongGayRa = { id: string; dieuKhoan: string | undefined; nguyenVan: string;
 
 const THU_TU: LyDoCanBoSung[] = ["thu_vien_chua_du", "can_chuyen_mon"];
 
-export function HoiBoSung({ customer, diagnostics, entities, graph, cauHoi, lyDo, onDone }: Props) {
+export function HoiBoSung({ customer, diagnostics, entities, graph, cauHoi, lyDo, chunks, onDone }: Props) {
   const [traLoi, setTraLoi] = useState<TraLoi>({ thuoc_tinh: customer.thuoc_tinh, thuoc_tinh_trong: customer.thuoc_tinh_trong });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -151,6 +153,7 @@ export function HoiBoSung({ customer, diagnostics, entities, graph, cauHoi, lyDo
                           <InsetBlock as="blockquote" className="text-muted-foreground">
                             {g.nguyenVan}
                           </InsetBlock>
+                          <ToanVanDieu entity={entities.find((x) => x.id === g.id)} chunks={chunks} trich={g.nguyenVan} />
                           {g.lyDo.length > 0 && <p className="text-xs text-muted-foreground">{g.lyDo.map((l) => CAU_HOI.lyDo[l]).join(" · ")}</p>}
                         </li>
                       ))}
