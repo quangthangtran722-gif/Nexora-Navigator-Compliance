@@ -1,4 +1,4 @@
-import { TU_DIEN_HO_SO_V1 } from "@/lib/tuDienHoSo";
+import { nhanLuaChonCode, nhanTuMoTa } from "@/lib/nhanLuaChon";
 import type { DieuKienMayDoc, ThuocTinhHoSo, ThuocTinhKhachHang } from "@/lib/types";
 
 // Hiển thị giá trị thuộc tính / điều kiện áp dụng cho người đọc (tiếng Việt).
@@ -7,29 +7,16 @@ import type { DieuKienMayDoc, ThuocTinhHoSo, ThuocTinhKhachHang } from "@/lib/ty
 
 export type GiaTriThuocTinh = ThuocTinhKhachHang[string];
 
-// Bảng nhãn có thể đứng sau một câu mô tả: "Chọn nhiều. Nhãn: ..." hoặc "Nhãn hiển thị: ..."
-const NHAN_RE = /Nhãn(?: hiển thị)?\s*:/i;
 type CoLuaChon = { ma: string; lua_chon: string[] | null; mo_ta?: string | null };
 
-function nhanLuaChon(tt: CoLuaChon | undefined): Record<string, string> {
-  if (!tt?.mo_ta || !NHAN_RE.test(tt.mo_ta)) return {};
-  return Object.fromEntries(
-    tt.mo_ta
-      .split(NHAN_RE)[1]
-      .split(";")
-      .map((p) => p.trim().replace(/\.$/, "").split("=").map((s) => s.trim()))
-      .filter((kv) => kv.length === 2 && kv[0] && kv[1]),
-  );
-}
-
-// Không có nhãn → dự phòng dễ đọc từ mã (cua_hang → "Cua hang") thay vì lộ mã gạch dưới
+// Không có nhãn → dự phòng dễ đọc từ mã (cua_hang → "Cua hang") thay vì lộ mã gạch dưới. Bỏ dấu: chỉ là dự phòng — trường đang hỏi
+// phải có nhãn trong lib/nhanLuaChon.ts (RPC cau_hoi_ho_so không trả mo_ta).
 const nhanDuPhong = (ma: string) => {
   const s = ma.replace(/_/g, " ");
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
 export const tenLuaChon = (tt: CoLuaChon | undefined, ma: string) =>
-  TU_DIEN_HO_SO_V1.find((t) => t.ma === tt?.ma)?.lua_chon?.find((l) => l.gia_tri === ma)?.nhan ??
-  nhanLuaChon(tt)[ma] ?? (tt?.lua_chon?.includes(ma) ? nhanDuPhong(ma) : ma);
+  nhanLuaChonCode(tt?.ma, ma) ?? nhanTuMoTa(tt?.mo_ta)[ma] ?? (tt?.lua_chon?.includes(ma) ? nhanDuPhong(ma) : ma);
 
 export function formatGiaTri(tt: (CoLuaChon & { don_vi?: string | null }) | undefined, v: GiaTriThuocTinh | undefined): string {
   if (v === undefined) return "Chưa trả lời";

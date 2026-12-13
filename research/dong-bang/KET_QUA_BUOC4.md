@@ -1,0 +1,36 @@
+# Kết quả bước 4 — hồ sơ doanh nghiệp thật "Doanh nghiệp A" (13/12)
+
+Dự kiến ghi trước khi nhập: `du-kien-doanh-nghiep-a.json`, commit `758f805` (13/12, trước khi tạo hồ sơ). Chỉ đọc MIS. Không file nào ghi tên, mã số thuế,
+email hay người liên hệ.
+
+## 1. Không có gd1 trên hồ sơ A
+
+Chủ repo nhập Doanh nghiệp A (`334b5614-ed07-4aa4-84b9-804e2b26ef57`) và trả lời doanh thu liền nhau, **không chụp giữa hai bước**. Không dựng lại số gd1.
+Bù bằng hồ sơ dự phòng số 1 nhập giống hệt, dừng trước câu doanh thu (mục 4 dưới).
+
+| Giờ VN 13/12 | Lượt | Trạng thái |
+|---|---|---|
+| 22:26:53 | `filter_domain` onboarding `44b7617a`, 31 mục | hoan_tat |
+| 22:27:15 / 22:27:22 / 22:27:28 | `generate_diagnostic` ×3 (6 + 3 + 0 dòng) | hoan_tat |
+| 22:28:18 | `filter_domain` sau khi trả lời doanh thu `e5b6c5b2`, 2 mục (15%, 17%) | hoan_tat |
+
+## 2. gd2 — so với dự kiến
+
+`ket-qua-doanh-nghiep-a-gd2.json` (thuoc_tinh: `loai_hinh_kinh_doanh = doanh_nghiep`, `khoang_doanh_thu_ky_truoc = tren_3_den_50_ty`):
+
+- **Lệch 0/31.** Không mục nào có kết luận mà dự kiến không có.
+- Tổng: **9 áp dụng · 21 cần bổ sung · 1 không áp dụng** (15%), đúng dự kiến gd2.
+- Thư viện so với lúc tính dự kiến: chỉ `van_ban` đổi (bật 108 / 113 lúc 14:42); chunk, entity, cạnh, bộ mã, từ điển **không đổi**.
+- **Phòng nhận:** 8 mục Điều 8 (108) → **Ban Giám đốc** (`primary_departments` rỗng → quy tắc 5 giao Ban Giám đốc); Đ10 k1 "Đăng ký thuế lần đầu" → **Kế toán**.
+- Như đã báo trước khi nhập: cả 9 mục "áp dụng" thuộc Q17 (Điều 8, lệnh cấm) hoặc Q18 (Đăng ký thuế lần đầu, doanh nghiệp đã hoạt động từ 2018).
+
+## 3. Kiểm soát bù Q22 và lượt generate trên preview
+
+- `--doi-chieu` (`doi-chieu-doanh-nghiep-a-gd2.json`): **31/31 dòng khớp** cả kết luận lẫn vết.
+- **Groq trên preview chạy:** 3 lượt `generate_diagnostic` `hoan_tat`, **9/9** dòng "áp dụng" có nội dung việc. Hai lượt lỗi "Groq API key is missing" nằm trên hai hồ sơ
+  tập của Ngọc (21:04 hồ sơ tập 1 `e6ef2395`, 22:21 hồ sơ tập 2 `cd7fc829`); chủ repo xác nhận hồ sơ tập 2 chạy trên máy local. `pipeline_runs` không ghi máy gọi, nên với lượt 21:04 đây là suy
+  luận từ đối chứng (preview chạy được), không phải vết.
+
+## 4. gd1 bù trên hồ sơ dự phòng số 1
+
+(chờ chủ repo tạo tài khoản dự phòng số 1 và onboarding; nhãn `du-phong-1-gd1`, **chụp trên hồ sơ dự phòng nhập giống hệt**, không phải hồ sơ A)

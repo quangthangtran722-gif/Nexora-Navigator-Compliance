@@ -286,6 +286,17 @@ Chủ repo và HA bỏ thao tác 1f (dùng Đ10 k2 làm căn cứ cho Đ10 k1). 
 - **Không sửa trước 23/12** (chủ repo chốt 13/12): sửa đúng là S9 ghi qua một hàm `security definer` (hoặc route dùng khóa riêng) và thu quyền UPDATE / INSERT kết luận của
   `authenticated`, đụng RLS, trigger và route. Chưa đo chi phí.
 - **Không viết** "khách hàng đã sửa kết luận": không có dấu hiệu nào trên MIS; đây là khả năng, kiểm trên cụm local.
+- **Chủ repo chốt 13/12:** ghi 6.6 + 7.4, không sửa trước 23/12; thêm **kiểm soát bù** (dưới).
+- **Kiểm soát bù (6.6):** `node scripts/research/dong-bang.mjs --doi-chieu <customer_id>` — tính lại S9 từ hồ sơ **đang lưu** (cùng thư viện, cùng cách nạp như
+  `filterDomain`: nghĩa vụ + mức thuế đã duyệt của văn bản active, `thuocTinhRuleEngine`, ngày hôm nay giờ VN) rồi so **từng dòng** `diagnostics`: (1) kết luận (trạng thái +
+  lý do + trường thiếu) = tính lại; (2) vết: `filter_run_id` là lượt `filter_domain` `hoan_tat` của chính khách hàng, output lượt đó ghi đúng dòng này với cùng kết luận,
+  `ngay_danh_gia` trùng ngày của lượt. Lệch → mã thoát 1. Chạy **trước mỗi lần tập và trước demo** (gộp được: `--kiem --khach <id>` chạy cả dấu vân tay thư viện).
+  `--tu-kiem <id>` sửa giả trong bộ nhớ, không ghi DB: CBS → KAD, KAD → AD, đổi `ngay_danh_gia`, xóa một dòng AD; lần chạy 13/12 trên hồ sơ tập `e6ef2395` bắt đủ 4/4.
+  Hồ sơ tập `e6ef2395` lúc đó: 31/31 dòng khớp cả kết luận lẫn vết.
+  - **Giới hạn:** phát hiện **sau** khi sửa, không chặn. Dựa vào `pipeline_runs` khóa sau khi kết thúc (`khoa_pipeline_run`); khách hàng vẫn chèn được một lượt
+    `filter_domain` mới của chính mình (RLS 002) nên vết có thể giả, nhưng kết luận tính lại từ hồ sơ vẫn lệch. Khách hàng đổi hồ sơ rồi chạy S9 thật là đường hợp lệ, không phải
+    sửa. Phòng ban chỉ in để xem, không tính lệch (người đầu mối được chọn phòng khi duyệt). Lệch trên dòng đã duyệt / từ chối có thể do hồ sơ hoặc thư viện đổi sau khi duyệt:
+    lệnh ghi rõ để người xem phân biệt.
 
 **Q23 — bốn quan sát trên màn hình và thư viện, chủ repo ghi 13/12** (trợ lý đối chiếu MIS + code, chỉ đọc). Xếp **7.4**.
 
@@ -305,3 +316,16 @@ Chủ repo và HA bỏ thao tác 1f (dùng Đ10 k2 làm căn cứ cho Đ10 k1). 
 - **d. /tong-quan hiện 22 và 17 cho cùng "cần bổ sung".** Khách hàng tập `e6ef2395`: 31 dòng = 9 `hanh_vi` áp dụng + 17 `hanh_vi` cần bổ sung + 5 `muc_thue` cần bổ sung.
   `components/nexora/customer-overview.tsx`: ô "cần bổ sung" (dòng 73, 119–121, 142) đếm **mọi** entity kể cả mức thuế = 22; thanh phân bố và bảng theo phòng (dòng 66,
   69) bỏ mức thuế = 17. Lệch **có chủ ý trong code** (chú thích dòng 65: "trừ ô cần bổ sung vì câu hỏi dùng chung"), nhưng màn hình không nói hai số đếm hai tập khác nhau.
+
+**Q24 — câu trả lời phần 2 của hồ sơ (doanh thu kỳ trước) không sửa được sau khi đã lưu.** Xếp **7.4** (rủi ro demo + dùng được). Ngọc phát hiện 13/12; trợ lý đối
+chiếu code. **Không làm tính năng sửa trước 23/12**; hồ sơ tập của Ngọc (`e6ef2395`) giữ nguyên, **không sửa tay DB** (chủ repo chốt 13/12).
+
+- **Code:** khối "Cần bổ sung" (`components/nexora/hoi-bo-sung.tsx` dòng 39, `lib/hoSoForm.ts` `cauHoiBoSung`) chỉ hỏi trường đang nằm trong `thuoc_tinh_thieu` của
+  dòng "cần bổ sung". Trả lời xong, S9 chạy lại, trường hết thiếu → câu hỏi biến mất. Màn "Hồ sơ doanh nghiệp" (`/onboarding`, mục "Hồ sơ" ở thanh bên) sửa được và
+  quét lại, nhưng chỉ hiện câu **phần 1** (`onboarding-form.tsx` dòng 179: `c.phan === 1`) — hiện là loại hình. Doanh thu là **phần 2** → không màn nào hiện lại.
+- **Đọc đúng:** "không sửa được" đúng cho phần 2, **không** đúng cho phần 1 (loại hình, lĩnh vực, phòng ban sửa được ở màn Hồ sơ). Lưu lại màn Hồ sơ **không** xóa doanh thu
+  đã trả lời (form điền sẵn toàn bộ `thuoc_tinh` cũ, dòng 159–166).
+- **Vết trên hồ sơ tập:** lần trả lời đầu (`den_3_ty`, 21:04) gặp lỗi 403 (Q21) nên S9 không chạy lại, dòng vẫn "cần bổ sung" và câu hỏi còn hiện; nhờ vậy lần trả lời thứ
+  hai (`tren_3_den_50_ty`, 21:59, sau 013) mới ghi đè được. Không có lỗi 403 thì câu trả lời đầu đã bị khóa trên giao diện.
+- **Rủi ro demo:** bấm nhầm khoảng doanh thu khi trình bày thì không sửa trên giao diện được → đổi sang tài khoản dự phòng (`research/dong-bang/TAI_KHOAN_DU_PHONG.md`).
+- **Không viết** "khách hàng không sửa được hồ sơ": chỉ phần 2.
