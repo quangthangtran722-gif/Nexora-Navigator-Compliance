@@ -104,6 +104,14 @@ người duyệt gán "có điều kiện" cho mọi nghĩa vụ TNDN. Thay bằ
   Bằng chứng gián tiếp nghiêng về "chưa bấm" (chọn mã được lưu ngay khi chọn; cả 16 mục chờ có `updated_at` = 2/12), nhưng không loại được trường hợp từ chối bị lỗi. Hệ không lưu lượt bấm thất bại vào CSDL.
 - **H8** H1 đổi một phần từ 7/12: một kế toán ngoài nhóm (chủ repo mô tả: có nghiệp vụ luật) đã duyệt **thư viện**. Đây **không phải** phiên kế toán E2 (soát 20 **kết luận**, hỏi mù trước); E2 vẫn chưa diễn ra.
   Không gọi người này là "chuyên gia pháp lý" (KHUNG §10 E2).
+- **H10** (hạn chế quy trình, 12/12) **Phiên bước 3 không có bản chụp "trước" đúng mốc.** Không chụp `buoc3-truoc` trước thao tác 1a (chủ repo quên báo). Các bản chụp thử
+  ngày 10/12 (`research/s9-thu/`: `thu-lenh`, `thu-lenh-2`, `kiem-ui`, `kiem-ui2`) **do trợ lý xóa** ngay sau mỗi lần thử, nên không dùng được. Mốc trước dùng thay:
+  `research/s9-siet/sau.json`, **chụp 09/12 (không còn bản 10/12), chỉ so trạng thái + lý do trên H1–H3** (bản 9/12 là định dạng cũ: không có cạnh từng mục, không có lý do
+  "không áp dụng", không có kết quả từng điều kiện, không có hồ sơ H4). **H4 không có mốc trước:** chỉ trình bày giữa (`buoc3-giua`, 12/12 11:16, sau 1a–1e) → sau.
+  Quan sát "H4 áp dụng" ngày 10/12 **không** dùng làm số liệu.
+  Nhật ký MIS từ 09/12 14:51 đến 1b (12/12 10:59): không có entity tạo/sửa (có trigger `updated_at`), không có cạnh mới, không có dòng `approvals`, `van_ban`,
+  `thuoc_tinh_ho_so`, `pipeline_runs` mới. **Không kiểm được:** sửa/xóa cạnh (`entity_relationships` chỉ có `created_at`; chính thao tác 1a cũng không thấy trong nhật ký)
+  và `bo_ma_dieu_kien` (không có cột thời gian). Sửa tiến: từ 12/12 không xóa file chụp / kết quả nào trong `research/`, kể cả bản thử.
 
 **Loại hoặc sửa so với danh sách ứng viên của chủ repo:**
 
@@ -182,3 +190,37 @@ Dự án này nghiên cứu nhật ký kiểm toán của khâu duyệt. Chính 
 - **Xử lý trước đóng băng (chủ repo 9/12):** dữ liệu **đã có** tiêu đề Điều (`van_ban_chunks.tieu_de`, mọi chunk chứa mục đã duyệt là một Điều). Hiện kèm tiêu đề Điều trên màn kết quả là việc giao diện (Ngọc);
   không sửa mục đã khóa. Mô tả trường: `docs/mis/PHIEN_BUOC_3.md` mục C.
 - **Không viết:** "lỗi của LLM" (mô tả và tên đều chép đúng nguyên văn khoản); một Điều, 8 mục.
+
+## 9. Phát hiện trong phiên bước 3 (12/12, chủ repo + HA) — xếp report mục **7.4**
+
+Chủ repo và HA bỏ thao tác 1f (dùng Đ10 k2 làm căn cứ cho Đ10 k1). Ghi lại thay vì sửa. Số liệu dưới đây lấy từ `research/s9-buoc3/buoc3-giua.json`
+(chụp 12/12 11:16 giờ VN, sau 1a–1e, trước khi HA duyệt; ngày đánh giá cố định 09/12) và đọc MIS, chỉ đọc.
+
+**Q18 — Đ10 k1 "Đăng ký thuế lần đầu" và Đ10 k2 trùng nội dung (Luật 108).**
+
+| Mục | id | Phạm vi | Trích dẫn trong thư viện | Kết luận ở cả 4 hồ sơ H1–H4 |
+|---|---|---|---|---|
+| Đ10 k1 "Đăng ký thuế lần đầu" | `c2d950ca-2b50-4a0a-936a-fe9158e971f7` | `chung` | "đăng ký thuế lần đầu" (một cụm trong câu liệt kê "Phạm vi đăng ký thuế bao gồm …") | áp dụng |
+| Đ10 k2 "Thực hiện đăng ký thuế cùng với việc đăng ký doanh nghiệp, …" | `4a230816-b27c-423a-8047-d7cad9b211b8` | `co_dieu_kien` | nguyên câu khoản 2 (`research/s9-buoc3/can_cu_D10k2.txt`) | cần bổ sung, `thu_vien_chua_du` |
+
+- **Nguyên văn khoản 2:** "Doanh nghiệp, hợp tác xã, … thực hiện đăng ký thuế cùng với việc đăng ký doanh nghiệp, … theo cơ chế một cửa liên thông." Khoản 2 nói
+  "đăng ký thuế", không nói "lần đầu"; khoản 1 liệt kê "đăng ký thuế lần đầu" là một trong năm việc thuộc phạm vi đăng ký thuế. Đánh giá "trùng nội dung" là của chủ repo
+  và HA (12/12), không phải của trợ lý.
+- **Hai mục trùng nội dung nhưng ra hai kết luận khác nhau** cho cùng một doanh nghiệp: k1 "áp dụng" (phạm vi chung), k2 "cần bổ sung" (chủ thể k2 là C2 rỗng nghĩa, quy tắc
+  siết 9/12). Người đọc màn kết quả thấy một việc ở hai trạng thái.
+- **Nghĩa vụ một lần đã hoàn thành vẫn ra "áp dụng".** Doanh nghiệp đang hoạt động đã đăng ký thuế lần đầu từ khi thành lập, nhưng k1 vẫn "áp dụng" ở cả 4 hồ sơ, vì hệ
+  không ghi nhận trạng thái hoàn thành. Đây là giới hạn đã chốt trong thiết kế (CLAUDE.md §11: không ghi nhận bằng chứng hoàn thành nghĩa vụ); **mới** là nó hiện ra trên
+  một mục cụ thể ở màn kết quả. Hồ sơ không có trường nào cho biết doanh nghiệp đã đăng ký thuế hay chưa.
+- **Không viết** "thư viện có trùng lặp" như một tỉ lệ: một cặp, một Điều. Chưa ai rà các cặp khác.
+
+**Q19 — tên entity Đ18 k4 do LLM đặt sai nghĩa (VBHN 113).**
+
+- Entity `31db6037-7022-479a-abf2-e1fe38991c6f` (`hanh_vi`, `cho_duyet`), do LLM tạo: lượt trích xuất `d37d0d43-b56c-495a-8b20-6390d857bb53`, `openai/gpt-oss-120b`,
+  2/12, `nguoi_tao_id` trống.
+- **Tên:** "Không áp dụng **ưu đãi thuế** cho doanh nghiệp là công ty con hoặc công ty có quan hệ liên kết không đáp ứng điều kiện thuế suất".
+- **Nguyên văn khoản 4** (`research/s9-buoc3/can_cu_D18k4.txt`): "**Thuế suất 15% và 17%** quy định tại khoản 2, khoản 3 Điều 10 của Luật này không áp dụng đối với doanh
+  nghiệp là công ty con hoặc công ty có quan hệ liên kết …". Khoản 4 không nhắc ưu đãi thuế; ưu đãi thuế (các điều 4, 13, 14, 15) nằm ở khoản 3. `noi_dung_goc` của entity
+  chép đúng nguyên văn; chỉ tên sai.
+- **Vì sao đáng ghi:** entity này là nguồn của hai cạnh bác bỏ tạo ở 1b, 1c (`bbdcee54-…`, `c8dba379-…`, cùng `cho_duyet`). Nếu duyệt nguyên tên, màn kết quả và phần
+  "Vì sao" sẽ ghi lý do loại trừ 15% / 17% bằng một câu nói về ưu đãi thuế.
+- **Không gộp với Q13** (mất câu dẫn): khoản 4 không có câu dẫn + liệt kê. Điểm gần có thật: cùng Điều 18, máy lẫn "thuế suất" với "ưu đãi thuế". Một entity.
