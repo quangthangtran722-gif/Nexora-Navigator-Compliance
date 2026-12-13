@@ -9,6 +9,10 @@
 //                                                                  thêm --khong-ghi để chạy thử (chỉ in)
 //                                                                  thêm --den-luot <run_id>: chỉ dùng nhật ký các lượt filter_domain TỚI lượt đó (kết luận
 //                                                                  lúc đó, đọc từ pipeline_runs.output — không tính lại); không ghi diagnostics hiện tại
+//   node scripts/research/dong-bang.mjs --du-kien-gd3            → research/dong-bang/du-kien-doanh-nghiep-a-gd3.json (TRƯỚC phiên mở rộng 14/12: thư viện
+//                                                                  hiện tại + điều kiện GIẢ ĐỊNH trong bộ nhớ, xem GIA_DINH_GD3; không ghi DB)
+//   --chup … --so-voi <giai_doan>                                → so với một giai đoạn của dự kiến gd3 (gd3a_… / gd3b_…) thay vì tự chọn gd1/gd2
+//   --chup … --kem-nhat-ky                                       → lưu kèm input/output đầy đủ của mọi lượt filter_domain (nhật ký lượt đối chiếu)
 //   node scripts/research/dong-bang.mjs --ghi-van-tay            → research/dong-bang/van-tay.json  (lúc đóng băng, sau khi bật 108/113)
 //   node scripts/research/dong-bang.mjs --kiem [--khach <id>]    → so dấu vân tay hiện tại với van-tay.json (+ đối chiếu hồ sơ nếu có --khach); lệch → mã thoát 1
 //   node scripts/research/dong-bang.mjs --doi-chieu <customer_id> [--ngay YYYY-MM-DD] [--day-du] [--ghi <nhãn>]
@@ -49,6 +53,22 @@ const GIAI_DOAN = {
   gd2_sau_bo_sung_doanh_thu: { loai_hinh_kinh_doanh: "doanh_nghiep", khoang_doanh_thu_ky_truoc: "tren_3_den_50_ty" },
 };
 
+// Phiên mở rộng 14/12 (docs/mis/PHIEN_MO_RONG_14_12.md): MỘT điều kiện thêm tay qua 012, nguyên văn 113 Đ5 k1 câu 2, gán C2
+// ky_tinh_thue_tndn = nam_tai_chinh_khac, nối cạnh dieu_kien → 47f76e01 "Thông báo với cơ quan thuế quản lý trực tiếp trước khi thực hiện".
+// Dự kiến tính trong BỘ NHỚ (entity + cạnh giả, id giả); thư viện thật không đổi.
+const GIA_DINH_GD3 = {
+  nghia_vu_id: "47f76e01-6571-4c72-8a21-b08a5a20a621",
+  dieu_kien: { id: "00000000-0000-4000-8000-00000000d501", ten_entity: "giả định: điều kiện thêm tay 113 Đ5 k1", loai_entity: "dieu_kien", pham_vi: "co_dieu_kien",
+    ma_dieu_kien: "C2", dieu_kien_may_doc: { thuoc_tinh: "ky_tinh_thue_tndn", toan_tu: "eq", gia_tri: "nam_tai_chinh_khac" }, khong_hinh_thuc_hoa: false, van_ban_dan_chieu: null },
+  nguyen_van: "Trường hợp doanh nghiệp lựa chọn năm tài chính khác với năm dương lịch thì thông báo với cơ quan thuế quản lý trực tiếp trước khi thực hiện.",
+};
+const GIAI_DOAN_GD3 = {
+  // trạng thái duyệt của entity + cạnh giả, hồ sơ
+  gd3_giua_phien_cho_duyet: { duyet: "cho_duyet", thuocTinh: GIAI_DOAN.gd2_sau_bo_sung_doanh_thu },
+  gd3a_sau_phien_truoc_tra_loi: { duyet: "da_duyet", thuocTinh: GIAI_DOAN.gd2_sau_bo_sung_doanh_thu },
+  gd3b_sau_tra_loi_nam_duong_lich: { duyet: "da_duyet", thuocTinh: { ...GIAI_DOAN.gd2_sau_bo_sung_doanh_thu, ky_tinh_thue_tndn: "nam_duong_lich" } },
+};
+
 async function thuVien() {
   const { quetKhachHang, dungThuVien, LOAI_KET_LUAN } = await import(pathToFileURL(`${GOC}/lib/pipeline/ruleEngine.ts`).href);
   const hv = await q(db.from("entities")
@@ -62,7 +82,7 @@ async function thuVien() {
     .in("id", [...new Set(rows.map((r) => r.entity_id))]));
   const boMa = Object.fromEntries((await q(db.from("bo_ma_dieu_kien").select("ma, nhom, ly_do_mac_dinh"))).map((r) => [r.ma, { nhom: r.nhom, ly_do_mac_dinh: r.ly_do_mac_dinh }]));
   const tuDien = Object.fromEntries((await q(db.from("thuoc_tinh_ho_so").select("ma, kieu, lua_chon"))).map((r) => [r.ma, { kieu: r.kieu, lua_chon: r.lua_chon }]));
-  return { hv, ...dungThuVien(rows, daDoc), boMa, tuDien, quetKhachHang };
+  return { hv, rows, daDoc, dungThuVien, ...dungThuVien(rows, daDoc), boMa, tuDien, quetKhachHang };
 }
 
 async function vanTay() {
@@ -207,6 +227,40 @@ if (arg("--du-kien")) {
     console.log(gd, JSON.stringify(d));
   }
   if (moc.length) console.log("CHÚ Ý — mốc ngày trong tháng 12:", moc);
+} else if (arg("--du-kien-gd3")) {
+  const NGAY = typeof arg("--ngay") === "string" ? arg("--ngay") : "2026-12-14";
+  const tv = await thuVien();
+  const { MA_NGAY_THEO_TRUONG } = await import(pathToFileURL(`${GOC}/lib/tuDienHoSo.ts`).href);
+  const { thuocTinhRuleEngine } = await import(pathToFileURL(`${GOC}/lib/pipeline/ruleEngine.ts`).href);
+  if (Object.values((await vanTay()).van_ban_trang_thai).some((t) => t !== "active")) throw new Error("108 / 113 chưa active — dự kiến gd3 giả định hai văn bản đang bật");
+  const g = GIA_DINH_GD3;
+  if (!tv.hv.some((h) => h.id === g.nghia_vu_id)) throw new Error("không thấy nghĩa vụ 47f76e01 đã duyệt");
+  const ket = {};
+  for (const [gd, { duyet, thuocTinh }] of Object.entries(GIAI_DOAN_GD3)) {
+    const rows = [...tv.rows, { hanh_vi_id: g.nghia_vu_id, entity_id: g.dieu_kien.id, loai_canh: "dieu_kien", entity_trang_thai_duyet: duyet, canh_trang_thai_duyet: duyet, chi_mot_phan: false, entity_loai: "dieu_kien" }];
+    const daDoc = [...tv.daDoc, { ...g.dieu_kien, trang_thai_duyet: duyet }];
+    const { canh, entities } = tv.dungThuVien(rows, daDoc);
+    const m = tv.quetKhachHang({
+      nghiaVu: tv.hv.map((h) => ({ id: h.id, domain: h.domain, ngayHieuLuc: h.ngay_co_hieu_luc ?? h.chunk.van_ban.ngay_hieu_luc, ngayHetHieuLuc: h.ngay_het_hieu_luc, phamVi: h.pham_vi })),
+      canh, entities, thoiHan: new Map(), maNgayTheoTruong: MA_NGAY_THEO_TRUONG, customerDomains: DOMAINS,
+      thuocTinh: thuocTinhRuleEngine({ nganh: null, quy_mo: null, thuoc_tinh: thuocTinh }), ngayDanhGia: NGAY, boMa: tv.boMa, tuDien: tv.tuDien,
+    });
+    ket[gd] = Object.fromEntries([...m].map(([id, x]) => [id, tomTat(x)]));
+  }
+  const muc = tv.hv.map((h) => ({ id: h.id, so_hieu: h.chunk.van_ban.so_hieu, van_ban_trang_thai: h.chunk.van_ban.trang_thai, loai: h.loai_entity, dieu_khoan: h.dieu_khoan, ten: h.ten_entity }))
+    .sort((a, b) => (a.so_hieu + a.dieu_khoan + a.ten).localeCompare(b.so_hieu + b.dieu_khoan + b.ten, "vi"));
+  ghiMoi(`${RA}/du-kien-doanh-nghiep-a-gd3.json`, {
+    ho_so: "Doanh nghiệp A", tinh_luc: new Date().toISOString(), ngay_danh_gia: NGAY, domains: DOMAINS,
+    gia_dinh: { ...g, giai_doan: GIAI_DOAN_GD3, ghi_chu: "Điều kiện + cạnh giả trong bộ nhớ; ngoài ra thư viện như lúc tính (van_tay). Sau phiên, entities và canh PHẢI đổi (thêm 1 entity, 1 cạnh); phần khác không đổi." },
+    van_tay: await vanTay(), muc, ket,
+  });
+  console.log(`| Văn bản | Điều khoản | Mục | ${Object.keys(GIAI_DOAN_GD3).join(" | ")} |\n|---|---|---|${Object.keys(GIAI_DOAN_GD3).map(() => "---|").join("")}`);
+  for (const m of muc) console.log(`| ${m.so_hieu} | ${m.dieu_khoan} | ${m.ten} | ${Object.keys(GIAI_DOAN_GD3).map((gd) => nhan(ket[gd][m.id])).join(" | ")} |`);
+  for (const gd of Object.keys(GIAI_DOAN_GD3)) {
+    const d = {};
+    for (const k of Object.values(ket[gd])) d[k.trang_thai] = (d[k.trang_thai] ?? 0) + 1;
+    console.log(gd, JSON.stringify(d), "| Đ5 k1 thông báo:", nhan(ket[gd][g.nghia_vu_id]), JSON.stringify(ket[gd][g.nghia_vu_id].thieu));
+  }
 } else if (arg("--liet-ke")) {
   for (const c of await q(db.from("customers").select("id, created_at, domains").order("created_at"))) console.log(JSON.stringify(c));
 } else if (arg("--chup")) {
@@ -240,14 +294,19 @@ if (arg("--du-kien")) {
     diagnostics: moc ? "không ghi: diagnostics là trạng thái HIỆN TẠI, không phải lúc lượt mốc" : dg.map((d) => ({ entity_id: d.entity_id, phong_ban: d.department_id ? slug[d.department_id] ?? "?" : null, trang_thai: d.trang_thai_ap_dung, ly_do: d.ly_do,
       thieu: d.thuoc_tinh_thieu, trang_thai_duyet: d.trang_thai_duyet, filter_run_id: d.filter_run_id, co_noi_dung: d.noi_dung_diagnostic !== null }))
       .sort((a, b) => (a.entity_id + (a.phong_ban ?? "")).localeCompare(b.entity_id + (b.phong_ban ?? ""))),
+    ...(arg("--kem-nhat-ky") ? { nhat_ky_luot_filter: runs.filter((r) => r.pipeline_name === "filter_domain" && (!moc || r.created_at <= moc.created_at))
+      .map((r) => ({ id: r.id, trang_thai: r.trang_thai, created_at: r.created_at, completed_at: r.completed_at, model: r.model, input: r.input, output: r.output })) } : {}),
     van_tay: await vanTay(),
   };
   if (arg("--khong-ghi")) console.log("(--khong-ghi: chỉ in, không ghi file)");
   else ghiMoi(`${RA}/ket-qua-${ten}.json`, ra);
   // So với dự kiến: chọn giai đoạn theo hồ sơ đã có doanh thu hay chưa
-  const dk = JSON.parse(readFileSync(`${RA}/du-kien-doanh-nghiep-a.json`, "utf8"));
+  const soVoi = arg("--so-voi");
+  if (soVoi && !(typeof soVoi === "string" && soVoi in GIAI_DOAN_GD3)) throw new Error(`--so-voi phải là một trong: ${Object.keys(GIAI_DOAN_GD3).join(", ")}`);
+  const dk = JSON.parse(readFileSync(`${RA}/${soVoi ? "du-kien-doanh-nghiep-a-gd3.json" : "du-kien-doanh-nghiep-a.json"}`, "utf8"));
   const ttSo = moc ? moc.input?.thuoc_tinh ?? {} : kh.thuoc_tinh ?? {};
-  const gd = ttSo.khoang_doanh_thu_ky_truoc ? "gd2_sau_bo_sung_doanh_thu" : "gd1_sau_onboarding";
+  const gd = soVoi || (ttSo.khoang_doanh_thu_ky_truoc ? "gd2_sau_bo_sung_doanh_thu" : "gd1_sau_onboarding");
+  if (soVoi && JSON.stringify(ttSo) !== JSON.stringify(GIAI_DOAN_GD3[soVoi].thuocTinh)) console.log(`CHÚ Ý: hồ sơ thực ${JSON.stringify(ttSo)} ≠ hồ sơ của giai đoạn ${soVoi} ${JSON.stringify(GIAI_DOAN_GD3[soVoi].thuocTinh)}`);
   if (moc) console.log(`NGUỒN: ${ra.nguon}`);
   console.log(`So với dự kiến ${gd} (thuoc_tinh ${moc ? "lúc lượt mốc" : "thực"}: ${JSON.stringify(ttSo)}${moc ? "" : `; trống: ${JSON.stringify(kh.thuoc_tinh_trong)}`})`);
   let lech = 0;
@@ -322,5 +381,5 @@ if (arg("--du-kien")) {
   }
   console.log("ĐÓNG BĂNG NGUYÊN VẸN");
 } else {
-  console.log("Dùng: --du-kien | --liet-ke | --chup <customer_id> --nhan <tên> | --ghi-van-tay | --kiem [--khach <id>] | --doi-chieu <customer_id>");
+  console.log("Dùng: --du-kien | --du-kien-gd3 | --liet-ke | --chup <customer_id> --nhan <tên> | --ghi-van-tay | --kiem [--khach <id>] | --doi-chieu <customer_id>");
 }
