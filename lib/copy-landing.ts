@@ -8,7 +8,7 @@
 export const LIEN_HE_DOI_TAC: string | null = null;
 
 export const LANDING = {
-  brand: { ten: "VERITAX", phu: "COMPLIANCE NAVIGATOR", tenDayDu: "Veritax Compliance Navigator" },
+  brand: { ten: "VERITAX", tenDayDu: "Veritax" }, // ten: wordmark; tenDayDu: tên trong câu / nhãn (aria, menu điện thoại)
   nav: {
     items: [
       { href: "#san-pham", label: "Sản phẩm" },
@@ -64,7 +64,7 @@ export const LANDING = {
     nut: "Khai hồ sơ doanh nghiệp",
   },
   chan: {
-    ten: "Veritax Compliance Navigator",
+    ten: "Veritax",
     team: "Team THE TANK",
     dangNhap: "Đăng nhập",
     dangKy: "Đăng ký",

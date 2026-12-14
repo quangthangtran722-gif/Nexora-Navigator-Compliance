@@ -15,13 +15,12 @@ export function AuthCard({ title, description, children, footer }: { title: stri
         <div className="h-0.5 bg-gold-metal-flat" aria-hidden />
         <div className="space-y-6 px-6 pt-8 pb-6 sm:px-8">
           <div className="space-y-3 text-center">
-            {/* Biểu tượng (logo-mark-v2.png, cùng asset thanh bên) + chữ VERITAX gõ bằng code — không dùng logo-nexora-v2.png
+            {/* Biểu tượng (logo-mark-v2.png, cùng asset thanh bên) + wordmark VERITAX (một dòng) gõ bằng code — không dùng logo-nexora-v2.png
                 vì chữ NEXORA nằm trong ảnh (đổi tên 14/12). Chữ wordmark aria-hidden: alt của biểu tượng đã đọc tên. */}
             <span className="mx-auto flex w-fit items-center gap-3">
               <Image src="/logo-mark-v2.png" alt={LANDING.brand.ten} width={48} height={48} priority className="size-12 shrink-0" />
               <span className="text-left leading-[1.15] whitespace-nowrap" aria-hidden>
                 <span className="block text-2xl font-bold tracking-[0.06em] text-gold-text">{LANDING.brand.ten}</span>
-                <span className="block text-xs font-semibold tracking-[0.08em] text-logo-sub">{LANDING.brand.phu}</span>
               </span>
             </span>
             <p className="mx-auto max-w-[30ch] text-sm text-muted-foreground">{AUTH.tagline}</p>
