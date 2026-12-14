@@ -72,8 +72,10 @@ export const COPY = {
     trichNguyenVan: "Trích nguyên văn",
     // Tiêu đề Điều cạnh căn cứ (BAN_GIAO_UI_NGOC mục d): so = entity.so_dieu, tieuDe = van_ban_chunks.tieu_de, giữ nguyên văn
     tieuDeDieu: (so: number, tieuDe: string) => `Điều ${so}. ${tieuDe}`,
-    // Nút mở/đóng toàn văn Điều (van_ban_chunks.noi_dung) cạnh căn cứ — khóa mới, chủ repo duyệt 14/12; một nhãn cho cả mở/đóng
-    xemToanVanDieu: (so: number) => `Xem toàn văn Điều ${so}`,
+    // Nút mở/đóng nguyên văn Điều (van_ban_chunks.noi_dung) cạnh căn cứ — chủ repo duyệt 14/12; một nhãn cho cả mở/đóng.
+    // Không ghi "toàn văn": VBHN 113 mỗi Điều chỉ nạp một số khoản. khoan = phần "khoản …" trong dieu_khoan_range của chunk
+    // (vd "khoản 1; 3; 4"); null khi chunk là cả Điều
+    xemNguyenVanDieu: (so: number, khoan?: string | null) => (khoan ? `Xem nguyên văn Điều ${so} (${khoan})` : `Xem nguyên văn Điều ${so}`),
     hetHieuLuc: "Không áp dụng cho công ty bạn",
     lienKet: "Liên kết", // quan hệ giữa các mục trích xuất (vd chế tài của, áp dụng cho)
     chuaCoLienKet: "Chưa có liên kết nào.",
