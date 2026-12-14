@@ -42,6 +42,10 @@ export function ViSaoApDung({
   const linhVuc = entity ? domainLabel(entity.domain) : null;
   const ten = (id: string) => entities.find((e) => e.id === id);
   const coMayDoc = dieuKien.some((d) => d.hienGiaTri);
+  const laDoiTuong = (id: string) => {
+    const loai = ten(id)?.loai_entity;
+    return loai === "chu_the" || loai === "doi_tuong";
+  };
 
   let doan: string;
   let lienQuan: string[] = []; // ngoại lệ đã thỏa / nghĩa vụ thay thế
@@ -103,7 +107,8 @@ export function ViSaoApDung({
                     <>
                       {tt?.cau_hoi ?? dk.ten}: <b>{formatGiaTri(tt, dk.giaTri)}</b>
                     </>
-                  ) : dk.nhom === "chung" ? (
+                  ) : dk.nhom === "chung" || laDoiTuong(dk.entityId) ? (
+                    // Chủ thể / đối tượng (kể cả chưa xác nhận phạm vi hoặc mã không có trường hồ sơ): luôn có nhãn "Đối tượng:"
                     VI_SAO.doiTuong(dk.ten)
                   ) : (
                     dk.ten
