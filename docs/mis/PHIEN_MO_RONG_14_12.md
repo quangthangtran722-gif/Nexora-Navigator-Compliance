@@ -1,4 +1,4 @@
-# Phiên mở rộng thư viện, chiều 14/12: một điều kiện, 113 Đ5 k1
+# Phiên mở rộng thư viện, tối 14/12 (dời từ chiều): một điều kiện, 113 Đ5 k1
 
 > Chủ repo chốt 13/12: **chỉ** 113 Đ5 k1. Bỏ 113 Đ11 k1 (lý do ở `research/dong-bang/KHA_THI_MO_RONG_THU_VIEN.md` §1).
 > Dự kiến kết quả ghi **trước** phiên: `research/dong-bang/du-kien-doanh-nghiep-a-gd3.json`, commit `4a19e0b`, không sửa sau.

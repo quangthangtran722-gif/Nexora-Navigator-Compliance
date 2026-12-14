@@ -16,7 +16,7 @@
 >
 > Hai việc trợ lý làm sau đóng băng: xem mục i.
 > Nguồn: `docs/mis/KE_HOACH_9-14_12.md` §4–§6, `docs/mis/PHIEN_BUOC_3.md` mục C, `docs/mis/HE_THONG_DA_CHOT.md`.
-> Bối cảnh: MVP giờ chỉ phục vụ **buổi thử với doanh nghiệp** và **buổi thuyết trình 27/12**. Không thêm tính năng.
+> Bối cảnh: MVP giờ chỉ phục vụ **buổi thử với doanh nghiệp** và **buổi thuyết trình 25/12 (đổi từ 27/12 ngày 14/12)**. Không thêm tính năng.
 
 Đọc theo thứ tự: **c** (được sửa gì) → **e** (không được bỏ gì) → **b, d** (sửa gì) → **g** (làm theo thứ tự nào) → **f** (chạy máy) → **h** (tự kiểm trước khi báo merge).
 

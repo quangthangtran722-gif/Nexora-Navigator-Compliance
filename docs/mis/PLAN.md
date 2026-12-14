@@ -1,4 +1,4 @@
-# PLAN.md — Kế hoạch thi công đến 27/12/2026 (báo cáo + MVP + pitch)
+# PLAN.md — Kế hoạch thi công đến 25/12/2026 (báo cáo + MVP + pitch; đổi từ 27/12 ngày 14/12)
 
 > **Cập nhật 23/11/2026 (nhật ký thiết kế #24):** lịch hiện hành là **§0.5**. §0.4 (21/11) giữ làm lịch sử.
 
@@ -77,7 +77,7 @@ Phương án dự phòng, theo thứ tự, nếu tối 14/11 còn chậm:
 
 Đường găng: H0 → H1 → M7/M8 → U1 → người duyệt (13–14/11) → D9. S9 chạy song song với U1 và việc duyệt (test dùng fixture).
 
-### 0.5 Lịch 23/11–27/12 (hiện hành, chốt 23/11, nhật ký #24)
+### 0.5 Lịch 23/11–25/12 (hiện hành, chốt 23/11, nhật ký #24; mốc cuối đổi 27/12 → 25/12 ngày 14/12, nhật ký #34)
 
 **Từ 2/12 (nhật ký #31): một hồ sơ mẫu, không chờ doanh nghiệp test.** Hai người duyệt (chủ repo, Huyền Anh); không nạp toàn bộ TNDN / LDN. Thứ tự việc do chủ repo chốt:
 lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ làm nếu mọi việc dưới xong trước 10/12.
@@ -105,7 +105,7 @@ lát TNDN → S9 / S10 → form 9 trường → cổng 2 hồ sơ. LDN chỉ là
 >
 > Lý do: kết luận thuế suất sai là lời khuyên thuế sai. Chưa qua cổng thì không cho xem; **không cho xem kèm cảnh báo**. Hai cạnh thay thế (Đ10 k2, k3 → Đ10 k1) hoãn được, với điều kiện Đ10 k1 **không** gán phạm vi "Chung".
 
-**Thứ tự việc (thay lịch theo ngày; mốc cố định duy nhất là pitch Chủ nhật 27/12, chờ xác nhận ngày). Xong bước nào báo bước đó.**
+**Thứ tự việc (thay lịch theo ngày; mốc cố định duy nhất là thuyết trình / demo **25/12** (chủ repo chốt 14/12; trước đó ghi Chủ nhật 27/12)). Xong bước nào báo bước đó.**
 
 | # | Việc | Ai | Xong khi |
 |---|---|---|---|

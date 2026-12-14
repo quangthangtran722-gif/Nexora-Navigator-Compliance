@@ -11,15 +11,15 @@
 | 1 | **PR #7 kiểm trên preview của chính PR trước khi merge** (phương án a). Bản preview hiện không chạy (thiếu `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) | Chủ repo: sáng 14/12 thêm hai biến (giá trị MIS) cho Preview nhánh `ui/ngoc-redesign`, redeploy. Trợ lý: chạy danh sách h (`BAN_GIAO_UI_NGOC.md`) trên preview đó, **rồi mới merge** | Kiểm tĩnh 13/12: merge thử với `mis/rebuild` không xung đột; tsc sạch; lint 0 lỗi; 128 test, 0 lỗi; build Vercel qua |
 | 2 | **Logo `/login`, `/dang-ky`**: bỏ ảnh `public/logo-nexora-v2.png` (có chữ NEXORA), thay bằng biểu tượng + chữ **VERITAX** như sidebar | Ngọc | `components/nexora/auth-card.tsx` dòng 18. Viết hoa: **"VERITAX"** ở logo / wordmark, **"Veritax"** trong câu văn |
 | 3 | **Nhãn nút toàn văn**: đổi thành **"Xem nguyên văn Điều {số}"**, thêm **" (khoản …)"** theo `dieu_khoan_range` của chunk khi văn bản không nạp đủ Điều. **Chủ repo duyệt đổi chữ ký khóa** `COPY.term.xemToanVanDieu` | Ngọc | Lý do: chunk VBHN 113 chỉ chứa một số khoản (vd "Điều 18 (khoản 1; 3; 4)"); nhãn "toàn văn Điều 18" sai. Luật 108: chunk là trọn Điều, không thêm phần khoản |
-| 4 | **Phiên mở rộng chiều 14/12** theo `PHIEN_MO_RONG_14_12.md`: chỉ 113 Đ5 k1; bỏ Đ11 k1 (lý do ở `research/dong-bang/KHA_THI_MO_RONG_THU_VIEN.md`) | Chủ repo tạo, HA duyệt, trợ lý chụp | Dự kiến gd3 đã commit trước phiên (`4a19e0b`): sau khi A trả lời "Năm dương lịch" ra 9 AD · 20 CBS · 2 KAD |
+| 4 | **Phiên mở rộng tối 14/12** (dời từ chiều, chủ repo báo giờ) theo `PHIEN_MO_RONG_14_12.md`: chỉ 113 Đ5 k1; bỏ Đ11 k1 (lý do ở `research/dong-bang/KHA_THI_MO_RONG_THU_VIEN.md`) | Chủ repo tạo, HA duyệt, trợ lý chụp | Dự kiến gd3 đã commit trước phiên (`4a19e0b`): sau khi A trả lời "Năm dương lịch" ra 9 AD · 20 CBS · 2 KAD |
 | 5 | **Tài khoản dự phòng tạo SAU phiên mở rộng** | Chủ repo | Hồ sơ tạo trước phiên sẽ lệch ở Đ5 k1 cho tới khi được cập nhật |
-| 6 | **Đóng băng** (`--ghi-van-tay` + git tag) chỉ sau khi đủ ba việc: phiên mở rộng xong, đã chụp gd3, PR #7 đã merge. Dự kiến tối 14/12 | Trợ lý, chủ repo | – |
+| 6 | **Đóng băng** (`--ghi-van-tay` + git tag) chỉ sau khi đủ ba việc: phiên mở rộng xong, đã chụp gd3, PR #7 đã merge (xong 14/12, `d4d3e53`). Dự kiến tối 14/12 hoặc sáng 15/12 | Trợ lý, chủ repo | – |
 | 7 | **Danh sách h trên preview PR #7 (sáng 14/12)**: trước khi merge, Ngọc sửa 4 chỗ (dưới đây); trợ lý kiểm lại `/tong-quan` 375 px + 3 chỗ chữ trên phiên tài khoản tập số 2, đạt mới báo chủ repo merge | Ngọc sửa, trợ lý kiểm | (1) `/tong-quan` tràn ngang ở 375 px: dòng tiêu đề Điều (`truncate`) trong ô lưới thiếu `min-w-0` (`customer-overview.tsx`); (2) `/hop-thu` "Câu hỏi:" rỗng: từ 009, `notifications.noi_dung` có dạng `Lý do: … . Trường cần trả lời: …`, `department-inbox.tsx:154` tách cả chuỗi theo dấu phẩy nên không khớp mã nào; (3) chủ thể C2 rỗng nghĩa (vd "Đăng ký thuế lần đầu", `loai_hinh_kinh_doanh in […]`) thiếu "Đối tượng:" vì `vi-sao-ap-dung.tsx` chỉ gắn nhãn cho nhóm `chung`; (4) "gợi ý" → "soạn nội dung việc" (`COPY` `chuaCoViec`, `autoContentNotice`) |
-| 8 | PR #7 merge (`d4d3e53`, merge commit) sau khi trợ lý kiểm lại 4 chỗ trên `33f1bf9`. `autoContentNotice` sửa thẳng trên `mis/rebuild` thành "Nội dung việc do AI soạn. Vui lòng kiểm tra trước khi xác nhận." | Chủ repo merge, trợ lý sửa chữ | Hai mục chưa kiểm được trên tài khoản tập (trả lời câu Cần bổ sung, lọc "Không áp dụng") kiểm trên Doanh nghiệp A trong phiên chiều 14/12 |
+| 8 | PR #7 merge (`d4d3e53`, merge commit) sau khi trợ lý kiểm lại 4 chỗ trên `33f1bf9`. `autoContentNotice` sửa thẳng trên `mis/rebuild` thành "Nội dung việc do AI soạn. Vui lòng kiểm tra trước khi xác nhận." | Chủ repo merge, trợ lý sửa chữ | Hai mục chưa kiểm được trên tài khoản tập (trả lời câu Cần bổ sung, lọc "Không áp dụng") kiểm trên Doanh nghiệp A trong phiên tối 14/12 |
 
 ### Sửa sau đóng băng
 
-Sau tag đóng băng không triển khai gì thêm, nên các mục dưới đây **không** có trong bản demo 27/12.
+Sau tag đóng băng không triển khai gì thêm, nên các mục dưới đây **không** có trong bản demo 25/12.
 
 | # | Chỗ | Hiện trạng | Nguyên nhân / hướng sửa |
 |---|---|---|---|
@@ -66,7 +66,7 @@ mục d (chi phí); mục a sau đóng băng; hồi quy sau khi Ngọc merge (13
 2. Gói bằng chứng b, c, e, f, g (mục 2). Lưu ý b: đếm "đề xuất LLM giữ / sửa / loại" phải lọc `pipeline_run_id is not null` (entity thêm tay 012 không phải đề xuất).
 3. Sau phiên 11/12: chạy `siet-s9.mjs` nhãn `buoc3`, đối chiếu bốn điều cổng cứng (mục D bước 4).
 
-**Còn chờ chủ repo / người khác:** hồ sơ doanh nghiệp thật (chờ HA, chờ doanh nghiệp đồng ý); quyết Đ10 k1 có dùng 012 không (trong phiên); đồng ý trích dẫn của kế toán; xác nhận 27/12 với môn;
+**Còn chờ chủ repo / người khác:** hồ sơ doanh nghiệp thật (chờ HA, chờ doanh nghiệp đồng ý); quyết Đ10 k1 có dùng 012 không (trong phiên); đồng ý trích dẫn của kế toán; xác nhận 27/12 với môn (14/12: chủ repo chốt thuyết trình / demo **25/12**);
 Ngọc merge trước 13/12.
 
 ## 1. Thứ tự việc (hạn 12/12)
