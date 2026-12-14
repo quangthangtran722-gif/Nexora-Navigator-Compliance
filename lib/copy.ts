@@ -102,7 +102,7 @@ export const COPY = {
   },
 
   /* ---------- Dòng nhắc nội dung tạo tự động (mục 1 — chỉ dòng này) ---------- */
-  autoContentNotice: "Nội dung gợi ý được tạo tự động. Vui lòng kiểm tra trước khi xác nhận.",
+  autoContentNotice: "Nội dung do AI soạn được tạo tự động. Vui lòng kiểm tra trước khi xác nhận.",
 
   /* ---------- Trạng thái rỗng / đang tải / lỗi (mục 5) ---------- */
   state: {
@@ -138,7 +138,7 @@ export const XAC_NHAN = {
   },
   choTraLoi: "Đang chờ bạn bổ sung thông tin ở đầu trang.",
   choTraLoiLink: "Trả lời ngay",
-  chuaCoViec: "Nghĩa vụ này chưa có việc cần làm. Bấm “Tạo việc cần làm” để Veritax gợi ý.",
+  chuaCoViec: "Nghĩa vụ này chưa có việc cần làm. Bấm “Tạo việc cần làm” để Veritax soạn nội dung việc.",
   hetHieuLuc: "Sau lần cập nhật gần nhất, nghĩa vụ này không còn áp dụng cho công ty.",
   ghiChuDaXacNhan: (s: string) => `Ghi chú khi xác nhận: ${s}`,
   dialog: {
