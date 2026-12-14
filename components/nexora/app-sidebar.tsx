@@ -43,14 +43,14 @@ export function AppSidebar({ role }: { role: Role }) {
 
   return (
     <Sidebar collapsible="icon">
-      {/* Khối logo cao đúng 56px = top bar. Logo mark 28px + tên gõ bằng chữ (không dùng ảnh logo đầy đủ ở đây).
+      {/* Khối logo cao đúng 56px = top bar. Logo mark 28px + wordmark gõ bằng chữ (không dùng ảnh logo đầy đủ ở đây).
           Thu gọn: padding ngang 16px → 10px để mark 28px nằm giữa dải 48px; khối chữ mờ dần, không bật/tắt bằng hidden. */}
       <SidebarHeader className="h-14 shrink-0 justify-center gap-0 border-b border-sidebar-border px-4 py-0 transition-[padding] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] group-data-[collapsible=icon]:px-[10px]">
         <Link href="/" aria-label={COPY.shell.home} className="flex items-center gap-2.5 overflow-hidden outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
           <Image src="/logo-mark-v2.png" alt="" width={28} height={28} priority className="size-7 shrink-0" />
           <span className="leading-[1.15] whitespace-nowrap transition-opacity duration-150 group-data-[collapsible=icon]:opacity-0">
-            <span className="block text-[15px] font-bold tracking-[0.06em] text-gold-text">NEXORA</span>
-            <span className="block text-[10.5px] font-semibold tracking-[0.08em] text-logo-sub">COMPLIANCE NAVIGATOR</span>
+            {/* Tên sản phẩm chỉ là "Veritax" (14/12): wordmark một dòng, bỏ dòng phụ "Compliance Navigator" */}
+            <span className="block text-[17px] font-bold tracking-[0.06em] text-gold-text">VERITAX</span>
           </span>
         </Link>
       </SidebarHeader>

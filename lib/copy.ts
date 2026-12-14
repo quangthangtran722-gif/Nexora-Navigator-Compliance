@@ -6,7 +6,7 @@
  */
 
 export const COPY = {
-  brand: "Nexora",
+  brand: "Veritax",
 
   /* ---------- Vai trò & khung chung (mục 3.1, 4) ---------- */
   role: {
@@ -20,7 +20,7 @@ export const COPY = {
     themeDark: "Tối",
     themeSystem: "Theo máy",
     signOut: "Đăng xuất",
-    home: "Nexora Compliance Navigator — về trang chủ",
+    home: "Veritax — về trang chủ",
     toggleSidebar: "Thu gọn / mở thanh bên",
   },
 
@@ -35,7 +35,7 @@ export const COPY = {
     hoSo: {
       title: "Hồ sơ doanh nghiệp", // menu + tiêu đề khi đã hoàn tất
       titleSetup: "Thiết lập hồ sơ doanh nghiệp", // tiêu đề khi chưa hoàn tất
-      description: "Thông tin càng đầy đủ, Nexora càng xác định chính xác nghĩa vụ áp dụng cho công ty bạn.",
+      description: "Thông tin càng đầy đủ, Veritax càng xác định chính xác nghĩa vụ áp dụng cho công ty bạn.",
     },
     nhapVanBan: { title: "Nhập văn bản", description: "Thêm văn bản pháp luật mới vào thư viện dùng chung cho mọi khách hàng." },
     kiemDuyet: { title: "Kiểm duyệt văn bản", description: "Đối chiếu nội dung trích xuất với văn bản gốc trước khi đưa vào thư viện." },
@@ -72,6 +72,10 @@ export const COPY = {
     trichNguyenVan: "Trích nguyên văn",
     // Tiêu đề Điều cạnh căn cứ (BAN_GIAO_UI_NGOC mục d): so = entity.so_dieu, tieuDe = van_ban_chunks.tieu_de, giữ nguyên văn
     tieuDeDieu: (so: number, tieuDe: string) => `Điều ${so}. ${tieuDe}`,
+    // Nút mở/đóng nguyên văn Điều (van_ban_chunks.noi_dung) cạnh căn cứ — chủ repo duyệt 14/12; một nhãn cho cả mở/đóng.
+    // Không ghi "toàn văn": VBHN 113 mỗi Điều chỉ nạp một số khoản. khoan = phần "khoản …" trong dieu_khoan_range của chunk
+    // (vd "khoản 1; 3; 4"); null khi chunk là cả Điều
+    xemNguyenVanDieu: (so: number, khoan?: string | null) => (khoan ? `Xem nguyên văn Điều ${so} (${khoan})` : `Xem nguyên văn Điều ${so}`),
     hetHieuLuc: "Không áp dụng cho công ty bạn",
     lienKet: "Liên kết", // quan hệ giữa các mục trích xuất (vd chế tài của, áp dụng cho)
     chuaCoLienKet: "Chưa có liên kết nào.",
@@ -98,11 +102,11 @@ export const COPY = {
   },
 
   /* ---------- Dòng nhắc nội dung tạo tự động (mục 1 — chỉ dòng này) ---------- */
-  autoContentNotice: "Nội dung gợi ý được tạo tự động. Vui lòng kiểm tra trước khi xác nhận.",
+  autoContentNotice: "Nội dung do AI soạn được tạo tự động. Vui lòng kiểm tra trước khi xác nhận.",
 
   /* ---------- Trạng thái rỗng / đang tải / lỗi (mục 5) ---------- */
   state: {
-    noObligations: "Chưa có nghĩa vụ nào cần xác nhận. Nexora sẽ thông báo khi có văn bản mới ảnh hưởng tới công ty bạn.",
+    noObligations: "Chưa có nghĩa vụ nào cần xác nhận.",
     noNotifications: "Bạn đã xem hết thông báo.",
     loading: "Đang tải…",
     matching: "Đang đối chiếu hồ sơ…",
@@ -134,7 +138,7 @@ export const XAC_NHAN = {
   },
   choTraLoi: "Đang chờ bạn bổ sung thông tin ở đầu trang.",
   choTraLoiLink: "Trả lời ngay",
-  chuaCoViec: "Nghĩa vụ này chưa có việc cần làm. Bấm “Tạo việc cần làm” để Nexora gợi ý.",
+  chuaCoViec: "Nghĩa vụ này chưa có việc cần làm. Bấm “Tạo việc cần làm” để Veritax soạn nội dung việc.",
   hetHieuLuc: "Sau lần cập nhật gần nhất, nghĩa vụ này không còn áp dụng cho công ty.",
   ghiChuDaXacNhan: (s: string) => `Ghi chú khi xác nhận: ${s}`,
   dialog: {
@@ -172,7 +176,7 @@ export const THONG_BAO = {
   loc: { all: "Tất cả", unread: "Chưa đọc", read: "Đã đọc" },
   nhom: {
     cho_duyet: { title: "Cần xác nhận", subtitle: "Nghĩa vụ mới cần bạn xác nhận trước khi giao phòng ban", empty: "không có nghĩa vụ nào" },
-    hoi_bo_sung: { title: "Cần bổ sung thông tin", subtitle: "Nexora cần thêm thông tin hồ sơ để xác định nghĩa vụ", empty: "không có yêu cầu nào" },
+    hoi_bo_sung: { title: "Cần bổ sung thông tin", subtitle: "Veritax cần thêm thông tin hồ sơ để xác định nghĩa vụ", empty: "không có yêu cầu nào" },
     da_giao: { title: "Đã giao việc", subtitle: "Nghĩa vụ đã xác nhận và giao xuống phòng ban", empty: "chưa giao việc nào" },
   },
   khongKhopLoc: "không có thông báo khớp bộ lọc",
@@ -185,9 +189,15 @@ export const THONG_BAO = {
 /* ---------- Tổng quan (mục 3.2) ---------- */
 export const TONG_QUAN = {
   xemHoSo: (da: number, tong: number) => `Xem hồ sơ doanh nghiệp (${da}/${tong} thông tin)`,
-  dongPhu: (nganh: string, quyMo: string, soPhong: number, linhVuc: string) => `${nganh} · Quy mô ${quyMo} · ${soPhong} phòng ban · Theo dõi: ${linhVuc}`,
+  // Ngành, quy mô rỗng thì bỏ phần đó (form không còn hỏi hai trường này, HE_THONG §9.2)
+  dongPhu: (nganh: string, quyMo: string, soPhong: number, linhVuc: string) =>
+    [nganh, quyMo && `Quy mô ${quyMo}`, `${soPhong} phòng ban`, `Theo dõi: ${linhVuc}`].filter(Boolean).join(" · "),
   chuaKhai: "chưa khai",
-  canBoSung: (n: number) => `Có ${n} nghĩa vụ cần bổ sung thông tin để xác định.`,
+  // Mức thuế không phải nghĩa vụ: nêu riêng để khớp ô đếm "Cần bổ sung thông tin" (chỉ đếm nghĩa vụ)
+  canBoSung: (nghiaVu: number, mucThue = 0) =>
+    mucThue > 0
+      ? `Cần bổ sung thông tin để xác định: ${nghiaVu} nghĩa vụ · ${mucThue} mức thuế.`
+      : `Có ${nghiaVu} nghĩa vụ cần bổ sung thông tin để xác định.`,
   kpi: {
     apDung: "Nghĩa vụ đang áp dụng",
     apDungPhu: (cho: number, da: number) => `${cho} chờ xác nhận · ${da} đã giao việc`,
@@ -244,7 +254,7 @@ export const HO_SO = {
   linhVucHoi: "Công ty cần theo dõi quy định thuộc lĩnh vực nào?",
   dacDiemMoTa: "Trả lời để xác định nghĩa vụ áp dụng cho công ty. Chưa rõ thì chọn “Không chắc”.",
   dacDiemRong: "Chưa có quy định nào trong thư viện cần thêm thông tin ở bước này. Bấm tiếp tục để khai phòng ban.",
-  phongMoTa: "Đặt tên phòng ban theo cách công ty đang gọi; chọn loại phòng ban để Nexora giao việc đúng nơi.",
+  phongMoTa: "Đặt tên phòng ban theo cách công ty đang gọi; chọn loại phòng ban để Veritax giao việc đúng nơi.",
   tenPhong: "Tên phòng ban",
   loaiPhong: "Loại phòng ban",
   emailPhong: "Email trưởng phòng",
@@ -256,17 +266,17 @@ export const HO_SO = {
   mst: "Mã số thuế",
   mstHint: "Không bắt buộc · 10 số, chi nhánh thêm -3 số",
   loaiPhongTuNhan: "Tự nhận diện theo tên phòng",
-  phongMoTaDangKy: "Đặt tên phòng ban theo cách công ty đang gọi. Nexora tự nhận diện loại phòng từ tên; nếu không nhận ra, bạn chọn giúp loại phòng ban.",
+  phongMoTaDangKy: "Đặt tên phòng ban theo cách công ty đang gọi. Veritax tự nhận diện loại phòng từ tên; nếu không nhận ra, bạn chọn giúp loại phòng ban.",
   loi: {
     chung: "Một số thông tin chưa hợp lệ — xem các ô được đánh dấu.",
     tenCongTy: "Nhập tên công ty",
     mstSai: "Mã số thuế gồm 10 số, chi nhánh thêm -3 số (vd 0312345678-001)",
-    mstDaDangKy: "Mã số thuế này đã được đăng ký. Nếu đây là công ty của bạn, hãy liên hệ Nexora để được cấp quyền.",
+    mstDaDangKy: "Mã số thuế này đã được đăng ký. Nếu đây là công ty của bạn, hãy liên hệ Veritax để được cấp quyền.",
     linhVuc: "Chọn ít nhất 1 lĩnh vực",
     thuocTinh: "Câu trả lời chưa hợp lệ — vui lòng chọn lại.",
     tenPhong: "Nhập tên phòng ban",
     tenPhongTrung: "Tên phòng ban bị trùng",
-    loaiPhong: "Nexora chưa nhận ra loại phòng này — hãy chọn loại phòng ban.",
+    loaiPhong: "Veritax chưa nhận ra loại phòng này — hãy chọn loại phòng ban.",
     email: "Email không hợp lệ",
     phongBan: "Thêm ít nhất 1 phòng ban",
     khac: "Thông tin chưa hợp lệ",
@@ -275,9 +285,9 @@ export const HO_SO = {
   doiChieu: {
     dang: "Đang đối chiếu hồ sơ",
     xong: "Đối chiếu xong",
-    moTa: "Mỗi điều khoản được so với hồ sơ của công ty. Khớp thì giao về phòng ban phụ trách, không khớp thì bỏ qua. Có thể mất tới 1 phút, đừng đóng trang.",
+    moTa: "Mỗi điều khoản được so với hồ sơ của công ty và nhận một trong ba kết luận: áp dụng thì giao về phòng ban phụ trách, không áp dụng thì bỏ qua, chưa đủ căn cứ thì xếp vào cần bổ sung thông tin. Có thể mất tới 1 phút, đừng đóng trang.",
     vanBan: "Văn bản",
-    vanBanMacDinh: ["108/2025/QH15", "77/2025/TT-BTC"],
+    vanBanMacDinh: ["108/2025/QH15", "113/VBHN-VPQH"],
     hoSo: "Hồ sơ công ty",
     boLoc: "Điều kiện",
     phongBan: "Phòng ban",
@@ -287,18 +297,18 @@ export const HO_SO = {
   ketQua: {
     title: "Hồ sơ đã sẵn sàng",
     body: (soVanBan: number, soNghiaVu: number) =>
-      `Nexora đã đối chiếu hồ sơ của bạn với ${soVanBan} văn bản đang có hiệu lực và tìm thấy ${soNghiaVu} nghĩa vụ có thể áp dụng.`,
-    chuaCoVanBan: "Thư viện chưa có văn bản đang có hiệu lực để đối chiếu. Hồ sơ đã được lưu — Nexora sẽ thông báo khi có văn bản mới ảnh hưởng tới công ty bạn.",
+      `Veritax đã đối chiếu hồ sơ của bạn với ${soVanBan} văn bản đang có hiệu lực và tìm thấy ${soNghiaVu} nghĩa vụ có thể áp dụng.`,
+    chuaCoVanBan: "Thư viện chưa có văn bản đang có hiệu lực để đối chiếu. Hồ sơ của công ty đã được lưu.",
     chuaDoiChieu: "Hồ sơ đã được lưu nhưng chưa đối chiếu xong. Bạn thử đối chiếu lại sau ít phút.",
     doiChieuLai: "Đối chiếu lại",
-    thieuPhong: (n: number) => `${n} nghĩa vụ chưa có phòng ban nhận — nên thêm phòng ban phù hợp hoặc Ban Giám đốc.`,
+    thieuPhong: (n: number) => `${n} nghĩa vụ chưa có phòng ban nhận.`,
     thongKe: "Kết quả đối chiếu",
     phanBo: "Phân bổ theo phòng ban",
     phanBoPhu: "Mọi phòng ban trong hồ sơ, kể cả phòng chưa có nghĩa vụ",
     soViec: (n: number) => `${n} nghĩa vụ`,
     khongCoViec: "Chưa có nghĩa vụ",
     dieu: (so: number) => `Điều ${so}`,
-    canBoSungMoTa: (n: number) => `${n} nghĩa vụ cần thêm thông tin để Nexora kết luận có áp dụng cho công ty bạn hay không.`,
+    canBoSungMoTa: (n: number) => `${n} nghĩa vụ cần thêm thông tin để Veritax kết luận có áp dụng cho công ty bạn hay không.`,
     canTraLoi: "Cần trả lời:",
     traLoiNgay: "Trả lời ngay",
     suaHoSo: "Sửa hồ sơ",
@@ -307,17 +317,17 @@ export const HO_SO = {
 
 /* ---------- Đăng nhập / đăng ký (brief mục 5.10) ---------- */
 export const AUTH = {
-  tagline: "Biết kịp văn bản pháp luật mới ảnh hưởng tới doanh nghiệp bạn",
+  tagline: "Biết nghĩa vụ pháp luật nào áp dụng cho doanh nghiệp bạn và phòng nào phải làm",
   email: "Email",
   matKhau: "Mật khẩu",
   login: {
     title: "Đăng nhập",
-    moTa: "Dùng tài khoản Nexora của bạn.",
+    moTa: "Dùng tài khoản Veritax của bạn.",
     nut: "Đăng nhập",
     dangGui: "Đang đăng nhập…",
     sai: "Email hoặc mật khẩu không đúng.",
     loi: "Chưa đăng nhập được. Vui lòng thử lại.",
-    chuaCoTk: "Doanh nghiệp chưa dùng Nexora?",
+    chuaCoTk: "Doanh nghiệp chưa dùng Veritax?",
     linkDangKy: "Đăng ký doanh nghiệp",
   },
   dangKy: {
@@ -335,18 +345,18 @@ export const AUTH = {
       khongKhop: "Hai mật khẩu chưa khớp",
       daTonTai: "Email này đã có tài khoản.",
       daTonTaiLink: "Đăng nhập bằng email này",
-      dongDangKy: "Nexora chưa mở đăng ký tự do. Vui lòng liên hệ Nexora để được cấp tài khoản.",
+      dongDangKy: "Veritax chưa mở đăng ký tự do. Vui lòng liên hệ Veritax để được cấp tài khoản.",
       matKhauYeu: "Mật khẩu chưa đạt yêu cầu.", // quy tắc mật khẩu cấu hình ở Supabase Dashboard, repo không có — không ghi quy tắc cụ thể
       chung: "Chưa tạo được tài khoản. Vui lòng thử lại.",
     },
     xacNhanEmail: {
       title: "Kiểm tra hộp thư của bạn",
-      body: (email: string) => `Nexora đã gửi email xác nhận tới ${email}. Mở email và bấm liên kết xác nhận, sau đó đăng nhập để thiết lập hồ sơ doanh nghiệp.`,
+      body: (email: string) => `Veritax đã gửi email xác nhận tới ${email}. Mở email và bấm liên kết xác nhận, sau đó đăng nhập để thiết lập hồ sơ doanh nghiệp.`,
     },
   },
   dangDoiChieu: {
     title: "Đang đối chiếu hồ sơ…",
-    body: "Nexora đang so hồ sơ của bạn với các văn bản đang có hiệu lực. Việc này có thể mất tới 1 phút — vui lòng không đóng trang.",
+    body: "Veritax đang so hồ sơ của bạn với các văn bản đang có hiệu lực. Việc này có thể mất tới 1 phút — vui lòng không đóng trang.",
   },
 } as const;
 

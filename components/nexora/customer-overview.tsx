@@ -12,7 +12,8 @@ import { COPY, TONG_QUAN } from "@/lib/copy";
 import { domainLabel, formatDate, QUY_MO_LABEL, TRANG_THAI_AP_DUNG_LABEL } from "@/lib/labels";
 import { useAuth } from "@/lib/auth/auth-provider";
 import { combine } from "@/lib/data/errors";
-import { getCustomer, getDepartments, getDiagnostics, getEntities, getNganh, getCauHoiHoSo } from "@/lib/data/queries";
+import { getChunks, getCustomer, getDepartments, getDiagnostics, getEntities, getNganh, getCauHoiHoSo } from "@/lib/data/queries";
+import { tieuDeDieuCua } from "@/components/nexora/tieu-de-dieu";
 import { useQuery } from "@/lib/data/use-query";
 import { CountUp } from "@/lib/use-count-up";
 import { formatGiaTri } from "@/lib/thuoc-tinh-format";
@@ -50,17 +51,21 @@ export function CustomerOverview() {
         cauHoi: getCauHoiHoSo(),
         nganh: getNganh(),
         entities: getEntities(),
+        chunks: getChunks(), // BAN_GIAO mục d: lời gọi duy nhất được thêm, để lấy tiêu đề Điều
       }),
     [customerId],
   );
   if (res.loading) return <LoadingBlock kieu="tongQuan" />;
   if (res.error) return <ErrorBlock error={res.error} onRetry={res.reload} />;
-  const { customer, departments, diagnostics: tatCa, nganh, entities } = res.data!;
+  const { customer, departments, diagnostics: tatCa, nganh, entities, chunks } = res.data!;
   // Tên ngành tiếng Việt từ bảng nganh; mã không có trong bảng thì không hiện mã (wording: không lộ mã nội bộ)
-  const tenNganh = (customer.nganh && nganh.find((n) => n.ma === customer.nganh)?.ten_hien_thi) || TONG_QUAN.chuaKhai;
+  // Hồ sơ mới không có ngành / quy mô (form không hỏi): để rỗng, dòng phụ tự bỏ phần đó thay vì in "chưa khai"
+  const tenNganh = (customer.nganh && nganh.find((n) => n.ma === customer.nganh)?.ten_hien_thi) || "";
   // Câu hỏi mà thư viện đã duyệt cần và đang hiện với hồ sơ này (HE_THONG §9.2); trường cũ không hỏi nữa thì không tính
   const dict = cauHoiHien(res.data!.cauHoi, customer.thuoc_tinh);
   const tenNghiaVu = (d: Diagnostic) => entities.find((e) => e.id === d.entity_id)?.ten_entity ?? COPY.page.xacNhan.title;
+  // Tiêu đề Điều nguyên văn cạnh tên nghĩa vụ (BAN_GIAO mục d); không đọc được chunk thì không hiện
+  const tieuDeDieu = (d: Diagnostic) => tieuDeDieuCua(entities.find((e) => e.id === d.entity_id), chunks) ?? undefined;
 
   // Mức thuế (011) là kết luận riêng, không đếm là nghĩa vụ — trừ ô "cần bổ sung" vì câu hỏi dùng chung
   const diagnostics = tatCa.filter((d) => entities.find((e) => e.id === d.entity_id)?.loai_entity !== "muc_thue");
@@ -71,6 +76,9 @@ export function CustomerOverview() {
   const choXacNhan = count(diagnostics, (d) => d.trang_thai_duyet === "cho_duyet" && d.trang_thai_ap_dung !== "khong_ap_dung");
   const daGiao = count(diagnostics, (d) => d.trang_thai_duyet === "da_duyet");
   const canBoSung = new Set(tatCa.filter((d) => d.trang_thai_ap_dung === "chua_du_thong_tin").map((d) => d.entity_id)).size;
+  // Tách để người xem hiểu: tổng (vd 22) = nghĩa vụ (17, khớp ô đếm) + mức thuế (5). Không đổi cách đếm.
+  const canBoSungNghiaVu = new Set(diagnostics.filter((d) => d.trang_thai_ap_dung === "chua_du_thong_tin").map((d) => d.entity_id)).size;
+  const canBoSungMucThue = canBoSung - canBoSungNghiaVu;
   // Mức hoàn thiện hồ sơ: thông tin đã trả lời rõ (khác để trống) trên tổng câu hỏi đang cần
   const daDien = dict.filter((t) => customer.thuoc_tinh[t.ma] !== undefined && customer.thuoc_tinh[t.ma] !== null).length;
   const hoanThien = dict.length ? Math.round((daDien / dict.length) * 100) : 0;
@@ -94,10 +102,11 @@ export function CustomerOverview() {
           title={customer.ten_cong_ty}
           subtitle={TONG_QUAN.dongPhu(
             tenNganh,
-            customer.quy_mo ? QUY_MO_LABEL[customer.quy_mo].toLowerCase() : TONG_QUAN.chuaKhai,
+            customer.quy_mo ? QUY_MO_LABEL[customer.quy_mo].toLowerCase() : "",
             departments.length,
             customer.domains.map(domainLabel).join(", ") || TONG_QUAN.chuaKhai,
           )}
+          // Chừa chỗ: dòng "thư viện chưa có quy định cho lĩnh vực…" nối sau "Theo dõi: …" (trợ lý làm logic, BAN_GIAO_UI_NGOC mục e.6)
         />
         {/* Mức hoàn thiện hồ sơ: vòng nhỏ cạnh link xem hồ sơ — nhẹ, không thành thẻ số riêng */}
         <details className="border-x border-b bg-card px-4 py-3 text-sm">
@@ -118,7 +127,7 @@ export function CustomerOverview() {
 
       {canBoSung > 0 && (
         <p className="flex flex-wrap items-center justify-between gap-2 border border-l-[3px] border-l-attention bg-card px-4 py-3 text-sm">
-          <span>{TONG_QUAN.canBoSung(canBoSung)}</span>
+          <span>{TONG_QUAN.canBoSung(canBoSungNghiaVu, canBoSungMucThue)}</span>
           <Link href="/duyet-diagnostic#hoi-bo-sung" className={buttonVariants({ variant: "outline", size: "sm" })}>
             {COPY.action.traLoi}
           </Link>
@@ -139,7 +148,7 @@ export function CustomerOverview() {
             <p className="text-sm text-group-sub tabular-nums">{K.apDungPhu(choXacNhan, daGiao)}</p>
           </div>
           <p className="text-xs text-group-sub tabular-nums">
-            {nTrangThai("sap_ap_dung")} {TONG_QUAN.phu.sap} · {canBoSung} {TONG_QUAN.phu.canBoSung}
+            {nTrangThai("sap_ap_dung")} {TONG_QUAN.phu.sap} · {canBoSungNghiaVu} {TONG_QUAN.phu.canBoSung}
           </p>
         </div>
         <div className="space-y-5 bg-card p-5 sm:p-6">
@@ -222,7 +231,8 @@ export function CustomerOverview() {
       </section>
 
       {/* Hai danh sách ngắn đặt cạnh nhau ở màn rộng — bớt chiều dài trang */}
-      <div className="grid gap-8 xl:grid-cols-2">
+      {/* min-w-0: ô lưới mặc định min-width:auto → dòng tiêu đề Điều (truncate) đẩy khối rộng ra, tràn ngang ở 375 px */}
+      <div className="grid gap-8 xl:grid-cols-2 [&>section]:min-w-0">
         <section className="space-y-3" aria-labelledby="moi-7-ngay">
           <h2 id="moi-7-ngay" className="eyebrow min-h-7">
             {TONG_QUAN.moi7Ngay}
@@ -235,6 +245,7 @@ export function CustomerOverview() {
                 <ItemRow
                   key={d.id}
                   title={tenNghiaVu(d)}
+                  hint={tieuDeDieu(d)}
                   href={`/duyet-diagnostic#diag-${d.id}`}
                   right={
                     <>
@@ -265,7 +276,7 @@ export function CustomerOverview() {
                 <ItemRow
                   key={d.id}
                   title={tenNghiaVu(d)}
-                  hint={d.trang_thai_ap_dung === "khong_ap_dung" ? COPY.term.hetHieuLuc : undefined}
+                  hint={d.trang_thai_ap_dung === "khong_ap_dung" ? COPY.term.hetHieuLuc : tieuDeDieu(d)}
                   muted={d.trang_thai_ap_dung === "khong_ap_dung"}
                   href={`/duyet-diagnostic#diag-${d.id}`}
                   // Như dòng thu gọn ở Xác nhận nghĩa vụ: chỉ 1 badge (trạng thái xác nhận)

@@ -12,7 +12,6 @@ import { cn } from "@/lib/utils";
 // Tỉ lệ khung theo từng ảnh (rộng / cao phần giữ lại, tính theo px CSS trên khung 1440×900)
 export const SHOT = {
   "tong-quan": 1440 / 760, // tới hết hàng "Phòng Nhân sự" của bảng Theo phòng ban
-  "xac-nhan-nghia-vu": 1440 / 760, // nghĩa vụ đang mở + Việc cần làm + hàng nút xác nhận
   "thong-bao": 1440 / 760,
   "cap-nhat-khach-hang": 1440 / 700, // trọn bảng + đầu "Kết quả đối chiếu"; đứng cạnh khối số ở mục Chạy thử
 } as const;

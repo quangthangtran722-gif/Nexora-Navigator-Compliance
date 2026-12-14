@@ -19,11 +19,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Nexora Compliance Navigator",
-    template: "%s · Nexora",
+    default: "Veritax",
+    template: "%s · Veritax",
   },
   description:
-    "Biết văn bản pháp luật mới nào ảnh hưởng tới doanh nghiệp bạn, và phòng nào phải làm gì.",
+    "Đối chiếu hồ sơ doanh nghiệp với các văn bản pháp luật trong thư viện: nghĩa vụ nào áp dụng, phòng nào phải làm, căn cứ điều khoản nào.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

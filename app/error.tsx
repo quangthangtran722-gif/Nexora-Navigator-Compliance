@@ -16,7 +16,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   return (
     <main className="flex flex-1 items-center justify-center p-6">
       <div className="w-full max-w-md space-y-4 border border-t-2 border-t-gold-edge bg-card p-6" role="alert">
-        <p className="eyebrow">Nexora</p>
+        <p className="eyebrow">Veritax</p>
         <div className="space-y-1.5">
           <h1 className="flex items-center gap-2 text-lg font-bold">
             <TriangleAlert className="size-5 text-attention" aria-hidden /> {LOI_TRANG.title}

@@ -13,6 +13,7 @@ import { useAuth } from "@/lib/auth/auth-provider";
 import { COPY, THONG_BAO } from "@/lib/copy";
 import { combine } from "@/lib/data/errors";
 import { markNotificationRead } from "@/lib/data/mutations";
+import { tieuDeDieuCua } from "@/components/nexora/tieu-de-dieu";
 import { getChunks, getDepartments, getDiagnostics, getEntities, getEntityGraph, getNotifications, getThuocTinhHoSo, getVanBanList } from "@/lib/data/queries";
 import { useQuery } from "@/lib/data/use-query";
 import type { GiaiDoanThongBao, Notification } from "@/lib/types";
@@ -129,6 +130,7 @@ export function DepartmentInbox() {
                 const d = diagnostics.find((x) => x.id === n.diagnostic_id);
                 const entity = entities.find((e) => e.id === d?.entity_id);
                 const tenVanBan = tenVanBanOf(n);
+                const tieuDeDieu = tieuDeDieuCua(entity, chunks);
                 const dept = departments.find((x) => x.id === n.department_id);
                 const title = entity?.ten_entity ?? n.tieu_de;
                 // Không lặp badge trùng tên nhóm; chỉ hiện trạng thái áp dụng khi khác thường
@@ -147,11 +149,12 @@ export function DepartmentInbox() {
                       title={title}
                       unread={!n.da_doc}
                       right={right}
-                      hint={
-                        g.giaiDoan === "hoi_bo_sung" && n.noi_dung
-                          ? THONG_BAO.cauHoi(n.noi_dung.split(",").map((ma) => dict.find((t) => t.ma === ma.trim())?.cau_hoi).filter(Boolean).join(" · "))
-                          : undefined
-                      }
+                      hint={(() => {
+                        // Mã trường không còn trong từ điển → không có câu hỏi nào: ẩn cả nhãn "Câu hỏi:" thay vì để trống phía sau
+                        if (g.giaiDoan !== "hoi_bo_sung" || !n.noi_dung) return undefined;
+                        const cau = n.noi_dung.split(",").map((ma) => dict.find((t) => t.ma === ma.trim())?.cau_hoi).filter(Boolean).join(" · ");
+                        return cau ? THONG_BAO.cauHoi(cau) : undefined;
+                      })()}
                       href={g.giaiDoan === "hoi_bo_sung" ? "/duyet-diagnostic#hoi-bo-sung" : `/duyet-diagnostic#diag-${n.diagnostic_id}`}
                       onNavigate={() => markRead(n)}
                     />
@@ -182,14 +185,17 @@ export function DepartmentInbox() {
                           {tenVanBan && ` — ${tenVanBan}`}
                         </span>
                       )}
+                      {tieuDeDieu && <span>{tieuDeDieu}</span>}
                     </ItemMeta>
                     {d && (
                       <DiagnosticBody
                         noiDung={d.noi_dung_diagnostic}
                         entity={entity}
                         nguon={tenVanBan}
+                        tieuDeDieu={tieuDeDieu}
                         context={graph.filter((x) => x.target_id === d.entity_id && x.source_trang_thai_duyet === "da_duyet")}
                         entities={entities}
+                        chunks={chunks}
                         prominent
                       />
                     )}

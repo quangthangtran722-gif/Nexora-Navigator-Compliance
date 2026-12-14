@@ -2,8 +2,9 @@ import { CheckSquare, Hourglass } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { InsetBlock } from "@/components/nexora/inset-block";
+import { ToanVanDieu } from "@/components/nexora/toan-van-dieu";
 import { COPY, XAC_NHAN } from "@/lib/copy";
-import type { Entity, EntityGraphRow } from "@/lib/types";
+import type { Entity, EntityGraphRow, VanBanChunk } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /*
@@ -18,8 +19,10 @@ type Props = {
   noiDung: string | null;
   entity: Entity | undefined; // nghĩa vụ gốc
   nguon?: string; // tên văn bản chứa nghĩa vụ (không hiện số hiệu kỹ thuật)
+  tieuDeDieu?: string | null; // "Điều N. <tiêu đề>" nguyên văn (BAN_GIAO mục d); không có thì bỏ
   context: EntityGraphRow[]; // cạnh trỏ vào nghĩa vụ (target_id = entity_id), nguồn đã duyệt
   entities: Entity[]; // để lấy trích nguyên văn của đầu nguồn
+  chunks?: VanBanChunk[]; // toàn văn Điều cho nút "Xem toàn văn Điều N"; không có thì không hiện nút
   prominent?: boolean; // phân cấp rõ: nhãn eyebrow, thân 15px, các phần cách 24px
 };
 
@@ -29,7 +32,7 @@ const NHANH = "relative before:absolute before:top-2.5 before:-left-4 before:h-p
 // So sánh bỏ dấu câu / hoa thường — để bỏ việc cần làm lặp y nguyên tên nghĩa vụ
 const chuan = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
-export function DiagnosticBody({ noiDung, entity, nguon, context, entities, prominent }: Props) {
+export function DiagnosticBody({ noiDung, entity, nguon, tieuDeDieu, context, entities, chunks = [], prominent }: Props) {
   // Bỏ số thứ tự đầu dòng ("1. ") — đã có ô tick
   const tatCa = noiDung?.split("\n").map((l) => l.replace(/^\s*\d+[.)]\s+/, "").trim()).filter(Boolean) ?? [];
   // Cắt lặp: bỏ dòng trùng tên nghĩa vụ (tiêu đề đã nói) và dòng "Căn cứ: …" (điều khoản đã ở dòng meta + mục Căn cứ pháp lý),
@@ -74,9 +77,11 @@ export function DiagnosticBody({ noiDung, entity, nguon, context, entities, prom
                       {nguon && ` — ${nguon}`}
                     </span>
                   </div>
+                  {tieuDeDieu && <p className="text-xs text-muted-foreground">{tieuDeDieu}</p>}
                   <InsetBlock as="blockquote" className="text-muted-foreground">
                     {entity.noi_dung_goc}
                   </InsetBlock>
+                  <ToanVanDieu entity={entity} chunks={chunks} trich={entity.noi_dung_goc} />
                 </li>
                 {context.map((g) => {
                   const src = entities.find((e) => e.id === g.source_id);
@@ -89,6 +94,7 @@ export function DiagnosticBody({ noiDung, entity, nguon, context, entities, prom
                       <InsetBlock as="blockquote" className="text-muted-foreground">
                         {src?.noi_dung_goc ?? g.can_cu}
                       </InsetBlock>
+                      <ToanVanDieu entity={src} chunks={chunks} trich={src?.noi_dung_goc ?? g.can_cu} />
                     </li>
                   );
                 })}
