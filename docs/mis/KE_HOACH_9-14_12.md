@@ -25,6 +25,8 @@ Sau tag đóng băng không triển khai gì thêm, nên các mục dưới đâ
 |---|---|---|---|
 | S1 | Tên trang `/canh` | Thanh trên ghi "Quản trị › Veritax" thay vì tên trang. Có từ trước PR #7 (bản cũ ghi "Nexora") | `/canh` không có trong `lib/navigation.ts`; `top-bar.tsx:21` lấy `COPY.brand` thay vào. Thêm tiêu đề "Cạnh điều kiện và ngoại lệ" cho `/canh` vào chỗ tra tên trang, không cần hiện ở thanh bên |
 | S2 | `/hop-thu`, thông báo "Cần bổ sung" thiếu hồ sơ | Không hiện câu hỏi (từ `33f1bf9` chỉ ẩn nhãn "Câu hỏi:" khi không tra được). Câu hỏi vẫn có ở khối Cần bổ sung của `/duyet-diagnostic` | Từ migration 009, `notifications.noi_dung` = `Lý do: … . Trường cần trả lời: ma1, ma2`; `department-inbox.tsx` tách cả chuỗi theo dấu phẩy. Chỉ lấy phần sau `Trường cần trả lời: ` để tra `dict`; không có trường thì hiện `CAU_HOI.lyDo[mã]` |
+| S3 | Câu báo sau khi trả lời câu hỏi bổ sung (`COPY` `daCapNhat`) | "…còn 0 nghĩa vụ cần bổ sung thông tin" ngay trên "Cần bổ sung thông tin (20)" (Q27) | Đổi chữ: "Đã đối chiếu lại {n} nghĩa vụ, không còn câu hỏi nào cần bạn trả lời." (chủ repo đề xuất 14/12) |
+| S4 | "Trả lời ngay" ở mọi mục cần bổ sung (Q26) | Dẫn tới khối không có câu hỏi khi lý do là `thu_vien_chua_du` / `can_chuyen_mon` | Chỉ hiện khi `ly_do` có `ho_so_thieu`; lý do khác hiện `CAU_HOI.lyDo[...]` |
 
 ## 0a. Trạng thái 10/12
 

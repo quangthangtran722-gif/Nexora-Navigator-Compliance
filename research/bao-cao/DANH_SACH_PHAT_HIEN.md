@@ -386,3 +386,10 @@ Chủ repo phát hiện trong phiên mở rộng tối 14/12, trên tài khoản
   "Kỳ tính thuế thu nhập doanh nghiệp". 21/31 mục CBS của A ở gd2 đều thuộc hai lý do không trả lời được.
 - **Viết được (7.4):** lời nhắc trên màn xác nhận không phân biệt lý do "cần bổ sung"; người dùng được dẫn tới chỗ không có việc để làm.
 - **Hướng sửa (sau đóng băng):** chỉ hiện "Trả lời ngay" khi mục có `ly_do` chứa `ho_so_thieu`; lý do khác hiện `CAU_HOI.lyDo[...]` (khóa có sẵn).
+
+## 14. Q27 — câu báo sau khi trả lời "còn 0 nghĩa vụ cần bổ sung thông tin" mâu thuẫn với "Cần bổ sung thông tin (20)" ngay dưới (14/12) — xếp **7.4**, sửa sau đóng băng
+
+Chủ repo phát hiện ở bước 6 phiên mở rộng (tài khoản Doanh nghiệp A, 21:31). `lib/copy.ts` `daCapNhat`: "Đã đối chiếu lại {n} nghĩa vụ, còn {con} nghĩa vụ cần bổ sung
+thông tin." — `con` là số mục còn **thiếu thông tin hồ sơ** (`ho_so_thieu`), còn tiêu đề khối đếm mọi mục "cần bổ sung" (cả `thu_vien_chua_du`, `can_chuyen_mon`).
+- **Viết được (7.4):** cùng chữ "cần bổ sung thông tin" chỉ hai tập khác nhau trên một màn; người dùng thấy 0 và 20 cạnh nhau. Cùng gốc với Q26 (giao diện không tách lý do).
+- **Chữ đề xuất (chủ repo):** "Đã đối chiếu lại {n} nghĩa vụ, không còn câu hỏi nào cần bạn trả lời." (khi còn 0; khi còn > 0 cần câu riêng, chưa chốt).

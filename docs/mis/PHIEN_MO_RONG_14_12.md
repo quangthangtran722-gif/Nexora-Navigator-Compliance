@@ -162,3 +162,14 @@ select (select count(*) from public.entities e join public.van_ban_chunks c on c
   `ky_tinh_thue_tndn`, lượt `c448d2a2`. Đây là gd3a dùng cho báo cáo.
 - **`ket-qua-doanh-nghiep-a-gd3a.json` chụp lúc A chưa được đối chiếu lại** → lệch 1/31 (Đ5 k1 "Thông báo…": dự kiến CBS `ho_so_thieu`, thực CBS `thu_vien_chua_du`
   = kết luận 13/12). **Không dùng làm gd3a.** Giữ file (không xóa file trong research/); bản dùng là `…-gd3a-lan2.json` (dòng trên).
+- **Bước 6, 21:31 (tài khoản A, khối Cần bổ sung): người nhập chọn nhầm đáp án** — chọn "Năm tài chính khác năm dương lịch" thay vì "Năm dương lịch" (chủ repo xác nhận).
+  Doanh nghiệp thật dùng **năm dương lịch** (`research/dong-bang/HO_SO_DOANH_NGHIEP_A.md`). Hồ sơ A lưu `ky_tinh_thue_tndn = nam_tai_chinh_khac` (lượt `46762be9`,
+  `kich_hoat = filter`, chỉ `47f76e01`). Đ5 k1 "Thông báo…" thành "áp dụng"; hệ tự chạy `generate_diagnostic` (`c88b4797`) cho mục đó.
+  Màn báo "Đã đối chiếu lại 1 nghĩa vụ, còn 0 nghĩa vụ cần bổ sung thông tin." (Q27).
+- **§7 đã chạy trên hồ sơ nhập nhầm → KHÔNG phải gd3.** Hai file đổi tên (giữ nguyên nội dung):
+  `ket-qua-doanh-nghiep-a-chon-nham-21h31.json` và `doi-chieu-doanh-nghiep-a-chon-nham-21h31.json` (tên gốc `…-gd3.json`; trường `nhan` bên trong vẫn ghi
+  `doanh-nghiep-a-gd3` vì được ghi lúc chụp). Kết quả: 10 AD · 20 CBS · 1 KAD; so với dự kiến gd3b (năm dương lịch) lệch 1/31 ở Đ5 k1 (dự kiến KAD, thực AD).
+  **Lệch là do nhập sai, không do hệ:** với `nam_tai_chinh_khac`, điều kiện C2 `ky_tinh_thue_tndn eq nam_tai_chinh_khac` thỏa, chủ thể C0 → "áp dụng"; S9 tính lại độc
+  lập từ hồ sơ đang lưu ra AD, khớp kết luận đang lưu (đối chiếu: 0 lệch / 31, vết đủ). Tức với đáp án này, dự kiến đúng là AD.
+- **Câu kiểm cuối phiên (qua API, chỉ đọc):** `1 | 1 | hoan_tat | {ky_tinh_thue_tndn eq nam_tai_chinh_khac}`; 0 entity chờ duyệt trong phần văn bản đó. Đạt.
+- **Chưa có gd3.** Chờ chủ repo chọn cách sửa (sửa ở màn Hồ sơ của A, hoặc tạo hồ sơ "Doanh nghiệp A" bản 2). Không sửa DB tay.

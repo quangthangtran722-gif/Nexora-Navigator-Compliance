@@ -1,0 +1,372 @@
+{
+ "customer_id": "334b5614-ed07-4aa4-84b9-804e2b26ef57",
+ "ngay_tinh_lai": "2026-12-14",
+ "luc": "2026-12-14T14:32:47.754Z",
+ "so_muc_thu_vien": 31,
+ "so_dong_diagnostics": 31,
+ "so_lech_ket_luan": 0,
+ "so_lech_vet": 0,
+ "ket_qua": [
+  {
+   "entity_id": "3b44c7ed-430d-44a2-91a8-514e04522212",
+   "dieu_khoan": "108/2025/QH15 Điều 8, khoản 1",
+   "tinh_lai": "AD",
+   "luu": "AD",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ban_giam_doc",
+   "phong_du_kien": [
+    "ban_giam_doc"
+   ],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "8b1ac774-f500-4677-bfa1-61fb02c4b311",
+   "dieu_khoan": "108/2025/QH15 Điều 8, khoản 2",
+   "tinh_lai": "AD",
+   "luu": "AD",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ban_giam_doc",
+   "phong_du_kien": [
+    "ban_giam_doc"
+   ],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "29350e85-fd62-4fdb-9506-eca512402028",
+   "dieu_khoan": "108/2025/QH15 Điều 8, khoản 2",
+   "tinh_lai": "AD",
+   "luu": "AD",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ban_giam_doc",
+   "phong_du_kien": [
+    "ban_giam_doc"
+   ],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "5d2e4dc8-40aa-40ad-aa1f-cd171563c52d",
+   "dieu_khoan": "108/2025/QH15 Điều 8, khoản 2",
+   "tinh_lai": "AD",
+   "luu": "AD",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ban_giam_doc",
+   "phong_du_kien": [
+    "ban_giam_doc"
+   ],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "55b0e904-9925-407e-96d2-cb40745a3cd3",
+   "dieu_khoan": "108/2025/QH15 Điều 8, khoản 3",
+   "tinh_lai": "AD",
+   "luu": "AD",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ban_giam_doc",
+   "phong_du_kien": [
+    "ban_giam_doc"
+   ],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "df775a14-b1c6-4424-93e0-3968f3241c77",
+   "dieu_khoan": "108/2025/QH15 Điều 8, khoản 5",
+   "tinh_lai": "AD",
+   "luu": "AD",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ban_giam_doc",
+   "phong_du_kien": [
+    "ban_giam_doc"
+   ],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "232fb499-2927-478f-86d5-8054185fa184",
+   "dieu_khoan": "108/2025/QH15 Điều 48, khoản 6",
+   "tinh_lai": "CBS (can_chuyen_mon)",
+   "luu": "CBS (can_chuyen_mon)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "0c867d31-c0d5-40e3-86fd-0092b03b47c9",
+   "dieu_khoan": "108/2025/QH15 Điều 8, khoản 5",
+   "tinh_lai": "AD",
+   "luu": "AD",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ban_giam_doc",
+   "phong_du_kien": [
+    "ban_giam_doc"
+   ],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "61fd709f-1bff-474d-a13b-8a9d1aea8f69",
+   "dieu_khoan": "113/VBHN-VPQH Điều 10, khoản 1",
+   "tinh_lai": "CBS (can_chuyen_mon)",
+   "luu": "CBS (can_chuyen_mon)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": null,
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "e194aae5-3b5b-4341-be68-36e63911e1f1",
+   "dieu_khoan": "108/2025/QH15 Điều 27, khoản 2, điểm b",
+   "tinh_lai": "CBS (can_chuyen_mon)",
+   "luu": "CBS (can_chuyen_mon)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "86c76a72-ffd2-44c6-b51a-c31ae4d25ff7",
+   "dieu_khoan": "108/2025/QH15 Điều 27, khoản 3",
+   "tinh_lai": "CBS (can_chuyen_mon)",
+   "luu": "CBS (can_chuyen_mon)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ban_giam_doc",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "60ff1802-3397-47e8-aac5-7dd896cdd025",
+   "dieu_khoan": "108/2025/QH15 Điều 10, khoản 1",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "511a8e1a-07a6-4c74-a8f8-b231aa8bdd55",
+   "dieu_khoan": "108/2025/QH15 Điều 10, khoản 1",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "83e3cbce-a44e-4a7e-98df-107afd8dd5ed",
+   "dieu_khoan": "113/VBHN-VPQH Điều 10, khoản 2",
+   "tinh_lai": "KAD",
+   "luu": "KAD",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": null,
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "b488cfb2-2a7d-4cd5-8c00-ccca57df9a39",
+   "dieu_khoan": "108/2025/QH15 Điều 10, khoản 1",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "c2d950ca-2b50-4a0a-936a-fe9158e971f7",
+   "dieu_khoan": "108/2025/QH15 Điều 10, khoản 1",
+   "tinh_lai": "AD",
+   "luu": "AD",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [
+    "ke_toan"
+   ],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "0e40a01d-e34f-402e-9304-d4e96f625216",
+   "dieu_khoan": "108/2025/QH15 Điều 10, khoản 1",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "dee721ac-4e2e-4958-82c7-4b51f768bbf9",
+   "dieu_khoan": "108/2025/QH15 Điều 10, khoản 3",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "4a230816-b27c-423a-8047-d7cad9b211b8",
+   "dieu_khoan": "108/2025/QH15 Điều 10, khoản 2",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "cd09ee98-a7eb-4728-9803-18fc3dc0bb38",
+   "dieu_khoan": "113/VBHN-VPQH Điều 9, khoản 2",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "38a099b6-92fa-4427-917a-3bc686aa1d75",
+   "dieu_khoan": "108/2025/QH15 Điều 8, khoản 4",
+   "tinh_lai": "AD",
+   "luu": "AD",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ban_giam_doc",
+   "phong_du_kien": [
+    "ban_giam_doc"
+   ],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "a6abc88c-e925-4ab3-8359-7bc53930b932",
+   "dieu_khoan": "113/VBHN-VPQH Điều 10, khoản 3",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": null,
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "3c0b6e5a-c770-4d13-81ac-fa3a4271c7c8",
+   "dieu_khoan": "113/VBHN-VPQH Điều 10, khoản 4, điểm b",
+   "tinh_lai": "CBS (can_chuyen_mon)",
+   "luu": "CBS (can_chuyen_mon)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": null,
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "a45f5de0-a2b9-456f-94e2-c7f7291cf976",
+   "dieu_khoan": "113/VBHN-VPQH Điều 11, khoản 1",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "ef3c781a-1adf-4d3b-817e-3b91ffa219d6",
+   "dieu_khoan": "113/VBHN-VPQH Điều 16, khoản 2",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "31db6037-7022-479a-abf2-e1fe38991c6f",
+   "dieu_khoan": "113/VBHN-VPQH Điều 18, khoản 4",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ban_giam_doc",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "3122e008-741d-43df-ad2f-cd4d460932bf",
+   "dieu_khoan": "113/VBHN-VPQH Điều 7, khoản 4",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "a800b111-d7ca-4065-9131-f2533a223114",
+   "dieu_khoan": "113/VBHN-VPQH Điều 5, khoản 1",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "47f76e01-6571-4c72-8a21-b08a5a20a621",
+   "dieu_khoan": "113/VBHN-VPQH Điều 5, khoản 1",
+   "tinh_lai": "AD",
+   "luu": "AD",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [
+    "ke_toan"
+   ],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "24b48ed9-c716-4cd5-9aed-1743e29ff30e",
+   "dieu_khoan": "113/VBHN-VPQH Điều 7, khoản 3",
+   "tinh_lai": "CBS (can_chuyen_mon)",
+   "luu": "CBS (can_chuyen_mon)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": "ke_toan",
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  },
+  {
+   "entity_id": "a37b2ca2-c8df-4a8b-bd33-4774606129c5",
+   "dieu_khoan": "113/VBHN-VPQH Điều 10, khoản 4, điểm b",
+   "tinh_lai": "CBS (thu_vien_chua_du)",
+   "luu": "CBS (thu_vien_chua_du)",
+   "trang_thai_duyet": "cho_duyet",
+   "phong": null,
+   "phong_du_kien": [],
+   "lech": null,
+   "vet": null
+  }
+ ]
+}
