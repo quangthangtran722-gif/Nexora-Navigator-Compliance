@@ -102,7 +102,7 @@ export const COPY = {
   },
 
   /* ---------- Dòng nhắc nội dung tạo tự động (mục 1 — chỉ dòng này) ---------- */
-  autoContentNotice: "Nội dung do AI soạn được tạo tự động. Vui lòng kiểm tra trước khi xác nhận.",
+  autoContentNotice: "Nội dung việc do AI soạn. Vui lòng kiểm tra trước khi xác nhận.",
 
   /* ---------- Trạng thái rỗng / đang tải / lỗi (mục 5) ---------- */
   state: {
