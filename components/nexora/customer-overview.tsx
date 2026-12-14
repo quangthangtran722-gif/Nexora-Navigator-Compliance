@@ -231,7 +231,8 @@ export function CustomerOverview() {
       </section>
 
       {/* Hai danh sách ngắn đặt cạnh nhau ở màn rộng — bớt chiều dài trang */}
-      <div className="grid gap-8 xl:grid-cols-2">
+      {/* min-w-0: ô lưới mặc định min-width:auto → dòng tiêu đề Điều (truncate) đẩy khối rộng ra, tràn ngang ở 375 px */}
+      <div className="grid gap-8 xl:grid-cols-2 [&>section]:min-w-0">
         <section className="space-y-3" aria-labelledby="moi-7-ngay">
           <h2 id="moi-7-ngay" className="eyebrow min-h-7">
             {TONG_QUAN.moi7Ngay}
