@@ -394,3 +394,31 @@ Chủ repo phát hiện ở bước 6 phiên mở rộng (tài khoản Doanh ngh
 thông tin." — `con` là số mục còn **thiếu thông tin hồ sơ** (`ho_so_thieu`), còn tiêu đề khối đếm mọi mục "cần bổ sung" (cả `thu_vien_chua_du`, `can_chuyen_mon`).
 - **Viết được (7.4):** cùng chữ "cần bổ sung thông tin" chỉ hai tập khác nhau trên một màn; người dùng thấy 0 và 20 cạnh nhau. Cùng gốc với Q26 (giao diện không tách lý do).
 - **Chữ đề xuất (chủ repo):** "Đã đối chiếu lại {n} nghĩa vụ, không còn câu hỏi nào cần bạn trả lời." (khi còn 0; khi còn > 0 cần câu riêng, chưa chốt).
+
+## 15. "Hướng dẫn thực hiện" cho từng nghĩa vụ: thiết kế đã đánh giá, hoãn (14/12) — xếp report **6.3** (lộ trình) + **7.4** (hướng phát triển)
+
+**Không phải phát hiện**, không có số đo. Từ phản hồi P2 (`research/phan-hoi-nguoi-dung.md`). Chủ repo chốt 14/12: **không làm trước đóng băng, không chốt nhật ký #35**.
+Trợ lý chỉ đánh giá, chưa có dòng code nào. Nhóm làm mockup **ngoài hệ** cho 108 Đ10 k1 "Thông báo thay đổi thông tin đăng ký thuế" (`b488cfb2`) để hỏi kế toán.
+
+- **Phạm vi đã xét:** nhóm Điều 10 Luật 108, nội dung nhóm biên soạn từ TT 90/2026/TT-BTC, NĐ 252/2026/NĐ-CP, mỗi bước có nguồn, kế toán duyệt, **không LLM**, hiện như khối
+  tham khảo kèm câu "không phải tư vấn pháp lý".
+- **Thiết kế (1) — dữ liệu:** bảng mới `huong_dan_thuc_hien`, một dòng một bước: `entity_id` (chỉ `hanh_vi` đã duyệt), `thu_tu`, `noi_dung_buoc`, `mau_bieu`, `kenh_nop`,
+  `thoi_han_nguyen_van`, `ho_so_dinh_kem[]`, `nguon` (bắt buộc ≥ 1 `{so_hieu, dieu_khoan, trich_dan}`), `nguoi_tao_id`, `nguoi_duyet_id`, `trang_thai_duyet`, `ngay_kiem`,
+  `xac_nhan_ngoai` (không ghi tên). RLS: khách chỉ đọc dòng `da_duyet`; chuyên viên thêm / sửa ở `cho_duyet`; sang `da_duyet` chỉ qua RPC duyệt, người duyệt ≠ người tạo
+  (mẫu `approve_relationship`, migration 008) + trigger chặn ghi thẳng. S9 không đọc bảng này (kết luận, đối chiếu, test đối xứng không đổi). Dấu vân tay đóng băng
+  (`dong-bang.mjs` `vanTay`) băm 6 bảng liệt kê cứng → bảng mới không đổi dấu vân tay nhưng cũng **không được đóng băng bảo vệ**; muốn hiện trong demo phải thêm phần thứ 7.
+- **Thiết kế (2) — hiển thị:** khối "Tham khảo thủ tục" trong chi tiết nghĩa vụ (chữ ở `lib/copy.ts`) + nút duyệt cho người duyệt (RPC cần `auth.uid()`). Ước lượng code
+  ~9–12 giờ người (trợ lý: migration, RLS, RPC, test, hàm đọc ~4–5 giờ; Ngọc: khối hiển thị ~3–4 giờ; nút duyệt ~1–2 giờ; kiểm preview ~1 giờ). Biên soạn nội dung
+  ~4–8 giờ, chưa tính chờ duyệt.
+- **Thiết kế (3) — đưa nội dung vào có vết:** nhóm soạn trong file trong repo (commit = vết biên soạn) → đưa toàn văn TT 90 / NĐ 252 vào `research/van-ban/` → script kiểm
+  từng trích dẫn nằm nguyên văn trong văn bản (cách `grounding.ts`), lệch thì dừng → ghi xác nhận kế toán (ngày, không tên) → script chỉ INSERT ở `cho_duyet` → người duyệt
+  bấm duyệt qua RPC. Không sửa DB tay.
+- **Lý do hoãn (viết được):**
+  - **Ngoài ranh giới đã chốt:** `HE_THONG_DA_CHOT.md` §1 "Hệ thống không làm" mục 2 — không hướng dẫn cách thực hiện nghĩa vụ. Câu "không phải tư vấn pháp lý" không đổi bản chất.
+  - **Nhật ký #10:** NĐ 252, TT 90 không nạp trong MVP; nghĩa vụ 108 dẫn chiếu sang đó nhận C5, `thu_vien_chua_du`.
+  - **Chưa nạp TT 90 / NĐ 252 nên không kiểm được nguyên văn** từng bước (repo chỉ có toàn văn 108 và 113).
+  - **5/6 mục Điều 10 đang `thu_vien_chua_du`** trên hồ sơ tham chiếu bản 2 (chỉ "Đăng ký thuế lần đầu" `c2d950ca` áp dụng, mà theo Q18 doanh nghiệp đã có mã số thuế từ
+    2018): hệ vừa báo "thư viện chưa đủ để kết luận" vừa hiện các bước lấy từ chính văn bản chưa nạp.
+  - **Phụ thuộc người duyệt ngoài nhóm** (kế toán), thời gian trả lời không kiểm soát được, ngay trước đóng băng.
+- **6.3 (lộ trình):** sau khi nạp TT 90 / NĐ 252 vào thư viện qua S1–S8 (các mục C5 hết `thu_vien_chua_du`) và sửa §1 bằng một mục nhật ký thay đổi thiết kế.
+- **Không viết:** "hệ thống hướng dẫn thực hiện nghĩa vụ" hay câu nào ngụ ý tính năng hoặc mockup đã có trong hệ.

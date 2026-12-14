@@ -22,4 +22,23 @@ toàn văn Điều." **Không viết:** "người dùng hài lòng / không hài
 
 ---
 
+## P2 — đề xuất tách mỗi nghĩa vụ thành việc cụ thể: làm gì, mẫu nào, nộp đâu, đính kèm gì (6/12; ghi 14/12)
+
+| | |
+|---|---|
+| Người phản hồi | Kế toán của doanh nghiệp thử nghiệm — người ngoài nhóm |
+| Nguồn | HA chuyển lại, 6/12 (chủ repo kể lại 14/12) |
+| Cách xem | [điền sau] |
+| Nội dung (theo lời chủ repo kể lại, **chưa phải nguyên văn**) | Đề xuất tách mỗi nghĩa vụ thành việc cụ thể: làm gì, mẫu nào, nộp ở đâu, đính kèm gì. Ví dụ: đăng ký thuế lần đầu, đăng ký phương pháp khấu hao TSCĐ, thuế điện tử, các mẫu kê khai / báo cáo |
+| Lời nguyên văn | [chủ repo điền sau khi hỏi HA] |
+| Đang làm | **Không làm trong hệ** (chủ repo chốt 14/12, không chốt nhật ký #35). Thiết kế đã đánh giá, hoãn: `research/bao-cao/DANH_SACH_PHAT_HIEN.md` §15. Nhóm làm **mockup ngoài hệ** cho một mục ("Thông báo thay đổi thông tin đăng ký thuế") để hỏi ý kiến kế toán |
+| Trạng thái | Chờ lời nguyên văn; chờ ý kiến kế toán về mockup |
+
+**Viết được trong 5.7** (sau khi có lời nguyên văn): "Kế toán của doanh nghiệp thử nghiệm đề xuất tách mỗi nghĩa vụ thành việc cụ thể (mẫu biểu, nơi nộp, hồ sơ
+đính kèm). Đề xuất này nằm ngoài ranh giới hệ thống đã chốt (không hướng dẫn cách thực hiện nghĩa vụ); nhóm ghi vào hướng phát triển." **Không viết:** "người dùng cần
+hướng dẫn", "hệ thống sẽ hướng dẫn thực hiện", hay bất kỳ câu nào ngụ ý mockup là một phần của hệ. Một số ví dụ trong đề xuất (khấu hao TSCĐ, thuế điện tử) không thuộc
+lát văn bản đã nạp — không suy ra thư viện thiếu sót từ đó.
+
+---
+
 Phản hồi mới: thêm mục P2, P3… cùng khung trên; không sửa mục cũ (thêm dòng "Cập nhật <ngày>" nếu có thông tin mới).

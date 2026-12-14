@@ -17,9 +17,9 @@ English technical extract of the official findings list. Not report prose. Figur
 | 5.8 | (NEW) Expert validation: accountant review session | `DANH_SACH_PHAT_HIEN.md` §6–§8; `dem-phien-3-12.mjs`; Q13, Q14, Q15, Q16 (7/12 part), Q17 |
 | 6.1, 6.2 | Cost and benefit; break-even and NPV | Evidence item d (not done). Supabase Free, Vercel Free (owner 9–10/12) |
 | 6.6 | Security and quality controls | `research/evidence/e-security.md`; Đ5, Đ6, Đ8, Đ9; Q1, Q2, Q3, Q8, Q11, Q12, Q16 |
-| 6.3 | Roadmap (added 14/12) | Department e-mail: designed, postponed — `docs/mis/KHA_THI_EMAIL_PHONG_BAN.md`; `DANH_SACH_PHAT_HIEN.md` §12. After Q22 is closed and recipient addresses are verified |
+| 6.3 | Roadmap (added 14/12) | Department e-mail: designed, postponed — `docs/mis/KHA_THI_EMAIL_PHONG_BAN.md`; `DANH_SACH_PHAT_HIEN.md` §12. After Q22 is closed and recipient addresses are verified. Per-obligation "how to carry it out" guidance (feedback P2): designed, postponed — `DANH_SACH_PHAT_HIEN.md` §15 |
 | 6.8 | Risk plan | `docs/mis/KE_HOACH_9-14_12.md` §6 (online demo risks); no automatic backups on Free, restore never tested; Free-plan log retention 1 day (H9) |
-| 7.4 | Limitations | H1–H9; Q9; Q15; four-eyes per account, not per person; future work: department e-mail (§12 of the findings list; postponed because of Q22, unverified recipient addresses, LLM text leaving the system) |
+| 7.4 | Limitations | H1–H9; Q9; Q15; four-eyes per account, not per person; future work: department e-mail (§12 of the findings list; postponed because of Q22, unverified recipient addresses, LLM text leaving the system); "how to carry it out" guidance per obligation (§15; postponed: outside the L3 boundary §1 item 2, log #10, guidance texts not loaded, 5/6 Article 10 items `thu_vien_chua_du`, outside reviewer) |
 
 T1–T6 test cases = **Table 5.3**, a table number inside **section 5.4** (owner, 10/12). If T1–T6 are run on the real firm profile, add a note pointing to 5.7.
 
