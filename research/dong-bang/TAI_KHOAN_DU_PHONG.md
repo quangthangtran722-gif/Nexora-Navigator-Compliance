@@ -32,6 +32,9 @@ Chủ repo chọn theo kịch bản; ghi lựa chọn vào bảng mục 5.
 
 Nhập **giống hệt** Doanh nghiệp A (`HO_SO_DOANH_NGHIEP_A.md` §1), để kết luận ba tài khoản trùng nhau:
 
+> **14/12:** hồ sơ tham chiếu là **bản 2** `0c883f8b` (`HO_SO_DOANH_NGHIEP_A.md` §6). Form phần 1 giờ có thêm câu "Kỳ tính thuế thu nhập doanh nghiệp" → chọn
+> **Năm dương lịch**. Dừng ở màn kết quả thì phải ra như `ket-qua-doanh-nghiep-a-ban2-gd1.json`: 9 AD · 21 CBS · 1 KAD (so tay, script chưa có dự kiến cho giai đoạn này).
+
 | Ô trên form | Nhập |
 |---|---|
 | Tên | Doanh nghiệp A |
@@ -58,7 +61,7 @@ node scripts/research/dong-bang.mjs --doi-chieu <id>                            
 
 Trợ lý kiểm thêm lượt `generate_diagnostic` của tài khoản đó (`hoan_tat` hay `loi`).
 
-Trước buổi tập và trước demo, với **Doanh nghiệp A và cả ba dự phòng**:
+Trước buổi tập và trước demo, với **Doanh nghiệp A bản 2 (`0c883f8b`) và cả ba dự phòng**:
 
 ```
 node scripts/research/dong-bang.mjs --kiem --khach <id>                         # dấu vân tay thư viện + đối chiếu hồ sơ; lệch → mã thoát 1

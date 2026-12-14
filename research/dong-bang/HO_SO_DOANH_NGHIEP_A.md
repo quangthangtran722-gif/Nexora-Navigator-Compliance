@@ -79,3 +79,13 @@ Bảng đầy đủ 31 mục: in ra bởi lệnh trên; dữ liệu đầy đủ
   trước khi trả lời doanh thu** — `ket-qua-doanh-nghiep-a-gd1.json`, lệch 0/31 (KET_QUA_BUOC4 §1). Không tính lại, không dựng lại. Bù trên hồ sơ dự phòng số 1
   (nhãn `du-phong-1-gd1`) chuyển thành **không bắt buộc**.
 - **gd2:** `ket-qua-doanh-nghiep-a-gd2.json` — **lệch 0/31** so với dự kiến gd2 (§3). Kết quả chi tiết: `KET_QUA_BUOC4.md`.
+
+## 6. Hồ sơ tham chiếu đổi sang bản 2 (14/12, chủ repo chốt) — §1–§5 không sửa
+
+- Lý do: ở bước 6 phiên mở rộng (21:31), người nhập chọn nhầm "Năm tài chính khác năm dương lịch" trên hồ sơ `334b5614`. Không sửa DB tay, không sửa qua màn Hồ sơ;
+  tạo hồ sơ mới đi đúng đường demo (`docs/mis/PHIEN_MO_RONG_14_12.md`, "Diễn biến tối 14/12").
+- **Hồ sơ tham chiếu: `0c883f8b-a228-48a7-bba8-87a4e9249964`** (tạo 14/12 21:39:12, preview `git-mis-rebuild`). Nhập như §5 + câu mới ở phần 1 "Kỳ tính thuế thu nhập
+  doanh nghiệp" = **Năm dương lịch** (đúng câu trả lời thật ở §1); doanh thu trả lời ở khối Cần bổ sung = trên 3 đến 50 tỷ. Mã số thuế trống, tên ẩn danh.
+- gd3: `ket-qua-doanh-nghiep-a-ban2-gd3.json`, lệch 0/31, **9 AD · 20 CBS · 2 KAD**; đối chiếu 0 lệch.
+- Hồ sơ `334b5614` giữ làm vết: gd1, gd2 (13/12), gd3a-lan2 (14/12, 0/31), `chon-nham-21h31`. Không dùng cho demo, ảnh report hay `--kiem`.
+- Ảnh report và demo chụp trên **bản 2** sau khi đóng băng. Trước mỗi lần tập / demo: `--kiem --khach 0c883f8b-a228-48a7-bba8-87a4e9249964`.

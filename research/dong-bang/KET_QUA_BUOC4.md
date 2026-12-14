@@ -41,3 +41,10 @@ gd1 bù trên hồ sơ dự phòng số 1 (mục 4): **không bắt buộc** n�
 ## 4. gd1 bù trên hồ sơ dự phòng số 1
 
 **Không bắt buộc** (gd1 đã có ở mục 1). Nếu làm: nhãn `du-phong-1-gd1`, **chụp trên hồ sơ dự phòng nhập giống hệt**, không phải hồ sơ A.
+
+## 5. gd3 sau phiên mở rộng 113 Đ5 k1 (14/12) — trên hồ sơ bản 2
+
+Hồ sơ tham chiếu đổi sang bản 2 `0c883f8b` (`HO_SO_DOANH_NGHIEP_A.md` §6; hồ sơ `334b5614` bị nhập nhầm kỳ tính thuế ở bước 6).
+- `ket-qua-doanh-nghiep-a-ban2-gd3.json`: **lệch 0/31** so với dự kiến `gd3b_sau_tra_loi_nam_duong_lich` (`4a19e0b`, commit trước phiên). **9 AD · 20 CBS · 2 KAD.**
+- `doi-chieu-doanh-nghiep-a-ban2-gd3.json`: 0/31 lệch kết luận và vết. 30 dòng `diagnostics` (Đ5 k1 KAD từ onboarding, không tạo dòng).
+- Q25: hệ dùng **2/9** trường từ điển (thêm `ky_tinh_thue_tndn` cho 113 Đ5 k1).

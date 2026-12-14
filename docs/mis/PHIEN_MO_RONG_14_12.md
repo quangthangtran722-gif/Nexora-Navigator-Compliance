@@ -173,3 +173,15 @@ select (select count(*) from public.entities e join public.van_ban_chunks c on c
   lập từ hồ sơ đang lưu ra AD, khớp kết luận đang lưu (đối chiếu: 0 lệch / 31, vết đủ). Tức với đáp án này, dự kiến đúng là AD.
 - **Câu kiểm cuối phiên (qua API, chỉ đọc):** `1 | 1 | hoan_tat | {ky_tinh_thue_tndn eq nam_tai_chinh_khac}`; 0 entity chờ duyệt trong phần văn bản đó. Đạt.
 - **Chưa có gd3.** Chờ chủ repo chọn cách sửa (sửa ở màn Hồ sơ của A, hoặc tạo hồ sơ "Doanh nghiệp A" bản 2). Không sửa DB tay.
+- **Hồ sơ "Doanh nghiệp A" bản 2 (chủ repo chọn cách (b), 14/12):** `customer_id` `0c883f8b-a228-48a7-bba8-87a4e9249964`, tạo 21:39:12 trên preview `git-mis-rebuild`,
+  tài khoản mới. Hồ sơ lưu (trợ lý đọc, chỉ đọc): `loai_hinh_kinh_doanh = doanh_nghiep`, `ky_tinh_thue_tndn = nam_duong_lich`, `khoang_doanh_thu_ky_truoc = tren_3_den_50_ty`,
+  không trường để trống; lĩnh vực Thuế + Kế toán; phòng Kế toán + Ban Giám đốc, mã và email trống giống A cũ. Lượt: onboarding `3483df1a` (21:39:13) → 3 lượt
+  `generate_diagnostic` → trả lời doanh thu `540e10a1` (21:40:38, 2 mục 15%, 17%).
+  - `ket-qua-doanh-nghiep-a-ban2-gd1.json` (`--den-luot 3483df1a`, nhật ký lượt onboarding): 9 AD · 21 CBS (13 `thu_vien_chua_du`, 6 `can_chuyen_mon`, 2 `ho_so_thieu`) ·
+    1 KAD (Đ5 k1). Script tự so với dự kiến gd1 của A cũ (13/12, trước phiên) → lệch 1/31 ở Đ5 k1; lệch đó là do thư viện đổi trong phiên, không phải lỗi. Chỉ để tham khảo.
+  - **gd3 = `ket-qua-doanh-nghiep-a-ban2-gd3.json`: lệch 0/31 so với dự kiến `gd3b_sau_tra_loi_nam_duong_lich`** → **9 AD · 20 CBS · 2 KAD** (Đ5 k1, Đ10 k2 mức 15%).
+    Dòng "CHÚ Ý: hồ sơ thực ≠ hồ sơ của giai đoạn" là báo giả: cùng ba cặp khóa = giá trị, chỉ khác thứ tự khóa.
+  - `doi-chieu-doanh-nghiep-a-ban2-gd3.json`: 0 lệch kết luận, 0 lệch vết / 31. **30 dòng `diagnostics` cho 31 mục:** Đ5 k1 KAD ngay từ onboarding nên không có dòng
+    (S9 không tạo dòng mới cho "không áp dụng", chỉ đổi dòng cũ còn chờ duyệt — `filterDomain.ts`); kết luận và vết nằm ở nhật ký lượt `3483df1a`. Hệ quả trên màn: lọc
+    "Không áp dụng" của bản 2 hiện **1** mục (Đ10 k2), không phải 2.
+- **Hồ sơ tham chiếu đóng băng từ 14/12 là bản 2.** Hồ sơ A cũ `334b5614` giữ nguyên làm vết (gd1, gd2, gd3a-lan2, lần nhập nhầm 21:31); không sửa, không xóa.
