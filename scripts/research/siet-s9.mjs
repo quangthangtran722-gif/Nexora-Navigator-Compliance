@@ -11,6 +11,7 @@
 //   node scripts/research/siet-s9.mjs --nhan buoc3-giua  --ra research/s9-buoc3   → (tùy) sau bước 1, trước khi HA duyệt
 //   node scripts/research/siet-s9.mjs --nhan buoc3-sau   --ra research/s9-buoc3   → sau bước 3
 //   node scripts/research/siet-s9.mjs --so-sanh buoc3-truoc buoc3-sau --ra research/s9-buoc3 --chi buoc3
+// Phiên mở rộng 14/12: --nhan mo-rong-truoc / mo-rong-sau --ra research/s9-mo-rong; --so-sanh mo-rong-truoc mo-rong-sau --ra research/s9-mo-rong --chi mo_rong
 // Mỗi mục lưu kèm các cạnh nối vào (tên đầu kia, loại cạnh, trạng thái cạnh / đầu kia, mã) và kết quả từng điều kiện / ngoại lệ,
 // để bảng trước / sau cho thấy VÌ SAO kết luận đổi. Ngày đánh giá giữ 2026-12-09 cho mọi lần chụp: chỉ thư viện thay đổi.
 //
@@ -34,7 +35,9 @@ const HO_SO = {
   H4_dn_20ty: { loai_hinh_kinh_doanh: "doanh_nghiep", khoang_doanh_thu_ky_truoc: "tren_3_den_50_ty", phuong_phap_tinh_thue_tndn: "ke_khai", ky_tinh_thue_tndn: "nam_duong_lich" },
 };
 // Mục theo dõi của phiên bước 3: mức 15% (113 Đ10 k2), 17% (113 Đ10 k3), Nộp dần tiền thuế nợ (108 Đ48 k6)
-const CHI = { buoc3: (m) => (m.so_hieu === "113/VBHN-VPQH" && /^Điều 10, khoản [23]$/.test(m.dieu_khoan)) || (m.so_hieu === "108/2025/QH15" && m.dieu_khoan === "Điều 48, khoản 6") };
+const CHI = { buoc3: (m) => (m.so_hieu === "113/VBHN-VPQH" && /^Điều 10, khoản [23]$/.test(m.dieu_khoan)) || (m.so_hieu === "108/2025/QH15" && m.dieu_khoan === "Điều 48, khoản 6"),
+  // Phiên mở rộng 14/12 (PHIEN_MO_RONG_14_12.md): hai mục của 113 Đ5 k1 (chỉ "Thông báo… trước khi thực hiện" được nối điều kiện mới)
+  mo_rong: (m) => m.so_hieu === "113/VBHN-VPQH" && m.dieu_khoan === "Điều 5, khoản 1" };
 const NGAY = "2026-12-09";
 
 if (arg("--so-sanh")) soSanh(arg("--so-sanh") === true ? "truoc" : arg("--so-sanh"), process.argv[process.argv.indexOf("--so-sanh") + 2]);

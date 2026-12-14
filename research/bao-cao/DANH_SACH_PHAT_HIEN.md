@@ -329,3 +329,30 @@ chiếu code. **Không làm tính năng sửa trước 23/12**; hồ sơ tập c
   hai (`tren_3_den_50_ty`, 21:59, sau 013) mới ghi đè được. Không có lỗi 403 thì câu trả lời đầu đã bị khóa trên giao diện.
 - **Rủi ro demo:** bấm nhầm khoảng doanh thu khi trình bày thì không sửa trên giao diện được → đổi sang tài khoản dự phòng (`research/dong-bang/TAI_KHOAN_DU_PHONG.md`).
 - **Không viết** "khách hàng không sửa được hồ sơ": chỉ phần 2.
+
+## 11. Q25 — doanh nghiệp cung cấp đủ 9 trường từ điển, hệ dùng 1 trường trong đó (13/12) — xếp **7.4** + hướng phát triển
+
+Doanh nghiệp A trả lời đủ 9 trường của từ điển hồ sơ v1 (`lib/tuDienHoSo.ts`; câu trả lời ở `research/dong-bang/HO_SO_DOANH_NGHIEP_A.md` §1–§2). S9 dùng **2 trường**:
+`khoang_doanh_thu_ky_truoc` (trong 9) và `loai_hinh_kinh_doanh` (**ngoài** 9: chỉ phân Doanh nghiệp / Hộ / Cá nhân kinh doanh, do chủ thể 108 Đ10 k2, Đ11 k1–2 dùng).
+Trường loại hình chi tiết trong từ điển (`loai_hinh_doanh_nghiep`, TNHH hai thành viên) **không** dùng. Form chỉ hỏi trường có điều kiện C1–C3 đã duyệt của văn bản
+`active` dùng tới (nguyên tắc 1, §9.2) — nên 8 câu trả lời còn lại không vào `customers.thuoc_tinh`.
+
+| Trường (từ điển v1) | Doanh nghiệp A | Vì sao hệ không dùng (đọc MIS 13/12) |
+|---|---|---|
+| `loai_hinh_doanh_nghiep` | TNHH hai thành viên trở lên | Điều kiện theo loại hình chi tiết nằm ở Luật Doanh nghiệp — chưa nạp (nhật ký #24) |
+| `niem_yet` | không | Chỉ CTCP, chỉ khi LDN Đ31 k1 được chọn; LDN chưa nạp |
+| `phuong_phap_tinh_thue_tndn` | kê khai | Không điều kiện máy đọc nào dùng. Chủ thể 113 Đ18 k1 có "theo phương pháp kê khai" nhưng là AND nhiều vế, gán C6. 113 Đ11 k1 không có cạnh nào |
+| `ky_tinh_thue_tndn` | năm dương lịch | Không điều kiện máy đọc nào dùng. 113 Đ5 k1 câu 2 có điều kiện đúng trường này, nhưng LLM không tách thành entity điều kiện |
+| `nhom_thu_nhap_tndn_d18k3` | không có | 113 Đ18 k3 mất câu dẫn (Q13); các mục a–d là `mien_giam`, S9 không kết luận loại này |
+| `doi_thong_tin_dang_ky` (+ ngày) | có, 13/10/2026 | Không có câu điều kiện nguyên văn: 108 Đ10 k1 chỉ liệt kê phạm vi; trường hỏi "đăng ký doanh nghiệp", nghĩa vụ nói "đăng ký thuế" |
+| `doi_co_dong_ndt_nuoc_ngoai` (+ ngày) | không | Chỉ CTCP; LDN chưa nạp |
+| `chuyen_nhuong_von` | không | Trường ứng viên, chưa chốt; câu gần nhất (113 Đ7 k4) hẹp hơn trường (chỉ khoáng sản) |
+| `khoang_doanh_thu_ky_truoc` | trên 3 đến 50 tỷ | **Dùng** (113 Đ10 k2, k3: mức 15%, 17%) |
+
+- **Viết được (7.4):** "Doanh nghiệp thử nghiệm cung cấp đủ 9 trường của từ điển hồ sơ; với thư viện hiện tại, hệ dùng 1 trong 9 trường đó và một trường phân loại
+  thô ngoài từ điển. Câu hỏi sinh từ thư viện nên hồ sơ ngắn, nhưng thư viện hẹp thì phần lớn dữ kiện doanh nghiệp có sẵn không đi vào kết luận nào."
+- **Không viết:** "hệ bỏ phí dữ liệu" hay "thiếu 7 kết luận": mỗi trường không dùng là vì **không có câu nguyên văn đã duyệt** dùng tới, không phải vì code bỏ qua.
+- **Hướng phát triển:** nạp LDN (loại hình, niêm yết, cổ đông nước ngoài); tách điều kiện trong câu "Trường hợp … thì …" mà LLM bỏ sót (cùng hình Đ48 k6, migration 012).
+  Khả thi trước 23/12: `research/dong-bang/KHA_THI_MO_RONG_THU_VIEN.md` — đạt tiêu chí chỉ 113 Đ5 k1 (`ky_tinh_thue_tndn`), trung bình 113 Đ11 k1 (`phuong_phap_tinh_thue_tndn`).
+- **Cập nhật** bảng này nếu thư viện được mở rộng trước khi đóng băng. **Chờ phiên 14/12** (`docs/mis/PHIEN_MO_RONG_14_12.md`, chỉ 113 Đ5 k1): nếu xong và gd3 khớp, sửa
+  thành "hệ dùng **2/9** trường từ điển (doanh thu, kỳ tính thuế) và một trường thô ngoài từ điển". Chưa sửa trước khi có số đo.

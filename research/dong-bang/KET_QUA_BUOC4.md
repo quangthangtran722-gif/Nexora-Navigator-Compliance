@@ -3,10 +3,17 @@
 Dự kiến ghi trước khi nhập: `du-kien-doanh-nghiep-a.json`, commit `758f805` (13/12, trước khi tạo hồ sơ). Chỉ đọc MIS. Không file nào ghi tên, mã số thuế,
 email hay người liên hệ.
 
-## 1. Không có gd1 trên hồ sơ A
+## 1. gd1 — từ nhật ký lượt đối chiếu lúc onboarding (chủ repo chốt 13/12, tối)
 
-Chủ repo nhập Doanh nghiệp A (`334b5614-ed07-4aa4-84b9-804e2b26ef57`) và trả lời doanh thu liền nhau, **không chụp giữa hai bước**. Không dựng lại số gd1.
-Bù bằng hồ sơ dự phòng số 1 nhập giống hệt, dừng trước câu doanh thu (mục 4 dưới).
+Chủ repo nhập Doanh nghiệp A (`334b5614-ed07-4aa4-84b9-804e2b26ef57`) và trả lời doanh thu liền nhau, **không chụp bảng `diagnostics` giữa hai bước**.
+Chủ repo chốt dùng lượt `44b7617a` làm số gd1. **Nguồn: nhật ký lượt đối chiếu của hệ lúc onboarding, trước khi trả lời doanh thu** (`pipeline_runs.output.ket_qua`
+của lượt đó, hồ sơ lúc đó `loai_hinh_kinh_doanh = doanh_nghiep`), không phải bản chụp `diagnostics`; không tính lại, không dựng lại.
+
+- `ket-qua-doanh-nghiep-a-gd1.json` (`--chup … --den-luot 44b7617a`): **lệch 0/31** so với dự kiến gd1.
+- Tổng: **9 áp dụng · 22 cần bổ sung** (14 `thu_vien_chua_du`, 6 `can_chuyen_mon`, 2 `ho_so_thieu` — hai mức thuế 15%, 17% thiếu `khoang_doanh_thu_ky_truoc`), đúng dự kiến.
+- Giới hạn: đây là kết luận hệ **ghi vào nhật ký**, cùng lượt đã ghi `diagnostics`; nhật ký khóa sau `hoan_tat` (`khoa_pipeline_run`). Phòng nhận không có trong nhật ký.
+
+gd1 bù trên hồ sơ dự phòng số 1 (mục 4): **không bắt buộc** nữa, chỉ làm nếu còn thời gian.
 
 | Giờ VN 13/12 | Lượt | Trạng thái |
 |---|---|---|
@@ -33,4 +40,4 @@ Bù bằng hồ sơ dự phòng số 1 nhập giống hệt, dừng trước câ
 
 ## 4. gd1 bù trên hồ sơ dự phòng số 1
 
-(chờ chủ repo tạo tài khoản dự phòng số 1 và onboarding; nhãn `du-phong-1-gd1`, **chụp trên hồ sơ dự phòng nhập giống hệt**, không phải hồ sơ A)
+**Không bắt buộc** (gd1 đã có ở mục 1). Nếu làm: nhãn `du-phong-1-gd1`, **chụp trên hồ sơ dự phòng nhập giống hệt**, không phải hồ sơ A.
