@@ -28,7 +28,7 @@ export const LANDING = {
     phu: "Khai hồ sơ doanh nghiệp, đối chiếu với các luật thuế trong thư viện: xem nghĩa vụ nào áp dụng, phòng nào phải làm, và mục nào chưa đủ căn cứ để kết luận.",
     nutChinh: "Khai hồ sơ doanh nghiệp",
     nutPhu: "Xem cách hoạt động",
-    vanBan: "Đã kiểm duyệt: Luật Quản lý thuế 108/2025/QH15",
+    vanBan: "Văn bản trong thư viện: Luật Quản lý thuế 108/2025/QH15 · Luật Thuế TNDN (VBHN 113/VBHN-VPQH). Mỗi quy định được kiểm duyệt trước khi dùng.",
     // Nửa phải phần đầu: kết quả đối chiếu mẫu, dựng bằng HTML. Không ghi số nghĩa vụ: số liệu chờ bản đo mới.
     minhHoa: {
       nhan: "Kết quả đối chiếu",
@@ -56,7 +56,7 @@ export const LANDING = {
     buocNhan: 2, // "Người duyệt" — chỉ số trong mảng buoc
     nhanManh: {
       tieuDe: "AI không bao giờ tự quyết.",
-      than: "AI đọc văn bản, bóc tách nghĩa vụ và gợi ý việc cần làm. Nghĩa vụ nào áp dụng cho bạn do quy tắc cố định và con người quyết định.",
+      than: "AI đọc văn bản, bóc tách nghĩa vụ và soạn nội dung việc để người phụ trách duyệt. Nghĩa vụ nào áp dụng cho bạn do quy tắc cố định và con người quyết định.",
     },
   },
   cuoi: {
