@@ -4,6 +4,17 @@
 > Việc không có trong file này thì không làm. Ngọc làm lại UI/UX trong một phiên Claude Code riêng, trên nhánh riêng.
 > File này thay §0.5 của `PLAN.md` cho giai đoạn 9–14/12; cổng cứng ở `PLAN.md` §0.5 vẫn giữ nguyên.
 
+## 0b. Quyết định của chủ repo 14/12 (sáng sớm), sau khi trợ lý kiểm PR #7 và soạn phiên mở rộng
+
+| # | Quyết định | Ai làm | Ghi chú |
+|---|---|---|---|
+| 1 | **PR #7 kiểm trên preview của chính PR trước khi merge** (phương án a). Bản preview hiện không chạy (thiếu `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) | Chủ repo: sáng 14/12 thêm hai biến (giá trị MIS) cho Preview nhánh `ui/ngoc-redesign`, redeploy. Trợ lý: chạy danh sách h (`BAN_GIAO_UI_NGOC.md`) trên preview đó, **rồi mới merge** | Kiểm tĩnh 13/12: merge thử với `mis/rebuild` không xung đột; tsc sạch; lint 0 lỗi; 128 test, 0 lỗi; build Vercel qua |
+| 2 | **Logo `/login`, `/dang-ky`**: bỏ ảnh `public/logo-nexora-v2.png` (có chữ NEXORA), thay bằng biểu tượng + chữ **VERITAX** như sidebar | Ngọc | `components/nexora/auth-card.tsx` dòng 18. Viết hoa: **"VERITAX"** ở logo / wordmark, **"Veritax"** trong câu văn |
+| 3 | **Nhãn nút toàn văn**: đổi thành **"Xem nguyên văn Điều {số}"**, thêm **" (khoản …)"** theo `dieu_khoan_range` của chunk khi văn bản không nạp đủ Điều. **Chủ repo duyệt đổi chữ ký khóa** `COPY.term.xemToanVanDieu` | Ngọc | Lý do: chunk VBHN 113 chỉ chứa một số khoản (vd "Điều 18 (khoản 1; 3; 4)"); nhãn "toàn văn Điều 18" sai. Luật 108: chunk là trọn Điều, không thêm phần khoản |
+| 4 | **Phiên mở rộng chiều 14/12** theo `PHIEN_MO_RONG_14_12.md`: chỉ 113 Đ5 k1; bỏ Đ11 k1 (lý do ở `research/dong-bang/KHA_THI_MO_RONG_THU_VIEN.md`) | Chủ repo tạo, HA duyệt, trợ lý chụp | Dự kiến gd3 đã commit trước phiên (`4a19e0b`): sau khi A trả lời "Năm dương lịch" ra 9 AD · 20 CBS · 2 KAD |
+| 5 | **Tài khoản dự phòng tạo SAU phiên mở rộng** | Chủ repo | Hồ sơ tạo trước phiên sẽ lệch ở Đ5 k1 cho tới khi được cập nhật |
+| 6 | **Đóng băng** (`--ghi-van-tay` + git tag) chỉ sau khi đủ ba việc: phiên mở rộng xong, đã chụp gd3, PR #7 đã merge. Dự kiến tối 14/12 | Trợ lý, chủ repo | – |
+
 ## 0a. Trạng thái 10/12
 
 | Việc | Commit | Ghi chú |
