@@ -356,3 +356,21 @@ Trường loại hình chi tiết trong từ điển (`loai_hinh_doanh_nghiep`, 
   Khả thi trước 23/12: `research/dong-bang/KHA_THI_MO_RONG_THU_VIEN.md` — đạt tiêu chí chỉ 113 Đ5 k1 (`ky_tinh_thue_tndn`), trung bình 113 Đ11 k1 (`phuong_phap_tinh_thue_tndn`).
 - **Cập nhật** bảng này nếu thư viện được mở rộng trước khi đóng băng. **Chờ phiên 14/12** (`docs/mis/PHIEN_MO_RONG_14_12.md`, chỉ 113 Đ5 k1): nếu xong và gd3 khớp, sửa
   thành "hệ dùng **2/9** trường từ điển (doanh thu, kỳ tính thuế) và một trường thô ngoài từ điển". Chưa sửa trước khi có số đo.
+
+## 12. Gửi email cho phòng ban: thiết kế đã đánh giá, hoãn (14/12) — xếp report **6.3** (lộ trình) + **7.4** (hướng phát triển)
+
+**Không phải phát hiện**, không có số đo. Là một tính năng đã đánh giá khả thi nhưng **chủ repo chốt 14/12: không làm trước đóng băng**. Nguồn duy nhất:
+`docs/mis/KHA_THI_EMAIL_PHONG_BAN.md` (trợ lý, 14/12, chỉ đánh giá, chưa có dòng code nào).
+
+- **Thiết kế (§2 file trên):** gửi tới email phòng ban trong hồ sơ của chính khách hàng (`departments.email_head`), chỉ khi người dùng bấm, giới hạn N thư / ngày / khách
+  (DB đếm mọi lần thử), nhật ký từng lần gửi (bảng mới `email_gui`, RLS), thân thư chỉ chép nội dung đã được người đầu mối duyệt + dòng cố định "Đây không phải tư vấn pháp lý",
+  người gửi "Veritax". Trình duyệt chỉ gửi mã phòng; RPC `security definer` kiểm phòng thuộc khách, nghĩa vụ `da_duyet`, rồi mới đọc địa chỉ.
+- **Ước lượng:** ~7–8 giờ người (§4). Nhà cung cấp: Gmail nhóm + mật khẩu ứng dụng (thêm `nodemailer`) hoặc Brevo free (có dòng "Sent with Brevo", dễ vào spam); Resend loại (cần tên miền).
+- **Lý do hoãn (viết được):**
+  - **Q22 còn mở** (§10): khách hàng sửa được kết luận của chính mình qua API, nên thư mang thương hiệu Veritax có thể chở kết luận đã bị sửa; chỉ gửi mục `da_duyet` thu hẹp nhưng không đóng lỗ này.
+  - **Địa chỉ nhận do khách tự nhập, không được xác minh**: giới hạn N chỉ chặn số lượng.
+  - **Chữ do LLM soạn đi ra ngoài màn hình có ngữ cảnh** (dù đã được người duyệt); dữ liệu cá nhân (địa chỉ email) nằm ở nhật ký và ở nhà cung cấp gửi thư.
+  - Thêm một khóa bí mật và một dịch vụ ngoài ngay trước demo; thư mới dễ vào spam; bấm hai lần gửi hai thư.
+  - **Lịch:** làm trước đóng băng nghĩa là đổi schema MIS và triển khai code ngay trước phiên mở rộng + đóng băng, trong khi demo dời sớm lên 25/12.
+- **6.3 (lộ trình):** đặt sau khi đóng Q22 (S9 ghi bằng quyền máy chủ, khách không sửa được kết luận) và có xác minh địa chỉ nhận (gửi mã).
+- **Không viết:** "hệ thống gửi thông báo qua email" hay bất kỳ câu nào ngụ ý tính năng đã có / đã thử.
