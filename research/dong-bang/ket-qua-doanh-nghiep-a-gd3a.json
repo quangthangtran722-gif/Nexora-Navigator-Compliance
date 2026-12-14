@@ -1,0 +1,2348 @@
+{
+ "ho_so": "Doanh nghiệp A",
+ "nhan": "doanh-nghiep-a-gd3a",
+ "chup_luc": "2026-12-14T14:18:55.251Z",
+ "customer": {
+  "id": "334b5614-ed07-4aa4-84b9-804e2b26ef57",
+  "created_at": "2026-12-13T15:26:51.603899+00:00",
+  "updated_at": "2026-12-13T15:28:15.807112+00:00",
+  "domains": [
+   "thue",
+   "ke_toan"
+  ],
+  "thuoc_tinh": {
+   "loai_hinh_kinh_doanh": "doanh_nghiep",
+   "khoang_doanh_thu_ky_truoc": "tren_3_den_50_ty"
+  },
+  "thuoc_tinh_trong": {}
+ },
+ "phong_ban": [
+  "ban_giam_doc",
+  "ke_toan"
+ ],
+ "luot_chay": [
+  {
+   "id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "pipeline_name": "filter_domain",
+   "trang_thai": "hoan_tat",
+   "created_at": "2026-12-13T15:26:53.18665+00:00",
+   "model": null,
+   "parent_run_id": null,
+   "so_muc": 31,
+   "ngay_danh_gia": "2026-12-13"
+  },
+  {
+   "id": "be5a1748-2b2e-44a5-8ba0-322750fb649b",
+   "pipeline_name": "generate_diagnostic",
+   "trang_thai": "hoan_tat",
+   "created_at": "2026-12-13T15:27:15.090147+00:00",
+   "model": "openai/gpt-oss-120b",
+   "parent_run_id": null,
+   "so_muc": null,
+   "ngay_danh_gia": null
+  },
+  {
+   "id": "1bb5919f-0ac7-4e2e-8ab0-20ead06aca46",
+   "pipeline_name": "generate_diagnostic",
+   "trang_thai": "hoan_tat",
+   "created_at": "2026-12-13T15:27:22.285133+00:00",
+   "model": "openai/gpt-oss-120b",
+   "parent_run_id": null,
+   "so_muc": null,
+   "ngay_danh_gia": null
+  },
+  {
+   "id": "8f0dce73-7882-4ed1-a18d-b7833ca756ab",
+   "pipeline_name": "generate_diagnostic",
+   "trang_thai": "hoan_tat",
+   "created_at": "2026-12-13T15:27:28.602191+00:00",
+   "model": "openai/gpt-oss-120b",
+   "parent_run_id": null,
+   "so_muc": null,
+   "ngay_danh_gia": null
+  },
+  {
+   "id": "e5b6c5b2-9bf6-421e-86c7-9a88b21861a5",
+   "pipeline_name": "filter_domain",
+   "trang_thai": "hoan_tat",
+   "created_at": "2026-12-13T15:28:18.032129+00:00",
+   "model": null,
+   "parent_run_id": null,
+   "so_muc": 2,
+   "ngay_danh_gia": "2026-12-13"
+  }
+ ],
+ "ket_luan": {
+  "3b44c7ed-430d-44a2-91a8-514e04522212": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [],
+   "ngoai_le": []
+  },
+  "8b1ac774-f500-4677-bfa1-61fb02c4b311": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "2d5976cd-c368-4e1d-9a39-07eb72f32aff",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "29350e85-fd62-4fdb-9506-eca512402028": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [],
+   "ngoai_le": []
+  },
+  "5d2e4dc8-40aa-40ad-aa1f-cd171563c52d": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [],
+   "ngoai_le": []
+  },
+  "55b0e904-9925-407e-96d2-cb40745a3cd3": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "2d5976cd-c368-4e1d-9a39-07eb72f32aff",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "df775a14-b1c6-4424-93e0-3968f3241c77": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [],
+   "ngoai_le": []
+  },
+  "232fb499-2927-478f-86d5-8054185fa184": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "36d09f4b-56c4-4f2f-afa8-01be4268483a",
+     "ket_qua": null,
+     "ly_do": "can_chuyen_mon"
+    },
+    {
+     "entity_id": "52417810-98a2-4055-baa0-f54fc826f922",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "0c867d31-c0d5-40e3-86fd-0092b03b47c9": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [],
+   "ngoai_le": []
+  },
+  "61fd709f-1bff-474d-a13b-8a9d1aea8f69": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "65424a88-ea5d-404f-a08f-b83079054d97",
+     "ket_qua": null,
+     "ly_do": "can_chuyen_mon"
+    },
+    {
+     "entity_id": "60c51337-2105-4234-8eea-520a991ea72b",
+     "ket_qua": null,
+     "ly_do": "can_chuyen_mon"
+    }
+   ],
+   "ngoai_le": []
+  },
+  "e194aae5-3b5b-4341-be68-36e63911e1f1": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "ae2dd348-de3f-4289-8363-04a5d40baa3a",
+     "ket_qua": null,
+     "ly_do": "can_chuyen_mon"
+    }
+   ],
+   "ngoai_le": []
+  },
+  "86c76a72-ffd2-44c6-b51a-c31ae4d25ff7": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "16c517f2-5004-496c-95ab-b7c4b3410351",
+     "ket_qua": null,
+     "ly_do": "can_chuyen_mon"
+    }
+   ],
+   "ngoai_le": []
+  },
+  "60ff1802-3397-47e8-aac5-7dd896cdd025": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "511a8e1a-07a6-4c74-a8f8-b231aa8bdd55": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "83e3cbce-a44e-4a7e-98df-107afd8dd5ed": {
+   "run_id": "e5b6c5b2-9bf6-421e-86c7-9a88b21861a5",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "khong_ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "ly_do_khong_ap_dung": "dieu_kien_khong_thoa",
+   "dieu_kien": [
+    {
+     "entity_id": "7305423f-0306-49a0-963e-c24599fcabd6",
+     "ket_qua": false,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": [
+    {
+     "entity_id": "31db6037-7022-479a-abf2-e1fe38991c6f",
+     "loai": "bac_bo",
+     "ket_qua": "chua_xet",
+     "ly_do": []
+    }
+   ]
+  },
+  "b488cfb2-2a7d-4cd5-8c00-ccca57df9a39": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "c2d950ca-2b50-4a0a-936a-fe9158e971f7": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "0e40a01d-e34f-402e-9304-d4e96f625216": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "dee721ac-4e2e-4958-82c7-4b51f768bbf9": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [],
+   "ngoai_le": []
+  },
+  "4a230816-b27c-423a-8047-d7cad9b211b8": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "cd09ee98-a7eb-4728-9803-18fc3dc0bb38": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "91aedf5d-3bdb-4aac-bec5-b4faea0266e8",
+     "ket_qua": null,
+     "ly_do": "thu_vien_chua_du"
+    },
+    {
+     "entity_id": "d3b72f6c-73ca-42e5-b0c6-e8116618a6bd",
+     "ket_qua": null,
+     "ly_do": "thu_vien_chua_du"
+    },
+    {
+     "entity_id": "b42ab236-1837-4869-9695-49edb96ed599",
+     "ket_qua": null,
+     "ly_do": "thu_vien_chua_du"
+    }
+   ],
+   "ngoai_le": []
+  },
+  "38a099b6-92fa-4427-917a-3bc686aa1d75": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "2d5976cd-c368-4e1d-9a39-07eb72f32aff",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "a6abc88c-e925-4ab3-8359-7bc53930b932": {
+   "run_id": "e5b6c5b2-9bf6-421e-86c7-9a88b21861a5",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "d006189a-2583-4086-abd8-510b2751a9c0",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": [
+    {
+     "entity_id": "31db6037-7022-479a-abf2-e1fe38991c6f",
+     "loai": "bac_bo",
+     "ket_qua": "chua_xac_dinh",
+     "ly_do": [
+      "thu_vien_chua_du"
+     ]
+    }
+   ]
+  },
+  "3c0b6e5a-c770-4d13-81ac-fa3a4271c7c8": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "cf92c53c-db1a-4787-91f1-55567495272d",
+     "ket_qua": null,
+     "ly_do": "can_chuyen_mon"
+    }
+   ],
+   "ngoai_le": []
+  },
+  "a45f5de0-a2b9-456f-94e2-c7f7291cf976": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [],
+   "ngoai_le": []
+  },
+  "ef3c781a-1adf-4d3b-817e-3b91ffa219d6": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "23cc7f92-4657-40f6-a2ae-1344d9d87bc7",
+     "ket_qua": null,
+     "ly_do": "thu_vien_chua_du"
+    },
+    {
+     "entity_id": "d5de5855-8138-4f8a-a8df-722909753a75",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "31db6037-7022-479a-abf2-e1fe38991c6f": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [],
+   "ngoai_le": []
+  },
+  "3122e008-741d-43df-ad2f-cd4d460932bf": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "905d179b-1822-41bb-baeb-b2417c842c2c",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "a800b111-d7ca-4065-9131-f2533a223114": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "a20cd1d3-5861-49f9-ae28-7977527e2a06",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "47f76e01-6571-4c72-8a21-b08a5a20a621": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "a20cd1d3-5861-49f9-ae28-7977527e2a06",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "24b48ed9-c716-4cd5-9aed-1743e29ff30e": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [
+    {
+     "entity_id": "5a9e56d3-8574-4c3d-a441-722aac5bbfdb",
+     "ket_qua": null,
+     "ly_do": "can_chuyen_mon"
+    },
+    {
+     "entity_id": "905d179b-1822-41bb-baeb-b2417c842c2c",
+     "ket_qua": true,
+     "ly_do": null
+    }
+   ],
+   "ngoai_le": []
+  },
+  "a37b2ca2-c8df-4a8b-bd33-4774606129c5": {
+   "run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "ngay_danh_gia": "2026-12-13",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "ly_do_khong_ap_dung": null,
+   "dieu_kien": [],
+   "ngoai_le": []
+  }
+ },
+ "diagnostics": [
+  {
+   "entity_id": "0c867d31-c0d5-40e3-86fd-0092b03b47c9",
+   "phong_ban": "ban_giam_doc",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": true
+  },
+  {
+   "entity_id": "0e40a01d-e34f-402e-9304-d4e96f625216",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "232fb499-2927-478f-86d5-8054185fa184",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "24b48ed9-c716-4cd5-9aed-1743e29ff30e",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "29350e85-fd62-4fdb-9506-eca512402028",
+   "phong_ban": "ban_giam_doc",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": true
+  },
+  {
+   "entity_id": "3122e008-741d-43df-ad2f-cd4d460932bf",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "31db6037-7022-479a-abf2-e1fe38991c6f",
+   "phong_ban": "ban_giam_doc",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "38a099b6-92fa-4427-917a-3bc686aa1d75",
+   "phong_ban": "ban_giam_doc",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": true
+  },
+  {
+   "entity_id": "3b44c7ed-430d-44a2-91a8-514e04522212",
+   "phong_ban": "ban_giam_doc",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": true
+  },
+  {
+   "entity_id": "3c0b6e5a-c770-4d13-81ac-fa3a4271c7c8",
+   "phong_ban": null,
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "47f76e01-6571-4c72-8a21-b08a5a20a621",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "4a230816-b27c-423a-8047-d7cad9b211b8",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "511a8e1a-07a6-4c74-a8f8-b231aa8bdd55",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "55b0e904-9925-407e-96d2-cb40745a3cd3",
+   "phong_ban": "ban_giam_doc",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": true
+  },
+  {
+   "entity_id": "5d2e4dc8-40aa-40ad-aa1f-cd171563c52d",
+   "phong_ban": "ban_giam_doc",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": true
+  },
+  {
+   "entity_id": "60ff1802-3397-47e8-aac5-7dd896cdd025",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "61fd709f-1bff-474d-a13b-8a9d1aea8f69",
+   "phong_ban": null,
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "83e3cbce-a44e-4a7e-98df-107afd8dd5ed",
+   "phong_ban": null,
+   "trang_thai": "khong_ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "e5b6c5b2-9bf6-421e-86c7-9a88b21861a5",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "86c76a72-ffd2-44c6-b51a-c31ae4d25ff7",
+   "phong_ban": "ban_giam_doc",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "8b1ac774-f500-4677-bfa1-61fb02c4b311",
+   "phong_ban": "ban_giam_doc",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": true
+  },
+  {
+   "entity_id": "a37b2ca2-c8df-4a8b-bd33-4774606129c5",
+   "phong_ban": null,
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "a45f5de0-a2b9-456f-94e2-c7f7291cf976",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "a6abc88c-e925-4ab3-8359-7bc53930b932",
+   "phong_ban": null,
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "e5b6c5b2-9bf6-421e-86c7-9a88b21861a5",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "a800b111-d7ca-4065-9131-f2533a223114",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "b488cfb2-2a7d-4cd5-8c00-ccca57df9a39",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "c2d950ca-2b50-4a0a-936a-fe9158e971f7",
+   "phong_ban": "ke_toan",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": true
+  },
+  {
+   "entity_id": "cd09ee98-a7eb-4728-9803-18fc3dc0bb38",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "dee721ac-4e2e-4958-82c7-4b51f768bbf9",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "df775a14-b1c6-4424-93e0-3968f3241c77",
+   "phong_ban": "ban_giam_doc",
+   "trang_thai": "ap_dung",
+   "ly_do": [],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": true
+  },
+  {
+   "entity_id": "e194aae5-3b5b-4341-be68-36e63911e1f1",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  },
+  {
+   "entity_id": "ef3c781a-1adf-4d3b-817e-3b91ffa219d6",
+   "phong_ban": "ke_toan",
+   "trang_thai": "chua_du_thong_tin",
+   "ly_do": [
+    "thu_vien_chua_du"
+   ],
+   "thieu": [],
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "co_noi_dung": false
+  }
+ ],
+ "nhat_ky_luot_filter": [
+  {
+   "id": "44b7617a-6284-4c51-ae23-d38324f63aaf",
+   "trang_thai": "hoan_tat",
+   "created_at": "2026-12-13T15:26:53.18665+00:00",
+   "completed_at": "2026-12-13T15:27:10.22+00:00",
+   "model": null,
+   "input": {
+    "hom_nay": "2026-12-13",
+    "entity_id": null,
+    "kich_hoat": "onboard",
+    "entity_ids": null,
+    "thuoc_tinh": {
+     "nganh": null,
+     "quy_mo": null,
+     "loai_hinh_kinh_doanh": "doanh_nghiep"
+    },
+    "customer_id": "334b5614-ed07-4aa4-84b9-804e2b26ef57",
+    "ngay_danh_gia": "2026-12-13",
+    "nguoi_kich_hoat": "75fdca9c-5129-4730-b779-16ab9f2a9bc6",
+    "customer_domains": [
+     "thue",
+     "ke_toan"
+    ]
+   },
+   "output": {
+    "ket_qua": [
+     {
+      "ly_do": [],
+      "ghi_chu": "Không có phòng ban khớp primary_departments → giao Ban Giám đốc",
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [],
+      "entity_id": "3b44c7ed-430d-44a2-91a8-514e04522212",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 8, khoản 1",
+      "ten_entity": "Chiếm đoạt hoặc sử dụng trái phép tiền thuế",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "45d7e959-d121-48a4-af36-0ed2e583d642"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "ap_dung",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [],
+      "ghi_chu": "Không có phòng ban khớp primary_departments → giao Ban Giám đốc",
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "2d5976cd-c368-4e1d-9a39-07eb72f32aff",
+        "rong_nghia": true,
+        "ten_entity": "người nộp thuế",
+        "ma_dieu_kien": "C2",
+        "gia_tri_ho_so": "doanh_nghiep",
+        "dieu_kien_may_doc": {
+         "gia_tri": [
+          "doanh_nghiep",
+          "ho_kinh_doanh",
+          "ca_nhan_kinh_doanh"
+         ],
+         "toan_tu": "in",
+         "thuoc_tinh": "loai_hinh_kinh_doanh"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "8b1ac774-f500-4677-bfa1-61fb02c4b311",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 8, khoản 2",
+      "ten_entity": "Cố tình không kê khai hoặc kê khai không đầy đủ",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "a385a5cc-7bb9-4fb9-bba2-5f5b5e64381b"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "ap_dung",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [],
+      "ghi_chu": "Không có phòng ban khớp primary_departments → giao Ban Giám đốc",
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [],
+      "entity_id": "29350e85-fd62-4fdb-9506-eca512402028",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 8, khoản 2",
+      "ten_entity": "Cản trở công chức quản lý thuế thi hành công vụ",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "59bc2572-3811-4cec-ab36-84c026ed628e"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "ap_dung",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [],
+      "ghi_chu": "Không có phòng ban khớp primary_departments → giao Ban Giám đốc",
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [],
+      "entity_id": "5d2e4dc8-40aa-40ad-aa1f-cd171563c52d",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 8, khoản 2",
+      "ten_entity": "Chống đối, trì hoãn, không cung cấp thông tin",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "ca6d1ae7-a7b4-4218-8dbb-d09d3bcc4ece"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "ap_dung",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [],
+      "ghi_chu": "Không có phòng ban khớp primary_departments → giao Ban Giám đốc",
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "2d5976cd-c368-4e1d-9a39-07eb72f32aff",
+        "rong_nghia": true,
+        "ten_entity": "người nộp thuế",
+        "ma_dieu_kien": "C2",
+        "gia_tri_ho_so": "doanh_nghiep",
+        "dieu_kien_may_doc": {
+         "gia_tri": [
+          "doanh_nghiep",
+          "ho_kinh_doanh",
+          "ca_nhan_kinh_doanh"
+         ],
+         "toan_tu": "in",
+         "thuoc_tinh": "loai_hinh_kinh_doanh"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "55b0e904-9925-407e-96d2-cb40745a3cd3",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 8, khoản 3",
+      "ten_entity": "Sử dụng mã số thuế của người khác trái quy định",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "4c4f2565-81e4-4d1d-9104-20741e3da0c8"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "ap_dung",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [],
+      "ghi_chu": "Không có phòng ban khớp primary_departments → giao Ban Giám đốc",
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [],
+      "entity_id": "df775a14-b1c6-4424-93e0-3968f3241c77",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 8, khoản 5",
+      "ten_entity": "Phát tán thông tin sai lệch",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "ee0b8a52-6552-4e72-8443-2a7030acd8a8"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "ap_dung",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "can_chuyen_mon"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "khong_hinh_thuc_hoa",
+        "ly_do": "can_chuyen_mon",
+        "ket_qua": null,
+        "entity_id": "36d09f4b-56c4-4f2f-afa8-01be4268483a",
+        "ten_entity": "Điều kiện nộp dần: đề nghị của người nộp thuế và bảo lãnh của tổ chức tín dụng",
+        "ma_dieu_kien": "C6",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       },
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "52417810-98a2-4055-baa0-f54fc826f922",
+        "rong_nghia": true,
+        "ten_entity": "Người nộp thuế",
+        "ma_dieu_kien": "C2",
+        "gia_tri_ho_so": "doanh_nghiep",
+        "dieu_kien_may_doc": {
+         "gia_tri": [
+          "doanh_nghiep",
+          "ho_kinh_doanh",
+          "ca_nhan_kinh_doanh"
+         ],
+         "toan_tu": "in",
+         "thuoc_tinh": "loai_hinh_kinh_doanh"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "232fb499-2927-478f-86d5-8054185fa184",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 48, khoản 6",
+      "ten_entity": "Nộp dần tiền thuế nợ",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "7730fb5c-9298-428a-a550-82e41b20e12c"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [],
+      "ghi_chu": "Không có phòng ban khớp primary_departments → giao Ban Giám đốc",
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [],
+      "entity_id": "0c867d31-c0d5-40e3-86fd-0092b03b47c9",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 8, khoản 5",
+      "ten_entity": "Truy cập trái phép và phá hủy hệ thống thông tin",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "a8bcd1a1-736f-4b4d-9a63-1b73b684e5ce"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "ap_dung",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "can_chuyen_mon"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "khong_hinh_thuc_hoa",
+        "ly_do": "can_chuyen_mon",
+        "ket_qua": null,
+        "entity_id": "65424a88-ea5d-404f-a08f-b83079054d97",
+        "ten_entity": "Điều kiện trừ trường hợp quy định tại các khoản 2, 3 và 4",
+        "ma_dieu_kien": "C6",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       },
+       {
+        "nhom": "khong_hinh_thuc_hoa",
+        "ly_do": "can_chuyen_mon",
+        "ket_qua": null,
+        "entity_id": "60c51337-2105-4234-8eea-520a991ea72b",
+        "ten_entity": "Điều kiện ưu đãi thuế suất quy định tại Điều 13",
+        "ma_dieu_kien": "C6",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "61fd709f-1bff-474d-a13b-8a9d1aea8f69",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 1",
+      "ten_entity": "Mức thuế suất 20% thu nhập doanh nghiệp",
+      "loai_entity": "muc_thue",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "831e11c7-1f2b-4e79-bc87-ac5fa789c6b6"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "can_chuyen_mon"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "khong_hinh_thuc_hoa",
+        "ly_do": "can_chuyen_mon",
+        "ket_qua": null,
+        "entity_id": "ae2dd348-de3f-4289-8363-04a5d40baa3a",
+        "ten_entity": "Tổ chức lập chứng từ điện tử",
+        "ma_dieu_kien": "C6",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "e194aae5-3b5b-4341-be68-36e63911e1f1",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 27, khoản 2, điểm b",
+      "ten_entity": "Phản ánh đầy đủ, trung thực giao dịch phát sinh",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "6d9dd196-2df4-4af1-827a-56250ee80b96"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "can_chuyen_mon"
+      ],
+      "ghi_chu": "Không có phòng ban khớp primary_departments → giao Ban Giám đốc",
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "khong_hinh_thuc_hoa",
+        "ly_do": "can_chuyen_mon",
+        "ket_qua": null,
+        "entity_id": "16c517f2-5004-496c-95ab-b7c4b3410351",
+        "ten_entity": "Tổ chức cung cấp dịch vụ",
+        "ma_dieu_kien": "C6",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "86c76a72-ffd2-44c6-b51a-c31ae4d25ff7",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 27, khoản 3",
+      "ten_entity": "Đáp ứng điều kiện kỹ thuật, bảo đảm an toàn, bảo mật dữ liệu",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "17cd3dfd-ba8d-47de-9849-24eecba3678c"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+        "rong_nghia": true,
+        "ten_entity": "Doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác, hộ kinh doanh, cá nhân kinh doanh",
+        "ma_dieu_kien": "C2",
+        "gia_tri_ho_so": "doanh_nghiep",
+        "dieu_kien_may_doc": {
+         "gia_tri": [
+          "doanh_nghiep",
+          "ho_kinh_doanh",
+          "ca_nhan_kinh_doanh"
+         ],
+         "toan_tu": "in",
+         "thuoc_tinh": "loai_hinh_kinh_doanh"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "60ff1802-3397-47e8-aac5-7dd896cdd025",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 1",
+      "ten_entity": "Thông báo khi tạm ngừng hoạt động, kinh doanh",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "d7b428d4-861c-4dd9-b7d7-f71d3d7a171d"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+        "rong_nghia": true,
+        "ten_entity": "Doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác, hộ kinh doanh, cá nhân kinh doanh",
+        "ma_dieu_kien": "C2",
+        "gia_tri_ho_so": "doanh_nghiep",
+        "dieu_kien_may_doc": {
+         "gia_tri": [
+          "doanh_nghiep",
+          "ho_kinh_doanh",
+          "ca_nhan_kinh_doanh"
+         ],
+         "toan_tu": "in",
+         "thuoc_tinh": "loai_hinh_kinh_doanh"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "511a8e1a-07a6-4c74-a8f8-b231aa8bdd55",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 1",
+      "ten_entity": "Khôi phục mã số thuế",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "48794445-8931-40b0-b5b4-51dedcf1e730"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "ho_so_thieu"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [
+       {
+        "loai": "bac_bo",
+        "ly_do": [],
+        "ket_qua": "chua_xet",
+        "entity_id": "31db6037-7022-479a-abf2-e1fe38991c6f",
+        "chi_mot_phan": false,
+        "thuoc_tinh_thieu": []
+       }
+      ],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": "ho_so_thieu",
+        "ket_qua": null,
+        "entity_id": "7305423f-0306-49a0-963e-c24599fcabd6",
+        "ten_entity": "Ngưỡng doanh thu không quá 03 tỷ đồng/năm",
+        "ma_dieu_kien": "C1",
+        "dieu_kien_may_doc": {
+         "gia_tri": "den_3_ty",
+         "toan_tu": "eq",
+         "thuoc_tinh": "khoang_doanh_thu_ky_truoc"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "83e3cbce-a44e-4a7e-98df-107afd8dd5ed",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 2",
+      "ten_entity": "Mức thuế suất 15% thu nhập doanh nghiệp",
+      "loai_entity": "muc_thue",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "15aa38a9-62dd-4103-a373-ed14f40b1c8d"
+      ],
+      "thuoc_tinh_thieu": [
+       "khoang_doanh_thu_ky_truoc"
+      ],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+        "rong_nghia": true,
+        "ten_entity": "Doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác, hộ kinh doanh, cá nhân kinh doanh",
+        "ma_dieu_kien": "C2",
+        "gia_tri_ho_so": "doanh_nghiep",
+        "dieu_kien_may_doc": {
+         "gia_tri": [
+          "doanh_nghiep",
+          "ho_kinh_doanh",
+          "ca_nhan_kinh_doanh"
+         ],
+         "toan_tu": "in",
+         "thuoc_tinh": "loai_hinh_kinh_doanh"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "b488cfb2-2a7d-4cd5-8c00-ccca57df9a39",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 1",
+      "ten_entity": "Thông báo thay đổi thông tin đăng ký thuế",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "a48abf78-348b-45e5-8519-9b3757286f86"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [],
+      "ghi_chu": null,
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+        "rong_nghia": true,
+        "ten_entity": "Doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác, hộ kinh doanh, cá nhân kinh doanh",
+        "ma_dieu_kien": "C2",
+        "gia_tri_ho_so": "doanh_nghiep",
+        "dieu_kien_may_doc": {
+         "gia_tri": [
+          "doanh_nghiep",
+          "ho_kinh_doanh",
+          "ca_nhan_kinh_doanh"
+         ],
+         "toan_tu": "in",
+         "thuoc_tinh": "loai_hinh_kinh_doanh"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "c2d950ca-2b50-4a0a-936a-fe9158e971f7",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 1",
+      "ten_entity": "Đăng ký thuế lần đầu",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "4c4f4877-2ca8-4771-a9b8-8a8a3a0c5fcc"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "ap_dung",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+        "rong_nghia": true,
+        "ten_entity": "Doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác, hộ kinh doanh, cá nhân kinh doanh",
+        "ma_dieu_kien": "C2",
+        "gia_tri_ho_so": "doanh_nghiep",
+        "dieu_kien_may_doc": {
+         "gia_tri": [
+          "doanh_nghiep",
+          "ho_kinh_doanh",
+          "ca_nhan_kinh_doanh"
+         ],
+         "toan_tu": "in",
+         "thuoc_tinh": "loai_hinh_kinh_doanh"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "0e40a01d-e34f-402e-9304-d4e96f625216",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 1",
+      "ten_entity": "Chấm dứt hiệu lực mã số thuế",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "12fd18a7-cfb3-486f-83ab-275f2ce149fb"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [],
+      "entity_id": "dee721ac-4e2e-4958-82c7-4b51f768bbf9",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 3",
+      "ten_entity": "Thực hiện đăng ký thuế trực tiếp với cơ quan thuế",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "45707ba7-3891-41b5-a7e1-1d36a5d5dc8a"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "a391d688-9a28-4e66-ad56-ecba60ca91ef",
+        "rong_nghia": true,
+        "ten_entity": "Doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã, tổ hợp tác, đơn vị phụ thuộc, tổ chức khác, hộ kinh doanh, cá nhân kinh doanh",
+        "ma_dieu_kien": "C2",
+        "gia_tri_ho_so": "doanh_nghiep",
+        "dieu_kien_may_doc": {
+         "gia_tri": [
+          "doanh_nghiep",
+          "ho_kinh_doanh",
+          "ca_nhan_kinh_doanh"
+         ],
+         "toan_tu": "in",
+         "thuoc_tinh": "loai_hinh_kinh_doanh"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "4a230816-b27c-423a-8047-d7cad9b211b8",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 2",
+      "ten_entity": "Thực hiện đăng ký thuế cùng với việc đăng ký doanh nghiệp, đăng ký hợp tác xã, đăng ký liên hiệp hợp tác xã, đăng ký tổ hợp tác, đăng ký hộ kinh doanh, đăng ký hoạt động, kinh doanh theo cơ chế một cửa liên thông",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "68c8b6f0-58d7-47e0-bccd-59bf87e608b5"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "chua_xac_nhan",
+        "ly_do": "thu_vien_chua_du",
+        "ket_qua": null,
+        "entity_id": "91aedf5d-3bdb-4aac-bec5-b4faea0266e8",
+        "ten_entity": "Phần chi phí được phép thu hồi vượt quá tỷ lệ quy định tại hợp đồng dầu khí được duyệt; trường hợp hợp đồng dầu khí không quy định về tỷ lệ thu hồi chi phí thì phần chi phí vượt trên mức do Chính phủ quy định không được tính vào chi phí được trừ",
+        "ma_dieu_kien": null,
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       },
+       {
+        "nhom": "chua_xac_nhan",
+        "ly_do": "thu_vien_chua_du",
+        "ket_qua": null,
+        "entity_id": "d3b72f6c-73ca-42e5-b0c6-e8116618a6bd",
+        "ten_entity": "Phần chi trả lãi tiền vay tương ứng với phần vốn điều lệ còn thiếu; lãi tiền vay trong quá trình đầu tư đã được ghi nhận vào giá trị đầu tư; lãi vay để triển khai thực hiện các hợp đồng tìm kiếm, thăm dò và khai thác dầu khí; phần chi trả lãi tiền vay vốn sản xuất, kinh doanh của đối tượng không phải là tổ chức tín dụng vượt mức theo quy định của Bộ luật Dân sự",
+        "ma_dieu_kien": null,
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       },
+       {
+        "nhom": "chua_xac_nhan",
+        "ly_do": "thu_vien_chua_du",
+        "ket_qua": null,
+        "entity_id": "b42ab236-1837-4869-9695-49edb96ed599",
+        "ten_entity": "Tiền lương, tiền công của chủ doanh nghiệp tư nhân, chủ công ty trách nhiệm hữu hạn một thành viên do cá nhân làm chủ; thù lao trả cho sáng lập viên doanh nghiệp không trực tiếp tham gia điều hành sản xuất, kinh doanh; tiền lương, tiền công, các khoản hạch toán chi khác để chi trả cho người lao động nhưng thực tế không chi trả hoặc không có hóa đơn, chứng từ theo quy định của pháp luật",
+        "ma_dieu_kien": null,
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "cd09ee98-a7eb-4728-9803-18fc3dc0bb38",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 9, khoản 2",
+      "ten_entity": "Không được trừ các khoản chi",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "6f97929b-ef14-495f-be21-eb3bf2b6fada"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [],
+      "ghi_chu": "Không có phòng ban khớp primary_departments → giao Ban Giám đốc",
+      "so_hieu": "108/2025/QH15",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "2d5976cd-c368-4e1d-9a39-07eb72f32aff",
+        "rong_nghia": true,
+        "ten_entity": "người nộp thuế",
+        "ma_dieu_kien": "C2",
+        "gia_tri_ho_so": "doanh_nghiep",
+        "dieu_kien_may_doc": {
+         "gia_tri": [
+          "doanh_nghiep",
+          "ho_kinh_doanh",
+          "ca_nhan_kinh_doanh"
+         ],
+         "toan_tu": "in",
+         "thuoc_tinh": "loai_hinh_kinh_doanh"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "38a099b6-92fa-4427-917a-3bc686aa1d75",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 8, khoản 4",
+      "ten_entity": "Bán hàng không lập hóa đơn và sử dụng hóa đơn giả",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Quản lý thuế",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2026-07-01",
+      "diagnostic_ids": [
+       "c4917597-4213-4a5b-b0ba-321a09708f7d"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "ap_dung",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "ho_so_thieu"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [
+       {
+        "loai": "bac_bo",
+        "ly_do": [],
+        "ket_qua": "chua_xet",
+        "entity_id": "31db6037-7022-479a-abf2-e1fe38991c6f",
+        "chi_mot_phan": false,
+        "thuoc_tinh_thieu": []
+       }
+      ],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": "ho_so_thieu",
+        "ket_qua": null,
+        "entity_id": "d006189a-2583-4086-abd8-510b2751a9c0",
+        "ten_entity": "Ngưỡng doanh thu từ trên 03 tỷ đồng đến không quá 50 tỷ đồng/năm",
+        "ma_dieu_kien": "C1",
+        "dieu_kien_may_doc": {
+         "gia_tri": "tren_3_den_50_ty",
+         "toan_tu": "eq",
+         "thuoc_tinh": "khoang_doanh_thu_ky_truoc"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "a6abc88c-e925-4ab3-8359-7bc53930b932",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 3",
+      "ten_entity": "Mức thuế suất 17% thu nhập doanh nghiệp",
+      "loai_entity": "muc_thue",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "e8670b50-d96c-422a-8c03-dbec5078a829"
+      ],
+      "thuoc_tinh_thieu": [
+       "khoang_doanh_thu_ky_truoc"
+      ],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "can_chuyen_mon"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "khong_hinh_thuc_hoa",
+        "ly_do": "can_chuyen_mon",
+        "ket_qua": null,
+        "entity_id": "cf92c53c-db1a-4787-91f1-55567495272d",
+        "ten_entity": "Ngưỡng diện tích mỏ từ 70% trở lên",
+        "ma_dieu_kien": "C6",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "3c0b6e5a-c770-4d13-81ac-fa3a4271c7c8",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 4, điểm b",
+      "ten_entity": "Mức thuế suất 40% thu nhập doanh nghiệp",
+      "loai_entity": "muc_thue",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "dc4577a3-2a35-4f30-b2b9-b44fddbeeff8"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [],
+      "entity_id": "a45f5de0-a2b9-456f-94e2-c7f7291cf976",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 11, khoản 1",
+      "ten_entity": "Tính số thuế thu nhập doanh nghiệp",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "30b7960b-1cd7-4677-89d8-76b6657c4a6a"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "chua_xac_nhan",
+        "ly_do": "thu_vien_chua_du",
+        "ket_qua": null,
+        "entity_id": "23cc7f92-4657-40f6-a2ae-1344d9d87bc7",
+        "ten_entity": "Lỗ từ hoạt động chuyển nhượng dự án thăm dò, khai thác khoáng sản",
+        "ma_dieu_kien": null,
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       },
+       {
+        "nhom": "chung",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "d5de5855-8138-4f8a-a8df-722909753a75",
+        "ten_entity": "Doanh nghiệp",
+        "ma_dieu_kien": "C0",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "ef3c781a-1adf-4d3b-817e-3b91ffa219d6",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 16, khoản 2",
+      "ten_entity": "Chuyển lỗ sang năm sau",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "3fb6879f-92fc-4db8-87e8-653010c7a083"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": "Không có phòng ban khớp primary_departments → giao Ban Giám đốc",
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [],
+      "entity_id": "31db6037-7022-479a-abf2-e1fe38991c6f",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 18, khoản 4",
+      "ten_entity": "Không áp dụng ưu đãi thuế cho doanh nghiệp là công ty con hoặc công ty có quan hệ liên kết không đáp ứng điều kiện thuế suất",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "f926a61e-b6ed-4481-b5e3-079a3365fd19"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "chung",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "905d179b-1822-41bb-baeb-b2417c842c2c",
+        "ten_entity": "Doanh nghiệp",
+        "ma_dieu_kien": "C0",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "3122e008-741d-43df-ad2f-cd4d460932bf",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 7, khoản 4",
+      "ten_entity": "Xác định thu nhập chịu thuế từ hoạt động chuyển nhượng dự án đầu tư khoáng sản",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "e48d02b1-c5af-4375-88f2-035fd4d0a386"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "chung",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "a20cd1d3-5861-49f9-ae28-7977527e2a06",
+        "ten_entity": "Doanh nghiệp",
+        "ma_dieu_kien": "C0",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "a800b111-d7ca-4065-9131-f2533a223114",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 5, khoản 1",
+      "ten_entity": "Xác định kỳ tính thuế theo năm dương lịch hoặc năm tài chính",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "b4adf011-6bf3-4d65-9493-c16df640b2d5"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "chung",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "a20cd1d3-5861-49f9-ae28-7977527e2a06",
+        "ten_entity": "Doanh nghiệp",
+        "ma_dieu_kien": "C0",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "47f76e01-6571-4c72-8a21-b08a5a20a621",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 5, khoản 1",
+      "ten_entity": "Thông báo với cơ quan thuế quản lý trực tiếp trước khi thực hiện",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "af650384-4b70-4ca6-b7f8-168db1c21e36"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "can_chuyen_mon"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "khong_hinh_thuc_hoa",
+        "ly_do": "can_chuyen_mon",
+        "ket_qua": null,
+        "entity_id": "5a9e56d3-8574-4c3d-a441-722aac5bbfdb",
+        "ten_entity": "Điều kiện có hoạt động sản xuất, kinh doanh bị lỗ",
+        "ma_dieu_kien": "C6",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       },
+       {
+        "nhom": "chung",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "905d179b-1822-41bb-baeb-b2417c842c2c",
+        "ten_entity": "Doanh nghiệp",
+        "ma_dieu_kien": "C0",
+        "dieu_kien_may_doc": null,
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "24b48ed9-c716-4cd5-9aed-1743e29ff30e",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 7, khoản 3",
+      "ten_entity": "Bù trừ lỗ vào thu nhập chịu thuế của các hoạt động sản xuất, kinh doanh",
+      "loai_entity": "hanh_vi",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "79face50-416c-4050-b484-315932fa360f"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [],
+      "thoi_han": [],
+      "dieu_kien": [],
+      "entity_id": "a37b2ca2-c8df-4a8b-bd33-4774606129c5",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 4, điểm b",
+      "ten_entity": "Mức thuế suất 50% thu nhập doanh nghiệp",
+      "loai_entity": "muc_thue",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "38d58f7a-1b7a-481c-aa26-a36209cb8718"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     }
+    ],
+    "diagnostic_mo_coi": []
+   }
+  },
+  {
+   "id": "e5b6c5b2-9bf6-421e-86c7-9a88b21861a5",
+   "trang_thai": "hoan_tat",
+   "created_at": "2026-12-13T15:28:18.032129+00:00",
+   "completed_at": "2026-12-13T15:28:21.613+00:00",
+   "model": null,
+   "input": {
+    "hom_nay": "2026-12-13",
+    "entity_id": null,
+    "kich_hoat": "filter",
+    "entity_ids": [
+     "83e3cbce-a44e-4a7e-98df-107afd8dd5ed",
+     "a6abc88c-e925-4ab3-8359-7bc53930b932"
+    ],
+    "thuoc_tinh": {
+     "nganh": null,
+     "quy_mo": null,
+     "loai_hinh_kinh_doanh": "doanh_nghiep",
+     "khoang_doanh_thu_ky_truoc": "tren_3_den_50_ty"
+    },
+    "customer_id": "334b5614-ed07-4aa4-84b9-804e2b26ef57",
+    "ngay_danh_gia": "2026-12-13",
+    "customer_domains": [
+     "thue",
+     "ke_toan"
+    ]
+   },
+   "output": {
+    "ket_qua": [
+     {
+      "ly_do": [],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [
+       {
+        "loai": "bac_bo",
+        "ly_do": [],
+        "ket_qua": "chua_xet",
+        "entity_id": "31db6037-7022-479a-abf2-e1fe38991c6f",
+        "chi_mot_phan": false,
+        "thuoc_tinh_thieu": []
+       }
+      ],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": false,
+        "entity_id": "7305423f-0306-49a0-963e-c24599fcabd6",
+        "ten_entity": "Ngưỡng doanh thu không quá 03 tỷ đồng/năm",
+        "ma_dieu_kien": "C1",
+        "gia_tri_ho_so": "tren_3_den_50_ty",
+        "dieu_kien_may_doc": {
+         "gia_tri": "den_3_ty",
+         "toan_tu": "eq",
+         "thuoc_tinh": "khoang_doanh_thu_ky_truoc"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "83e3cbce-a44e-4a7e-98df-107afd8dd5ed",
+      "phu_thuoc": [],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 2",
+      "ten_entity": "Mức thuế suất 15% thu nhập doanh nghiệp",
+      "loai_entity": "muc_thue",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "15aa38a9-62dd-4103-a373-ed14f40b1c8d"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "khong_ap_dung",
+      "ly_do_khong_ap_dung": "dieu_kien_khong_thoa"
+     },
+     {
+      "ly_do": [
+       "thu_vien_chua_du"
+      ],
+      "ghi_chu": null,
+      "so_hieu": "113/VBHN-VPQH",
+      "ngoai_le": [
+       {
+        "loai": "bac_bo",
+        "ly_do": [
+         "thu_vien_chua_du"
+        ],
+        "ket_qua": "chua_xac_dinh",
+        "entity_id": "31db6037-7022-479a-abf2-e1fe38991c6f",
+        "chi_mot_phan": false,
+        "thuoc_tinh_thieu": []
+       }
+      ],
+      "thoi_han": [],
+      "dieu_kien": [
+       {
+        "nhom": "may_doc",
+        "ly_do": null,
+        "ket_qua": true,
+        "entity_id": "d006189a-2583-4086-abd8-510b2751a9c0",
+        "ten_entity": "Ngưỡng doanh thu từ trên 03 tỷ đồng đến không quá 50 tỷ đồng/năm",
+        "ma_dieu_kien": "C1",
+        "gia_tri_ho_so": "tren_3_den_50_ty",
+        "dieu_kien_may_doc": {
+         "gia_tri": "tren_3_den_50_ty",
+         "toan_tu": "eq",
+         "thuoc_tinh": "khoang_doanh_thu_ky_truoc"
+        },
+        "van_ban_dan_chieu": null
+       }
+      ],
+      "entity_id": "a6abc88c-e925-4ab3-8359-7bc53930b932",
+      "phu_thuoc": [
+       "31db6037-7022-479a-abf2-e1fe38991c6f"
+      ],
+      "thay_bang": null,
+      "dieu_khoan": "Điều 10, khoản 3",
+      "ten_entity": "Mức thuế suất 17% thu nhập doanh nghiệp",
+      "loai_entity": "muc_thue",
+      "ten_van_ban": "Luật Thuế thu nhập doanh nghiệp (hợp nhất)",
+      "ngay_danh_gia": "2026-12-13",
+      "ngay_hieu_luc": "2025-10-01",
+      "diagnostic_ids": [
+       "e8670b50-d96c-422a-8c03-dbec5078a829"
+      ],
+      "thuoc_tinh_thieu": [],
+      "trang_thai_ap_dung": "chua_du_thong_tin",
+      "ly_do_khong_ap_dung": null
+     }
+    ],
+    "diagnostic_mo_coi": []
+   }
+  }
+ ],
+ "van_tay": {
+  "luc": "2026-12-14T14:18:56.984Z",
+  "van_ban_trang_thai": {
+   "108/2025/QH15": "active",
+   "113/VBHN-VPQH": "active"
+  },
+  "dem": {
+   "van_ban": 2,
+   "chunks": 19,
+   "entities": 129,
+   "canh": 88,
+   "bo_ma_dieu_kien": 8,
+   "tu_dien": 32
+  },
+  "dem_trang_thai_duyet": {
+   "entity tu_choi": 53,
+   "entity cho_duyet": 12,
+   "entity da_duyet": 64,
+   "canh da_duyet": 45,
+   "canh tu_choi": 32,
+   "canh cho_duyet": 11
+  },
+  "bam": {
+   "van_ban": "828f68831a022ecb9c61be712f09194ab2a505674fe95175659e7f0866a8ff72",
+   "chunks": "35cc00ef9ad790fc970152892a681970ecfe025bc0c2b69acc0a29fd1764efe4",
+   "entities": "87e7ecc9fc250e39c0b4935d6df5fffc578cd4f03daf857a27f54f4af61670da",
+   "canh": "1447fbc594a849df3eb6fc4922f5712ba0bbcae7dd886553e218df5aad684881",
+   "bo_ma_dieu_kien": "10241e3476e9a7447069bfe18178e87cb94fbd0484bc484a4f6bc8ceb8f8e360",
+   "tu_dien": "c3d05d07634a3c462c7b002f3bbdbbe770dd2024b197c2f447527770a56ef491"
+  }
+ }
+}

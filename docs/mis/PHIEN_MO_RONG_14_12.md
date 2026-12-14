@@ -144,3 +144,16 @@ select (select count(*) from public.entities e join public.van_ban_chunks c on c
        (select trang_thai from public.van_ban_chunks where id::text like '270beb31%') as chunk,
        (select dieu_kien_may_doc from public.entities e where e.chunk_id::text like '270beb31%' and e.nguoi_tao_id is not null) as dk;
 ```
+
+## Diễn biến tối 14/12 (trợ lý ghi, chỉ đọc MIS lúc 21:18–21:30)
+
+- **§0 không chạy.** Trợ lý không nhận được tin báo trước bước 1a, nên không có `--doi-chieu` trước phiên và không có `siet-s9 --nhan mo-rong-truoc`.
+  Mốc "trước" còn lại: `ket-qua-doanh-nghiep-a-gd2.json`, `doi-chieu-doanh-nghiep-a-gd2.json` (13/12) và dự kiến `du-kien-doanh-nghiep-a-gd3.json` (`4a19e0b`). So sánh
+  `--so-sanh mo-rong-truoc mo-rong-sau` **không làm được**.
+- **Thư viện đúng như kịch bản.** Điều kiện `8b3717cd` (C2, `ky_tinh_thue_tndn eq nam_tai_chinh_khac`, `da_duyet`, tạo 20:55) và cạnh `003cb006` (`dieu_kien` → `47f76e01`,
+  `da_duyet`, người tạo khác người duyệt). Form sinh từ thư viện (`cau_hoi_ho_so`) giờ có `ky_tinh_thue_tndn` (phần 1).
+- **`siet-s9 --nhan mo-rong-sau` khớp dự kiến:** Đ5 k1 "Thông báo…" H1, H2, H4 → KAD `dieu_kien_khong_thoa`; H3 → CBS `ho_so_thieu` thiếu `ky_tinh_thue_tndn`.
+- **Bước 4 ("Cập nhật khách hàng này" cho A) không để lại lượt chạy nào trên MIS.** `pipeline_runs` từ 0h 14/12 chỉ có 2 lượt `generate_diagnostic` (tài khoản tập, sáng).
+  31 dòng `diagnostics` của A vẫn `filter_run_id` 13/12, `ngay_danh_gia` 2026-12-13. Nguyên nhân chưa rõ (lỗi trước `startRun` không ghi vết; hoặc bấm ở trang khác).
+- **`ket-qua-doanh-nghiep-a-gd3a.json` chụp lúc A chưa được đối chiếu lại** → lệch 1/31 (Đ5 k1 "Thông báo…": dự kiến CBS `ho_so_thieu`, thực CBS `thu_vien_chua_du`
+  = kết luận 13/12). **Không dùng làm gd3a.** Giữ file (không xóa file trong research/); chụp lại với nhãn mới sau khi bước 4 chạy thật.

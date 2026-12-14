@@ -374,3 +374,15 @@ Trường loại hình chi tiết trong từ điển (`loai_hinh_doanh_nghiep`, 
   - **Lịch:** làm trước đóng băng nghĩa là đổi schema MIS và triển khai code ngay trước phiên mở rộng + đóng băng, trong khi demo dời sớm lên 25/12.
 - **6.3 (lộ trình):** đặt sau khi đóng Q22 (S9 ghi bằng quyền máy chủ, khách không sửa được kết luận) và có xác minh địa chỉ nhận (gửi mã).
 - **Không viết:** "hệ thống gửi thông báo qua email" hay bất kỳ câu nào ngụ ý tính năng đã có / đã thử.
+
+## 13. Q26 — "Trả lời ngay" hiện ở mọi mục "Cần bổ sung", kể cả mục không có gì để trả lời (14/12) — xếp **7.4**
+
+Chủ repo phát hiện trong phiên mở rộng tối 14/12, trên tài khoản Doanh nghiệp A; trợ lý đối chiếu code (chỉ đọc).
+
+- `components/nexora/diagnostic-review.tsx` (khối `chuaDu ? … : …`, khoảng dòng 384–390): mọi mục `chua_du_thong_tin` đều hiện "Đang chờ bạn bổ sung thông tin ở đầu trang.
+  Trả lời ngay" (`XAC_NHAN.choTraLoi`, `choTraLoiLink`) và dẫn về `#hoi-bo-sung`, **không xét lý do**. Với `thu_vien_chua_du` và `can_chuyen_mon` thì khối Cần bổ sung không
+  có câu hỏi nào cho mục đó (câu hỏi chỉ sinh từ `thuoc_tinh_thieu`, tức `ho_so_thieu`).
+- Ví dụ: A, "Xác định kỳ tính thuế theo năm dương lịch hoặc năm tài chính" (113 Đ5 k1, `a800b111`), CBS `thu_vien_chua_du` từ 13/12 — bấm "Trả lời ngay" lên đầu trang không có câu
+  "Kỳ tính thuế thu nhập doanh nghiệp". 21/31 mục CBS của A ở gd2 đều thuộc hai lý do không trả lời được.
+- **Viết được (7.4):** lời nhắc trên màn xác nhận không phân biệt lý do "cần bổ sung"; người dùng được dẫn tới chỗ không có việc để làm.
+- **Hướng sửa (sau đóng băng):** chỉ hiện "Trả lời ngay" khi mục có `ly_do` chứa `ho_so_thieu`; lý do khác hiện `CAU_HOI.lyDo[...]` (khóa có sẵn).
