@@ -154,6 +154,11 @@ select (select count(*) from public.entities e join public.van_ban_chunks c on c
   `da_duyet`, người tạo khác người duyệt). Form sinh từ thư viện (`cau_hoi_ho_so`) giờ có `ky_tinh_thue_tndn` (phần 1).
 - **`siet-s9 --nhan mo-rong-sau` khớp dự kiến:** Đ5 k1 "Thông báo…" H1, H2, H4 → KAD `dieu_kien_khong_thoa`; H3 → CBS `ho_so_thieu` thiếu `ky_tinh_thue_tndn`.
 - **Bước 4 ("Cập nhật khách hàng này" cho A) không để lại lượt chạy nào trên MIS.** `pipeline_runs` từ 0h 14/12 chỉ có 2 lượt `generate_diagnostic` (tài khoản tập, sáng).
-  31 dòng `diagnostics` của A vẫn `filter_run_id` 13/12, `ngay_danh_gia` 2026-12-13. Nguyên nhân chưa rõ (lỗi trước `startRun` không ghi vết; hoặc bấm ở trang khác).
+  31 dòng `diagnostics` của A vẫn `filter_run_id` 13/12, `ngay_danh_gia` 2026-12-13. **Chủ repo xác nhận: bước 4 bị bỏ sót** (chưa bấm; không lỗi, không có gì chạy trên prod).
+- **Bước 4 làm lúc 21:25** trên preview `mis/rebuild`, tài khoản chuyên viên. Nhật ký ghi **6 lượt `filter_domain`, `kich_hoat = rescan`, 21:25:26–21:26:37, một lượt cho mỗi
+  khách hàng** (A là `c448d2a2`). `kich_hoat = rescan` chỉ do `POST /api/pipeline/rescan` ghi, tức nút **"Cập nhật tất cả"**, không phải nút một dòng như §4. Cùng hàm
+  `filterDomain`, nên kết luận của A không khác; các hồ sơ khác (tập, dự phòng cũ, ba hồ sơ mẫu `a0000000-…`) cũng được cập nhật theo thư viện mới.
+- **gd3a chụp lại: `ket-qua-doanh-nghiep-a-gd3a-lan2.json`, lệch 0/31 so với dự kiến** (9 AD · 21 CBS · 1 KAD). Đ5 k1 "Thông báo…" = CBS `ho_so_thieu`, thiếu
+  `ky_tinh_thue_tndn`, lượt `c448d2a2`. Đây là gd3a dùng cho báo cáo.
 - **`ket-qua-doanh-nghiep-a-gd3a.json` chụp lúc A chưa được đối chiếu lại** → lệch 1/31 (Đ5 k1 "Thông báo…": dự kiến CBS `ho_so_thieu`, thực CBS `thu_vien_chua_du`
-  = kết luận 13/12). **Không dùng làm gd3a.** Giữ file (không xóa file trong research/); chụp lại với nhãn mới sau khi bước 4 chạy thật.
+  = kết luận 13/12). **Không dùng làm gd3a.** Giữ file (không xóa file trong research/); bản dùng là `…-gd3a-lan2.json` (dòng trên).
