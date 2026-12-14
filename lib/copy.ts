@@ -20,7 +20,7 @@ export const COPY = {
     themeDark: "Tối",
     themeSystem: "Theo máy",
     signOut: "Đăng xuất",
-    home: "VERITAX Compliance Navigator — về trang chủ",
+    home: "Veritax Compliance Navigator — về trang chủ",
     toggleSidebar: "Thu gọn / mở thanh bên",
   },
 

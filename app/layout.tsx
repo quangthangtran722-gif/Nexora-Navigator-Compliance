@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "VERITAX Compliance Navigator",
+    default: "Veritax Compliance Navigator",
     template: "%s · Veritax",
   },
   description:
