@@ -149,11 +149,12 @@ export function DepartmentInbox() {
                       title={title}
                       unread={!n.da_doc}
                       right={right}
-                      hint={
-                        g.giaiDoan === "hoi_bo_sung" && n.noi_dung
-                          ? THONG_BAO.cauHoi(n.noi_dung.split(",").map((ma) => dict.find((t) => t.ma === ma.trim())?.cau_hoi).filter(Boolean).join(" · "))
-                          : undefined
-                      }
+                      hint={(() => {
+                        // Mã trường không còn trong từ điển → không có câu hỏi nào: ẩn cả nhãn "Câu hỏi:" thay vì để trống phía sau
+                        if (g.giaiDoan !== "hoi_bo_sung" || !n.noi_dung) return undefined;
+                        const cau = n.noi_dung.split(",").map((ma) => dict.find((t) => t.ma === ma.trim())?.cau_hoi).filter(Boolean).join(" · ");
+                        return cau ? THONG_BAO.cauHoi(cau) : undefined;
+                      })()}
                       href={g.giaiDoan === "hoi_bo_sung" ? "/duyet-diagnostic#hoi-bo-sung" : `/duyet-diagnostic#diag-${n.diagnostic_id}`}
                       onNavigate={() => markRead(n)}
                     />
