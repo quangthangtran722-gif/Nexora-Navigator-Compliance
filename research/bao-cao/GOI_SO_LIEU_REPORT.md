@@ -100,7 +100,7 @@ nháp v1, phân bố mã là của một người duyệt, chưa có độ tin c
 | Quét quyền sau mỗi migration | `has_function_privilege('anon', …)` | Hàm `anon` gọi được: 12 → 11 → 0 (11/11) → 0 (2/12) → 0 (10/12); quét đủ 9/9 dòng khớp; dòng 9 = 3 do nền tảng, **không sửa được** | `e-security.md` §3; `f-numbers.md` §5 Đ8 |
 | Migration 013 (Q21) | Cấp UPDATE (`ly_do`, `ngay_danh_gia`) cho `authenticated`; sửa lỗi 403 khi đối chiếu lại | commit `2c6eded` 13/12 21:39; test `supabase/tests/013_kiem_thu.sql` 9 ca (local: bỏ quyền thì ca 02 lỗi, có 013 thì 9/9) | `DANH_SACH_PHAT_HIEN.md` §10 Q21 |
 | Q22 + biện pháp bù | Hạn chế: S9 ghi bằng JWT khách hàng nên khách sửa được kết luận của chính mình (4 thao tác làm được, kiểm trên cụm local). **Không sửa trước 23/12.** Bù: `dong-bang.mjs --doi-chieu` tính lại và so từng dòng; `--tu-kiem` bắt 4/4 sửa giả | Bản 2: 0 lệch / 31. Giới hạn: phát hiện **sau** khi sửa, không chặn | `DANH_SACH_PHAT_HIEN.md` §10 Q22; mục 1c ở trên |
-| Dấu vân tay đóng băng | `dong-bang.mjs` `vanTay`: băm 6 phần thư viện (`van_ban`, chunk, entity, cạnh, bộ mã, từ điển); `--kiem` so trước mỗi lần tập / demo | **chưa có**: `--ghi-van-tay` chưa chạy (dự kiến 15/12) | `scripts/research/dong-bang.mjs`; `research/dong-bang/TAI_KHOAN_DU_PHONG.md` §5 |
+| Dấu vân tay đóng băng | `dong-bang.mjs` `vanTay`: băm 6 phần thư viện (`van_ban`, chunk, entity, cạnh, bộ mã, từ điển); `--kiem` so trước mỗi lần tập / demo | Ghi 15/12/2026 11:10 giờ VN, tag `dong-bang-15-12` (commit `4cab741`): 6 phần, 129 entity, 88 cạnh, 8 mã, 32 trường; kiểm ngay sau: khớp 6/6, hồ sơ bản 2 lệch 0/31. Sau tag chỉ nhận landing + tài liệu đến hết 22/12, mỗi lần push kiểm lại | `research/dong-bang/van-tay.json`; `docs/mis/DONG_BANG.md`; `scripts/research/dong-bang.mjs` |
 | Luồng duyệt A / B (010) | `luong`, `vai_duyet`, `chuyen_luong`, nhật ký chặn | 0 tài khoản vai cơ học trên MIS → hạn chế có nhưng **chưa được dùng**; lệch luồng (E3) không đo được (H3) | `e-security.md` §5 |
 | Gói Supabase Free (và Vercel Free) | – | **Không sao lưu tự động**; khôi phục dữ liệu MIS **chưa thử**; schema dựng lại được từ migration (0 khác biệt, 10/12); nhật ký nền tảng giữ 1 ngày (H9) | `e-security.md` §6; `g-findings-map.md` §5 (H9, dòng 6.8) |
 
@@ -180,6 +180,5 @@ Nguồn: `research/phan-hoi-nguoi-dung.md` mục P2.
 - Δ, cổng 2 tỷ / 80 tỷ, tất định câm sau can thiệp, D(S), phân bố C0–C7 trên toàn thư viện, tỉ lệ từ chối theo câu: không có file đếm trên hồ sơ thật.
 - Ví dụ thư viện cho C3, C4, C7 (report dùng ví dụ minh hoạ, ghi rõ) và C5 đã duyệt.
 - Mục riêng cho lỗi `c596437` trong `DANH_SACH_PHAT_HIEN.md`.
-- Dấu vân tay đóng băng (chờ `--ghi-van-tay`).
 - Số test hiện tại trong file: `research/evidence/b-tests.md` ghi 115/115 test đơn vị và 175 ca DB (10/12); các lần chạy sau (13–14/12) chưa ghi vào file nào.
 - Giờ làm của HA; chi phí vận hành tháng (mục d của gói bằng chứng, `research/evidence/README.md`).

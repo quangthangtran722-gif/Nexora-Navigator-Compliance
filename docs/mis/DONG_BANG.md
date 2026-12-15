@@ -7,9 +7,10 @@ Thư viện và hồ sơ phải khóa: `docs/mis/KE_HOACH_9-14_12.md` §5. Lện
 
 | | |
 |---|---|
-| Tag | (điền sau khi đặt) |
-| Commit | (điền sau khi đặt) |
-| Dấu vân tay | `research/dong-bang/van-tay.json` |
+| Tag | `dong-bang-15-12` (annotated), đặt 15/12/2026 ~11:11 giờ VN |
+| Commit | `4cab741` (code app cuối cùng: `0a9c4f0`, bỏ ô "N câu trả lời") |
+| Dấu vân tay | `research/dong-bang/van-tay.json`, ghi 15/12/2026 04:10:39 UTC (11:10 giờ VN). 108 + 113 `active`; 2 văn bản, 19 chunk, 129 entity (64 đã duyệt, 12 chờ, 53 từ chối), 88 cạnh (45 / 11 / 32), 8 mã, 32 trường từ điển |
+| Kiểm lần 1 (trước tag) | `--kiem --khach 0c883f8b-…`: dấu vân tay khớp 6/6; hồ sơ bản 2 lệch 0 kết luận, 0 vết / 31 (30 dòng) |
 
 ## Luật sau đóng băng (chủ repo, 15/12; hiệu lực đến hết 22/12)
 
