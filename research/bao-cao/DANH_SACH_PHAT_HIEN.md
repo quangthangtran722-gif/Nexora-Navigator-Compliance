@@ -433,3 +433,19 @@ Quan sát trên hồ sơ tham chiếu bản 2 (`0c883f8b`) ngày 14/12; trợ l�
   vẫn nằm trong nhật ký lượt (`pipeline_runs.output`).
 - **Hệ quả:** màn hình đếm theo dòng, nên cùng một hồ sơ hiện 1 mục "Không áp dụng"; số trên màn phụ thuộc thứ tự trả lời câu hỏi, không chỉ phụ thuộc hồ sơ.
 - **Không viết** "hệ thống bỏ sót kết luận": kết luận đúng và có vết; lệch là giữa lớp lưu dòng và lớp hiển thị.
+
+## 17. Q29 — thư viện dùng C6 làm "rổ chung" cho điều kiện không có trường hồ sơ, lệch định nghĩa C6; ví dụ C3 ở tài liệu thiết kế mâu thuẫn với thư viện (15/12) — xếp **4.4, 7.4**
+
+Phát hiện khi soạn sổ tay mã cho lượt gán kappa (`research/kappa/SO_TAY_MA.md`). **Không sửa thư viện** (đang đóng băng, `docs/mis/DONG_BANG.md`).
+- **Định nghĩa C6** (`supabase/migrations/007_pham_vi_ma_dieu_kien.sql`, `bo_ma_dieu_kien`): "Thuật ngữ định tính — cần phán đoán chuyên môn".
+- **Thư viện gán C6 cho cả** (vết lượt đối chiếu bản 2, `research/dong-bang/ket-qua-doanh-nghiep-a-ban2-gd3.json`; Đ18 k1 theo §11 bảng Q25):
+  - ngưỡng định lượng: "Ngưỡng diện tích mỏ từ 70% trở lên" (`cf92c53c`, 113 Đ10 k4 b) — theo định nghĩa là C1;
+  - phân loại chủ thể: "Tổ chức cung cấp dịch vụ" (`16c517f2`), "Tổ chức lập chứng từ điện tử" (`ae2dd348`) (108 Đ27) — theo định nghĩa gần C2;
+  - điều kiện nhiều vế: chủ thể 113 Đ18 k1 ("theo phương pháp kê khai", AND nhiều vế);
+  - dẫn chiếu trong cùng văn bản: "Điều kiện ưu đãi thuế suất quy định tại Điều 13" (`60c51337`), "trừ trường hợp quy định tại các khoản 2, 3 và 4" (`65424a88`) (113 Đ10 k1).
+  Điểm chung: hồ sơ không có trường để máy kết luận. Tức C6 trong thư viện mang nghĩa "không hình thức hóa được", không phải "thuật ngữ định tính". Kết luận S9 không đổi
+  (cả hai cách đều ra "cần bổ sung", lý do `can_chuyen_mon`), nhưng phân bố mã C0–C7 đếm từ thư viện sẽ thổi phồng C6.
+- **Ví dụ C3 ở `docs/mis/HE_THONG_DA_CHOT.md` §9.1** dùng 113 Đ5 k1 (chọn năm tài chính khác → thông báo trước khi thực hiện); thư viện gán điều kiện đó **C2** (`8b3717cd`,
+  `ky_tinh_thue_tndn eq nam_tai_chinh_khac`). Sổ tay chốt 15/12 (M4): lựa chọn tạo trạng thái kéo dài = C2, nên thư viện đúng, tài liệu thiết kế sai ví dụ.
+- **Viết được (4.4, 7.4):** bộ mã v1 được dùng rộng hơn định nghĩa khi duyệt; lượt gán kappa dùng sổ tay theo định nghĩa. **Không viết:** "thư viện gán sai mã" như một tỉ lệ
+  (chưa rà toàn bộ; các ca trên là các ca đã thấy).
