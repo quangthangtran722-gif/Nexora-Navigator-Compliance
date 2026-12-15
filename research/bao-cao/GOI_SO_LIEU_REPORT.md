@@ -1,12 +1,26 @@
-# Gói số liệu cho nhóm viết report (15/12/2026)
+# Gói số liệu cho nhóm viết report (15/12/2026) — file duy nhất gửi nhóm
 
 Trợ lý soạn từ file **đã commit** trong repo (chỉ đọc repo; không đọc CSDL, không sửa code). Mỗi số có đường dẫn nguồn. Không có nguồn thì ghi
 **chưa có**, không ước lượng. Đây là tài liệu kỹ thuật cho nhóm, không phải câu văn report (nhóm tự viết theo quy định dùng AI của môn).
 
 Quy ước: AD = áp dụng, CBS = cần bổ sung thông tin, KAD = không áp dụng. `tvcd` = `thu_vien_chua_du`, `ccm` = `can_chuyen_mon`, `hst` = `ho_so_thieu`.
-Các con số trong `research/evidence/f-numbers.md` vẫn là nguồn chính; file này chỉ gom lại theo từng mục report và bổ sung số từ 13/12 đến 14/12.
+Các con số trong `research/evidence/f-numbers.md` vẫn là nguồn chính; file này chỉ gom lại theo từng mục report và bổ sung số từ 13/12 đến 15/12 (đóng băng).
 
-> **Đánh số mục** theo Google Doc "REPORT MIS" (chủ repo, 15/12): 5.5 = bảng trước / dự đoán / sau; 5.6 = góp ý của doanh nghiệp theo 2 đợt; 5.7 = thử nghiệm với SME.
+## 0. Mục report → phần nào trong file này
+
+Đánh số theo Google Doc "REPORT MIS".
+
+| Mục report | Phần trong file này |
+|---|---|
+| 4.3 Bộ mã điều kiện C0–C7 | §2 (ví dụ thật cho từng mã) |
+| 4 / 6.6 Đóng băng | §6 (tag, dấu vân tay, thư viện lúc đóng băng, hệ chỉ dùng phần đã duyệt) |
+| 5 Kết quả: lỗi đã sửa, danh sách phát hiện | §4 (lỗi đã sửa; Q17–Q28) |
+| 5.5 Trước / dự đoán / sau | §1 (gồm số trên Doanh nghiệp A; thử nghiệm SME là dòng 1c) |
+| 5.6 Góp ý doanh nghiệp theo 2 đợt | §7 (đợt 1 = P2; đợt 2 chưa có) |
+| 6.1 Chi phí: giờ làm | §5 (giờ theo lịch sử commit, có cách tính và giới hạn) |
+| 6.3 Lộ trình | §8 (hướng dẫn thực hiện, chỉ mockup ngoài hệ); email phòng ban: `DANH_SACH_PHAT_HIEN.md` §12 |
+| 6.6 Kiểm soát | §3 (các kiểm soát) + §6 (đóng băng) |
+| 7.4 Hạn chế, hướng phát triển | §4b (các mục xếp 7.4), §8, §9 (danh sách "chưa có") |
 
 ---
 
@@ -167,18 +181,78 @@ S2 (`/hop-thu`): `docs/mis/KE_HOACH_9-14_12.md` mục "Sửa sau đóng băng".
 
 ---
 
-## 6. Ngày của phản hồi P2
+## 6. Đóng băng (mục 4 / 6.6)
 
-Repo ghi **6/12** (2026): kế toán của doanh nghiệp thử nghiệm, HA chuyển lại 6/12, chủ repo kể lại 14/12. Lời nguyên văn và "Cách xem" **chưa có** (đang chờ hỏi HA).
-Nguồn: `research/phan-hoi-nguoi-dung.md` mục P2.
+| | Giá trị | Nguồn |
+|---|---|---|
+| Tag | `dong-bang-15-12` (annotated), đặt 15/12/2026 khoảng 11:11 giờ VN | `docs/mis/DONG_BANG.md` |
+| Commit của tag | `4cab741` (commit `van-tay.json`); code app cuối cùng `0a9c4f0` (bỏ ô "N câu trả lời") | `docs/mis/DONG_BANG.md` |
+| Dấu vân tay thư viện | 6 phần (văn bản, chunk, entity, cạnh, bộ mã, từ điển). **Khớp 6/6** cả hai lần kiểm: 11:10 (trước tag) và 11:12 (sau khi commit tài liệu `c2efb09` build xong) | `research/dong-bang/van-tay.json`; `docs/mis/DONG_BANG.md` |
+| Hồ sơ tham chiếu bản 2 (`0c883f8b`) | **0 lệch kết luận, 0 lệch vết / 31** cả hai lần (30 dòng `diagnostics`, xem Q28) | `docs/mis/DONG_BANG.md`; `research/dong-bang/doi-chieu-doanh-nghiep-a-ban2-gd3.json` |
+| Văn bản | 2, cả hai `active`: 108/2025/QH15, 113/VBHN-VPQH; 19 chunk | `research/dong-bang/van-tay.json` (`van_ban_trang_thai`, `dem`) |
+| Entity | **129**: 64 đã duyệt, 12 chờ duyệt, 53 từ chối | `van-tay.json` (`dem_trang_thai_duyet`) |
+| Cạnh | **88**: 45 đã duyệt, 11 chờ duyệt, 32 từ chối | `van-tay.json` (`dem_trang_thai_duyet`) |
+| Bộ mã điều kiện | **8** mã (C0–C7) | `van-tay.json` (`dem`) |
+| Từ điển hồ sơ | **32** trường | `van-tay.json` (`dem`) |
+| Luật sau đóng băng (đến hết 22/12) | Chỉ nhận landing (PR của Ngọc) và tài liệu trong `docs/`, `research/`; sau mỗi lần push / merge chạy `--kiem --khach 0c883f8b-…` | `docs/mis/DONG_BANG.md` |
+
+**Hệ chỉ dùng phần đã duyệt** — trợ lý đối chiếu code ngày 15/12 trước khi ghi câu này:
+- S9 chỉ kết luận trên nghĩa vụ và mức thuế `da_duyet` thuộc văn bản `active` (`lib/pipeline/filterDomain.ts`, khoảng dòng 180–190: `.eq("trang_thai_duyet", "da_duyet")`,
+  `.eq("chunk.van_ban.trang_thai", "active")`). 12 entity chờ duyệt và 53 entity từ chối không bao giờ là đối tượng kết luận.
+- Nội dung điều kiện, chủ thể, ngoại lệ chỉ được đọc khi entity đã duyệt (`lib/pipeline/ruleEngine.ts` `dungThuVien`, khoảng dòng 430–455). Entity hoặc cạnh **từ chối**
+  bị bỏ qua (`ruleEngine.ts` khoảng dòng 192, 307).
+- **Đọc đúng:** mục **chờ duyệt** nối vào một nghĩa vụ đã duyệt **không bị bỏ qua**: S9 không dùng nội dung của nó nhưng xếp nghĩa vụ đó "cần bổ sung, lý do
+  `thu_vien_chua_du`" (`ruleEngine.ts` khoảng dòng 197–199, 308). Tức phần chưa duyệt không tạo ra kết luận "áp dụng" hay "không áp dụng", nhưng làm kết luận dừng ở
+  "cần bổ sung". Không viết "phần chưa duyệt không ảnh hưởng gì".
+- Thư viện bị khóa bằng **script kiểm** (dấu vân tay), không bằng khóa cứng trong CSDL (`docs/mis/KE_HOACH_9-14_12.md` §5 mục 1).
+
+## 7. Góp ý doanh nghiệp đợt 1 (mục 5.6) — chép từ P2
+
+Chép nguyên từ `research/phan-hoi-nguoi-dung.md` mục P2 (không sửa chữ):
+
+| | |
+|---|---|
+| Người phản hồi | Kế toán của doanh nghiệp thử nghiệm — người ngoài nhóm |
+| Nguồn | HA chuyển lại, 6/12 (chủ repo kể lại 14/12) |
+| Cách xem | [điền sau] |
+| Nội dung (theo lời chủ repo kể lại, **chưa phải nguyên văn**) | Đề xuất tách mỗi nghĩa vụ thành việc cụ thể: làm gì, mẫu nào, nộp ở đâu, đính kèm gì. Ví dụ: đăng ký thuế lần đầu, đăng ký phương pháp khấu hao TSCĐ, thuế điện tử, các mẫu kê khai / báo cáo |
+| Lời nguyên văn | [chủ repo điền sau khi hỏi HA] |
+| Đang làm | **Không làm trong hệ** (chủ repo chốt 14/12, không chốt nhật ký #35). Thiết kế đã đánh giá, hoãn: `research/bao-cao/DANH_SACH_PHAT_HIEN.md` §15. Nhóm làm **mockup ngoài hệ** cho một mục ("Thông báo thay đổi thông tin đăng ký thuế") để hỏi ý kiến kế toán |
+| Trạng thái | Chờ lời nguyên văn; chờ ý kiến kế toán về mockup |
+
+- **Ngày:** repo ghi **6/12/2026** (đúng như `phan-hoi-nguoi-dung.md`).
+- **Viết được** (sau khi có lời nguyên văn): kế toán của doanh nghiệp thử nghiệm đề xuất tách mỗi nghĩa vụ thành việc cụ thể (mẫu biểu, nơi nộp, hồ sơ đính kèm); đề xuất
+  nằm ngoài ranh giới hệ đã chốt (không hướng dẫn cách thực hiện nghĩa vụ); nhóm ghi vào hướng phát triển. **Không viết:** "người dùng cần hướng dẫn", "hệ thống sẽ hướng
+  dẫn thực hiện", hay câu nào ngụ ý mockup là một phần của hệ. Một số ví dụ (khấu hao TSCĐ, thuế điện tử) không thuộc lát văn bản đã nạp — không suy ra thư viện thiếu sót.
+- **Đợt 2:** **chưa có** (chờ ý kiến kế toán về mockup). Phản hồi P1 (13/12, căn cứ quá ngắn, muốn xem nguyên văn): cùng file, mục P1.
+
+## 8. Hướng dẫn thực hiện (mục 6.3, 7.4) — tóm tắt §15
+
+**Chỉ là mockup ngoài hệ.** Không có dòng code, bảng hay dữ liệu nào trong Veritax. Nhóm làm mockup cho một mục (108 Đ10 k1 "Thông báo thay đổi thông tin đăng ký
+thuế", `b488cfb2`) để hỏi ý kiến kế toán. Nguồn: `research/bao-cao/DANH_SACH_PHAT_HIEN.md` §15.
+
+- **Đã xét:** mỗi nghĩa vụ nhóm Điều 10 Luật 108 có khối "hướng dẫn thực hiện" (mẫu biểu, kênh nộp, thời hạn, hồ sơ đính kèm), nội dung nhóm biên soạn từ TT 90/2026/TT-BTC,
+  NĐ 252/2026/NĐ-CP, mỗi bước có nguồn, kế toán duyệt, không dùng LLM, kèm câu "không phải tư vấn pháp lý".
+- **Thiết kế đã đánh giá (chưa làm):** bảng mới một dòng một bước, gắn `entity_id`, bắt buộc nguồn; RLS khách chỉ đọc dòng đã duyệt; duyệt qua RPC, người duyệt ≠ người tạo;
+  nội dung soạn trong file trong repo, script kiểm trích dẫn nguyên văn, script chỉ chèn ở `cho_duyet`. Ước lượng code ~9–12 giờ người, biên soạn ~4–8 giờ, chưa tính chờ
+  duyệt. Không đổi kết luận S9; dấu vân tay hiện tại không băm bảng này.
+- **Lý do hoãn (chủ repo chốt 14/12, không chốt nhật ký #35):**
+  1. Ngoài ranh giới đã chốt: `docs/mis/HE_THONG_DA_CHOT.md` §1 "Hệ thống không làm" mục 2 — không hướng dẫn cách thực hiện nghĩa vụ.
+  2. Nhật ký #10: NĐ 252, TT 90 không nạp trong MVP.
+  3. Chưa nạp TT 90 / NĐ 252 nên không kiểm được nguyên văn từng bước.
+  4. 5/6 mục Điều 10 đang `thu_vien_chua_du` trên hồ sơ bản 2 (chỉ "Đăng ký thuế lần đầu" áp dụng, mà theo Q18 doanh nghiệp đã đăng ký từ 2018).
+  5. Phụ thuộc người duyệt ngoài nhóm.
+- **6.3 (lộ trình):** sau khi nạp TT 90 / NĐ 252 qua S1–S8 và sửa §1 bằng một mục nhật ký thiết kế. **7.4:** hướng phát triển.
+- Cùng loại, cũng hoãn: gửi email cho phòng ban (`DANH_SACH_PHAT_HIEN.md` §12; 6.3 + 7.4).
 
 ---
 
-## 7. Danh sách "chưa có" (gom lại)
+## 9. Danh sách "chưa có" (gom lại)
 
 - Dự đoán cột "Dự đoán sau" ở HE_THONG §14.4.
 - Δ, cổng 2 tỷ / 80 tỷ, tất định câm sau can thiệp, D(S), phân bố C0–C7 trên toàn thư viện, tỉ lệ từ chối theo câu: không có file đếm trên hồ sơ thật.
 - Ví dụ thư viện cho C3, C4, C7 (report dùng ví dụ minh hoạ, ghi rõ) và C5 đã duyệt.
 - Mục riêng cho lỗi `c596437` trong `DANH_SACH_PHAT_HIEN.md`.
-- Số test hiện tại trong file: `research/evidence/b-tests.md` ghi 115/115 test đơn vị và 175 ca DB (10/12); các lần chạy sau (13–14/12) chưa ghi vào file nào.
+- Số test hiện tại trong file: `research/evidence/b-tests.md` ghi 115/115 test đơn vị và 175 ca DB (10/12); các lần chạy sau (13–15/12, kể cả lần trước tag) chưa ghi vào file nào.
+- Lời nguyên văn và "Cách xem" của P2; góp ý đợt 2 (§7).
 - Giờ làm của HA; chi phí vận hành tháng (mục d của gói bằng chứng, `research/evidence/README.md`).
