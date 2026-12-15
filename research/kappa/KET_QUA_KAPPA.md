@@ -7,6 +7,10 @@ Nguồn:
 
 Danh tính hai người: file chỉ ghi "người A / B", chủ repo báo sau.
 
+Cách gán (hai người gán xác nhận, chủ repo chuyển lại 15/12/2026):
+- **Không dùng AI** khi gán.
+- **Hiệu chỉnh trước:** hai người gán chung và thảo luận 4 dòng -LT, sau đó mới gán độc lập 26 dòng tính kappa.
+
 Đã kiểm trước khi tính:
 - Tab MAU của cả hai file giữ nguyên chữ của bản phát ra (30/30 dòng).
 - Thứ tự ID trùng với mẫu.
@@ -112,10 +116,11 @@ C7 có mặt trong hơn nửa số dòng lệch, và hai người không cùng g
 
 ### Dòng -LT
 
-- 3/4 dòng hai người cùng mã: Q14-LT C2, Q15-LT C0, N14-LT C1.
-- **N15-LT lệch:** A gán C7, B gán C2. Đây cũng chính là lỗi C7 kiểu 1 ở trên.
+Bốn dòng -LT là dòng **hiệu chỉnh**: hai người gán chung và thảo luận trước khi gán độc lập. Vì vậy chúng không tính vào kappa, và mã ghi trong file không phải mã gán độc lập.
 
-> **Ghi chú — chờ chủ repo xác nhận:** N15-LT lệch, nghĩa là bước hiệu chỉnh chung trên các dòng -LT **có thể chưa làm**. Nếu hai người đã cùng xem các dòng -LT trước khi gán, hiệu chỉnh đã không giải được cách đọc C7. Nếu chưa cùng xem, kappa trên là kappa **trước hiệu chỉnh**. Viết report theo đúng trường hợp nào thì chờ chủ repo xác nhận.
+- 3/4 dòng hai người ghi cùng mã: Q14-LT C2, Q15-LT C0, N14-LT C1.
+- **N15-LT vẫn khác mã sau thảo luận:** A ghi C7, B ghi C2. Lý do của A là "thu nhập khác" chỉ thể hiện ở câu dẫn khoản 2 Điều 3, tức cùng cách đọc C7 kiểu 1 ở trên.
+- **Hệ quả:** buổi hiệu chỉnh đã chạm đúng chỗ khó nhất (C7) nhưng **không thống nhất được** cách đọc C7 trước khi gán độc lập. 4/7 dòng lệch sau đó cũng có C7. Đây là căn cứ để sửa định nghĩa C7 ở §5, không phải dấu hiệu bỏ qua bước hiệu chỉnh.
 
 ## 5. ĐỀ XUẤT sửa định nghĩa cho bộ mã v2 — CHƯA CHỐT, nhóm họp chốt
 
@@ -136,16 +141,17 @@ Kèm theo, cũng chưa chốt:
 
 **4.4 (2–3 câu):**
 
-> Để kiểm độ nhất quán của bộ mã C0–C7, hai thành viên gán mã độc lập cho 26 điều kiện trích nguyên văn từ Luật Quản lý thuế 108/2025/QH15 và Luật Thuế thu nhập
-> doanh nghiệp (VBHN 113/VBHN-VPQH), không lấy các điều kiện đã có trong thư viện. Hai người cùng mã ở 19/26 điều kiện (po = 0,731; pe = 0,126), Cohen's kappa = 0,69,
-> mức "đáng kể" theo Landis và Koch (1977). Các chỗ lệch tập trung ở ranh giới C2/C3 (3/7) và ở mã C7 (4/7); nhóm đề xuất sửa định nghĩa hai nhóm mã này cho bộ mã v2.
+> Để kiểm độ nhất quán của bộ mã C0–C7, hai thành viên (không dùng AI) cùng gán và thảo luận 4 điều kiện hiệu chỉnh, rồi gán mã độc lập cho 26 điều kiện trích
+> nguyên văn từ Luật Quản lý thuế 108/2025/QH15 và Luật Thuế thu nhập doanh nghiệp (VBHN 113/VBHN-VPQH), không lấy các điều kiện đã có trong thư viện. Hai người cùng
+> mã ở 19/26 điều kiện (po = 0,731; pe = 0,126), Cohen's kappa = 0,69, mức "đáng kể" theo Landis và Koch (1977). Các chỗ lệch tập trung ở ranh giới C2/C3 (3/7) và ở
+> mã C7 (4/7); ngay cả sau thảo luận, một điều kiện hiệu chỉnh vẫn được hai người gán khác mã (C7 và C2), nên nhóm đề xuất sửa định nghĩa hai nhóm mã này cho bộ mã v2.
 
 **7.4 — thay câu "chưa đo kappa":**
 
 > Độ nhất quán của bộ mã mới được đo một lượt, trên 26 điều kiện với hai người gán (kappa = 0,69). Mẫu nhỏ, chưa đo lại sau khi sửa định nghĩa C2/C3 và C7, và kappa chỉ
 > đo mức đồng thuận giữa hai người, không đo tính đúng pháp lý của mã; tính đúng chưa được chuyên gia ngoài nhóm kiểm.
 
-**Không viết:** "bộ mã có độ chính xác 0,69", "độ tin cậy cao", "đã kiểm định bộ mã", "sau khi sửa, kappa tăng" (chưa đo), "đã hiệu chỉnh" (chờ xác nhận, §4 ghi chú N15-LT). Nếu viết số khớp với khoá (21/26, 18/26), phải ghi khoá là mã người soạn mẫu chọn, không phải đáp án pháp lý.
+**Không viết:** "bộ mã có độ chính xác 0,69", "độ tin cậy cao", "đã kiểm định bộ mã", "sau khi sửa, kappa tăng" (chưa đo), "hiệu chỉnh giúp hai người thống nhất" (N15-LT vẫn khác mã sau thảo luận, §4). Viết được: "có bước hiệu chỉnh 4 điều kiện trước khi gán độc lập; hai người gán không dùng AI". Nếu viết số khớp với khoá (21/26, 18/26), phải ghi khoá là mã người soạn mẫu chọn, không phải đáp án pháp lý.
 
 **Phụ lục B.2 — bảng 26 điều kiện:**
 
