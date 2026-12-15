@@ -6,8 +6,7 @@ Trợ lý soạn từ file **đã commit** trong repo (chỉ đọc repo; không
 Quy ước: AD = áp dụng, CBS = cần bổ sung thông tin, KAD = không áp dụng. `tvcd` = `thu_vien_chua_du`, `ccm` = `can_chuyen_mon`, `hst` = `ho_so_thieu`.
 Các con số trong `research/evidence/f-numbers.md` vẫn là nguồn chính; file này chỉ gom lại theo từng mục report và bổ sung số từ 13/12 đến 14/12.
 
-> **Đánh số mục:** file này dùng đúng số mục theo yêu cầu ngày 15/12 (5.5, 4.3, 6.6, 5, 6.1). Đề cương ngày 10/12 (`research/evidence/g-findings-map.md` §0)
-> đánh số khác: 5.5 = "Ba lỗi tìm thấy khi đo", 5.6 = bốn chỉ số trước / sau, 5.7 = thử nghiệm với SME. Nhóm chốt một đề cương rồi chuyển bảng cho đúng mục.
+> **Đánh số mục** theo Google Doc "REPORT MIS" (chủ repo, 15/12): 5.5 = bảng trước / dự đoán / sau; 5.6 = góp ý của doanh nghiệp theo 2 đợt; 5.7 = thử nghiệm với SME.
 
 ---
 
@@ -75,14 +74,14 @@ Trích dẫn ngắn lấy từ toàn văn trong repo: `research/van-ban/vbhn-113
 | C1 | "Ngưỡng doanh thu từ trên 03 tỷ đồng đến không quá 50 tỷ đồng/năm" (`d006189a`) → mức 17% | `khoang_doanh_thu_ky_truoc eq tren_3_den_50_ty` | "từ trên 03 tỷ đồng đến không quá 50 tỷ đồng" (113 Đ10 k3) | Đúng; mức 17% vẫn CBS `tvcd` vì ngoại lệ bác bỏ (entity 113 Đ18 k4 `31db6037`) chưa xác định |
 | C2 | "Doanh nghiệp lựa chọn năm tài chính khác với năm dương lịch" (`8b3717cd`), chuyên viên thêm 14/12, HA duyệt → "Thông báo với cơ quan thuế…" (113 Đ5 k1) | `ky_tinh_thue_tndn eq nam_tai_chinh_khac` | "Trường hợp doanh nghiệp lựa chọn năm tài chính khác với năm dương lịch thì thông báo với cơ quan thuế quản lý trực tiếp trước khi thực hiện." | Sai (năm dương lịch) → KAD |
 | C2 (rỗng nghĩa) | Chủ thể "Người nộp thuế" (`52417810`, 108 Đ48 k6) và chủ thể 108 Đ10 k2 (`a391d688`) | `loai_hinh_kinh_doanh in [doanh_nghiep, ho_kinh_doanh, ca_nhan_kinh_doanh]`, đúng với mọi lựa chọn → `rong_nghia` | (108 Đ10 k2) "Doanh nghiệp, hợp tác xã, …" | Không phân biệt hồ sơ (Đ3, Q5) |
-| C3 | **chưa có**: không điều kiện C3 nào trong vết 31 mục của bản 2, không có trong file đã commit khác | – | – | – |
-| C4 | **chưa có** (như C3). Lưu ý: dẫn chiếu "ưu đãi về thuế suất quy định tại Điều 13" của 113 Đ10 k1 đang mang mã **C6**, không phải C4 (dòng C6 dưới) | – | – | – |
+| C3 | **Report dùng ví dụ minh hoạ, ghi rõ không có trong thư viện đã duyệt** (không điều kiện C3 nào trong vết 31 mục của bản 2 hay file đã commit khác) | – | – | – |
+| C4 | **Report dùng ví dụ minh hoạ, ghi rõ không có trong thư viện đã duyệt.** Lưu ý: dẫn chiếu "ưu đãi về thuế suất quy định tại Điều 13" của 113 Đ10 k1 đang mang mã **C6**, không phải C4 (dòng C6 dưới) | – | – | – |
 | C5 | **chưa có trong thư viện đã duyệt**. Ví dụ ở khâu **chọn lát** (bị loại khỏi lát vì C5): 113 Đ4 k14a | – | "có tổng doanh thu năm từ mức quy định của Chính phủ trở xuống được miễn thuế" (113 Đ4 k14a) | Không nạp (`research/lat-tndn/vbhn-113.md` mục "Loại vì C5"; Q3) |
 | C6 | "Điều kiện nộp dần: đề nghị của người nộp thuế và bảo lãnh của tổ chức tín dụng" (`36d09f4b`) → "Nộp dần tiền thuế nợ" (108 Đ48 k6) | cờ không hình thức hóa | "trong thời gian thư bảo lãnh có hiệu lực" (108 Đ48 k6) | CBS `ccm` |
 | C6 | "Điều kiện ưu đãi thuế suất quy định tại Điều 13" (`60c51337`) → mức 20% (113 Đ10 k1) | cờ không hình thức hóa | "đối tượng được ưu đãi về thuế suất quy định tại Điều 13 của Luật này" (113 Đ10 k1) | CBS |
 | C6 | "Ngưỡng diện tích mỏ từ 70% trở lên" (`cf92c53c`) → mức 40% (113 Đ10 k4 b) | cờ không hình thức hóa | "các mỏ có từ 70% diện tích được giao trở lên" (113 Đ10 k4 b) | CBS |
 | C6 | Chủ thể 113 Đ18 k1 ("theo phương pháp kê khai", AND nhiều vế): **gán C6, không phải C2** | – | "áp dụng đối với doanh nghiệp thực hiện chế độ kế toán, hóa đơn, chứng từ và nộp thuế theo phương pháp kê khai" (113 Đ18 k1) | Nguồn mã: `DANH_SACH_PHAT_HIEN.md` §11 (bảng Q25); tài liệu thiết kế từng dạy sai là C2 (Q8, nhật ký #30) |
-| C7 | **chưa có** (như C3) | – | – | – |
+| C7 | **Report dùng ví dụ minh hoạ, ghi rõ không có trong thư viện đã duyệt** | – | – | – |
 
 Đọc kèm: vết bản 2 còn 4 điều kiện **chưa phân loại**, nhóm `chua_xac_nhan` (3 ở 113 Đ9 k2, 1 ở 113 Đ16 k2) → S9 xếp "chưa xác định" (CLAUDE.md §5 bước 3). Bộ mã là bản
 nháp v1, phân bố mã là của một người duyệt, chưa có độ tin cậy liên người gán (`research/bao-cao/PHAM_VI_VA_PHUONG_PHAP.md` dòng 20–25).
@@ -134,7 +133,7 @@ nháp v1, phân bố mã là của một người duyệt, chưa có độ tin c
 | Q25 | Doanh nghiệp cung cấp đủ 9 trường, hệ dùng 1 (13/12) → **2/9** từ 14/12 | 7.4 | Ghi lại | §11 |
 | Q26 | "Trả lời ngay" hiện ở mọi mục CBS, kể cả mục không có gì để trả lời | 7.4 | Sửa sau đóng băng (KE_HOACH S4) | §13 |
 | Q27 | Câu báo "còn 0 nghĩa vụ cần bổ sung thông tin" ngay trên "Cần bổ sung thông tin (20)" | 7.4 | Sửa sau đóng băng (KE_HOACH S3) | §14 |
-| Q28 | **chưa có**: repo không có mục Q28 | – | – | – |
+| Q28 | Bộ lọc "Không áp dụng" của bản 2 hiện 1 mục trong khi S9 kết luận 2: mục không áp dụng ngay lúc đăng ký không được lưu thành dòng | 7.4 | Ghi lại | §16 |
 
 Cùng file, không mang mã Q: §12 (email phòng ban) và §15 ("hướng dẫn thực hiện"): thiết kế đã đánh giá, hoãn, xếp 6.3 + 7.4. Sửa sau đóng băng S1 (`/canh`),
 S2 (`/hop-thu`): `docs/mis/KE_HOACH_9-14_12.md` mục "Sửa sau đóng băng".
@@ -179,9 +178,8 @@ Nguồn: `research/phan-hoi-nguoi-dung.md` mục P2.
 
 - Dự đoán cột "Dự đoán sau" ở HE_THONG §14.4.
 - Δ, cổng 2 tỷ / 80 tỷ, tất định câm sau can thiệp, D(S), phân bố C0–C7 trên toàn thư viện, tỉ lệ từ chối theo câu: không có file đếm trên hồ sơ thật.
-- Ví dụ thư viện cho C3, C4, C7 (và C5 đã duyệt).
+- Ví dụ thư viện cho C3, C4, C7 (report dùng ví dụ minh hoạ, ghi rõ) và C5 đã duyệt.
 - Mục riêng cho lỗi `c596437` trong `DANH_SACH_PHAT_HIEN.md`.
-- Q28.
 - Dấu vân tay đóng băng (chờ `--ghi-van-tay`).
 - Số test hiện tại trong file: `research/evidence/b-tests.md` ghi 115/115 test đơn vị và 175 ca DB (10/12); các lần chạy sau (13–14/12) chưa ghi vào file nào.
 - Giờ làm của HA; chi phí vận hành tháng (mục d của gói bằng chứng, `research/evidence/README.md`).

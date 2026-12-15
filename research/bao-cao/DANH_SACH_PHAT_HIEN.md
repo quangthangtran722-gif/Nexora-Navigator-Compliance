@@ -422,3 +422,14 @@ Trợ lý chỉ đánh giá, chưa có dòng code nào. Nhóm làm mockup **ngo�
   - **Phụ thuộc người duyệt ngoài nhóm** (kế toán), thời gian trả lời không kiểm soát được, ngay trước đóng băng.
 - **6.3 (lộ trình):** sau khi nạp TT 90 / NĐ 252 vào thư viện qua S1–S8 (các mục C5 hết `thu_vien_chua_du`) và sửa §1 bằng một mục nhật ký thay đổi thiết kế.
 - **Không viết:** "hệ thống hướng dẫn thực hiện nghĩa vụ" hay câu nào ngụ ý tính năng hoặc mockup đã có trong hệ.
+
+## 16. Q28 — bộ lọc "Không áp dụng" hiện 1 mục trong khi S9 kết luận 2 (14/12) — xếp **7.4**
+
+Quan sát trên hồ sơ tham chiếu bản 2 (`0c883f8b`) ngày 14/12; trợ lý đối chiếu code và bản chụp (chỉ đọc).
+- **Số:** S9 kết luận 9 AD · 20 CBS · **2 KAD** (113 Đ5 k1 "Thông báo…", 113 Đ10 k2 mức 15%), lệch 0/31 so với dự kiến; bảng `diagnostics` có **30** dòng, chỉ 1 dòng KAD
+  (`research/dong-bang/ket-qua-doanh-nghiep-a-ban2-gd3.json`, `doi-chieu-doanh-nghiep-a-ban2-gd3.json`).
+- **Cơ chế:** `lib/pipeline/filterDomain.ts` không tạo dòng mới cho kết luận "không áp dụng", chỉ đổi dòng cũ còn chờ duyệt sang KAD. Đ5 k1 ra KAD ngay ở lượt đăng ký
+  (`3483df1a`, kỳ tính thuế đã trả lời ở phần 1) nên không bao giờ có dòng; mức 15% từng là CBS (thiếu doanh thu) nên có dòng và được đổi. Kết luận và vết của Đ5 k1
+  vẫn nằm trong nhật ký lượt (`pipeline_runs.output`).
+- **Hệ quả:** màn hình đếm theo dòng, nên cùng một hồ sơ hiện 1 mục "Không áp dụng"; số trên màn phụ thuộc thứ tự trả lời câu hỏi, không chỉ phụ thuộc hồ sơ.
+- **Không viết** "hệ thống bỏ sót kết luận": kết luận đúng và có vết; lệch là giữa lớp lưu dòng và lớp hiển thị.
