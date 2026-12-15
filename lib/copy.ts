@@ -292,7 +292,6 @@ export const HO_SO = {
     boLoc: "Điều kiện",
     phongBan: "Phòng ban",
     dem: "nghĩa vụ áp dụng cho công ty",
-    traLoi: (n: number) => `${n} câu trả lời`,
   },
   ketQua: {
     title: "Hồ sơ đã sẵn sàng",

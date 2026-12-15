@@ -28,7 +28,7 @@ export function DoiChieuTrucQuan({
   kq,
   onFinish,
 }: {
-  hoSo: string[]; // chip hồ sơ: ngành, quy mô, lĩnh vực, số câu trả lời
+  hoSo: string[]; // chip hồ sơ: lĩnh vực theo dõi
   phongBan: string[];
   kq: OnboardKetQua | null; // null = đang chờ
   onFinish: () => void;

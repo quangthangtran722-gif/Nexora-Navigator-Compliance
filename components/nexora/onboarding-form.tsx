@@ -294,10 +294,7 @@ export function OnboardingForm() {
       <>
         {header}
         <DoiChieuTrucQuan
-          hoSo={[
-            ...data.domains.map(domainLabel),
-            HO_SO.doiChieu.traLoi(Object.values(data.traLoi.thuoc_tinh).filter((v) => v !== null).length),
-          ]}
+          hoSo={data.domains.map(domainLabel)}
           phongBan={data.departments.map((d) => d.ten_phong_ban.trim()).filter(Boolean)}
           kq={done?.kq ?? null}
           onFinish={xemKetQua}
