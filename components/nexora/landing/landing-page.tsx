@@ -1,14 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Building2, CircleHelp, ListChecks, Menu, ShieldCheck } from "lucide-react";
+import { ArrowRight, Menu, ShieldCheck } from "lucide-react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { INTRO_KEY, LandingIntro } from "@/components/nexora/landing/landing-intro";
 import { HeroMinhHoa } from "@/components/nexora/landing/hero-minh-hoa";
 import { LogoLockup } from "@/components/nexora/landing/logo-lockup";
+import { SanPhamO } from "@/components/nexora/landing/san-pham-minh-hoa";
 import { LANDING, LIEN_HE_DOI_TAC } from "@/lib/copy-landing";
 import { cn } from "@/lib/utils";
 
@@ -25,18 +26,20 @@ const KHUNG = "mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8";
 const MUC = "py-16 lg:py-24";
 const NUT_PHU_TOI = "border-group-edge/60 bg-transparent text-group-title hover:bg-white/5 hover:text-group-title";
 
-type Intro = "playing" | "entering" | "static";
+// nhe = bản mở đầu nhẹ khi máy bật giảm chuyển động: 0,6s, CHỈ đổi độ mờ (logo + phần đầu), không phóng, không trượt
+type Intro = "playing" | "nhe" | "entering" | "static";
+const NHE_MS = 600;
 
-// Chạy mở đầu? Không khi đã chạy trong phiên này hoặc máy bật giảm chuyển động. Chỉ ĐỌC ở đây —
-// LandingIntro ghi cờ lúc bắt đầu chạy. sessionStorage có thể bị chặn → coi như chưa chạy.
-function nenChayIntro(): boolean {
-  if (typeof window === "undefined") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+// Chạy mở đầu nào? Đã chạy trong phiên này → không chạy. Máy bật giảm chuyển động → bản nhẹ thay cho bản đầy đủ.
+// Chỉ ĐỌC cờ ở đây — LandingIntro / hiệu ứng bản nhẹ ghi cờ lúc bắt đầu chạy. sessionStorage bị chặn → coi như chưa chạy.
+function cheDoIntro(): Intro {
+  if (typeof window === "undefined") return "static";
   try {
-    return !window.sessionStorage.getItem(INTRO_KEY);
+    if (window.sessionStorage.getItem(INTRO_KEY)) return "static";
   } catch {
-    return true;
+    /* bị chặn → chạy */
   }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "nhe" : "playing";
 }
 
 // Hiện dần khi cuộn tới: gắn data-shown cho [data-reveal] khi vào khung nhìn, chỉ 1 lần
@@ -65,7 +68,8 @@ const tre = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 export function LandingPage() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [logoEl, setLogoEl] = useState<HTMLAnchorElement | null>(null);
-  const [intro, setIntro] = useState<Intro>(() => (nenChayIntro() ? "playing" : "static"));
+  const heroRef = useRef<HTMLElement>(null);
+  const [intro, setIntro] = useState<Intro>(cheDoIntro);
   const [cuon, setCuon] = useState(false);
   useReveal(rootRef);
 
@@ -78,6 +82,22 @@ export function LandingPage() {
   }, []);
 
   const xongIntro = useCallback(() => setIntro("entering"), []);
+
+  // Bản nhẹ (giảm chuyển động): logo trên menu và phần đầu trang hiện dần tại chỗ trong 0,6s, chỉ opacity.
+  // useLayoutEffect: đặt opacity 0 trước lần vẽ đầu, không nháy. Không động vào [data-hero] (CSS giảm chuyển động
+  // ép opacity 1 !important cho chúng) — làm mờ cả <section> phần đầu thay vào đó.
+  useLayoutEffect(() => {
+    if (intro !== "nhe") return;
+    try {
+      window.sessionStorage.setItem(INTRO_KEY, "1");
+    } catch {
+      /* bị chặn → có thể chạy lại, không sao */
+    }
+    const anims = [logoEl, heroRef.current]
+      .filter((el): el is HTMLElement => !!el)
+      .map((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: NHE_MS, easing: "ease-out" }));
+    return () => anims.forEach((a) => a.cancel());
+  }, [intro, logoEl]);
 
   return (
     <div ref={rootRef} className="landing flex min-h-svh flex-1 flex-col bg-background text-foreground" data-intro={intro}>
@@ -138,7 +158,7 @@ export function LandingPage() {
       <main className="flex-1">
         {/* 2. Phần đầu — nền khối nổi bật + 1 lớp radial-gradient vàng rất mờ góc trên phải (ngoại lệ có chủ đích, chỉ phần đầu).
             Chữ trái | kết quả đối chiếu theo phòng ban (HTML, đọc được) phải; dưới 1024px xếp dọc */}
-        <section className="landing-hero border-b border-group-border" aria-labelledby="hero-title">
+        <section ref={heroRef} className="landing-hero border-b border-group-border" aria-labelledby="hero-title">
           <div className={cn(KHUNG, MUC, "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] xl:gap-16")}>
             <div className="max-w-3xl space-y-5">
               <h1 id="hero-title" data-hero style={tre(0)} className="text-[28px] leading-tight font-extrabold text-balance text-group-title sm:text-4xl lg:text-[44px]">
@@ -175,9 +195,9 @@ export function LandingPage() {
             <h2 id="san-pham-title" className="max-w-2xl text-2xl font-bold text-balance sm:text-3xl" data-reveal>
               {L.sanPham.tieuDe}
             </h2>
-            <ul className="grid gap-px border bg-border sm:grid-cols-3">
+            <ul className="grid gap-px border bg-border md:grid-cols-3">
               {L.sanPham.nhan.map((ten, i) => (
-                <Y key={ten} icon={[CircleHelp, ListChecks, Building2][i]} ten={ten} className="bg-card p-5" style={tre(i * 60)} />
+                <SanPhamO key={ten} thuTu={i} ten={ten} style={tre(i * 60)} />
               ))}
             </ul>
           </div>
@@ -245,34 +265,5 @@ export function LandingPage() {
         </div>
       </footer>
     </div>
-  );
-}
-
-
-// 1 ý: icon Lucide trong ô vuông nền accent (như thẻ KPI) + tên + 1 câu
-function Y({
-  icon: Icon,
-  ten,
-  mo,
-  className,
-  style,
-}: {
-  icon: React.ComponentType<{ className?: string }>;
-  ten: string;
-  mo?: string;
-  className?: string;
-  style?: React.CSSProperties;
-}) {
-  return (
-    <li className={cn("flex gap-3", !mo && "items-center", className)} style={style} data-reveal>
-
-      <span className="flex size-9 shrink-0 items-center justify-center bg-accent" aria-hidden>
-        <Icon className="size-[18px] text-gold-text" />
-      </span>
-      <span>
-        <span className="block font-semibold">{ten}</span>
-        {mo && <span className="block text-sm text-muted-foreground">{mo}</span>}
-      </span>
-    </li>
   );
 }
