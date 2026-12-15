@@ -1,0 +1,17 @@
+on
+off
+on
+off
+{"sub":"00000000-0000-4000-8000-0000000013b1","role":"authenticated","app_metadata":{"nexora_role":"customer","customer_id":"a0000000-0000-0000-0000-000000000013"}}
+psql:research/evidence/a-raw/t6-tham-do-quyen-diagnostics.sql:79: NOTICE:  GHI NHẬN T6-e UPDATE trang_thai_duyet → da_duyet (dòng chờ duyệt của mình) — bị chặn: 42501 permission denied for table diagnostics
+
+psql:research/evidence/a-raw/t6-tham-do-quyen-diagnostics.sql:82: NOTICE:  GHI NHẬN T6-f INSERT dòng mới với trang_thai_duyet = da_duyet — bị chặn: PT403 Bản ghi mới phải ở trạng thái cho_duyet — output AI chỉ là draft chờ người duyệt
+
+psql:research/evidence/a-raw/t6-tham-do-quyen-diagnostics.sql:83: NOTICE:  GHI NHẬN T6-g UPDATE noi_dung_diagnostic (dòng chờ duyệt) — bị chặn: 23514 new row for relation "diagnostics" violates check constraint "diagnostics_generate_co_run"
+
+psql:research/evidence/a-raw/t6-tham-do-quyen-diagnostics.sql:84: NOTICE:  GHI NHẬN T6-h UPDATE noi_dung_diagnostic (dòng đã xử lý) — bị chặn: PT409 Diagnostic đã xử lý, không sửa nội dung
+
+psql:research/evidence/a-raw/t6-tham-do-quyen-diagnostics.sql:85: NOTICE:  GHI NHẬN T6-i UPDATE nguoi_duyet_id — bị chặn: 42501 permission denied for table diagnostics
+
+psql:research/evidence/a-raw/t6-tham-do-quyen-diagnostics.sql:86: NOTICE:  GHI NHẬN T6-j gọi approve_diagnostic (đường chuẩn) — bị chặn: 42883 function public.approve_diagnostic(uuid) does not exist
+

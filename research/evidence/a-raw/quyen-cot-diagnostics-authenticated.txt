@@ -1,0 +1,2 @@
+INSERT: created_at, customer_id, department_id, entity_id, filter_run_id, generate_run_id, ghi_chu_duyet, id, ly_do, ngay_danh_gia, nguoi_duyet_id, noi_dung_diagnostic, thuoc_tinh_thieu, trang_thai_ap_dung, trang_thai_duyet, updated_at
+UPDATE: department_id, filter_run_id, generate_run_id, ly_do, ngay_danh_gia, noi_dung_diagnostic, thuoc_tinh_thieu, trang_thai_ap_dung

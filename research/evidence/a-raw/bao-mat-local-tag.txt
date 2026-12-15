@@ -1,0 +1,15 @@
+ stt |                                              muc                                              | mong_doi |   thuc_te    | khop 
+-----+-----------------------------------------------------------------------------------------------+----------+--------------+------
+   1 | anon: bảng / view có bất kỳ quyền nào, kể cả theo cột                                         | 0        | 0            | t
+   2 | anon: sequence có bất kỳ quyền nào                                                            | 0        | 0            | t
+   3 | c. anon: hàm gọi được (11/11: 12, rồi 11, rồi 0)                                              | 0        | 0            | t
+   4 | authenticated: bảng / view còn TRUNCATE, TRIGGER, REFERENCES, MAINTAIN                        | 0        | 0            | t
+   5 | bảng chưa bật RLS                                                                             | 0        | 0            | t
+   6 | a. authenticated: view còn quyền ghi                                                          | 0        | 0            | t
+   7 | b. authenticated: UPDATE trên van_ban_thay_the                                                | false    | false        | t
+   8 | c. quyền mặc định của vai postgres còn cấp cho anon (số loại đối tượng)                       | 0        | 0            | t
+   9 | d. quyền mặc định của supabase_admin vẫn cấp cho anon (số loại; nền tảng đặt, KHÔNG sửa được) | 3        | 0            | f
+  10 | mẫu số đã quét: bảng, view, sequence, hàm                                                     |          | 18, 4, 0, 32 | 
+(10 rows)
+
+{"tables" : 18, "tables_rls_on" : 18, "policies" : 40, "functions" : 32, "security_definer" : 11, "security_definer_without_fixed_search_path" : [], "security_definer_callable_by_authenticated" : 8, "user_triggers" : 21, "lock_triggers" : ["diagnostics_khoa_noi_dung", "entities_khoa_noi_dung", "pipeline_runs_khoa", "rel_khoa"], "approve_functions" : ["approve_chunk", "approve_diagnostic", "approve_entity", "approve_relationship"], "accounts" : 0, "accounts_curator" : 0, "accounts_customer" : 0, "accounts_role_in_user_metadata" : 0, "vai_duyet_rows" : 0, "entities_by_lane" : null, "lane_change_log" : 0, "blocked_action_log" : 0, "approvals" : 0, "approvals_without_reviewer" : 0}

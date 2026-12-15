@@ -1,0 +1,34 @@
+on
+off
+on
+off
+psql:supabase/tests/013_kiem_thu.sql:79: NOTICE:  OK 01 authenticated có quyền UPDATE ly_do, ngay_danh_gia
+
+{"sub":"00000000-0000-4000-8000-0000000013b1","role":"authenticated","app_metadata":{"nexora_role":"customer","customer_id":"a0000000-0000-0000-0000-000000000013"}}
+psql:supabase/tests/013_kiem_thu.sql:89: NOTICE:  OK 02 đối chiếu lại dưới JWT khách hàng (capNhat): cần bổ sung → không áp dụng, ghi ly_do + ngay_danh_gia
+
+psql:supabase/tests/013_kiem_thu.sql:94: NOTICE:  OK 03 đối chiếu lại dưới JWT khách hàng: đổi lý do ho_so_thieu → thu_vien_chua_du
+
+psql:supabase/tests/013_kiem_thu.sql:98: NOTICE:  OK 04 đối chiếu lại dưới JWT khách hàng (datKhongApDung)
+
+psql:supabase/tests/013_kiem_thu.sql:102: NOTICE:  OK 05 dòng đã xử lý không bị filter ghi đè (điều kiện cho_duyet)
+
+psql:supabase/tests/013_kiem_thu.sql:104: NOTICE:  OK 06 dòng đã xử lý: đổi kết luận bị khóa (khoa_diagnostic)
+
+psql:supabase/tests/013_kiem_thu.sql:110: NOTICE:  OK 07 đổi ly_do dưới JWT → trigger thông báo hỏi bổ sung ghi lý do mới
+
+{"sub":"00000000-0000-4000-8000-0000000013b2","role":"authenticated","app_metadata":{"nexora_role":"customer","customer_id":"a0000000-0000-0000-0000-000000000113"}}
+psql:supabase/tests/013_kiem_thu.sql:116: NOTICE:  OK 08 khách hàng khác không sửa được dòng của công ty khác (RLS)
+
+{"sub":"00000000-0000-4000-8000-0000000013a1","role":"authenticated","app_metadata":{"nexora_role":"curator"}}
+psql:supabase/tests/013_kiem_thu.sql:124: NOTICE:  OK 09 đối chiếu lại dưới JWT chuyên viên (Quét lại)
+
+{"sub":"00000000-0000-4000-8000-0000000013b1","role":"authenticated","app_metadata":{"nexora_role":"customer","customer_id":"a0000000-0000-0000-0000-000000000013"}}
+psql:supabase/tests/013_kiem_thu.sql:129: NOTICE:  GHI NHẬN Q22a khách tự đổi "cần bổ sung" → "không áp dụng" trên dòng chờ duyệt — làm được (1 dòng)
+
+psql:supabase/tests/013_kiem_thu.sql:131: NOTICE:  GHI NHẬN Q22b khách tự đổi "không áp dụng" → "áp dụng" (không cần ly_do) — làm được (1 dòng)
+
+psql:supabase/tests/013_kiem_thu.sql:134: NOTICE:  GHI NHẬN Q22c khách tự chèn dòng kết luận, gắn vào một lượt S9 có sẵn của mình — làm được (1 dòng)
+
+psql:supabase/tests/013_kiem_thu.sql:136: NOTICE:  GHI NHẬN Q22d khách đổi ngay_danh_gia của dòng đã xử lý — làm được (1 dòng)
+

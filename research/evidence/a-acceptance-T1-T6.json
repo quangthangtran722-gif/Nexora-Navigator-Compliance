@@ -1,0 +1,464 @@
+{
+ "ngay_danh_gia": "2026-12-15",
+ "luc": "2026-12-15T08:52:46.744Z",
+ "so_muc_thu_vien": 31,
+ "dem_loai": {
+  "hanh_vi": 26,
+  "muc_thue": 5
+ },
+ "ho_so_ban2": {
+  "domains": [
+   "thue",
+   "ke_toan"
+  ],
+  "thuoc_tinh_rule_engine": {
+   "ky_tinh_thue_tndn": "nam_duong_lich",
+   "loai_hinh_kinh_doanh": "doanh_nghiep",
+   "khoang_doanh_thu_ky_truoc": "tren_3_den_50_ty",
+   "nganh": null,
+   "quy_mo": null
+  },
+  "thuoc_tinh_trong": {}
+ },
+ "T1": {
+  "truong": "khoang_doanh_thu_ky_truoc",
+  "gia_tri_ban2": "tren_3_den_50_ty",
+  "khac": [
+   {
+    "id": "83e3cbce",
+    "muc": "113/VBHN-VPQH Điều 10, khoản 2 — Mức thuế suất 15% thu nhập doanh nghiệp [muc_thue]",
+    "den_3_ty": "CBS (thu_vien_chua_du)",
+    "tren_3_den_50_ty": "KAD [dieu_kien_khong_thoa]",
+    "dieu_kien": [
+     {
+      "entity_id": "7305423f",
+      "ten": "Ngưỡng doanh thu không quá 03 tỷ đồng/năm",
+      "ma": "C1",
+      "nhom": "may_doc",
+      "may_doc": {
+       "gia_tri": "den_3_ty",
+       "toan_tu": "eq",
+       "thuoc_tinh": "khoang_doanh_thu_ky_truoc"
+      },
+      "gia_tri": "tren_3_den_50_ty",
+      "ket_qua": false,
+      "ly_do": null
+     }
+    ],
+    "ngoai_le_khi_3_50": [
+     {
+      "entity_id": "31db6037",
+      "la_muc": "113/VBHN-VPQH Điều 18, khoản 4 — Không áp dụng ưu đãi thuế cho doanh nghiệp là công ty con hoặc công ty có quan hệ liên kết không đáp ứng điều kiện thuế suất [hanh_vi]",
+      "loai": "bac_bo",
+      "chi_mot_phan": false,
+      "ket_qua": "chua_xet",
+      "ly_do": []
+     }
+    ],
+    "ngoai_le_khi_3": [
+     {
+      "entity_id": "31db6037",
+      "la_muc": "113/VBHN-VPQH Điều 18, khoản 4 — Không áp dụng ưu đãi thuế cho doanh nghiệp là công ty con hoặc công ty có quan hệ liên kết không đáp ứng điều kiện thuế suất [hanh_vi]",
+      "loai": "bac_bo",
+      "chi_mot_phan": false,
+      "ket_qua": "chua_xac_dinh",
+      "ly_do": [
+       "thu_vien_chua_du"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "a6abc88c",
+    "muc": "113/VBHN-VPQH Điều 10, khoản 3 — Mức thuế suất 17% thu nhập doanh nghiệp [muc_thue]",
+    "den_3_ty": "KAD [dieu_kien_khong_thoa]",
+    "tren_3_den_50_ty": "CBS (thu_vien_chua_du)",
+    "dieu_kien": [
+     {
+      "entity_id": "d006189a",
+      "ten": "Ngưỡng doanh thu từ trên 03 tỷ đồng đến không quá 50 tỷ đồng/năm",
+      "ma": "C1",
+      "nhom": "may_doc",
+      "may_doc": {
+       "gia_tri": "tren_3_den_50_ty",
+       "toan_tu": "eq",
+       "thuoc_tinh": "khoang_doanh_thu_ky_truoc"
+      },
+      "gia_tri": "tren_3_den_50_ty",
+      "ket_qua": true,
+      "ly_do": null
+     }
+    ],
+    "ngoai_le_khi_3_50": [
+     {
+      "entity_id": "31db6037",
+      "la_muc": "113/VBHN-VPQH Điều 18, khoản 4 — Không áp dụng ưu đãi thuế cho doanh nghiệp là công ty con hoặc công ty có quan hệ liên kết không đáp ứng điều kiện thuế suất [hanh_vi]",
+      "loai": "bac_bo",
+      "chi_mot_phan": false,
+      "ket_qua": "chua_xac_dinh",
+      "ly_do": [
+       "thu_vien_chua_du"
+      ]
+     }
+    ],
+    "ngoai_le_khi_3": [
+     {
+      "entity_id": "31db6037",
+      "la_muc": "113/VBHN-VPQH Điều 18, khoản 4 — Không áp dụng ưu đãi thuế cho doanh nghiệp là công ty con hoặc công ty có quan hệ liên kết không đáp ứng điều kiện thuế suất [hanh_vi]",
+      "loai": "bac_bo",
+      "chi_mot_phan": false,
+      "ket_qua": "chua_xet",
+      "ly_do": []
+     }
+    ]
+   }
+  ],
+  "tong_ad": {
+   "den_3_ty": 9,
+   "tren_3_den_50_ty": 9
+  }
+ },
+ "T2": {
+  "muc_dung_truong": [
+   {
+    "id": "83e3cbce",
+    "muc": "113/VBHN-VPQH Điều 10, khoản 2 — Mức thuế suất 15% thu nhập doanh nghiệp [muc_thue]",
+    "de_trong": "CBS (ho_so_thieu) thiếu khoang_doanh_thu_ky_truoc",
+    "dieu_kien": [
+     {
+      "entity_id": "7305423f",
+      "ten": "Ngưỡng doanh thu không quá 03 tỷ đồng/năm",
+      "ma": "C1",
+      "nhom": "may_doc",
+      "may_doc": {
+       "gia_tri": "den_3_ty",
+       "toan_tu": "eq",
+       "thuoc_tinh": "khoang_doanh_thu_ky_truoc"
+      },
+      "gia_tri": null,
+      "ket_qua": null,
+      "ly_do": "ho_so_thieu"
+     }
+    ]
+   },
+   {
+    "id": "a6abc88c",
+    "muc": "113/VBHN-VPQH Điều 10, khoản 3 — Mức thuế suất 17% thu nhập doanh nghiệp [muc_thue]",
+    "de_trong": "CBS (ho_so_thieu) thiếu khoang_doanh_thu_ky_truoc",
+    "dieu_kien": [
+     {
+      "entity_id": "d006189a",
+      "ten": "Ngưỡng doanh thu từ trên 03 tỷ đồng đến không quá 50 tỷ đồng/năm",
+      "ma": "C1",
+      "nhom": "may_doc",
+      "may_doc": {
+       "gia_tri": "tren_3_den_50_ty",
+       "toan_tu": "eq",
+       "thuoc_tinh": "khoang_doanh_thu_ky_truoc"
+      },
+      "gia_tri": null,
+      "ket_qua": null,
+      "ly_do": "ho_so_thieu"
+     }
+    ]
+   }
+  ]
+ },
+ "T3": {
+  "dem_pham_vi": {
+   "chung": 11,
+   "co_dieu_kien": 20,
+   "null": 0
+  },
+  "khong_canh_dieu_kien_chu_the": 2,
+  "muc": [
+   {
+    "id": "dee721ac",
+    "muc": "108/2025/QH15 Điều 10, khoản 3 — Thực hiện đăng ký thuế trực tiếp với cơ quan thuế [hanh_vi]",
+    "pham_vi": "co_dieu_kien",
+    "ket_luan_ban2": "CBS (thu_vien_chua_du)"
+   },
+   {
+    "id": "a45f5de0",
+    "muc": "113/VBHN-VPQH Điều 11, khoản 1 — Tính số thuế thu nhập doanh nghiệp [hanh_vi]",
+    "pham_vi": "co_dieu_kien",
+    "ket_luan_ban2": "CBS (thu_vien_chua_du)"
+   },
+   {
+    "id": "31db6037",
+    "muc": "113/VBHN-VPQH Điều 18, khoản 4 — Không áp dụng ưu đãi thuế cho doanh nghiệp là công ty con hoặc công ty có quan hệ liên kết không đáp ứng điều kiện thuế suất [hanh_vi]",
+    "pham_vi": "co_dieu_kien",
+    "ket_luan_ban2": "CBS (thu_vien_chua_du)"
+   },
+   {
+    "id": "a37b2ca2",
+    "muc": "113/VBHN-VPQH Điều 10, khoản 4, điểm b — Mức thuế suất 50% thu nhập doanh nghiệp [muc_thue]",
+    "pham_vi": "co_dieu_kien",
+    "ket_luan_ban2": "CBS (thu_vien_chua_du)"
+   }
+  ],
+  "so_ad": 0,
+  "tat_dinh_cam_ban2": []
+ },
+ "T4": {
+  "so_dong_ban2": 30,
+  "dong": {
+   "id": "890b5b2c-bcb1-4733-b6d5-7fdf9fecd921",
+   "entity_id": "61fd709f-1bff-474d-a13b-8a9d1aea8f69",
+   "department_id": null,
+   "trang_thai_ap_dung": "chua_du_thong_tin",
+   "ly_do": [
+    "can_chuyen_mon"
+   ],
+   "thuoc_tinh_thieu": [],
+   "ngay_danh_gia": "2026-12-14",
+   "trang_thai_duyet": "cho_duyet",
+   "filter_run_id": "3483df1a-c8a7-4d39-bbd2-825c742a870a",
+   "noi_dung_diagnostic": null,
+   "created_at": "2026-12-14T14:39:21.66431+00:00",
+   "updated_at": "2026-12-14T14:39:21.66431+00:00"
+  },
+  "can_cu": {
+   "van_ban": "113/VBHN-VPQH",
+   "so_dieu": 10,
+   "dieu_khoan": "Điều 10, khoản 1",
+   "ten_entity": "Mức thuế suất 20% thu nhập doanh nghiệp",
+   "loai": "muc_thue",
+   "nguyen_van": "Thuế suất thuế thu nhập doanh nghiệp là 20%, trừ trường hợp quy định tại các khoản 2, 3 và 4 Điều này và đối tượng được ưu đãi về thuế suất quy định tại Điều 13 của Luật này."
+  },
+  "luot_filter": {
+   "id": "3483df1a-c8a7-4d39-bbd2-825c742a870a",
+   "pipeline_name": "filter_domain",
+   "trang_thai": "hoan_tat",
+   "model": null,
+   "prompt_version": null,
+   "ngay_danh_gia_input": "2026-12-14",
+   "completed_at": "2026-12-14T14:39:31.22+00:00"
+  },
+  "vet_trong_output": [
+   "ly_do",
+   "ghi_chu",
+   "so_hieu",
+   "ngoai_le",
+   "thoi_han",
+   "dieu_kien",
+   "entity_id",
+   "phu_thuoc",
+   "thay_bang",
+   "dieu_khoan",
+   "ten_entity",
+   "loai_entity",
+   "ten_van_ban",
+   "ngay_danh_gia",
+   "ngay_hieu_luc",
+   "diagnostic_ids",
+   "thuoc_tinh_thieu",
+   "trang_thai_ap_dung",
+   "ly_do_khong_ap_dung"
+  ],
+  "vet_dieu_kien": [
+   {
+    "nhom": "khong_hinh_thuc_hoa",
+    "ly_do": "can_chuyen_mon",
+    "ket_qua": null,
+    "entity_id": "65424a88-ea5d-404f-a08f-b83079054d97",
+    "ten_entity": "Điều kiện trừ trường hợp quy định tại các khoản 2, 3 và 4",
+    "ma_dieu_kien": "C6",
+    "dieu_kien_may_doc": null,
+    "van_ban_dan_chieu": null
+   },
+   {
+    "nhom": "khong_hinh_thuc_hoa",
+    "ly_do": "can_chuyen_mon",
+    "ket_qua": null,
+    "entity_id": "60c51337-2105-4234-8eea-520a991ea72b",
+    "ten_entity": "Điều kiện ưu đãi thuế suất quy định tại Điều 13",
+    "ma_dieu_kien": "C6",
+    "dieu_kien_may_doc": null,
+    "van_ban_dan_chieu": null
+   }
+  ],
+  "tinh_lai_hom_nay": "CBS (can_chuyen_mon)"
+ },
+ "T5": {
+  "tong": 17,
+  "model_khac_null": 0,
+  "prompt_version_khac_null": 0,
+  "theo_trang_thai": {
+   "hoan_tat": 16,
+   "loi": 1
+  },
+  "so_khach": 7,
+  "luot_khac": {
+   "extract_entities": {
+    "tong": 27,
+    "model_null": 0
+   },
+   "generate_diagnostic": {
+    "tong": 13,
+    "model_null": 0
+   }
+  }
+ },
+ "D": {
+  "domains_dung": [
+   "thue",
+   "ke_toan"
+  ],
+  "muc": [
+   {
+    "id": "61fd709f",
+    "muc": "113/VBHN-VPQH Điều 10, khoản 1 — Mức thuế suất 20% thu nhập doanh nghiệp [muc_thue]",
+    "pham_vi": "co_dieu_kien"
+   },
+   {
+    "id": "83e3cbce",
+    "muc": "113/VBHN-VPQH Điều 10, khoản 2 — Mức thuế suất 15% thu nhập doanh nghiệp [muc_thue]",
+    "pham_vi": "co_dieu_kien"
+   },
+   {
+    "id": "a6abc88c",
+    "muc": "113/VBHN-VPQH Điều 10, khoản 3 — Mức thuế suất 17% thu nhập doanh nghiệp [muc_thue]",
+    "pham_vi": "co_dieu_kien"
+   },
+   {
+    "id": "3c0b6e5a",
+    "muc": "113/VBHN-VPQH Điều 10, khoản 4, điểm b — Mức thuế suất 40% thu nhập doanh nghiệp [muc_thue]",
+    "pham_vi": "co_dieu_kien"
+   },
+   {
+    "id": "a37b2ca2",
+    "muc": "113/VBHN-VPQH Điều 10, khoản 4, điểm b — Mức thuế suất 50% thu nhập doanh nghiệp [muc_thue]",
+    "pham_vi": "co_dieu_kien"
+   }
+  ],
+  "truong_fixture_khong_co_trong_tu_dien": [],
+  "bang": [
+   {
+    "ho_so": "fixture A",
+    "ket": {
+     "61fd709f": "CBS (can_chuyen_mon)",
+     "83e3cbce": "CBS (thu_vien_chua_du)",
+     "a6abc88c": "KAD [dieu_kien_khong_thoa]",
+     "3c0b6e5a": "CBS (can_chuyen_mon)",
+     "a37b2ca2": "CBS (thu_vien_chua_du)"
+    },
+    "ad": "",
+    "cam": []
+   },
+   {
+    "ho_so": "fixture B",
+    "ket": {
+     "61fd709f": "CBS (can_chuyen_mon)",
+     "83e3cbce": "KAD [dieu_kien_khong_thoa]",
+     "a6abc88c": "CBS (thu_vien_chua_du)",
+     "3c0b6e5a": "CBS (can_chuyen_mon)",
+     "a37b2ca2": "CBS (thu_vien_chua_du)"
+    },
+    "ad": "",
+    "cam": []
+   },
+   {
+    "ho_so": "fixture C",
+    "ket": {
+     "61fd709f": "CBS (can_chuyen_mon)",
+     "83e3cbce": "KAD [dieu_kien_khong_thoa]",
+     "a6abc88c": "KAD [dieu_kien_khong_thoa]",
+     "3c0b6e5a": "CBS (can_chuyen_mon)",
+     "a37b2ca2": "CBS (thu_vien_chua_du)"
+    },
+    "ad": "",
+    "cam": []
+   },
+   {
+    "ho_so": "bản 2",
+    "ket": {
+     "61fd709f": "CBS (can_chuyen_mon)",
+     "83e3cbce": "KAD [dieu_kien_khong_thoa]",
+     "a6abc88c": "CBS (thu_vien_chua_du)",
+     "3c0b6e5a": "CBS (can_chuyen_mon)",
+     "a37b2ca2": "CBS (thu_vien_chua_du)"
+    },
+    "ad": "",
+    "cam": []
+   }
+  ],
+  "delta": 1,
+  "tap_ad": [
+   [
+    "fixture A",
+    "(rỗng)"
+   ],
+   [
+    "fixture B",
+    "(rỗng)"
+   ],
+   [
+    "fixture C",
+    "(rỗng)"
+   ],
+   [
+    "bản 2",
+    "(rỗng)"
+   ]
+  ],
+  "cbs": 15,
+  "tong_o": 20,
+  "cbs_theo_ly_do": {
+   "can_chuyen_mon": 8,
+   "thu_vien_chua_du": 7
+  },
+  "muc_cam": 0
+ },
+ "E1": {
+  "approvals_tong": 195,
+  "approvals_cot": [
+   "id",
+   "entity_id",
+   "diagnostic_id",
+   "customer_id",
+   "nguoi_duyet_id",
+   "quyet_dinh",
+   "ghi_chu",
+   "created_at",
+   "chi_tiet",
+   "relationship_id"
+  ],
+  "approvals_co_cot_van_ban": false,
+  "approvals_theo_doi_tuong": {
+   "entity": 117,
+   "diagnostic": 1,
+   "relationship": 77
+  },
+  "approvals_khong_nguoi_duyet": 0,
+  "entity_tong": 129,
+  "entity_theo_trang_thai": {
+   "da_duyet": 64,
+   "tu_choi": 53,
+   "cho_duyet": 12
+  },
+  "entity_da_xu_ly_khong_co_approvals": 0,
+  "entity_tu_choi_co_ban_ghi_da_duyet": [],
+  "entity_quyet_dinh_cuoi_khac_trang_thai": 0,
+  "canh_theo_trang_thai": {
+   "tu_choi": 32,
+   "da_duyet": 45,
+   "cho_duyet": 11
+  },
+  "canh_da_xu_ly_co_approvals_rieng": 77,
+  "van_ban": [
+   {
+    "so_hieu": "108/2025/QH15",
+    "trang_thai": "active",
+    "updated_at": "2026-12-13T07:42:07.224372+00:00",
+    "created_at": "2026-10-20T09:25:48.303+00:00"
+   },
+   {
+    "so_hieu": "113/VBHN-VPQH",
+    "trang_thai": "active",
+    "updated_at": "2026-12-13T07:42:12.536896+00:00",
+    "created_at": "2026-12-02T10:05:03.332776+00:00"
+   }
+  ]
+ }
+}

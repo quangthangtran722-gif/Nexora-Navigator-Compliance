@@ -1,0 +1,10 @@
+NOTICE:  database "mis_test_tag" does not exist, skipping
+007_kiem_thu.sql: 31 cases, exit 0
+008_kiem_thu.sql: 49 cases, exit 0
+010_kiem_thu.sql: 37 cases, exit 0
+011_kiem_thu.sql: 15 cases, exit 0
+012_kiem_thu.sql: 20 cases, exit 0
+013_kiem_thu.sql: 9 cases, exit 0
+buoc3_canh_kiem_thu.sql: 17 cases, exit 0
+quyen_kiem_thu.sql: 6 cases, exit 0
+TOTAL: 184 cases, 0 file(s) failed

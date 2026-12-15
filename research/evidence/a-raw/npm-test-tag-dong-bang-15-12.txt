@@ -1,0 +1,208 @@
+
+> nexora-compliance@0.1.0 test
+> node --test tests/*.test.ts
+
+(node:33340) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/doDuyet.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ đề xuất gốc: đủ 70 entity Luật 108 (3.1804ms)
+✔ bản chụp: đủ 70 entity (0.264ms)
+✔ NĐ trên bản chụp 20/10 ra đúng số HE_THONG_DA_CHOT §14.4: 55 khoảng, trung vị 8,6 giây, p90 51 giây (1.1087ms)
+✔ so đề xuất gốc ↔ prod: 9 entity bị sửa (H2), 7 ở Điều 8 đảo phủ định → đổi nghĩa (7.7939ms)
+✔ phanLoai: quy tắc máy (0.5466ms)
+✔ Mann–Whitney: không chạy khi nhóm < 5; hai nhóm tách hẳn → p nhỏ (0.886ms)
+✔ Fisher chính xác hai phía: ví dụ nếm trà của Fisher [[3,1],[1,3]] → p ≈ 0,486 (0.347ms)
+✔ rongNghia: điều kiện đúng với mọi giá trị của tập đóng (PHAM_VI_VA_PHUONG_PHAP §2.6) (0.3212ms)
+✔ maNhom: mã nhóm đầu ghi chú từ chối (0.4703ms)
+✔ Cohen's kappa 2×2: ví dụ tính tay và bảng chéo hai lượt duyệt (0.4585ms)
+✔ thaoTac: phân thao tác duyệt từ cột entity, màn cũ không có trường (0.1933ms)
+✔ demC6NgoaiTuDien: chỉ đếm C6 đã duyệt, tách theo văn bản; chưa có cột → null (2.3447ms)
+(node:37100) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/doiXung.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ đối xứng: mọi kết luận (trạng thái, lý do, phụ thuộc) của hai chiều giống hệt nhau, với mọi thứ tự duyệt văn bản (8.7488ms)
+✔ đối xứng: quét một nghĩa vụ (hỏi bổ sung) ra cùng kết luận như quét toàn bộ (2.5148ms)
+✔ bao đóng: duyệt văn bản chứa N2, N3 phải quét lại N1 (văn bản khác) — thiếu bước này chiều thuận lệch (0.8205ms)
+✔ fixture không tầm thường: ba doanh nghiệp ra ba tập kết luận khác nhau (0.6094ms)
+(node:24608) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/entityRules.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ hanh_vi: phải xác nhận phạm vi; xác nhận rồi thì đủ (1.6874ms)
+✔ muc_thue: phải xác nhận phạm vi như nghĩa vụ (duyệt rồi là khóa); mien_giam chưa (0.4498ms)
+✔ loại không cần mã (thoi_han, doi_tuong) luôn đủ (0.1943ms)
+✔ chu_the / dieu_kien / nguong chưa có mã → thiếu (0.5705ms)
+✔ C0: chỉ chủ thể, phải tự xác nhận pham_vi = chung (0.2906ms)
+✔ C1: phải có điều kiện máy đọc và phạm vi có điều kiện (0.1996ms)
+✔ C5: cờ không hình thức hóa + văn bản dẫn chiếu; C6 không cần văn bản (0.279ms)
+✔ đổi mã: không tự xác nhận phạm vi chung; bỏ điều kiện máy đọc khi mã không phải nhóm máy đọc (2.2768ms)
+(node:30324) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/giaiThich.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ áp dụng: chủ thể C0 (dieu_kien_may_doc null) không làm vỡ, không hiện giá trị hồ sơ (4.9953ms)
+✔ áp dụng: giá trị hồ sơ lấy từ gia_tri_ho_so (không còn 'Chưa trả lời' với mọi dòng) (0.6217ms)
+✔ không áp dụng vì điều kiện: câu đúng lý do, điều kiện sai đứng đầu, rồi chưa xác định, rồi thỏa (1.181ms)
+✔ sắp áp dụng: giữ ngày hiệu lực của dấu vết (0.4839ms)
+✔ cần bổ sung: trả đúng mảng lý do (0.4503ms)
+✔ không áp dụng vì ngoại lệ bác bỏ / thay thế: nêu đúng ngoại lệ đã thỏa (0.6031ms)
+✔ không suy diễn: không có dấu vết, dấu vết dạng cũ, hoặc lệch trạng thái → khong_co_dau_vet (0.4544ms)
+(node:23996) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/groqLimit.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ hạ trần đúng phần vượt + biên 100 (1.2096ms)
+✔ lỗi khác (rate limit, mạng) → không gọi lại (0.3102ms)
+✔ vượt quá nhiều (còn dưới 1.500 token output) → null, phải tách chunk (0.1929ms)
+(node:27508) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/grounding.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ cạnh đúng chiều giữ nguyên, không cảnh báo (3.7834ms)
+✔ cạnh ngược chiều được đảo lại + cảnh báo dao_chieu_canh (2.418ms)
+✔ cạnh ngược trùng với cạnh đúng → gộp làm 1 (0.4714ms)
+✔ sai loại ở cả 2 chiều → loại (0.3954ms)
+✔ hanh_vi → hanh_vi (hợp lệ cả 2 chiều) và cạnh không định chiều giữ nguyên (0.4015ms)
+✔ cạnh pending (target ngoài chunk) sai loại source → giữ + cảnh báo (0.3395ms)
+(node:25388) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/hoSoForm.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ hien_khi: CTCP thấy niêm yết, TNHH và chưa trả lời thì không (1.8067ms)
+✔ nhóm thu nhập Đ18 k3 chỉ hỏi khi doanh thu ≤ 50 tỷ (1.4684ms)
+✔ câu ngày chỉ hiện khi sự kiện = Có, đứng ngay sau câu sự kiện (0.3722ms)
+✔ thư viện không dùng trường nào → không có câu hỏi nào (form không giữ danh sách cứng) (0.1774ms)
+✔ để trống: null + lý do lưu riêng; trả lời lại thì lý do mất; không bao giờ có cả hai (0.3755ms)
+✔ chọn nhiều: 'Không có' loại trừ nhóm khác hai chiều; bỏ hết ô = chưa trả lời (0.2767ms)
+✔ đổi CTCP → TNHH: bỏ niêm yết, đổi cổ đông và ngày của nó; giữ trường khác và trường cũ (1.1011ms)
+✔ sự kiện đổi Có → Không: bỏ ngày và lý do để trống của ngày (0.306ms)
+✔ hỏi bổ sung gom theo trường, kéo trường điều kiện hiện và trường ngày; trường form không hỏi phải hiện ra (0.532ms)
+✔ trường đổi → đúng tập nghĩa vụ chạy lại, cả hai chiều cạnh; trường ngày kéo điều kiện của câu sự kiện (0.7736ms)
+✔ truongDaDoi: null và vắng là một; mảng so theo nội dung; trường bị bỏ cũng tính (0.4054ms)
+(node:11980) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/hoiQuyBaDN.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ §10.4 — doanh nghiệp A: mọi ô khớp (5.0579ms)
+✔ §10.4 — doanh nghiệp B: mọi ô khớp (0.5177ms)
+✔ §10.4 — doanh nghiệp C: mọi ô khớp (0.2927ms)
+✔ §10.4 — phòng ban nhận (1.6105ms)
+✔ §10.4 — lý do và phụ thuộc: N1 phụ thuộc N2 (A) / N3 (B); X3 một phần không bác bỏ N3; K4 chưa xác định (0.806ms)
+✔ §10.4 — C × N1: N2, N3 không thỏa → không bị thay → áp dụng; C × X3: sai thắng thiếu (doanh thu > 50 tỷ, nhóm thu nhập không hỏi) (0.3467ms)
+✔ §10.4 — thời hạn: nguyên văn + ngày sự kiện DN đã khai, không có ngày hạn (0.7662ms)
+✔ §10.5 — phân hóa: ba doanh nghiệp ra ba tập 'áp dụng' khác nhau (0.7217ms)
+(node:33316) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/mucThue.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ mỗi khoảng doanh thu nhận đúng một mức thuế suất (Đ10 k1–k3) (4.5409ms)
+✔ chưa khai doanh thu → cả ba mức cần bổ sung, không rơi về 20% (0.6187ms)
+✔ mức thuế nguồn ngoại lệ chưa nạp vào tập quét → cần bổ sung (không đọc như một điều kiện) (0.3773ms)
+✔ 'có điều kiện' mà chỉ nối chủ thể C0 → thư viện chưa đủ, không áp dụng cho mọi DN (TNDN Đ5 k1 thiếu điều kiện đổi năm tài chính) (0.467ms)
+✔ mức thuế không giao phòng nào, kể cả khi có Ban Giám đốc; nghĩa vụ không có phòng khớp → dòng chưa gắn phòng (1.4145ms)
+✔ R1: dòng chưa gắn phòng giữ id qua các lượt quét; có phòng khớp thì chính dòng đó được gán phòng (0.6446ms)
+✔ mức thuế không được đếm là nghĩa vụ ở màn kết quả đăng ký (0.8374ms)
+(node:7124) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/nhanLuaChon.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ loại hình: nhãn có dấu dù câu hỏi đến từ RPC cau_hoi_ho_so (không có mo_ta) (1.2824ms)
+✔ nhãn trong code chép đúng nguyên chữ mo_ta trên MIS, đủ mọi lựa chọn (1.5375ms)
+✔ trường từ điển v1 vẫn lấy nhãn từ tuDienHoSo; mọi lựa chọn v1 có nhãn (1.9157ms)
+✔ không có nhãn trong code → undefined (người gọi tự dự phòng); mo_ta không có bảng nhãn → rỗng (0.341ms)
+(node:31008) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/onboard.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ body mẫu của contract hợp lệ, slug phòng ban tự đoán từ tên (3.3657ms)
+✔ từ điển v1: trường phan null bị từ chối, kiểu date kiểm định dạng, ngành để trống được (0.5158ms)
+✔ gom đủ lỗi từng trường: khóa lạ, sai kiểu, ngoài lựa chọn, nganh gửi nhầm vào thuoc_tinh, phòng trùng (0.7042ms)
+✔ null = Chưa chắc được chấp nhận; slug gửi kèm thắng slug đoán (0.3133ms)
+✔ đoán mã phòng ban (0.6052ms)
+✔ soDieu đọc số điều từ dieu_khoan (0.4244ms)
+✔ tổng hợp: thong_ke theo nghĩa vụ, theo_phong_ban theo diagnostic, đủ mọi phòng (14.1297ms)
+✔ tiêu đề Điều: nguyên văn chunk.tieu_de khi chunk đúng một Điều và khớp so_dieu; còn lại null (0.5126ms)
+✔ tổng hợp: tieu_de_dieu đi vào cả ket_qua (mọi dòng phòng) lẫn muc_thue (0.6722ms)
+(node:4532) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/parseVanBan.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ điền metadata từ header (5.2375ms)
+✔ tách chunk theo Điều, gộp Điều ngắn (1+2+3, 4+5) (2.1998ms)
+✔ file .md thật: heading Điều in đậm + dấu chấm bị escape (\.) (0.7427ms)
+✔ parse không ra thì để trống, không lỗi (0.4874ms)
+✔ số hiệu lấy từ tên file khi header không có (0.5226ms)
+✔ Điều quá dài được chia, phần sau vẫn bắt đầu bằng Điều N. (0.8045ms)
+✔ Luật: đọc số hiệu và tên từ nội dung, ưu tiên hơn tên file (0.5033ms)
+✔ tên file chỉ là dự phòng, bỏ hậu tố viết thường như -demo (0.5244ms)
+(node:34744) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/phanLuong.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ A1: chủ thể là cơ quan nhà nước ở vị trí chủ ngữ → A (19.149ms)
+✔ cơ quan nhà nước ở vị trí tác nhân bị động (do …) hoặc câu định nghĩa → B (ca Đ11 k3) (2.682ms)
+✔ A2: câu giao quyền, NN mở đầu → A; 'do Chính phủ quy định' trong nghĩa vụ → B (C5, không phải GQ) (3.7432ms)
+✔ A3: nghĩa vụ mà cơ quan nhà nước là người làm → A; nghĩa vụ của người nộp thuế nhắc cơ quan thuế làm bên nhận → B (0.8032ms)
+✔ A4: nghĩa vụ trong Điều 'Trách nhiệm của cơ quan quản lý thuế' → A (0.4496ms)
+✔ A5: tên tự tham chiếu chung chung → A, xét trước B (0.1961ms)
+✔ B cứng thắng A: thời hạn, đối tượng, điều kiện → B; chủ thể hỗn hợp → B; câu cấm → B; tên không có trong câu → B (0.5271ms)
+✔ không khớp rõ → B, ghi C-khong-chac (nghĩa vụ) hoặc B-mac-dinh-chu-the (0.2867ms)
+✔ lượt hai A6: điều kiện chờ duyệt mà mọi nghĩa vụ đích đã bị từ chối → A; còn một đích chưa từ chối → không đổi (0.4476ms)
+(node:18816) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/rongNghia.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ rongNghia: đúng khi điều kiện nhận mọi lựa chọn của tập đóng; không xét trường số / text tự do / chọn nhiều (1.4267ms)
+✔ rongNghia của S9 khớp quy tắc đếm của nghiên cứu (do-duyet-lib.mjs) trên mọi ca (0.7062ms)
+✔ ca thật Luật 108 Đ10 k1: 'có điều kiện' + chỉ điều kiện rỗng nghĩa → cần bổ sung thu_vien_chua_du, với MỌI hồ sơ (3.7787ms)
+✔ trước khi siết (không truyền từ điển): hành vi cũ — áp dụng khi đã khai, ho_so_thieu khi trống (0.8095ms)
+✔ phạm vi 'chung' đã xác nhận + điều kiện rỗng nghĩa → áp dụng, kể cả khi trường trống (Luật 108 Đ48 k6, Đ8) (0.5005ms)
+✔ 'có điều kiện' + rỗng nghĩa + một điều kiện thật: điều kiện thật quyết định (0.8073ms)
+✔ điều kiện rỗng nghĩa nhưng chưa duyệt / cạnh chưa duyệt: vẫn thu_vien_chua_du như mọi điều kiện chưa duyệt (0.388ms)
+(node:34736) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/ruleEngine.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ #1 chủ thể đã duyệt, không máy đọc, pham_vi null → chưa xác nhận → cần bổ sung thu_vien_chua_du, KHÔNG áp dụng (1.9763ms)
+✔ #2 như #1 nhưng chủ thể đã xác nhận pham_vi = chung (C0) → áp dụng (0.1302ms)
+✔ #3 nghĩa vụ không có cạnh nào: pham_vi null → thu_vien_chua_du; pham_vi chung → áp dụng (0.1076ms)
+✔ #6 một điều kiện sai + một chưa xác định → không áp dụng (sai thắng thiếu) (0.2432ms)
+✔ #7 ba lý do: C6 → can_chuyen_mon; C4 có văn bản đích → thu_vien_chua_du; trường null → ho_so_thieu + tên trường (0.293ms)
+✔ #8 ngoại lệ: chỉ xét khi gốc thỏa; bác bỏ; thay thế; bác bỏ thỏa thắng ngoại lệ chưa xác định; vòng (0.4322ms)
+✔ #8b ngoại lệ một phần không bác bỏ gốc; nghĩa vụ ngoại lệ có kết luận riêng (0.1467ms)
+✔ #9 hết hiệu lực: ngày hết hiệu lực trước ngày đánh giá → không áp dụng; đổi ngày đánh giá đổi kết quả; sắp áp dụng (0.1368ms)
+✔ #10 khoảng doanh thu với in; kiểu ngày so được (7.2023ms)
+✔ #12 trạng thái duyệt: cạnh / entity chờ duyệt → thu_vien_chua_du; bị từ chối → bỏ qua; đã duyệt → dùng (0.8413ms)
+✔ thời hạn không phải điều kiện (0.1202ms)
+✔ toán tử (0.1112ms)
+✔ ngày theo giờ Việt Nam (54.3161ms)
+✔ generate: bắt con số không có trong văn bản (0.3596ms)
+✔ cột customers thắng bản sao cũ trong thuoc_tinh; quy_mo đọc từ cột (0.0853ms)
+✔ phân bổ phòng: dòng cũ phòng không còn khớp được chuyển, thừa → khong_ap_dung, dòng khóa giữ nguyên (0.2757ms)
+(node:34996) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/tuDienHoSo.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ từ điển v1: đúng 9 trường (+3 trường ngày), mỗi trường có trong migration 010 với cùng kiểu, phần, tầng, lựa chọn (2.6176ms)
+✔ nhãn câu nhóm thu nhập và doanh thu là nguyên văn VBHN 113 (nhật ký #27: không diễn giải luật trong câu hỏi) (3.9396ms)
+✔ trường tạm ngừng hỏi: TS khớp migration 011, kéo theo đủ trường ngày; còn lại đúng 3 trường từ điển v1 trên form (0.2758ms)
+✔ LOAI_KET_LUAN (TS) = la_loai_ket_luan (SQL 011) (0.1362ms)
+✔ #5 cùng thư viện: chuyên viên (đọc được entity chờ duyệt) và khách hàng (RLS ẩn) ra cùng kết luận (1.1394ms)
+(node:35260) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of <worktree tag>/tests/vanBanParse.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to <worktree tag>\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ Luật 108: lấy từ nội dung, bỏ qua tên file có hậu tố -demo (1.9702ms)
+✔ Thông tư: tên ở dòng sau, số hiệu có gạch nối (0.3624ms)
+✔ nội dung không có số hiệu → fallback tên file, chỉ phần đúng dạng số hiệu (0.399ms)
+✔ số hiệu được dẫn chiếu trong thân văn bản không bị bắt nhầm (0.1448ms)
+ℹ tests 128
+ℹ suites 0
+ℹ pass 128
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 599.9106

@@ -4,7 +4,7 @@ Not report prose: the group writes the report under the course AI rules.
 
 | Item | File | Status 10/12/2026 |
 |---|---|---|
-| a | T1–T6 test cases, Table 5.3 in section 5.4 (note → 5.7 if run on the real firm profile) | After freeze (needs the frozen build) |
+| a | T1–T6 test cases, Table 5.3 in section 5.4 (note → 5.7 if run on the real firm profile) | Done 15/12 on tag `dong-bang-15-12`: `a-acceptance-T1-T6.md` (+ `.json`, `a-acceptance.mjs`, `a-raw/`); also tests re-run, Table 5.4, Table 5.5 re-run, section 6.6 checks |
 | b | `b-tests.md`, `b-llm-proposals.md` (+ `.json`) | Done |
 | c | `c-erd.md` | Done |
 | d | Monthly running cost (6.1, 6.2) | Not started (Supabase Free, Vercel Free confirmed 10/12; Groq calls from `pipeline_runs`) |
