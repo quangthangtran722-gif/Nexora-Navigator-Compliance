@@ -93,18 +93,23 @@ function MinhHoaViec() {
 // Hai luồng song song: nghĩa vụ áp dụng → xác nhận → phòng ban; cần bổ sung → người phụ trách tuân thủ, kèm lý do
 function MinhHoaGiao() {
   return (
-    // Lưới 3 cột (nhãn → đích): ô đích tự xuống dòng bên trong khung khi cột hẹp, mũi tên luôn thẳng hàng
-    <div className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-x-2 gap-y-2.5 text-xs">
-      <DuyetBadge status="cho_duyet" className="justify-self-start" />
-      <ArrowRight className="size-3.5 text-muted-foreground" />
-      <Dich>Phòng Kế toán</Dich>
-      <ApDungBadge status="chua_du_thong_tin" className="justify-self-start" />
-      <ArrowRight className="size-3.5 text-muted-foreground" />
-      <Dich>Người phụ trách tuân thủ</Dich>
+    // Mỗi luồng một hàng tự xuống dòng; "→ đích" luôn đi liền nhau, nên ô hẹp (375 px, hay lưới 3 cột ở 768 px)
+    // đẩy cả cụm đích xuống dòng dưới; chỉ khi vẫn không đủ chỗ thì chữ trong ô đích mới xuống dòng theo từ
+    <div className="flex flex-col gap-2.5 text-xs">
+      <Luong nhan={<DuyetBadge status="cho_duyet" />} dich="Phòng Kế toán" />
+      <Luong nhan={<ApDungBadge status="chua_du_thong_tin" />} dich="Người phụ trách tuân thủ" />
     </div>
   );
 }
 
-function Dich({ children }: { children: React.ReactNode }) {
-  return <span className="justify-self-start border border-gold-edge/60 bg-card px-2 py-0.5 font-medium">{children}</span>;
+function Luong({ nhan, dich }: { nhan: React.ReactNode; dich: string }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+      {nhan}
+      <span className="inline-flex max-w-full items-center gap-2">
+        <ArrowRight className="size-3.5 shrink-0 text-muted-foreground" />
+        <span className="min-w-0 border border-gold-edge/60 bg-card px-2 py-0.5 font-medium">{dich}</span>
+      </span>
+    </div>
+  );
 }
