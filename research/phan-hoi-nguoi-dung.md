@@ -34,6 +34,11 @@ toàn văn Điều." **Không viết:** "người dùng hài lòng / không hài
 | Đang làm | **Không làm trong hệ** (chủ repo chốt 14/12, không chốt nhật ký #35). Thiết kế đã đánh giá, hoãn: `research/bao-cao/DANH_SACH_PHAT_HIEN.md` §15. Nhóm làm **mockup ngoài hệ** cho một mục ("Thông báo thay đổi thông tin đăng ký thuế") để hỏi ý kiến kế toán |
 | Trạng thái | Chờ lời nguyên văn; chờ ý kiến kế toán về mockup |
 
+**Cập nhật 15/12:**
+- Đợt 2 **không thực hiện**: doanh nghiệp không sắp xếp được thời gian (chủ repo báo 15/12). Chỉ có góp ý đợt 1. Mockup "hướng dẫn thực hiện" vì vậy **chưa được
+  doanh nghiệp duyệt**.
+- Ngày của P2 còn lệch: repo ghi **6/12**, report ghi **13/12**. Nhóm cần chốt một ngày; chưa sửa dòng "Nguồn" ở trên.
+
 **Viết được trong 5.7** (sau khi có lời nguyên văn): "Kế toán của doanh nghiệp thử nghiệm đề xuất tách mỗi nghĩa vụ thành việc cụ thể (mẫu biểu, nơi nộp, hồ sơ
 đính kèm). Đề xuất này nằm ngoài ranh giới hệ thống đã chốt (không hướng dẫn cách thực hiện nghĩa vụ); nhóm ghi vào hướng phát triển." **Không viết:** "người dùng cần
 hướng dẫn", "hệ thống sẽ hướng dẫn thực hiện", hay bất kỳ câu nào ngụ ý mockup là một phần của hệ. Một số ví dụ trong đề xuất (khấu hao TSCĐ, thuế điện tử) không thuộc

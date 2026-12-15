@@ -16,11 +16,13 @@ Các con số trong `research/evidence/f-numbers.md` vẫn là nguồn chính; f
 | 4 / 6.6 Đóng băng | §6 (tag, dấu vân tay, thư viện lúc đóng băng, hệ chỉ dùng phần đã duyệt) |
 | 5 Kết quả: lỗi đã sửa, danh sách phát hiện | §4 (lỗi đã sửa; Q17–Q28) |
 | 5.5 Trước / dự đoán / sau | §1 (gồm số trên Doanh nghiệp A; thử nghiệm SME là dòng 1c) |
-| 5.6 Góp ý doanh nghiệp theo 2 đợt | §7 (đợt 1 = P2; đợt 2 chưa có) |
+| 4.4 Bộ mã: chỗ thư viện lệch định nghĩa | §4b (Q29) |
+| 5.6 Góp ý doanh nghiệp theo 2 đợt | §7 (đợt 1 = P2; đợt 2 **không thực hiện**) |
 | 6.1 Chi phí: giờ làm | §5 (giờ theo lịch sử commit, có cách tính và giới hạn) |
 | 6.3 Lộ trình | §8 (hướng dẫn thực hiện, chỉ mockup ngoài hệ); email phòng ban: `DANH_SACH_PHAT_HIEN.md` §12 |
 | 6.6 Kiểm soát | §3 (các kiểm soát) + §6 (đóng băng) |
-| 7.4 Hạn chế, hướng phát triển | §4b (các mục xếp 7.4), §8, §9 (danh sách "chưa có") |
+| 7.2 Giao diện / trải nghiệm | §4c (F5 — đề xuất) |
+| 7.4 Hạn chế, hướng phát triển | §4b (các mục Q xếp 7.4), §4c (mục không mang mã Q), §8, §9 (danh sách "chưa có") |
 
 ---
 
@@ -132,7 +134,7 @@ nháp v1, phân bố mã là của một người duyệt, chưa có độ tin c
 | Q4: "có điều kiện" bị đọc thành "mọi doanh nghiệp" trong S9 | Có test | `a48fbe9` (2/12) | `g-findings-map.md` §4 Q4 |
 | Q5: điều kiện đúng với mọi lựa chọn ra "áp dụng" | Siết S9: H1/H2 AD 15 → 10 | `c8d5ec1` (9/12) | `research/s9-siet/BANG_TRUOC_SAU.md`; `f-numbers.md` §3 |
 
-### 4b. Q17–Q28
+### 4b. Q17–Q29
 
 | Mã | Nội dung (một dòng) | Xếp mục | Trạng thái | Nguồn |
 |---|---|---|---|---|
@@ -148,9 +150,18 @@ nháp v1, phân bố mã là của một người duyệt, chưa có độ tin c
 | Q26 | "Trả lời ngay" hiện ở mọi mục CBS, kể cả mục không có gì để trả lời | 7.4 | Sửa sau đóng băng (KE_HOACH S4) | §13 |
 | Q27 | Câu báo "còn 0 nghĩa vụ cần bổ sung thông tin" ngay trên "Cần bổ sung thông tin (20)" | 7.4 | Sửa sau đóng băng (KE_HOACH S3) | §14 |
 | Q28 | Bộ lọc "Không áp dụng" của bản 2 hiện 1 mục trong khi S9 kết luận 2: mục không áp dụng ngay lúc đăng ký không được lưu thành dòng | 7.4 | Ghi lại | §16 |
+| Q29 | Thư viện dùng C6 làm "rổ chung" cho điều kiện không có trường hồ sơ (mỏ 70%, tổ chức cung cấp dịch vụ, Đ18 k1, dẫn chiếu Điều 13), lệch định nghĩa C6; ví dụ C3 ở HE_THONG §9.1 ngược thư viện (113 Đ5 k1 = C2) | 4.4 + 7.4 | Ghi lại; không sửa thư viện (đóng băng) | §17 |
 
-Cùng file, không mang mã Q: §12 (email phòng ban) và §15 ("hướng dẫn thực hiện"): thiết kế đã đánh giá, hoãn, xếp 6.3 + 7.4. Sửa sau đóng băng S1 (`/canh`),
-S2 (`/hop-thu`): `docs/mis/KE_HOACH_9-14_12.md` mục "Sửa sau đóng băng".
+Sửa sau đóng băng S1 (`/canh`), S2 (`/hop-thu`): `docs/mis/KE_HOACH_9-14_12.md` mục "Sửa sau đóng băng".
+
+### 4c. Mục khác xếp 7.2 / 7.4 (không mang mã Q)
+
+| Mục | Nội dung | Xếp mục | Trạng thái | Nguồn |
+|---|---|---|---|---|
+| Đợt 2 góp ý doanh nghiệp | **Không thực hiện** — doanh nghiệp không sắp xếp được thời gian; chỉ có góp ý đợt 1 | 5.6 + 7.4 | Đã chốt (chủ repo báo 15/12) | `research/phan-hoi-nguoi-dung.md` P2, dòng "Cập nhật 15/12" |
+| F5 | 3 dòng giải thích lý do "cần bổ sung" — **đề xuất**, **chưa kiểm với người dùng**. Hệ hiện chỉ có nhãn một cụm cho 3 lý do (`lib/copy.ts` dòng 237–239) | 7.2 + 7.4 | Đề xuất; không làm trong giai đoạn đóng băng (luật DONG_BANG: không đổi màn hình app) | Chủ repo báo 15/12; repo **chưa có** mô tả F5 |
+| Hướng dẫn thực hiện | Mockup ngoài hệ, chưa được doanh nghiệp duyệt | 6.3 + 7.4 | Xem §8 | `DANH_SACH_PHAT_HIEN.md` §15 |
+| Email cho phòng ban | Thiết kế đã đánh giá, hoãn | 6.3 + 7.4 | Hoãn | `DANH_SACH_PHAT_HIEN.md` §12 |
 
 ---
 
@@ -220,16 +231,30 @@ Chép nguyên từ `research/phan-hoi-nguoi-dung.md` mục P2 (không sửa ch�
 | Đang làm | **Không làm trong hệ** (chủ repo chốt 14/12, không chốt nhật ký #35). Thiết kế đã đánh giá, hoãn: `research/bao-cao/DANH_SACH_PHAT_HIEN.md` §15. Nhóm làm **mockup ngoài hệ** cho một mục ("Thông báo thay đổi thông tin đăng ký thuế") để hỏi ý kiến kế toán |
 | Trạng thái | Chờ lời nguyên văn; chờ ý kiến kế toán về mockup |
 
-- **Ngày:** repo ghi **6/12/2026** (đúng như `phan-hoi-nguoi-dung.md`).
+- **Ngày:** repo ghi **6/12/2026** (đúng như `phan-hoi-nguoi-dung.md`); report đang ghi **13/12**. **Còn lệch, nhóm cần chốt** một ngày trước khi nộp. (P1 trong
+  cùng file mới là ngày 13/12, có thể là nguồn của chỗ lệch — chưa kiểm.)
 - **Viết được** (sau khi có lời nguyên văn): kế toán của doanh nghiệp thử nghiệm đề xuất tách mỗi nghĩa vụ thành việc cụ thể (mẫu biểu, nơi nộp, hồ sơ đính kèm); đề xuất
   nằm ngoài ranh giới hệ đã chốt (không hướng dẫn cách thực hiện nghĩa vụ); nhóm ghi vào hướng phát triển. **Không viết:** "người dùng cần hướng dẫn", "hệ thống sẽ hướng
   dẫn thực hiện", hay câu nào ngụ ý mockup là một phần của hệ. Một số ví dụ (khấu hao TSCĐ, thuế điện tử) không thuộc lát văn bản đã nạp — không suy ra thư viện thiếu sót.
-- **Đợt 2:** **chưa có** (chờ ý kiến kế toán về mockup). Phản hồi P1 (13/12, căn cứ quá ngắn, muốn xem nguyên văn): cùng file, mục P1.
+- **Đợt 2:** **không thực hiện — doanh nghiệp không sắp xếp được thời gian; chỉ có góp ý đợt 1** (chủ repo báo 15/12; `phan-hoi-nguoi-dung.md` P2, "Cập nhật
+  15/12"). Xếp thêm 7.4 (§4c). Không viết "doanh nghiệp đánh giá…" cho đợt 2. Phản hồi P1 (13/12, căn cứ quá ngắn, muốn xem nguyên văn): cùng file, mục P1.
 
 ## 8. Hướng dẫn thực hiện (mục 6.3, 7.4) — tóm tắt §15
 
 **Chỉ là mockup ngoài hệ.** Không có dòng code, bảng hay dữ liệu nào trong Veritax. Nhóm làm mockup cho một mục (108 Đ10 k1 "Thông báo thay đổi thông tin đăng ký
-thuế", `b488cfb2`) để hỏi ý kiến kế toán. Nguồn: `research/bao-cao/DANH_SACH_PHAT_HIEN.md` §15.
+thuế", `b488cfb2`). Nguồn: `research/bao-cao/DANH_SACH_PHAT_HIEN.md` §15.
+
+**Trạng thái mockup (chủ repo báo 15/12):**
+
+| | |
+|---|---|
+| Bản cuối | Xong 15/12 |
+| Đã kiểm | **Chỉ đối chiếu với văn bản luật**: 35 đoạn, 0 lệch, 28/28 nguồn. File đối chiếu: **chưa có trong repo** |
+| Chưa kiểm | **Chưa được doanh nghiệp duyệt** (đợt 2 không thực hiện, §7). **Chưa kiểm khả năng đọc**: có khối dài do chép nguyên văn |
+| Nguồn tra | HA, có dùng AI hỗ trợ; HA đối chiếu văn bản gốc — **chờ HA xác nhận** |
+
+**Viết được:** mockup ngoài hệ, nội dung đối chiếu nguyên văn văn bản luật (35 đoạn, 0 lệch). **Không viết:** "kế toán / doanh nghiệp đã duyệt", "dễ đọc", "đã kiểm
+với người dùng", hay câu nào ngụ ý mockup là một phần của Veritax. Khi viết phần dùng AI, ghi đúng như HA xác nhận.
 
 - **Đã xét:** mỗi nghĩa vụ nhóm Điều 10 Luật 108 có khối "hướng dẫn thực hiện" (mẫu biểu, kênh nộp, thời hạn, hồ sơ đính kèm), nội dung nhóm biên soạn từ TT 90/2026/TT-BTC,
   NĐ 252/2026/NĐ-CP, mỗi bước có nguồn, kế toán duyệt, không dùng LLM, kèm câu "không phải tư vấn pháp lý".
@@ -254,5 +279,7 @@ thuế", `b488cfb2`) để hỏi ý kiến kế toán. Nguồn: `research/bao-ca
 - Ví dụ thư viện cho C3, C4, C7 (report dùng ví dụ minh hoạ, ghi rõ) và C5 đã duyệt.
 - Mục riêng cho lỗi `c596437` trong `DANH_SACH_PHAT_HIEN.md`.
 - Số test hiện tại trong file: `research/evidence/b-tests.md` ghi 115/115 test đơn vị và 175 ca DB (10/12); các lần chạy sau (13–15/12, kể cả lần trước tag) chưa ghi vào file nào.
-- Lời nguyên văn và "Cách xem" của P2; góp ý đợt 2 (§7).
+- Lời nguyên văn và "Cách xem" của P2. Ngày P2: repo 6/12, report 13/12 — **nhóm chốt** (§7). Góp ý đợt 2: **không thực hiện** (không phải "chưa có").
+- Mockup "hướng dẫn thực hiện": file đối chiếu 35 đoạn / 28 nguồn chưa có trong repo; HA chưa xác nhận cách tra (§8).
+- Mô tả F5 trong repo (§4c).
 - Giờ làm của HA; chi phí vận hành tháng (mục d của gói bằng chứng, `research/evidence/README.md`).
