@@ -13,15 +13,15 @@ import { cn } from "@/lib/utils";
 const O = [
   {
     icon: CircleHelp,
-    mo: "Mỗi kết luận kèm điều kiện đã xét và giá trị lấy từ hồ sơ của bạn.",
+    mo: "Điều kiện đã xét và giá trị từ hồ sơ của bạn.",
   },
   {
     icon: ListChecks,
-    mo: "Việc cần làm đi cùng trích dẫn nguyên văn điều khoản; mở nguyên văn cả Điều ngay tại chỗ.",
+    mo: "Trích dẫn nguyên văn, mở cả Điều tại chỗ.",
   },
   {
     icon: Building2,
-    mo: "Người phụ trách tuân thủ xác nhận từng nghĩa vụ trước khi việc được chuyển tới phòng ban.",
+    mo: "Xác nhận từng nghĩa vụ trước khi giao phòng ban.",
   },
 ] as const;
 

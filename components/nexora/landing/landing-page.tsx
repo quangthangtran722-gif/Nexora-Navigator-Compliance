@@ -156,17 +156,17 @@ export function LandingPage() {
       </header>
 
       <main className="flex-1">
-        {/* 2. Phần đầu — nền khối nổi bật + 1 lớp radial-gradient vàng rất mờ góc trên phải (ngoại lệ có chủ đích, chỉ phần đầu).
+        {/* 2. Phần đầu — LUÔN dùng bộ màu tối (lớp "dark" trên section, phương án A 16/12): demo trên máy nào cũng cùng màu.
+            Nền khối nổi bật + 1 lớp radial-gradient vàng rất mờ góc trên phải (ngoại lệ có chủ đích, chỉ phần đầu).
             Chữ trái | kết quả đối chiếu theo phòng ban (HTML, đọc được) phải; dưới 1024px xếp dọc */}
-        <section ref={heroRef} className="landing-hero border-b border-group-border" aria-labelledby="hero-title">
+        <section ref={heroRef} className="landing-hero dark border-b border-group-border" aria-labelledby="hero-title">
           <div className={cn(KHUNG, MUC, "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] xl:gap-16")}>
             <div className="max-w-3xl space-y-5">
               <h1 id="hero-title" data-hero style={tre(0)} className="text-[28px] leading-tight font-extrabold text-balance text-group-title sm:text-4xl lg:text-[44px]">
                 {L.hero.tieuDe}
               </h1>
-              {/* Phần "Vấn đề" gộp vào đây thành 1 câu dẫn */}
               <p data-hero style={tre(100)} className="max-w-2xl text-base text-group-sub sm:text-lg">
-                {L.hero.dan} {L.hero.phu}
+                {L.hero.dan}
               </p>
               <div data-hero style={tre(200)} className="flex flex-wrap gap-3 pt-1">
                 <Link href="/dang-ky" className={cn(buttonVariants({ size: "lg" }), "h-11 px-5 text-[15px]")}>
@@ -192,9 +192,12 @@ export function LandingPage() {
             hai cột — chữ + danh sách dọc lg:col-span-5, ảnh lg:col-span-7. */}
         <section id="san-pham" className={cn("scroll-mt-20 border-b bg-card", MUC)} aria-labelledby="san-pham-title">
           <div className={cn(KHUNG, "space-y-8")}>
-            <h2 id="san-pham-title" className="max-w-2xl text-2xl font-bold text-balance sm:text-3xl" data-reveal>
-              {L.sanPham.tieuDe}
-            </h2>
+            <div className="max-w-2xl space-y-3" data-reveal>
+              <h2 id="san-pham-title" className="text-2xl font-bold text-balance sm:text-3xl">
+                {L.sanPham.tieuDe}
+              </h2>
+              <p className="text-muted-foreground sm:text-lg">{L.sanPham.dan}</p>
+            </div>
             <ul className="grid gap-px border bg-border md:grid-cols-3">
               {L.sanPham.nhan.map((ten, i) => (
                 <SanPhamO key={ten} thuTu={i} ten={ten} style={tre(i * 60)} />
