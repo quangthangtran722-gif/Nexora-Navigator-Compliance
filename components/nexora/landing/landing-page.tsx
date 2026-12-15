@@ -156,9 +156,10 @@ export function LandingPage() {
       </header>
 
       <main className="flex-1">
-        {/* 2. Phần đầu — nền khối nổi bật + 1 lớp radial-gradient vàng rất mờ góc trên phải (ngoại lệ có chủ đích, chỉ phần đầu).
+        {/* 2. Phần đầu — LUÔN dùng bộ màu tối (lớp "dark" trên section, phương án A 16/12): demo trên máy nào cũng cùng màu.
+            Nền khối nổi bật + 1 lớp radial-gradient vàng rất mờ góc trên phải (ngoại lệ có chủ đích, chỉ phần đầu).
             Chữ trái | kết quả đối chiếu theo phòng ban (HTML, đọc được) phải; dưới 1024px xếp dọc */}
-        <section ref={heroRef} className="landing-hero border-b border-group-border" aria-labelledby="hero-title">
+        <section ref={heroRef} className="landing-hero dark border-b border-group-border" aria-labelledby="hero-title">
           <div className={cn(KHUNG, MUC, "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] xl:gap-16")}>
             <div className="max-w-3xl space-y-5">
               <h1 id="hero-title" data-hero style={tre(0)} className="text-[28px] leading-tight font-extrabold text-balance text-group-title sm:text-4xl lg:text-[44px]">

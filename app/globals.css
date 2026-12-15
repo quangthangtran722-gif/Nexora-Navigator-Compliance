@@ -371,7 +371,9 @@
   background-color: var(--background);
   background-image: radial-gradient(ellipse at 85% 0%, var(--hero-glow), transparent 60%), linear-gradient(var(--group-bg), var(--group-bg));
 }
-.dark .landing-hero {
+/* Phần đầu luôn tối (phương án A, 16/12): section mang lớp .dark nên tự lấy bộ màu tối, máy sáng hay tối đều giống nhau */
+.dark .landing-hero,
+.landing-hero.dark {
   --hero-glow: rgb(207 174 104 / 0.08);
 }
 
