@@ -16,7 +16,7 @@ Các con số trong `research/evidence/f-numbers.md` vẫn là nguồn chính; f
 | 4 / 6.6 Đóng băng | §6 (tag, dấu vân tay, thư viện lúc đóng băng, hệ chỉ dùng phần đã duyệt) |
 | 5 Kết quả: lỗi đã sửa, danh sách phát hiện | §4 (lỗi đã sửa; Q17–Q28) |
 | 5.5 Trước / dự đoán / sau | §1 (gồm số trên Doanh nghiệp A; thử nghiệm SME là dòng 1c) |
-| 4.4 Bộ mã: chỗ thư viện lệch định nghĩa | §4b (Q29) |
+| 4.4 Bộ mã: chỗ thư viện lệch định nghĩa; kappa | §4b (Q29); kappa: `research/kappa/KET_QUA_KAPPA.md` (26 dòng, kappa 0,692; đoạn nháp 4.4, 7.4, Phụ lục B.2) |
 | 5.6 Góp ý doanh nghiệp theo 2 đợt | §7 (đợt 1 = P2; đợt 2 **không thực hiện**) |
 | 6.1 Chi phí: giờ làm | §5 (giờ theo lịch sử commit, có cách tính và giới hạn) |
 | 6.3 Lộ trình | §8 (hướng dẫn thực hiện, chỉ mockup ngoài hệ); email phòng ban: `DANH_SACH_PHAT_HIEN.md` §12 |
