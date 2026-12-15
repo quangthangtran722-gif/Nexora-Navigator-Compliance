@@ -1,0 +1,576 @@
+{
+ "tao_luc": "2026-12-15",
+ "ghi_chu": "Mẫu 30 điều kiện cho lượt gán kappa (Task 19). Không có dạng, không có mã. Khoá đáp án chưa commit.",
+ "rows": [
+  {
+   "id": "N01",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 9, khoản 1, điểm a",
+   "tieu_de_dieu": "Điều 9. Các khoản chi được trừ và không được trừ khi xác định thu nhập chịu thuế",
+   "chuong_muc": "Chương II — CĂN CỨ VÀ PHƯƠNG PHÁP TÍNH THUẾ",
+   "cau_dan": "1. Trừ các khoản chi quy định tại khoản 2 Điều này, doanh nghiệp được trừ các khoản chi khi xác định thu nhập chịu thuế nếu đáp ứng đủ các điều kiện sau đây:",
+   "nguyen_van": "Khoản chi thực tế phát sinh liên quan đến hoạt động sản xuất, kinh doanh của doanh nghiệp, bao gồm cả khoản chi phí bổ sung được trừ theo tỷ lệ phần trăm tính trên chi phí thực tế phát sinh trong kỳ tính thuế liên quan đến hoạt động nghiên cứu và phát triển của doanh nghiệp;",
+   "dieu_kien": "Khoản chi thực tế phát sinh liên quan đến hoạt động sản xuất, kinh doanh của doanh nghiệp",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 207",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q01",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 37, khoản 2, điểm g",
+   "tieu_de_dieu": "Điều 37. Quyền và nghĩa vụ của người nộp thuế",
+   "chuong_muc": "Chương VI — QUYỀN, NGHĨA VỤ; NHIỆM VỤ, QUYỀN HẠN CỦA BÊN LIÊN QUAN TRONG QUẢN LÝ THUẾ",
+   "cau_dan": "2. Người nộp thuế có nghĩa vụ sau:",
+   "nguyen_van": "Cung cấp chính xác, đầy đủ, kịp thời thông tin, tài liệu liên quan đến việc xác định nghĩa vụ thuế dưới dạng văn bản giấy hoặc điện tử; cung cấp thông tin cho cơ quan quản lý thuế để thực hiện trao đổi thông tin với cơ quan quản lý thuế nước ngoài theo điều ước quốc tế, thỏa thuận quốc tế về thuế mà nước Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên hoặc là bên ký kết; giải thích việc tính thuế, khoản thu khác, khai thuế, khoản thu khác, nộp thuế, khoản thu khác theo yêu cầu của cơ quan quản lý thuế;",
+   "dieu_kien": "thông tin, tài liệu liên quan đến việc xác định nghĩa vụ thuế",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 987",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N02",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 12, khoản 2, điểm e",
+   "tieu_de_dieu": "Điều 12. Nguyên tắc, đối tượng áp dụng ưu đãi thuế thu nhập doanh nghiệp",
+   "chuong_muc": "Chương III — ƯU ĐÃI THUẾ THU NHẬP DOANH NGHIỆP",
+   "cau_dan": "2. Ngành, nghề ưu đãi thuế thu nhập doanh nghiệp bao gồm:",
+   "nguyen_van": "Doanh nghiệp công nghệ cao nhóm 2 theo quy định của pháp luật về công nghệ cao, doanh nghiệp khoa học và công nghệ theo quy định của Luật Khoa học, công nghệ và đổi mới sáng tạo;",
+   "dieu_kien": "doanh nghiệp khoa học và công nghệ theo quy định của Luật Khoa học, công nghệ và đổi mới sáng tạo",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 335",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N03",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 8, khoản 1",
+   "tieu_de_dieu": "Điều 8. Doanh thu",
+   "chuong_muc": "Chương II — CĂN CỨ VÀ PHƯƠNG PHÁP TÍNH THUẾ",
+   "cau_dan": "",
+   "nguyen_van": "Doanh thu để tính thu nhập chịu thuế là toàn bộ tiền bán hàng, tiền gia công, tiền cung ứng dịch vụ kể cả trợ giá, phụ thu, phụ trội mà doanh nghiệp được hưởng, không phân biệt đã thu được tiền hay chưa thu được tiền.",
+   "dieu_kien": "doanh nghiệp",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 199",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q02",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 12, khoản 1",
+   "tieu_de_dieu": "Điều 12. Khai thuế, khoản thu khác; tính thuế, khoản thu khác; khấu trừ thuế",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 2. KHAI THUẾ, KHOẢN THU KHÁC; TÍNH THUẾ, KHOẢN THU KHÁC; KHẤU TRỪ THUẾ",
+   "cau_dan": "",
+   "nguyen_van": "Người nộp thuế phải khai chính xác, trung thực, đầy đủ các nội dung trong hồ sơ khai thuế, khoản thu khác đối với từng loại thuế, khoản thu khác và tự tính số tiền thuế, khoản thu khác phải nộp, trừ trường hợp việc tính thuế, khoản thu khác, thông báo thuế, khoản thu khác do cơ quan quản lý thuế thực hiện theo quy định của Chính phủ.",
+   "dieu_kien": "trừ trường hợp việc tính thuế, khoản thu khác, thông báo thuế, khoản thu khác do cơ quan quản lý thuế thực hiện theo quy định của Chính phủ",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 251",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N04",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 12, khoản 2, điểm o",
+   "tieu_de_dieu": "Điều 12. Nguyên tắc, đối tượng áp dụng ưu đãi thuế thu nhập doanh nghiệp",
+   "chuong_muc": "Chương III — ƯU ĐÃI THUẾ THU NHẬP DOANH NGHIỆP",
+   "cau_dan": "2. Ngành, nghề ưu đãi thuế thu nhập doanh nghiệp bao gồm:",
+   "nguyen_van": "Đầu tư kinh doanh cơ sở kỹ thuật hỗ trợ doanh nghiệp nhỏ và vừa, cơ sở ươm tạo doanh nghiệp nhỏ và vừa; đầu tư kinh doanh khu làm việc chung hỗ trợ doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo theo quy định của Luật Hỗ trợ doanh nghiệp nhỏ và vừa;",
+   "dieu_kien": "đầu tư kinh doanh khu làm việc chung hỗ trợ doanh nghiệp nhỏ và vừa khởi nghiệp sáng tạo theo quy định của Luật Hỗ trợ doanh nghiệp nhỏ và vừa",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 361",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q03",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 18, khoản 1, điểm a",
+   "tieu_de_dieu": "Điều 18. Hoàn thuế, khoản thu khác, tiền chậm nộp, tiền phạt",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 4. HOÀN THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; MIỄN THUẾ, KHOẢN THU KHÁC; GIẢM THUẾ, KHOẢN THU KHÁC; KHÔNG THU THUẾ; KHÔNG CHỊU THUẾ",
+   "cau_dan": "1. Các trường hợp hoàn thuế, khoản thu khác, tiền chậm nộp, tiền phạt:",
+   "nguyen_van": "Hoàn thuế đối với tổ chức, cá nhân thuộc trường hợp hoàn thuế theo quy định của pháp luật về thuế;",
+   "dieu_kien": "tổ chức, cá nhân thuộc trường hợp hoàn thuế theo quy định của pháp luật về thuế",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 489",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q04",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 12, khoản 1",
+   "tieu_de_dieu": "Điều 12. Khai thuế, khoản thu khác; tính thuế, khoản thu khác; khấu trừ thuế",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 2. KHAI THUẾ, KHOẢN THU KHÁC; TÍNH THUẾ, KHOẢN THU KHÁC; KHẤU TRỪ THUẾ",
+   "cau_dan": "",
+   "nguyen_van": "Người nộp thuế phải khai chính xác, trung thực, đầy đủ các nội dung trong hồ sơ khai thuế, khoản thu khác đối với từng loại thuế, khoản thu khác và tự tính số tiền thuế, khoản thu khác phải nộp, trừ trường hợp việc tính thuế, khoản thu khác, thông báo thuế, khoản thu khác do cơ quan quản lý thuế thực hiện theo quy định của Chính phủ.",
+   "dieu_kien": "Người nộp thuế",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 251",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N05",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 15, khoản 1",
+   "tieu_de_dieu": "Điều 15. Các trường hợp miễn thuế, giảm thuế khác",
+   "chuong_muc": "Chương III — ƯU ĐÃI THUẾ THU NHẬP DOANH NGHIỆP",
+   "cau_dan": "",
+   "nguyen_van": "Doanh nghiệp sản xuất, xây dựng, vận tải sử dụng nhiều lao động nữ được giảm thuế thu nhập doanh nghiệp bằng số chi thêm cho lao động nữ.",
+   "dieu_kien": "sử dụng nhiều lao động nữ",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 485",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q05",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 45, khoản 4, điểm a",
+   "tieu_de_dieu": "Điều 45. Hành vi vi phạm trong lĩnh vực quản lý thuế",
+   "chuong_muc": "Chương VIII — XỬ LÝ VI PHẠM HÀNH CHÍNH VỀ QUẢN LÝ THUẾ VÀ CƯỠNG CHẾ THI HÀNH QUYẾT ĐỊNH HÀNH CHÍNH VỀ QUẢN LÝ THUẾ; Mục 1. XỬ LÝ VI PHẠM HÀNH CHÍNH VỀ QUẢN LÝ THUẾ",
+   "cau_dan": "4. Hành vi trốn thuế:",
+   "nguyen_van": "Không nộp hồ sơ đăng ký thuế; không nộp hồ sơ khai thuế; nộp hồ sơ khai thuế sau 90 ngày kể từ ngày hết thời hạn nộp hồ sơ khai thuế hoặc ngày hết thời hạn gia hạn nộp hồ sơ khai thuế theo quy định của Luật này dẫn đến thiếu số tiền thuế phải nộp hoặc tăng số tiền thuế được miễn, giảm, hoàn;",
+   "dieu_kien": "nộp hồ sơ khai thuế sau 90 ngày kể từ ngày hết thời hạn nộp hồ sơ khai thuế hoặc ngày hết thời hạn gia hạn nộp hồ sơ khai thuế",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 1309",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N06",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 4, khoản 5",
+   "tieu_de_dieu": "Điều 4. Thu nhập được miễn thuế",
+   "chuong_muc": "Chương I — NHỮNG QUY ĐỊNH CHUNG",
+   "cau_dan": "",
+   "nguyen_van": "Thu nhập từ hoạt động sản xuất, kinh doanh hàng hóa, dịch vụ của doanh nghiệp có từ 30% số lao động bình quân trong năm trở lên là người khuyết tật, người sau cai nghiện ma túy, người nhiễm vi rút gây ra hội chứng suy giảm miễn dịch mắc phải ở người (HIV/AIDS) và có số lao động bình quân trong năm từ 20 người trở lên, không bao gồm doanh nghiệp hoạt động trong lĩnh vực tài chính, kinh doanh bất động sản.",
+   "dieu_kien": "có từ 30% số lao động bình quân trong năm trở lên là người khuyết tật, người sau cai nghiện ma túy, người nhiễm vi rút gây ra hội chứng suy giảm miễn dịch mắc phải ở người (HIV/AIDS)",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 129",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N07",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 17, khoản 2",
+   "tieu_de_dieu": "Điều 17. Trích lập Quỹ phát triển khoa học và công nghệ",
+   "chuong_muc": "Chương III — ƯU ĐÃI THUẾ THU NHẬP DOANH NGHIỆP",
+   "cau_dan": "",
+   "nguyen_van": "Trong thời hạn 05 năm kể từ khi trích lập theo quy định tại khoản 1 Điều này, nếu Quỹ phát triển khoa học và công nghệ không được sử dụng hoặc sử dụng không hết 70% hoặc sử dụng không đúng mục đích thì doanh nghiệp, tổ chức, đơn vị sự nghiệp phải nộp ngân sách nhà nước phần thuế thu nhập doanh nghiệp tính trên khoản thu nhập đã trích lập quỹ mà không sử dụng hoặc sử dụng không đúng mục đích và phần lãi phát sinh từ số thuế thu nhập doanh nghiệp đó.",
+   "dieu_kien": "sử dụng không hết 70%",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 509",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q06",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 12, khoản 4, điểm a (đoạn 2)",
+   "tieu_de_dieu": "Điều 12. Khai thuế, khoản thu khác; tính thuế, khoản thu khác; khấu trừ thuế",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 2. KHAI THUẾ, KHOẢN THU KHÁC; TÍNH THUẾ, KHOẢN THU KHÁC; KHẤU TRỪ THUẾ",
+   "cau_dan": "4. Người nộp thuế không có khả năng nộp hồ sơ khai thuế, khoản thu khác đúng thời hạn trong trường hợp bất khả kháng quy định tại khoản 21 Điều 4 của Luật này được gia hạn như sau:",
+   "nguyen_van": "Đối với trường hợp khai quyết toán thuế, khoản thu khác, thời gian gia hạn không quá 60 ngày kể từ ngày hết thời hạn nộp hồ sơ khai quyết toán thuế, khoản thu khác;",
+   "dieu_kien": "Đối với trường hợp khai quyết toán thuế, khoản thu khác",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 267",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N08",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 16, khoản 1",
+   "tieu_de_dieu": "Điều 16. Chuyển lỗ",
+   "chuong_muc": "Chương III — ƯU ĐÃI THUẾ THU NHẬP DOANH NGHIỆP",
+   "cau_dan": "",
+   "nguyen_van": "Doanh nghiệp có lỗ được chuyển lỗ sang năm sau; số lỗ này được trừ vào thu nhập chịu thuế. Thời gian được chuyển lỗ tính liên tục không quá 05 năm, kể từ năm tiếp theo năm phát sinh lỗ.",
+   "dieu_kien": "Doanh nghiệp có lỗ",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 499",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N09",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 9, khoản 1, điểm b (tiểu điểm b9)",
+   "tieu_de_dieu": "Điều 9. Các khoản chi được trừ và không được trừ khi xác định thu nhập chịu thuế",
+   "chuong_muc": "Chương II — CĂN CỨ VÀ PHƯƠNG PHÁP TÍNH THUẾ",
+   "cau_dan": "1. Trừ các khoản chi quy định tại khoản 2 Điều này, doanh nghiệp được trừ các khoản chi khi xác định thu nhập chịu thuế nếu đáp ứng đủ các điều kiện sau đây: … b) Khoản chi thực tế phát sinh khác, bao gồm:",
+   "nguyen_van": "Một số khoản chi phục vụ sản xuất, kinh doanh của doanh nghiệp nhưng chưa tương ứng với doanh thu phát sinh trong kỳ theo quy định của Chính phủ;",
+   "dieu_kien": "Một số khoản chi phục vụ sản xuất, kinh doanh của doanh nghiệp nhưng chưa tương ứng với doanh thu phát sinh trong kỳ theo quy định của Chính phủ",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 227",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q07",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 17, khoản 2, điểm c",
+   "tieu_de_dieu": "Điều 17. Hoàn thành nghĩa vụ nộp thuế",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 3. NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; GIA HẠN NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; XỬ LÝ TIỀN THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT NỘP THỪA; XỬ LÝ CHẬM NỘP TIỀN THUẾ, KHOẢN THU KHÁC",
+   "cau_dan": "2. Hoàn thành nghĩa vụ nộp thuế và các nghĩa vụ có liên quan đến hồ sơ thuế trong trường hợp tổ chức lại doanh nghiệp, hợp tác xã, liên hiệp hợp tác xã:",
+   "nguyen_van": "Doanh nghiệp được chuyển đổi loại hình doanh nghiệp có trách nhiệm hoàn thành nghĩa vụ nộp thuế và các nghĩa vụ có liên quan đến hồ sơ thuế trước khi chuyển đổi.",
+   "dieu_kien": "Doanh nghiệp được chuyển đổi loại hình doanh nghiệp",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 449",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q08",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 14, khoản 7, điểm c",
+   "tieu_de_dieu": "Điều 14. Nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt; gia hạn nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 3. NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; GIA HẠN NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; XỬ LÝ TIỀN THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT NỘP THỪA; XỬ LÝ CHẬM NỘP TIỀN THUẾ, KHOẢN THU KHÁC",
+   "cau_dan": "7. Người nộp thuế được gia hạn nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt trong các trường hợp sau:",
+   "nguyen_van": "Gia hạn nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt trong trường hợp đặc biệt do Chính phủ quy định.",
+   "dieu_kien": "trong trường hợp đặc biệt do Chính phủ quy định",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 363",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q09",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 12, khoản 3, điểm a",
+   "tieu_de_dieu": "Điều 12. Khai thuế, khoản thu khác; tính thuế, khoản thu khác; khấu trừ thuế",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 2. KHAI THUẾ, KHOẢN THU KHÁC; TÍNH THUẾ, KHOẢN THU KHÁC; KHẤU TRỪ THUẾ",
+   "cau_dan": "3. Khấu trừ, khai thay, nộp thay:",
+   "nguyen_van": "Tổ chức, cá nhân thuộc trường hợp khấu trừ, nộp thay số thuế đã khấu trừ theo quy định của pháp luật về thuế phải thực hiện khấu trừ thuế của người nộp thuế và khai, nộp số thuế đã khấu trừ;",
+   "dieu_kien": "Tổ chức, cá nhân thuộc trường hợp khấu trừ, nộp thay số thuế đã khấu trừ theo quy định của pháp luật về thuế",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 257",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N10",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 17, khoản 5",
+   "tieu_de_dieu": "Điều 17. Trích lập Quỹ phát triển khoa học và công nghệ",
+   "chuong_muc": "Chương III — ƯU ĐÃI THUẾ THU NHẬP DOANH NGHIỆP",
+   "cau_dan": "",
+   "nguyen_van": "Doanh nghiệp đang hoạt động mà có thay đổi do sáp nhập, hợp nhất, chia, tách, chuyển đổi chủ sở hữu, chuyển đổi loại hình doanh nghiệp thì doanh nghiệp mới thành lập, doanh nghiệp nhận sáp nhập từ việc sáp nhập, hợp nhất, chia, tách, chuyển đổi sở hữu, chuyển đổi loại hình doanh nghiệp được kế thừa và chịu trách nhiệm về việc quản lý, sử dụng Quỹ phát triển khoa học và công nghệ của doanh nghiệp trước khi sáp nhập, hợp nhất, chia, tách, chuyển đổi.",
+   "dieu_kien": "Doanh nghiệp đang hoạt động mà có thay đổi do sáp nhập, hợp nhất, chia, tách, chuyển đổi chủ sở hữu, chuyển đổi loại hình doanh nghiệp",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 517",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q10",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 26, khoản 5, điểm d",
+   "tieu_de_dieu": "Điều 26. Hóa đơn điện tử",
+   "chuong_muc": "Chương III — HÓA ĐƠN ĐIỆN TỬ, CHỨNG TỪ ĐIỆN TỬ",
+   "cau_dan": "5. Nguyên tắc, quyền và trách nhiệm lập, quản lý, sử dụng hóa đơn điện tử:",
+   "nguyen_van": "Người nộp thuế có trách nhiệm triển khai hệ thống hạ tầng kỹ thuật đáp ứng yêu cầu kết nối, lưu trữ, bảo mật và truy xuất hóa đơn điện tử theo đúng định dạng chuẩn và quy định của pháp luật;",
+   "dieu_kien": "Người nộp thuế",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 757",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N11",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 9, khoản 1, điểm c",
+   "tieu_de_dieu": "Điều 9. Các khoản chi được trừ và không được trừ khi xác định thu nhập chịu thuế",
+   "chuong_muc": "Chương II — CĂN CỨ VÀ PHƯƠNG PHÁP TÍNH THUẾ",
+   "cau_dan": "1. Trừ các khoản chi quy định tại khoản 2 Điều này, doanh nghiệp được trừ các khoản chi khi xác định thu nhập chịu thuế nếu đáp ứng đủ các điều kiện sau đây:",
+   "nguyen_van": "Các khoản chi có đủ hoá đơn, chứng từ thanh toán không dùng tiền mặt theo quy định của pháp luật, trừ các trường hợp đặc thù theo quy định của Chính phủ.",
+   "dieu_kien": "trừ các trường hợp đặc thù theo quy định của Chính phủ",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 235",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N12",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 3, khoản 2, điểm l",
+   "tieu_de_dieu": "Điều 3. Thu nhập chịu thuế",
+   "chuong_muc": "Chương I — NHỮNG QUY ĐỊNH CHUNG",
+   "cau_dan": "2. Thu nhập khác bao gồm:",
+   "nguyen_van": "Thu nhập từ hợp đồng hợp tác kinh doanh;",
+   "dieu_kien": "Thu nhập từ hợp đồng hợp tác kinh doanh",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 103",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q11",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 14, khoản 7, điểm a",
+   "tieu_de_dieu": "Điều 14. Nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt; gia hạn nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 3. NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; GIA HẠN NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; XỬ LÝ TIỀN THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT NỘP THỪA; XỬ LÝ CHẬM NỘP TIỀN THUẾ, KHOẢN THU KHÁC",
+   "cau_dan": "7. Người nộp thuế được gia hạn nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt trong các trường hợp sau:",
+   "nguyen_van": "Bị thiệt hại vật chất, gây ảnh hưởng trực tiếp đến sản xuất, kinh doanh do gặp trường hợp bất khả kháng theo quy định của Luật này;",
+   "dieu_kien": "gây ảnh hưởng trực tiếp đến sản xuất, kinh doanh",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 359",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N13",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 9, khoản 2, điểm b",
+   "tieu_de_dieu": "Điều 9. Các khoản chi được trừ và không được trừ khi xác định thu nhập chịu thuế",
+   "chuong_muc": "Chương II — CĂN CỨ VÀ PHƯƠNG PHÁP TÍNH THUẾ",
+   "cau_dan": "2. Các khoản chi không được trừ khi xác định thu nhập chịu thuế bao gồm:",
+   "nguyen_van": "Khoản tiền phạt do vi phạm hành chính;",
+   "dieu_kien": "Khoản tiền phạt do vi phạm hành chính",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 241",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q12",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 17, khoản 4",
+   "tieu_de_dieu": "Điều 17. Hoàn thành nghĩa vụ nộp thuế",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 3. NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; GIA HẠN NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; XỬ LÝ TIỀN THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT NỘP THỪA; XỬ LÝ CHẬM NỘP TIỀN THUẾ, KHOẢN THU KHÁC",
+   "cau_dan": "",
+   "nguyen_van": "Người nộp thuế có trách nhiệm hoàn thành nghĩa vụ nộp thuế trong trường hợp thay đổi địa chỉ trụ sở dẫn đến thay đổi cơ quan thuế quản lý, trừ trường hợp do thay đổi địa giới hành chính theo quy định của pháp luật.",
+   "dieu_kien": "trong trường hợp thay đổi địa chỉ trụ sở dẫn đến thay đổi cơ quan thuế quản lý",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 463",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q13",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 12, khoản 5, điểm a",
+   "tieu_de_dieu": "Điều 12. Khai thuế, khoản thu khác; tính thuế, khoản thu khác; khấu trừ thuế",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 2. KHAI THUẾ, KHOẢN THU KHÁC; TÍNH THUẾ, KHOẢN THU KHÁC; KHẤU TRỪ THUẾ",
+   "cau_dan": "5. Người nộp thuế phát hiện hồ sơ khai thuế, khoản thu khác đã nộp cho cơ quan thuế có sai, sót thì được khai bổ sung hồ sơ khai thuế, khoản thu khác trong thời hạn 05 năm kể từ ngày hết thời hạn nộp hồ sơ khai thuế, khoản thu khác của kỳ tính thuế có sai, sót đối với các trường hợp sau:",
+   "nguyen_van": "Trước khi cơ quan thuế, cơ quan có thẩm quyền công bố quyết định thanh tra, kiểm tra;",
+   "dieu_kien": "Trước khi cơ quan thuế, cơ quan có thẩm quyền công bố quyết định thanh tra, kiểm tra",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 273",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q14-LT",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 14, khoản 1, điểm a",
+   "tieu_de_dieu": "Điều 14. Nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt; gia hạn nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 3. NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; GIA HẠN NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; XỬ LÝ TIỀN THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT NỘP THỪA; XỬ LÝ CHẬM NỘP TIỀN THUẾ, KHOẢN THU KHÁC",
+   "cau_dan": "1. Thời hạn nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt:",
+   "nguyen_van": "Trường hợp người nộp thuế tự tính thuế, khoản thu khác thì thời hạn nộp thuế, khoản thu khác chậm nhất là ngày cuối cùng của thời hạn nộp hồ sơ khai thuế, khoản thu khác.",
+   "dieu_kien": "Trường hợp người nộp thuế tự tính thuế, khoản thu khác",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 327",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "Q15-LT",
+   "van_ban": "Luật Quản lý thuế 108/2025/QH15",
+   "vi_tri": "Điều 14, khoản 4",
+   "tieu_de_dieu": "Điều 14. Nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt; gia hạn nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt",
+   "chuong_muc": "Chương II — CÁC CHỨC NĂNG QUẢN LÝ THUẾ; Mục 3. NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; GIA HẠN NỘP THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT; XỬ LÝ TIỀN THUẾ, KHOẢN THU KHÁC, TIỀN CHẬM NỘP, TIỀN PHẠT NỘP THỪA; XỬ LÝ CHẬM NỘP TIỀN THUẾ, KHOẢN THU KHÁC",
+   "cau_dan": "",
+   "nguyen_van": "Người nộp thuế sau khi nộp thuế, khoản thu khác, tiền chậm nộp, tiền phạt được cấp chứng từ nộp tiền.",
+   "dieu_kien": "Người nộp thuế",
+   "nguon": "research/van-ban/luat-108-2025-QH15.txt dòng 343",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N14-LT",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 4, khoản 5",
+   "tieu_de_dieu": "Điều 4. Thu nhập được miễn thuế",
+   "chuong_muc": "Chương I — NHỮNG QUY ĐỊNH CHUNG",
+   "cau_dan": "",
+   "nguyen_van": "Thu nhập từ hoạt động sản xuất, kinh doanh hàng hóa, dịch vụ của doanh nghiệp có từ 30% số lao động bình quân trong năm trở lên là người khuyết tật, người sau cai nghiện ma túy, người nhiễm vi rút gây ra hội chứng suy giảm miễn dịch mắc phải ở người (HIV/AIDS) và có số lao động bình quân trong năm từ 20 người trở lên, không bao gồm doanh nghiệp hoạt động trong lĩnh vực tài chính, kinh doanh bất động sản.",
+   "dieu_kien": "có số lao động bình quân trong năm từ 20 người trở lên",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 129",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  },
+  {
+   "id": "N15-LT",
+   "van_ban": "VBHN 113/VBHN-VPQH (Luật Thuế TNDN hợp nhất)",
+   "vi_tri": "Điều 3, khoản 2, điểm i",
+   "tieu_de_dieu": "Điều 3. Thu nhập chịu thuế",
+   "chuong_muc": "Chương I — NHỮNG QUY ĐỊNH CHUNG",
+   "cau_dan": "2. Thu nhập khác bao gồm:",
+   "nguyen_van": "Các khoản tài trợ, tặng cho bằng tiền hoặc hiện vật nhận được;",
+   "dieu_kien": "Các khoản tài trợ, tặng cho bằng tiền hoặc hiện vật nhận được",
+   "nguon": "research/van-ban/vbhn-113-tndn.txt dòng 99",
+   "kiem": {
+    "dk_trong_cau": true,
+    "cau_trong_van_ban": true,
+    "cau_dan_trong_van_ban": true,
+    "khong_trong_chunk": true,
+    "khong_trung_trich_dan_entity": true,
+    "dk_khong_dan_chieu_noi_bo": true
+   }
+  }
+ ]
+}

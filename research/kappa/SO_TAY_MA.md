@@ -51,7 +51,18 @@ Ví dụ lấy từ thư viện nếu có; không có thì là **minh hoạ** (g
 - Dẫn chiếu hoặc ngoại lệ **trong cùng văn bản** ("trừ trường hợp quy định tại khoản 2 Điều này", "quy định tại Điều 13 của Luật này"): **loại khỏi mẫu**. Hệ mô hình
   những quan hệ này bằng cạnh, không bằng mã.
 
-## 5. Quyết định chốt 15/12 (vết)
+## 5. Lượt gán 15/12 (Task 19)
+
+- Mẫu: `research/kappa/mau-30.json` — 30 điều kiện (15 Luật 108/2025/QH15, 15 VBHN 113/VBHN-VPQH), lấy nguyên văn từ `research/van-ban/luat-108-2025-QH15.txt`
+  và `vbhn-113-tndn.txt` (đã kiểm 15/12: 18/19 chunk thư viện khớp từng dòng với hai file; 108 Điều 53 chỉ khác dòng chữ ký). Không có dạng, không có mã.
+- Mỗi dòng đạt 6 phép kiểm bằng code (cột `kiem`): phần điều kiện nằm trong câu; câu và câu dẫn nằm trong văn bản; câu không nằm trong chunk nào của
+  thư viện; không trùng trích dẫn của 129 entity (mọi trạng thái); phần điều kiện không chứa dẫn chiếu nội bộ (M1).
+- 26 dòng tính kappa (xáo trộn, ID Q01–Q13, N01–N13) + 4 dòng -LT để cuối (Q14-LT, Q15-LT, N14-LT, N15-LT).
+- File gán và file tính kappa không nằm trong repo (gửi qua Downloads). Tab MAU thêm cột "Câu dẫn của khoản" và ghép tiêu đề Điều vào cột vị trí, vì quy tắc 3
+  cần người gán đọc được tiêu đề Điều và câu dẫn.
+- Khoá đáp án (dạng a–h, lý do chọn): `research/kappa/KHOA_DAP_AN.md`, **chỉ commit sau khi hai người gán xong**.
+
+## 6. Quyết định chốt 15/12 (vết)
 
 | # | Câu hỏi | Chốt |
 |---|---|---|
