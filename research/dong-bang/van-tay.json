@@ -1,0 +1,31 @@
+{
+ "luc": "2026-12-15T04:10:39.468Z",
+ "van_ban_trang_thai": {
+  "108/2025/QH15": "active",
+  "113/VBHN-VPQH": "active"
+ },
+ "dem": {
+  "van_ban": 2,
+  "chunks": 19,
+  "entities": 129,
+  "canh": 88,
+  "bo_ma_dieu_kien": 8,
+  "tu_dien": 32
+ },
+ "dem_trang_thai_duyet": {
+  "entity tu_choi": 53,
+  "entity cho_duyet": 12,
+  "entity da_duyet": 64,
+  "canh da_duyet": 45,
+  "canh tu_choi": 32,
+  "canh cho_duyet": 11
+ },
+ "bam": {
+  "van_ban": "828f68831a022ecb9c61be712f09194ab2a505674fe95175659e7f0866a8ff72",
+  "chunks": "35cc00ef9ad790fc970152892a681970ecfe025bc0c2b69acc0a29fd1764efe4",
+  "entities": "87e7ecc9fc250e39c0b4935d6df5fffc578cd4f03daf857a27f54f4af61670da",
+  "canh": "1447fbc594a849df3eb6fc4922f5712ba0bbcae7dd886553e218df5aad684881",
+  "bo_ma_dieu_kien": "10241e3476e9a7447069bfe18178e87cb94fbd0484bc484a4f6bc8ceb8f8e360",
+  "tu_dien": "c3d05d07634a3c462c7b002f3bbdbbe770dd2024b197c2f447527770a56ef491"
+ }
+}
