@@ -8,6 +8,7 @@ import { LANDING } from "@/lib/copy-landing";
  * "cần bổ sung thông tin". SỐ LÀ VÍ DỤ (ghi rõ ở chân thẻ), không lấy từ doanh nghiệp thật (quyết định 15/12, F7).
  * Dựng bằng HTML (không phải ảnh chụp) để đọc rõ ở mọi bề rộng và theo đúng giao diện sáng/tối.
  * start = chuyển động mở đầu đã xong → vạch vàng mọc lần lượt (tắt khi giảm chuyển động).
+ * Kiểu bản Nexora (16/12): thanh dày 8px bg-gold-metal-flat, mỗi dòng chỉ ghi số; chữ "nghĩa vụ" nằm ở nhãn trợ năng (moTa).
  * Tên thẻ: lib/copy-landing.ts; tên phòng + số ví dụ + chữ mới của F7 đặt trong file này (không thêm khoá copy dùng chung).
  */
 
@@ -20,7 +21,6 @@ const PHONG_VI_DU = [
 ] as const;
 const CAN_BO_SUNG_VI_DU = 7;
 const CHU = {
-  nghiaVu: (n: number) => `${n} nghĩa vụ`,
   chuThich: "Số liệu ví dụ, không phải của doanh nghiệp thật.",
   moTa: "Ví dụ kết quả đối chiếu: Phòng Kế toán 3 nghĩa vụ, Phòng Nhân sự 1, Phòng Pháp chế 1; 7 nghĩa vụ cần bổ sung thông tin. Số liệu ví dụ.",
 };
@@ -38,17 +38,15 @@ export function HeroMinhHoa({ start }: { start: boolean }) {
       </div>
 
       <div className="space-y-5 px-5 py-5" aria-hidden>
-        <p className="text-sm text-muted-foreground">{M.phongNhan}</p>
-
-        {/* Làn phòng ban: tên + số nghĩa vụ; vạch vàng dài theo số (ví dụ) */}
+        {/* Làn phòng ban: tên + số nghĩa vụ; thanh vàng 8px dài theo số (ví dụ) */}
         <ul className="space-y-3">
           {PHONG_VI_DU.map(({ ten, so }, i) => (
             <li key={ten} className="space-y-1.5">
               <span className="flex items-baseline justify-between gap-3 text-sm">
                 <span className="font-medium">{ten}</span>
-                <span className="text-muted-foreground tabular-nums">{CHU.nghiaVu(so)}</span>
+                <span className="font-semibold tabular-nums">{so}</span>
               </span>
-              <div className="h-0.5 bg-muted">
+              <div className="h-2 bg-muted">
                 <div
                   className={start ? "h-full animate-grow-x bg-gold-metal-flat" : "h-full"}
                   style={{ width: `${(so / max) * 100}%`, "--d": `${300 + i * 80}ms` } as React.CSSProperties}
@@ -62,9 +60,9 @@ export function HeroMinhHoa({ start }: { start: boolean }) {
         <div className="space-y-1.5 border-t pt-4">
           <span className="flex items-center justify-between gap-3 text-sm">
             <ApDungBadge status="chua_du_thong_tin" />
-            <span className="text-muted-foreground tabular-nums">{CHU.nghiaVu(CAN_BO_SUNG_VI_DU)}</span>
+            <span className="font-semibold tabular-nums">{CAN_BO_SUNG_VI_DU}</span>
           </span>
-          <div className="h-0.5 bg-muted">
+          <div className="h-2 bg-muted">
             <div
               className={start ? "h-full animate-grow-x bg-status-chua-du-tt/70" : "h-full"}
               style={{ width: `${(CAN_BO_SUNG_VI_DU / max) * 100}%`, "--d": `${300 + PHONG_VI_DU.length * 80}ms` } as React.CSSProperties}

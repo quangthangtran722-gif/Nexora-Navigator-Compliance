@@ -33,7 +33,6 @@ export const LANDING = {
     minhHoa: {
       nhan: "Kết quả đối chiếu",
       congTy: "Doanh nghiệp mẫu",
-      phongNhan: "Nghĩa vụ chia theo phòng ban",
       phong: ["Phòng Kế toán", "Ban Giám đốc", "Phòng Kinh doanh"],
       // Chừa chỗ: ví dụ một nghĩa vụ "áp dụng" do trợ lý đưa từ dữ liệu đóng băng (BAN_GIAO_UI_NGOC mục i, A3).
       // Không lấy Điều 8 Luật 108 (hành vi bị nghiêm cấm), không lấy Điều 48 khoản 6.
