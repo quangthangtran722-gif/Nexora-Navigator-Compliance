@@ -84,3 +84,4 @@ node scripts/research/dong-bang.mjs --kiem --khach <id>                         
 | du-phong-1 | | | | |
 | du-phong-2 | | | | |
 | du-phong-3 | | | | |
+| tài khoản chụp ảnh report (15/12) | gd2: đã onboarding như bản 2, đã trả lời doanh thu "trên 3 đến 50 tỷ" | `913b91e2-3318-40ca-b9df-7b52112e479b` (tạo 15/12/2026 17:45 giờ VN) | Không chụp file; so trong bộ nhớ ngày 17/12 với `ket-qua-doanh-nghiep-a-ban2-gd3.json`: 9 AD · 20 CBS (14 `thu_vien_chua_du` / 6 `can_chuyen_mon`) · 2 KAD, lệch 0/31 | 17/12: kết luận lệch 0, vết lệch 0/31 |
